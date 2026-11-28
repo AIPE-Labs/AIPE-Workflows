@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/FulongLi/AIPE-Workflows/v0.1.0/schemas/workflow-definition.schema.json",
+  "$id": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Workflows/v0.2.0/src/aipe_workflows/schemas/workflow-definition.schema.json",
   "title": "AIPE workflow definition v0.1",
   "description": "Versioned machine-readable task graph consumed by aipe_workflows.engine. Bindings: $spec..., $state..., $env..., $task.<id>[.<output>]....",
   "type": "object",

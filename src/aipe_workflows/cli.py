@@ -8,6 +8,8 @@
     aipe-workflows verify RUN
     aipe-workflows iterate RUN --set converter.turns_ratio_np_ns=2.1 converter.phase_shift_deg=null --reason "..."
     aipe-workflows report RUN [--out DIR]
+    aipe-workflows compare REFERENCE CANDIDATE [--rel-tol X] [--out DIR]
+    aipe-workflows export RUN DEST
 
 ``RUN`` is a run directory or a run id below ``./runs``.
 """
@@ -68,6 +70,15 @@ def _resolve_run(run: str) -> Path:
     raise SystemExit(f"run directory not found: {run}")
 
 
+def _run_relative(run_dir: Path, path: Optional[str]) -> Optional[str]:
+    if not path:
+        return None
+    try:
+        return Path(path).resolve().relative_to(run_dir.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def _run_id(spec: dict, spec_path: str) -> str:
     digest = hashlib.sha256(json.dumps(spec, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:6]
     stamp = now_iso().replace(":", "").replace("-", "")[:15]
@@ -75,7 +86,8 @@ def _run_id(spec: dict, spec_path: str) -> str:
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:
-    manifest = inspect_environment(workspace_root=args.workspace, qualify=args.qualify, qualification_dir=args.qualification_dir)
+    manifest = inspect_environment(workspace_root=args.workspace, qualify=args.qualify, qualification_dir=args.qualification_dir,
+                                   checkouts=args.checkouts)
     out = Path(args.out) if args.out else Path("runs") / "environment" / f"environment-{now_iso().replace(':', '')}.json"
     write_manifest(manifest, out)
     if args.json:
@@ -87,6 +99,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             qual = "" if tool["qualified"] is None else (" qualified" if tool["qualified"] else " QUALIFICATION FAILED")
             print(f"  {tid:12s} {status:8s} {tool.get('version') or '':14s}{qual}  {tool.get('path') or tool['install_hint']}")
         print("  python packages: " + ", ".join(f"{k}={v}" for k, v in manifest.python_packages.items()))
+        print("  AIPE distributions: " + ", ".join(f"{k}={v}" for k, v in manifest.aipe_distributions.items()))
+        for c in manifest.checkouts:
+            print(f"  checkout {c['name']:32s} {c['tag'] or 'no exact tag':14s} {str(c['commit'])[:12]}{' DIRTY' if c['dirty'] else ''}")
         print(f"  manifest written to {out}")
     return 0
 
@@ -109,7 +124,7 @@ def _make_runner(args: argparse.Namespace, spec: dict, run_dir: Path, run_id: st
     if env_path.is_file() and (run_dir / "run.json").is_file():
         environment = json.loads(env_path.read_text(encoding="utf-8"))
     else:
-        environment = inspect_environment(workspace_root=args.workspace, qualify=not args.no_qualify).to_dict()
+        environment = inspect_environment(workspace_root=args.workspace, qualify=not args.no_qualify, checkouts=args.checkouts).to_dict()
     registry = discover_capabilities(args.registry, args.checkouts)
     core_dir = find_core_dir(args.core)
     initial_state = None if (run_dir / "run.json").is_file() else build_initial_state(spec, now_iso())
@@ -148,18 +163,33 @@ def cmd_run(args: argparse.Namespace) -> int:
     runner = _make_runner(args, spec, run_dir, run_id)
     runner.plan()
     state = runner.run(resume=not args.no_resume, force=args.force, only=set(args.only) if args.only else None)
-    build_ledger(run_dir)
+    ledger = build_ledger(run_dir)
     print(json.dumps({"run_id": state.run_id, "run_dir": str(run_dir), "status": state.status,
-                      "tasks": {k: v.status for k, v in state.tasks.items()}, "state_versions": len(state.state_versions)}, indent=2))
+                      "tasks": {k: v.status for k, v in state.tasks.items()}, **_outcome(state),
+                      "gates": {g: s.status for g, s in ledger.gates.items()}, "state_versions": len(state.state_versions)}, indent=2))
     return 0 if state.status == "completed" else (2 if state.status in ("completed_with_blocked", "completed_with_failed_optional") else 1)
+
+
+def _outcome(state: RunState) -> dict:
+    """Which tasks produced a result and which did not, with the reason; never inferred from the gate or run status."""
+    return {"executed": [k for k, v in state.tasks.items() if v.status in ("completed", "reused")],
+            "not_executed": {k: v.message for k, v in state.tasks.items() if v.status == "blocked"},
+            "failed": {k: v.message for k, v in state.tasks.items() if v.status == "failed"}}
+
+
+def _gates(run_dir: Path) -> Optional[dict]:
+    path = run_dir / "verification.json"
+    return {g: s["status"] for g, s in json.loads(path.read_text(encoding="utf-8"))["gates"].items()} if path.is_file() else None
 
 
 def cmd_status(args: argparse.Namespace) -> int:
     run_dir = _resolve_run(args.run)
     state = RunState.load(run_dir)
     print(json.dumps({"run_id": state.run_id, "workflow": state.workflow_id, "status": state.status, "created_at": state.created_at,
-                      "updated_at": state.updated_at, "tasks": {k: v.to_dict() for k, v in state.tasks.items()},
-                      "state_versions": state.state_versions, "messages": state.messages}, indent=2, default=str))
+                      "updated_at": state.updated_at, **_outcome(state), "gates": _gates(run_dir),
+                      "tasks": {k: {**v.to_dict(), "envelope_path": _run_relative(run_dir, v.envelope_path)} for k, v in state.tasks.items()},
+                      "state_versions": [{**v, "path": _run_relative(run_dir, v.get("path"))} for v in state.state_versions],
+                      "messages": state.messages}, indent=2, default=str))
     return 0
 
 
@@ -226,6 +256,29 @@ def cmd_reconcile(args: argparse.Namespace) -> int:
     return 0 if result["consistent"] else 3
 
 
+def cmd_compare(args: argparse.Namespace) -> int:
+    """Value-by-value comparison of the task outputs of two runs; exit 3 when a value is outside the tolerance."""
+    from .comparison import compare_runs, render_markdown
+
+    result = compare_runs(args.reference, args.candidate, rel_tol=args.rel_tol)
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "comparison.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
+        (out / "comparison.md").write_text(render_markdown(result, top=args.top), encoding="utf-8")
+    print(json.dumps(result if args.json else {**{k: result[k] for k in ("reference", "candidate", "rel_tol", "summary")},
+                                               "tasks": {k: {kk: v[kk] for kk in ("compared", "identical", "differing", "outside_tolerance", "max_rel_diff")}
+                                                         for k, v in result["tasks"].items() if v["status"] == "compared"}}, indent=2, default=str))
+    return 3 if result["summary"]["values_outside_tolerance"] else 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    from .artifacts.export import export_run
+
+    print(json.dumps(export_run(_resolve_run(args.run), args.dest), indent=2))
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     run_dir = _resolve_run(args.run)
     paths = build_report(run_dir, args.out)
@@ -253,6 +306,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--qualify", action="store_true", help="run minimal numerical tests on every found tool")
     p.add_argument("--workspace")
     p.add_argument("--qualification-dir")
+    p.add_argument("--checkouts", help="directory with AIPE repository checkouts; their commit and release tag are recorded")
     p.add_argument("--out")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_doctor)
@@ -301,6 +355,20 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--checkouts")
     p.add_argument("--core")
     p.set_defaults(func=cmd_reconcile)
+
+    p = sub.add_parser("compare", help="compare the task outputs of two runs value by value (reference first); exit 3 when values are outside the tolerance")
+    p.add_argument("reference", help="run directory or flat evidence directory (<task>/envelope.json)")
+    p.add_argument("candidate", help="run directory or flat evidence directory")
+    p.add_argument("--rel-tol", type=float, default=1e-3, help="relative tolerance per value (default 1e-3)")
+    p.add_argument("--top", type=int, default=15, help="differing values listed per task in comparison.md")
+    p.add_argument("--out", help="directory for comparison.json and comparison.md")
+    p.add_argument("--json", action="store_true", help="print the full result instead of the summary")
+    p.set_defaults(func=cmd_compare)
+
+    p = sub.add_parser("export", help="copy a run without bulk solver data (datasets, raw output, meshes) for publication; omitted files are listed with SHA-256")
+    p.add_argument("run")
+    p.add_argument("dest", help="empty or new directory")
+    p.set_defaults(func=cmd_export)
 
     p = sub.add_parser("report", help="assemble the JSON and Markdown review package")
     p.add_argument("run")

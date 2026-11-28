@@ -1,12 +1,12 @@
-"""Shared helpers for adapters: sibling repository lookup and guarded imports."""
+"""Shared helpers for adapters: sibling repository lookup, engine version, run-id suffix."""
 
 from __future__ import annotations
 
-import importlib
 import os
-import sys
 from pathlib import Path
 from typing import Any, Optional
+
+from .. import __version__ as ENGINE_VERSION  # noqa: F401  (recorded as the agent version in evidence provenance)
 
 
 def find_sibling_repo(name: str, env_var: Optional[str] = None, start: Optional[Path] = None) -> Optional[Path]:
@@ -22,17 +22,6 @@ def find_sibling_repo(name: str, env_var: Optional[str] = None, start: Optional[
         if candidate.is_dir():
             return candidate.resolve()
     return None
-
-
-def import_from_checkout(repo: Path, module: str, sys_path_entry: Optional[Path] = None) -> Any:
-    """Import ``module`` with the checkout (or a sub-directory) prepended to ``sys.path``.
-
-    Only reviewed sibling checkouts should be supplied; this executes their code.
-    """
-    entry = str(sys_path_entry or repo)
-    if entry not in sys.path:
-        sys.path.insert(0, entry)
-    return importlib.import_module(module)
 
 
 def run_suffix(run_id: str) -> str:

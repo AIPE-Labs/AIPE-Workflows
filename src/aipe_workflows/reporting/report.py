@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from ..engine.runner import resolve_run_path
 from ..verification.gates import GATE_ORDER, build_ledger
 
 
@@ -28,10 +29,11 @@ def build_report(run_dir: str | Path, out_dir: str | Path | None = None) -> dict
     ledger = build_ledger(run_dir)
     envelopes: dict[str, dict] = {}
     for task_id, record in run["tasks"].items():
-        path = record.get("envelope_path")
+        path = resolve_run_path(run_dir, record.get("envelope_path"))
         if path and Path(path).is_file():
             envelopes[task_id] = json.loads(Path(path).read_text(encoding="utf-8"))
-    final_state = json.loads(Path(run["state_versions"][-1]["path"]).read_text(encoding="utf-8")) if run.get("state_versions") else None
+    final_state = (json.loads(resolve_run_path(run_dir, run["state_versions"][-1]["path"]).read_text(encoding="utf-8"))
+                   if run.get("state_versions") else None)
     figures = []
     fig_dir = out_dir / "figures"
     for task_id, envelope in envelopes.items():
@@ -46,13 +48,16 @@ def build_report(run_dir: str | Path, out_dir: str | Path | None = None) -> dict
     report_json = {
         "schema": "aipe-workflows-report/0.1", "run": {k: run[k] for k in ("run_id", "workflow_id", "status", "created_at", "updated_at", "spec_sha256")},
         "specification": spec, "environment": {"platform": environment["platform"], "python": environment["python"],
-                                                "tools": {k: {kk: v.get(kk) for kk in ("found", "path", "version", "qualified")} for k, v in environment["tools"].items()}},
+                                                "tools": {k: {kk: v.get(kk) for kk in ("found", "path", "version", "qualified")} for k, v in environment["tools"].items()},
+                                                "aipe_distributions": environment.get("aipe_distributions", {}),
+                                                "checkouts": environment.get("checkouts", [])},
         "tasks": {tid: {"status": r["status"], "message": r.get("message", ""), "outputs": envelopes.get(tid, {}).get("outputs", {}),
                         "verification": envelopes.get(tid, {}).get("verification", {}), "diagnostics": envelopes.get(tid, {}).get("diagnostics", []),
                         "artifacts": envelopes.get(tid, {}).get("artifacts", []), "tool": envelopes.get(tid, {}).get("tool"),
                         "model": envelopes.get(tid, {}).get("model")} for tid, r in run["tasks"].items()},
         "verification_gates": ledger.to_dict(), "figures": figures,
         "engineering_state": {"versions": run.get("state_versions", []), "final": final_state},
+        # "blocked" means not executed: the task produced no result in this run, for the stated reason.
         "blocked_items": [{"task": tid, "reason": r.get("message", "")} for tid, r in run["tasks"].items() if r["status"] == "blocked"],
         "failed_items": [{"task": tid, "reason": r.get("message", "")} for tid, r in run["tasks"].items() if r["status"] == "failed"],
     }
@@ -85,7 +90,17 @@ def _markdown(report: dict, workflow: dict, plan: dict) -> str:
               f"Python {report['environment']['python']['version']}", "", "| Tool | Found | Version | Qualified | Path |", "| --- | --- | --- | --- | --- |"]
     for tid, t in report["environment"]["tools"].items():
         lines.append(f"| {tid} | {t['found']} | {t.get('version') or ''} | {t.get('qualified') if t.get('qualified') is not None else 'not tested'} | `{t.get('path') or ''}` |")
-    lines += ["", "## 3. Task execution", "", "| Task | Gate | Status | Tool | Message |", "| --- | --- | --- | --- | --- |"]
+    dists = {k: v for k, v in report["environment"].get("aipe_distributions", {}).items() if v}
+    if dists:
+        lines += ["", "Installed AIPE packages: " + ", ".join(f"{k} {v}" for k, v in dists.items())]
+    if report["environment"].get("checkouts"):
+        lines += ["", "| Repository checkout | Release tag | Commit | Modified |", "| --- | --- | --- | --- |"]
+        for c in report["environment"]["checkouts"]:
+            lines.append(f"| {c['name']} | {c.get('tag') or 'not at a tag'} | `{str(c.get('commit'))[:12]}` | {'yes' if c.get('dirty') else 'no'} |")
+    executed = [tid for tid, t in report["tasks"].items() if t["status"] in ("completed", "reused")]
+    lines += ["", "## 3. Task execution", "",
+              f"{len(executed)} of {len(report['tasks'])} tasks executed in this run. A task shown as **blocked** was not executed and has no result here; "
+              "its gate is not passed.", "", "| Task | Gate | Status | Tool | Message |", "| --- | --- | --- | --- | --- |"]
     gate_of = {t["id"]: t["gate"] for t in workflow["tasks"]}
     for tid, t in report["tasks"].items():
         tool = t.get("tool") or {}
