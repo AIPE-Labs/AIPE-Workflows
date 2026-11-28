@@ -23,7 +23,8 @@ never asserts those gates.
 
 - Versioned `workflow.yaml` task graphs with bindings between tasks, dependency ordering and JSON-Schema validation
 - Checkpointed execution: a task is reused when its input hash is unchanged and re-executed, with everything
-  downstream, when it is not; artifacts are hashed; every task returns one execution envelope
+  downstream, when it is not. The hash covers inputs, parameters and the installed versions of the packages and tools
+  the task uses; artifacts are hashed; every task returns one execution envelope
 - Engineering State proposals validated with AIPE-Core's own validator; every state version is kept
 - Honest outcomes: `executed`, `not_executed` (with reasons) and `failed` are reported separately, and a gate passes
   only if every task of that gate executed
@@ -48,17 +49,17 @@ sequence from an empty directory: [docs/reproducibility.md](docs/reproducibility
 
 ## Project information
 
-- Version: 0.2.0 ([changelog](CHANGELOG.md))
+- Version: 0.2.1 ([changelog](CHANGELOG.md))
 - Status: prototype. Software, analytical and circuit-simulation gates are reproduced in CI; field-simulation, CAD
   and PCB results exist as one recorded run; no measurement or hardware qualification
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
-- License: MIT
+- License: MIT ([LICENSE](LICENSE))
 
 ## Documentation
 
 - [Usage](docs/usage.md) · [Reproducibility and the Windows/Linux comparison](docs/reproducibility.md) · [Agent guide](AGENTS.md)
 - [Architecture](docs/architecture.md) · [Execution envelope](docs/execution-envelope.md)
-- [DAB workflow definition](workflows/converter_dab/README.md) · [10 kW DAB example](examples/dab-10kw/README.md)
+- [DAB workflow definition](src/aipe_workflows/definitions/converter_dab/README.md) · [10 kW DAB example](examples/dab-10kw/README.md)
 - [Review of the engine against the AIPE goals, November 2026](docs/review-2026-11.md)
 - Historical records of 2026-10-21: [capability matrix](docs/capability-matrix.md) · [status report](docs/status-report-2026-10-21.md) · [stabilisation report](docs/integration-stabilisation-v0.1.md)

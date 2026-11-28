@@ -3,6 +3,32 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
+## 0.2.1 — 2026-11-28
+
+### Fixed
+
+- The repository had no `LICENSE` file: MIT was declared in `pyproject.toml`, `aipe.yaml` and the README, but the
+  licence text was not there, so v0.2.0 did not actually give anyone the MIT terms. `LICENSE` (MIT, AIPE
+  contributors) is added, shipped in the built distributions, and a test fails if it is missing or no longer agrees
+  with the declarations.
+- A checkpoint was reused after a specialist package or a solver had been upgraded, because the input hash held only
+  the adapter's hand-maintained version. The hash now also covers the installed version of the engine and of every
+  package the adapter declares (`TaskAdapter.distributions`), the commit of a data checkout the adapter reads
+  (semiconductor records, PCB boards) and the version of every external tool the task names. `run.json` records
+  these per task as `dependency_versions`.
+- The environment manifest was written once when a run was created and reused on every resume, so a tool installed
+  later never unblocked its tasks. `plan`, `run` and `iterate` now inspect the environment on every invocation;
+  earlier manifests are kept in `environment-history/`.
+- `plan.json` of a resumed run contained the absolute path of earlier checkpoints.
+
+### Changed
+
+- Workflow definitions ship with the package: `workflows/converter_dab/` moved to
+  `src/aipe_workflows/definitions/converter_dab/`. A non-editable install finds the DAB workflow by its id.
+- Because the content of the input hash changed, checkpoints written by 0.2.0 are re-executed once when resumed
+  with 0.2.1. Results are unaffected; `examples/dab-10kw/results-linux` (produced with 0.2.0) is unchanged and CI
+  reproduces it with 0.2.1.
+
 ## 0.2.0 — 2026-11-28
 
 First tagged release. The 10 kW DAB workflow is executed in continuous integration on a clean Linux runner against
@@ -61,7 +87,7 @@ AIPE-Magnetics-Design v0.3.0; ngspice 42.
 
 - The FEM, CAD and PCB tasks have not been executed since 2026-10-21 and never outside one Windows workstation.
 - A checkpoint is reused after an upgrade of a specialist package unless the adapter's own version changed; start a
-  new run directory after changing installed packages (`docs/review-2026-11.md`, item 2).
+  new run directory after changing installed packages (`docs/review-2026-11.md`, item 2). Fixed in 0.2.1.
 - Files written by the specialist tools inside a run still contain absolute paths.
 
 ## 0.1.0 — 2026-10-21

@@ -90,7 +90,7 @@ foreach ($s in $repos) {
 
 Step "5-16. DAB workflow: plan, run, verify, report"
 $spec = Join-Path $Workspace "AIPE-Workflows\examples\dab-10kw\specification.yaml"
-$wf = Join-Path $Workspace "AIPE-Workflows\workflows\converter_dab\workflow.yaml"
+$wf = Join-Path $Workspace "AIPE-Workflows\src\aipe_workflows\definitions\converter_dab\workflow.yaml"
 $run = Join-Path $Workspace "runs\dab-acceptance"
 Run "$pyq -m aipe_workflows.cli plan `"$spec`" --checkouts `"$Workspace`" --workflow `"$wf`" --run-dir `"$run`" --json"
 # exit 2 = completed_with_blocked / completed_with_failed_optional (an optional task such as pcb-erc-drc fails by design
