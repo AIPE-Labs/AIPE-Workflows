@@ -154,6 +154,19 @@ jobs:
         working-directory: AIPE-Workflows
         run: test ! -f ../run/run.json || aipe-workflows export ../run ../evidence
 
+      # The Level 1 waveform dataset is the input of the transformer design; AIPE-Magnetics-Design's own tests read
+      # such a file through AIPE_DAB_WAVEFORM_FILE. Published as a separate artifact with its SHA-256.
+      - name: Level 1 waveform dataset with checksum
+        run: |
+          mkdir -p dab-l1-waveforms
+          cp run/tasks/circuit-sim-level1/ngspice/waveforms.h5 dab-l1-waveforms/dab-10kw-level1-waveforms.h5
+          (cd dab-l1-waveforms && sha256sum dab-10kw-level1-waveforms.h5 | tee SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dab-10kw-level1-waveforms
+          path: dab-l1-waveforms
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

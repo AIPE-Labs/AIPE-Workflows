@@ -9,8 +9,8 @@ Exits non-zero, listing every violated expectation, unless all of these hold:
    without a tagged release (FEM, CAD, PCB) are recorded as blocked with a reason, without an envelope;
 2. the gates say the same: analytical, software and circuit_simulation pass; field_simulation and cad_pcb are
    blocked; the three human / laboratory gates are not_run;
-3. every checkout the run recorded is exactly at the release tag named in ``release-tags.json`` and unmodified,
-   and the installed package versions match;
+3. every checkout the run recorded is exactly at the release tag named in ``release-tags.json`` (and at the commit,
+   where one is given there) and unmodified, and the installed package versions match;
 4. no file the engine wrote contains the absolute location of the run directory;
 5. against the run recorded on Windows with ngspice 47: the design decisions are identical and the headline
    quantities agree within the tolerances below.
@@ -96,7 +96,8 @@ def main() -> int:
         expect(c is not None, f"checkout {name} was not recorded by the run")
         if c:
             expect(c["tag"] == release["tag"], f"{name}: checked out at tag {c['tag']} ({c['commit']}), expected {release['tag']}")
-            expect(c["commit"] == release["commit"], f"{name}: commit {c['commit']}, expected {release['commit']} for {release['tag']}")
+            if release.get("commit"):  # a repository whose history may still be rewritten is pinned by tag name only
+                expect(c["commit"] == release["commit"], f"{name}: commit {c['commit']}, expected {release['commit']} for {release['tag']}")
             expect(c["dirty"] is False, f"{name}: checkout is modified")
     for dist, version in wanted["distributions"].items():
         got = environment.get("aipe_distributions", {}).get(dist)
