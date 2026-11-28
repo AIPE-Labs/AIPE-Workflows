@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aipe-workflows"
-version = "0.1.0"
+version = "0.2.0"
 description = "AIPE system-level engineering workflow engine: typed DAG execution, capability discovery, environment qualification, checkpoints, verification gates and report assembly for simulation-driven converter design."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -29,8 +29,12 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
-simulation = ["aipe-simulation-skills>=0.2.0", "h5py>=3.8"]
+simulation = ["h5py>=3.8"]  # the specialist packages are installed from their tagged releases, see docs/usage.md
 plot = ["matplotlib>=3.7"]
+
+[project.urls]
+Repository = "https://github.com/AIPE-Labs/AIPE-Workflows"
+Changelog = "https://github.com/AIPE-Labs/AIPE-Workflows/blob/main/CHANGELOG.md"
 
 [project.scripts]
 aipe-workflows = "aipe_workflows.cli:main"
@@ -44,7 +48,3 @@ aipe_workflows = ["schemas/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = [
-    "solver: executes a real external solver; skipped when it is not installed",
-    "siblings: needs sibling AIPE repository checkouts next to this one",
-]

@@ -9,15 +9,15 @@ databases stay in their own repositories and are reached through thin adapters.
 Package layout::
 
     engine/               task graph, run state, checkpointed execution
-    scheduler/            dependency ordering and selective re-execution
     capability_discovery/ Registry index and sibling-manifest discovery
     environment/          tool detection, qualification tests, environment manifest
-    adapters/             specialist capability adapters (Design-Agent, Simulation-Skills, ...)
+    adapters/             specialist capability adapters (Electrical-Design, Simulation-Skills, ...)
     engineering_state/    Core Engineering State loading, validation and provenance-preserving updates
     artifacts/            hashed artifact store and references
     verification/         engineering validation gates and status ledger
     optimisation/         candidate iteration bookkeeping
+    comparison/           value-by-value comparison of two runs
     reporting/            Markdown/JSON report assembly
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

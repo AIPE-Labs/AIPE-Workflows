@@ -7,27 +7,31 @@ task; ranges, limits and environmental assumptions are labelled with their basis
 400 V) differs from TI's (n = 1.6, 500 V nominal); TI figures inform ranges and
 component choices only.
 
+## Two sets of results
+
+| Folder | What it is |
+| --- | --- |
+| [`results-linux/`](results-linux/README.md) | Run on a clean Linux machine against tagged releases with ngspice 42; nine tasks (requirements to heat-sink screening). Continuous integration repeats it on every push and fails on any deviation. **This is the reproducible one.** |
+| [`results/`](results/PROVENANCE.md) | Recorded on the owner's Windows workstation on 2026-10-21 with ngspice 47 and development checkouts; all fourteen tasks including FEM, CAD and PCB. Kept as recorded. The FEM, CAD and PCB results have not been reproduced anywhere else. |
+| [`comparison-windows-vs-linux/`](comparison-windows-vs-linux/comparison.md) | Value-by-value comparison of the nine tasks both have; explained in [`docs/reproducibility.md`](../../docs/reproducibility.md). Design decisions identical, powers and currents within 1e-4, Level 2 loss within 0.33 %. |
+
 ## Reproduce
 
-```sh
-aipe-workflows doctor --qualify
-aipe-workflows run examples/dab-10kw/specification.yaml --checkouts .. --run-dir runs/dab-10kw
-aipe-workflows verify runs/dab-10kw
-aipe-workflows report runs/dab-10kw
-```
+The exact commands for the nine-task run (clone the tagged releases, install, run, check) are in
+[`docs/reproducibility.md`](../../docs/reproducibility.md); it takes about one minute and needs only Python and
+ngspice.
 
-Requires sibling checkouts of AIPE-Core, AIPE-Registry, AIPE-Electrical-Design,
-AIPE-Thermal-Design, AIPE-Simulation-Skills, AIPE-Semiconductor-Database,
-AIPE-Magnetics-Database, AIPE-Field-Simulation and AIPE-CAD-Agent (the Python
-packages installed with `pip install -e`), plus ngspice, Gmsh, Elmer and
-FreeCAD found by `aipe-workflows doctor` (portable builds through
-`AIPE_TOOLS_DIR`, `AIPE_NGSPICE`, or the per-user Windows locations). Without a
-tool or package the corresponding tasks are reported as blocked; nothing is
-fabricated in their place. The reference run (14 tasks, 12 Engineering State
-versions) takes about 25 minutes on a laptop, most of it in the 160-cycle
-Level 2 ngspice transient, the Stage A heat-sink search and the two FEM models.
+The FEM, CAD and PCB tasks additionally need checkouts of AIPE-Field-Simulation, AIPE-CAD-Agent and
+AIPE-PCB-Agent (no tagged release yet) plus Gmsh, Elmer, FreeCAD and KiCad found by `aipe-workflows doctor`
+(portable builds through `AIPE_TOOLS_DIR`, `AIPE_NGSPICE`, or the per-user Windows locations). Without a tool or
+package the corresponding tasks are reported as blocked; nothing is fabricated in their place. The recorded
+fourteen-task run took about 25 minutes on a laptop.
 
-## Executed results (2026-10-21, Windows 11, Python 3.10.11)
+## Recorded results (2026-10-21, Windows 11, Python 3.10.11)
+
+Everything below this heading describes `results/`, the Windows record. For the nine tasks that
+`results-linux/` also covers the numbers agree within the tolerances stated above; the sections on the window
+FEM, the heat-sink FEM, the CAD geometry and the PCB checks rest on the Windows record alone.
 
 Tools: ngspice 47, Gmsh 4.15.2, Elmer 9.0 (release 26.1), FreeCAD 1.1.4,
 KiCad 10.0.6 (not used by the task graph). The complete review package of the
@@ -109,7 +113,7 @@ Evidence: `results/control-baseline/` (summary with controller coefficients and
 margins, plant verification table, closed-loop traces as HDF5 in the run
 directory, figures in `results/figures/control-baseline-*.png`).
 
-### Waveform-informed transformer design (AIPE-Magnetics-Database)
+### Waveform-informed transformer design (AIPE-Magnetics-Design, catalogue data from AIPE-Magnetics-Database)
 
 The Level 1 HDF5 dataset (primary and secondary currents, transformer voltage,
 magnetising current over the steady-state window) drives exact harmonics, the

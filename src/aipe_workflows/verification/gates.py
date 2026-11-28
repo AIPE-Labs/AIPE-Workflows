@@ -14,6 +14,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from ..engine.runner import resolve_run_path
+
 GATE_ORDER = ("analytical", "software", "circuit_simulation", "field_simulation", "cad_pcb", "engineering_review", "experimental",
               "hardware_qualification")
 
@@ -40,7 +42,7 @@ def build_ledger(run_dir: str | Path) -> GateLedger:
     run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     ledger = GateLedger(run_id=run["run_id"], gates={g: GateStatus(g) for g in GATE_ORDER})
     for task_id, record in run["tasks"].items():
-        envelope_path = record.get("envelope_path")
+        envelope_path = resolve_run_path(run_dir, record.get("envelope_path"))
         gate = None
         envelope = None
         if envelope_path and Path(envelope_path).is_file():

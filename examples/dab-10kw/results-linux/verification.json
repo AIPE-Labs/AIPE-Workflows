@@ -1,0 +1,253 @@
+{
+  "gate_order": [
+    "analytical",
+    "software",
+    "circuit_simulation",
+    "field_simulation",
+    "cad_pcb",
+    "engineering_review",
+    "experimental",
+    "hardware_qualification"
+  ],
+  "gates": {
+    "analytical": {
+      "checks": [
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "analytic-sps",
+          "verification": {
+            "power_deviation_from_request_W": 0.0,
+            "power_equals_waveform_integral": true,
+            "series_inductance_split_consistent": true
+          }
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "control-baseline",
+          "verification": {
+            "design_valid": true,
+            "min_phase_margin_deg": 40.0,
+            "phase_margins_ok": true,
+            "plant_verification_max_abs_rel_err_p2": 0.00046754487409634746,
+            "plant_verification_ok": true,
+            "plant_verification_rows": 3,
+            "scenario_results": {
+              "fault": {
+                "as_expected": true,
+                "expected": "trip",
+                "final_mode": "IDLE",
+                "tripped": true
+              },
+              "input_sag": {
+                "as_expected": true,
+                "expected": "trip",
+                "final_mode": "FAULT",
+                "tripped": true
+              },
+              "nominal": {
+                "as_expected": true,
+                "expected": "no_trip",
+                "final_mode": "OFF",
+                "tripped": false
+              }
+            },
+            "scenarios_as_expected": true
+          }
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "magnetics-transformer-design",
+          "verification": {
+            "core_state_export_valid": true,
+            "evaluated_candidates": 35,
+            "external_inductance_consistent": true,
+            "feasible_candidates": 12
+          }
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "semiconductor-screening",
+          "verification": {
+            "loss_evaluation_complete": true,
+            "loss_evaluations": [
+              "primary",
+              "secondary"
+            ],
+            "primary_candidates": 11,
+            "secondary_candidates": 17,
+            "selection_complete": true
+          }
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "thermal-cooling-design",
+          "verification": {
+            "best_option_within_absolute_limit": true,
+            "best_option_within_design_limit": true,
+            "knee_feasible": true,
+            "stage_a_candidates": 8,
+            "stage_a_feasible": 6
+          }
+        }
+      ],
+      "gate": "analytical",
+      "notes": [],
+      "status": "pass"
+    },
+    "cad_pcb": {
+      "checks": [
+        {
+          "errors": [],
+          "message": "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent; freecad (freecadcmd) not found",
+          "status": "blocked",
+          "task": "cad-heatsink",
+          "verification": {}
+        },
+        {
+          "errors": [],
+          "message": "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent; freecad (freecadcmd) not found",
+          "status": "blocked",
+          "task": "cad-transformer",
+          "verification": {}
+        },
+        {
+          "errors": [],
+          "message": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
+          "status": "blocked",
+          "task": "pcb-erc-drc",
+          "verification": {}
+        }
+      ],
+      "gate": "cad_pcb",
+      "notes": [],
+      "status": "blocked"
+    },
+    "circuit_simulation": {
+      "checks": [
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "circuit-sim-level1",
+          "verification": {
+            "comparison_vs_analytic_pass": true,
+            "energy_balance_relative_unaccounted": -7.543000211621309e-05,
+            "half_wave_antisymmetry_error_i_L": 0.00037415862356880616,
+            "n_solver_warnings": 1,
+            "periodic_steady_state": true,
+            "periodicity_error": 1.6963678800646908e-06,
+            "volt_second_relative_imbalance": 0.005000305844140087
+          }
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "circuit-sim-level1-convergence",
+          "verification": {
+            "comparison_vs_analytic_pass": true,
+            "energy_balance_relative_unaccounted": -7.313015536917532e-05,
+            "half_wave_antisymmetry_error_i_L": 0.00040835963170283605,
+            "n_solver_warnings": 1,
+            "periodic_steady_state": true,
+            "periodicity_error": 1.8792092838923596e-06,
+            "volt_second_relative_imbalance": 0.0012501336645032249
+          }
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "circuit-sim-level2",
+          "verification": {
+            "comparison_vs_analytic_pass": true,
+            "energy_balance_relative_unaccounted": 0.0004345275973706948,
+            "half_wave_antisymmetry_error_i_L": 0.004405489418633092,
+            "n_solver_warnings": 1,
+            "periodic_steady_state": true,
+            "periodicity_error": 0.00017164106150257446,
+            "volt_second_relative_imbalance": 0.004954761515177252
+          }
+        }
+      ],
+      "gate": "circuit_simulation",
+      "notes": [],
+      "status": "pass"
+    },
+    "engineering_review": {
+      "checks": [],
+      "gate": "engineering_review",
+      "notes": [
+        "no record: requires human review / laboratory measurement / hardware qualification outside this workflow"
+      ],
+      "status": "not_run"
+    },
+    "experimental": {
+      "checks": [],
+      "gate": "experimental",
+      "notes": [
+        "no record: requires human review / laboratory measurement / hardware qualification outside this workflow"
+      ],
+      "status": "not_run"
+    },
+    "field_simulation": {
+      "checks": [
+        {
+          "errors": [],
+          "message": "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation; gmsh not found; elmer not found",
+          "status": "blocked",
+          "task": "fem-heatsink",
+          "verification": {}
+        },
+        {
+          "errors": [],
+          "message": "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation; gmsh not found; elmer not found",
+          "status": "blocked",
+          "task": "fem-transformer-window",
+          "verification": {}
+        }
+      ],
+      "gate": "field_simulation",
+      "notes": [],
+      "status": "blocked"
+    },
+    "hardware_qualification": {
+      "checks": [],
+      "gate": "hardware_qualification",
+      "notes": [
+        "no record: requires human review / laboratory measurement / hardware qualification outside this workflow"
+      ],
+      "status": "not_run"
+    },
+    "software": {
+      "checks": [
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "requirements",
+          "verification": {
+            "core_schema_validation": {
+              "errors": [],
+              "passed": true
+            }
+          }
+        }
+      ],
+      "gate": "software",
+      "notes": [],
+      "status": "pass"
+    }
+  },
+  "run_id": "dab-10kw-linux"
+}

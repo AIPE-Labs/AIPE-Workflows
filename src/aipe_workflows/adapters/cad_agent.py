@@ -22,7 +22,7 @@ from typing import Any, Optional
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 from .field_simulation import load_core_dimensions
 
 ILLUSTRATIVE_NOTE = "illustrative caller-supplied value; not a standard assertion"
@@ -206,9 +206,9 @@ class TransformerCadTask(TaskAdapter):
                             f"{totals.get('body_count')} bodies, {totals.get('mass_kg')} kg (magnetics estimate {candidate.get('mass_kg')} kg), geometric checks '{status}' "
                             f"(interference {(got['checks'].get('summary') or {}).get('interference_count')}, clearance pairs {(got['checks'].get('summary') or {}).get('clearance_pairs')}); "
                             "illustrative geometry, clearance requirements are caller inputs."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-CAD-Agent", "locator": "src/aipe_cad/freecad/build_transformer.py"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-CAD-Agent", "locator": "src/aipe_cad/freecad/build_transformer.py"},
             "provenance": {"created_at": started, "activity": "Derive CAD parameters from the magnetics candidate and catalogue core record; build FCStd/STEP in FreeCAD console mode; run interference, fit and clearance checks.",
-                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": "0.1.0"},
+                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION},
                            "inputs": [e for e in ["evidence.specification", mag.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
@@ -317,9 +317,9 @@ class HeatSinkCadTask(TaskAdapter):
             "description": (f"Parametric FreeCAD heat sink of Stage A candidate {cand.get('candidate_id')} ({length * 1e3:.0f} x {width * 1e3:.0f} mm base, {count} fins x {fin_t * 1e3:.1f} mm, "
                             f"{params['fins']['height'] * 1e3:.0f} mm high) with two {part}: sink mass {mass_sink_cad} kg (correlation model {mass_analytical} kg), "
                             f"geometric checks '{status}'; illustrative geometry."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-CAD-Agent", "locator": "src/aipe_cad/freecad/build_heatsink.py"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-CAD-Agent", "locator": "src/aipe_cad/freecad/build_heatsink.py"},
             "provenance": {"created_at": started, "activity": "Derive CAD parameters from the Stage A candidate; build FCStd/STEP in FreeCAD console mode; run interference and clearance checks.",
-                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": "0.1.0"},
+                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION},
                            "inputs": [e for e in ["evidence.specification", thermal.get("evidence_id"), semis.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }

@@ -9,7 +9,9 @@ import pytest
 
 from aipe_workflows.engine.envelope import ExecutionEnvelope, envelope_hash, now_iso
 from aipe_workflows.engine.graph import TaskGraph, WorkflowDefinitionError, parse_workflow_definition
-from aipe_workflows.engine.runner import TaskAdapter, TaskContext, WorkflowRunner, resolve_binding
+from aipe_workflows.engine.runner import RunState, TaskAdapter, TaskContext, WorkflowRunner, resolve_binding
+from aipe_workflows.reporting.report import build_report
+from aipe_workflows.verification.gates import build_ledger
 from aipe_workflows.engineering_state.state import StateError, apply_proposal, build_initial_state, find_core_dir, state_sha256, validate_state
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -287,3 +289,115 @@ def test_iteration_reruns_changed_inputs_and_records_decision(tmp_path):
     # An unchanged iteration reuses every checkpoint.
     record2 = iterate_run(parent, {}, "no change", factory, decide=decide)
     assert record2.tasks_rerun == [] and set(record2.tasks_reused) == {"a", "b"}
+
+
+# ------------------------------------------------------- portability of runs
+
+class PathEmittingAdapter(TaskAdapter):
+    """Writes a file and reports its absolute path, as the specialist adapters do."""
+
+    id = "test.path-emitter"
+
+    def execute(self, ctx):
+        out = ctx.task_dir / "result.txt"
+        out.write_text("42", encoding="utf-8")
+        return ExecutionEnvelope(task_id=ctx.task.id, task_version="1", capability_id=ctx.task.capability, tool={"id": "t", "version": "1"},
+                                 source_state_id="", source_state_sha256="", status="completed", started_at=now_iso(), finished_at=now_iso(), gate="analytical",
+                                 outputs={"result_path": str(out.resolve()), "note": f"read from file://{out.resolve().as_posix()} today"})
+
+
+class PathReadingAdapter(TaskAdapter):
+    id = "test.path-reader"
+
+    def execute(self, ctx):
+        value = Path(ctx.inputs["path"]).read_text(encoding="utf-8")
+        return ExecutionEnvelope(task_id=ctx.task.id, task_version="1", capability_id=ctx.task.capability, tool={"id": "t", "version": "1"},
+                                 source_state_id="", source_state_sha256="", status="completed", started_at=now_iso(), finished_at=now_iso(), gate=ctx.task.gate, outputs={"value": value})
+
+
+class NeverRunnableAdapter(TaskAdapter):
+    id = "test.never-runnable"
+
+    def requirements(self, environment):
+        return ["tool imaginary-solver not found"]
+
+
+def _portable_definition():
+    return definition([
+        {"id": "write", "capability": "c", "adapter": "tests.test_engine:PathEmittingAdapter", "gate": "analytical"},
+        {"id": "read", "capability": "c", "adapter": "tests.test_engine:PathReadingAdapter", "depends_on": ["write"],
+         "inputs": {"path": "$task.write.result_path"}, "gate": "analytical"},
+        {"id": "fem", "capability": "c", "adapter": "tests.test_engine:NeverRunnableAdapter", "depends_on": ["read"], "gate": "field_simulation"},
+        {"id": "after-fem", "capability": "c", "adapter": "tests.test_engine:PathReadingAdapter", "depends_on": ["write", "fem"],
+         "inputs": {"path": "$task.write.result_path"}, "gate": "field_simulation"},
+    ])
+
+
+def test_run_records_are_relative_to_the_run_directory_and_survive_a_move(tmp_path):
+    run_dir = tmp_path / "somewhere" / "run-a"
+    state = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, run_dir, {"tools": {}}).run()
+    assert state.tasks["read"].status == "completed"
+    # Nothing the engine wrote names the machine-specific location of the run.
+    for path in [run_dir / "run.json", *run_dir.glob("tasks/*/envelope.json")]:
+        assert str(tmp_path) not in path.read_text(encoding="utf-8"), path
+    raw = json.loads((run_dir / "run.json").read_text())
+    assert raw["run_dir"] == "." and raw["tasks"]["write"]["envelope_path"] == "tasks/write/envelope.json"
+    outputs = json.loads((run_dir / "tasks" / "write" / "envelope.json").read_text())["outputs"]
+    assert outputs["result_path"] == "${RUN_DIR}/tasks/write/result.txt"
+    assert outputs["note"] == "read from ${RUN_DIR}/tasks/write/result.txt today"
+    # Moved elsewhere, the run still loads, verifies and resumes from its checkpoints; a forced re-run reads the moved file.
+    moved = tmp_path / "elsewhere" / "run-b"
+    moved.parent.mkdir()
+    run_dir.rename(moved)
+    assert Path(RunState.load(moved).tasks["write"].envelope_path).is_file()
+    assert build_ledger(moved).gates["analytical"].status == "pass"
+    resumed = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, moved, {"tools": {}}).run()
+    assert resumed.tasks["write"].status == "reused" and resumed.tasks["read"].status == "reused"
+    forced = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, moved, {"tools": {}}).run(only={"read"}, force=True)
+    assert forced.tasks["read"].status == "completed"
+
+
+def test_run_json_written_before_0_2_0_with_foreign_absolute_paths_is_still_readable(tmp_path):
+    run_dir = tmp_path / "run"
+    WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, run_dir, {"tools": {}}).run()
+    raw = json.loads((run_dir / "run.json").read_text())
+    raw["run_dir"] = "D:/Cursor Workspace/runs/old"
+    for record in raw["tasks"].values():
+        if record["envelope_path"]:
+            record["envelope_path"] = "D:\\Cursor Workspace\\runs\\old\\" + record["envelope_path"].replace("/", "\\")
+    (run_dir / "run.json").write_text(json.dumps(raw))
+    loaded = RunState.load(run_dir)
+    assert Path(loaded.tasks["write"].envelope_path) == run_dir / "tasks" / "write" / "envelope.json"
+    assert build_ledger(run_dir).gates["analytical"].status == "pass"
+
+
+def test_tasks_that_cannot_run_are_reported_as_not_executed_never_as_passed(tmp_path):
+    run_dir = tmp_path / "run"
+    environment = {"tools": {}, "platform": {"system": "Linux", "release": "x", "machine": "x86_64"}, "python": {"version": "3.11"}}
+    state = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, run_dir, environment).run()
+    assert state.status == "completed_with_blocked"
+    assert state.tasks["fem"].status == "blocked" and "imaginary-solver" in state.tasks["fem"].message
+    assert state.tasks["after-fem"].status == "blocked" and "fem" in state.tasks["after-fem"].message
+    assert not (run_dir / "tasks" / "fem" / "envelope.json").exists()
+    ledger = build_ledger(run_dir)
+    assert ledger.gates["analytical"].status == "pass"
+    assert ledger.gates["field_simulation"].status == "blocked"
+    report = json.loads(Path(build_report(run_dir)["json"]).read_text())
+    assert {i["task"] for i in report["blocked_items"]} == {"fem", "after-fem"}
+    assert "2 of 4 tasks executed" in (run_dir / "report" / "report.md").read_text()
+
+
+def test_adapter_that_cannot_be_imported_fails_the_task_instead_of_crashing_the_run(tmp_path):
+    broken = definition([{"id": "a", "capability": "c", "adapter": "no.such.module:Adapter", "gate": "analytical"}])
+    state = WorkflowRunner(broken, {"schema_version": "0.1.0"}, tmp_path / "run", {"tools": {}}).run()
+    assert state.status == "failed" and "adapter unavailable" in state.tasks["a"].message
+    assert json.loads((tmp_path / "run" / "run.json").read_text())["status"] == "failed"
+
+
+def test_completed_task_that_omits_a_declared_output_fails(tmp_path):
+    tasks = [task("a", outputs=["value", "promised_but_absent"])]
+    state = WorkflowRunner(definition(tasks), {"schema_version": "0.1.0"}, tmp_path / "run", {"tools": {}}).run()
+    assert state.status == "failed" and "promised_but_absent" in state.tasks["a"].message
+    # Undeclared extra outputs are allowed: the declaration is a minimum, not a whitelist.
+    ok = WorkflowRunner(definition([task("a", outputs=["value"])]), {"schema_version": "0.1.0"}, tmp_path / "run2", {"tools": {}}).run()
+    assert ok.status == "completed"

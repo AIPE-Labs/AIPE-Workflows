@@ -18,7 +18,7 @@ from typing import Any, Optional
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 
 
 def _q(value: float, unit: str) -> dict[str, Any]:
@@ -171,10 +171,10 @@ class CoolingDesignTask(TaskAdapter):
                             f"(natural/forced/liquid: {', '.join(f'{k} {v:.1f}' for k, v in tj_by_option[worst_bridge].items())} degC). "
                             f"Stage A {task_dict['cooling']} Pareto screening: {stage_a.get('n_feasible')}/{stage_a.get('n_candidates')} feasible, knee "
                             f"{(knee or {}).get('candidate_id')} flagged for FEM verification. Analytical correlations only."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Thermal-Design", "locator": "src/aipe_thermal"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Thermal-Design", "locator": "src/aipe_thermal"},
             "provenance": {"created_at": started, "activity": "Shared-sink network with correlation-based sink models for three cooling options per bridge; seeded Pareto screening of plate-fin geometries under extrusion bounds.",
                            "tool": {"id": "aipe.thermal-design.cooling-screening", "version": version},
-                           "agent": {"id": "aipe.workflows", "version": "0.1.0"}, "inputs": [e for e in ["evidence.specification", semis.get("evidence_id")] if e]},
+                           "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": [e for e in ["evidence.specification", semis.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
         total_loss = sum((powers[b] or 0.0) * per_sink for b in ("primary", "secondary") if powers.get(b) is not None)

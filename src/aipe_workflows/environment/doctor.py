@@ -260,7 +260,12 @@ TOOL_SPECS: list[ToolSpec] = [
     ToolSpec("node", "Node.js", ["node"], ["--version"], r"v(\d+\.\d+\.\d+)", "MIT", install_hint="https://nodejs.org/", required_for=[]),
 ]
 
-PYTHON_PACKAGES = ["numpy", "scipy", "h5py", "matplotlib", "yaml", "jsonschema", "gmsh", "pydantic", "aipe_simulation", "aipe_electrical", "aipe_thermal", "cadquery"]
+PYTHON_PACKAGES = ["numpy", "scipy", "h5py", "matplotlib", "yaml", "jsonschema", "gmsh", "pydantic", "aipe_simulation", "aipe_electrical", "aipe_thermal",
+                   "aipe_magnetics_design", "aipe_magnetics_database", "aipe_devices", "aipe_fieldsim", "aipe_cad", "cadquery"]
+
+# Installed AIPE distributions whose exact version belongs in the provenance of a run.
+AIPE_DISTRIBUTIONS = ["aipe-workflows", "aipe-electrical", "aipe-thermal", "aipe-simulation-skills", "aipe-magnetics-design", "aipe-magnetics-database",
+                      "aipe-devices", "aipe-fieldsim", "aipe-cad"]
 
 
 @dataclass
@@ -272,9 +277,52 @@ class EnvironmentManifest:
     python_packages: dict[str, Optional[str]]
     workspace_root: Optional[str]
     recommendations: list[str]
+    aipe_distributions: dict[str, Optional[str]] = field(default_factory=dict)
+    checkouts: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def installed_distributions() -> dict[str, Optional[str]]:
+    """Installed version of every AIPE distribution (None when it is not installed)."""
+    from importlib import metadata
+
+    versions: dict[str, Optional[str]] = {}
+    for name in AIPE_DISTRIBUTIONS:
+        try:
+            versions[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            versions[name] = None
+    return versions
+
+
+def describe_checkouts(checkouts: Optional[str | Path]) -> list[dict[str, Any]]:
+    """Commit, exact release tag and origin of every AIPE repository checkout below ``checkouts``.
+
+    Recorded so that a run names the releases it ran against. ``tag`` is None when the checked-out commit is not
+    exactly a tag; ``dirty`` is True when tracked files differ from that commit. Paths are not recorded.
+    """
+    if not checkouts or not Path(checkouts).is_dir():
+        return []
+    git = shutil.which("git")
+    out: list[dict[str, Any]] = []
+    for repo in sorted(Path(checkouts).iterdir()):
+        if not (repo / "aipe.yaml").is_file():
+            continue
+        entry: dict[str, Any] = {"name": repo.name, "commit": None, "tag": None, "dirty": None, "origin": None}
+        if git and (repo / ".git").exists():
+            def call(*args: str) -> Optional[str]:
+                done = _run([git, "-C", str(repo), *args], timeout=30)
+                return done.stdout.strip() if done.returncode == 0 else None
+            entry["commit"] = call("rev-parse", "HEAD")
+            entry["tag"] = call("describe", "--tags", "--exact-match", "HEAD") or ((call("tag", "--points-at", "HEAD") or "").splitlines() or [None])[0]
+            status = call("status", "--porcelain", "--untracked-files=no")
+            entry["dirty"] = bool(status) if status is not None else None
+            origin = call("config", "--get", "remote.origin.url")
+            entry["origin"] = re.sub(r"//[^/@]+@", "//", origin) if origin else None  # never record embedded credentials
+        out.append(entry)
+    return out
 
 
 def _find_executable(spec: ToolSpec, workspace_root: Optional[Path]) -> tuple[Optional[str], str]:
@@ -329,7 +377,7 @@ def _version(exe: str, spec: ToolSpec) -> tuple[str, str]:
 
 
 def inspect_environment(workspace_root: Optional[str | Path] = None, qualify: bool = False, tools: Optional[list[str]] = None,
-                        qualification_dir: Optional[str | Path] = None) -> EnvironmentManifest:
+                        qualification_dir: Optional[str | Path] = None, checkouts: Optional[str | Path] = None) -> EnvironmentManifest:
     workspace_root = Path(workspace_root).resolve() if workspace_root else None
     results: dict[str, dict[str, Any]] = {}
     recommendations: list[str] = []
@@ -383,7 +431,7 @@ def inspect_environment(workspace_root: Optional[str | Path] = None, qualify: bo
                   "node": platform.node()},
         python={"executable": sys.executable, "version": platform.python_version(), "implementation": platform.python_implementation()},
         tools=results, python_packages=packages, workspace_root=str(workspace_root) if workspace_root else None,
-        recommendations=recommendations)
+        recommendations=recommendations, aipe_distributions=installed_distributions(), checkouts=describe_checkouts(checkouts))
     return manifest
 
 

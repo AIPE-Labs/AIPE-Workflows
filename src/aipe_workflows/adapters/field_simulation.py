@@ -18,7 +18,7 @@ from typing import Any, Optional
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 
 
 def _requirements(environment: dict[str, Any]) -> list[str]:
@@ -83,7 +83,7 @@ def _parse_strand_diameter(conductor: str) -> Optional[float]:
 
 def load_core_dimensions(core_id: str) -> tuple[dict[str, float], str]:
     """Catalogue core record (AIPE-Magnetics-Database) -> outline dimensions in metres and the record name."""
-    from aipe_magnetics.data.catalog import Catalog
+    from aipe_magnetics_database.data.catalog import Catalog
     record = Catalog.default().get(core_id)
     dims = {k: float(v["value"]) for k, v in record.properties["dimensions"]["values"].items()}
     return dims, str(getattr(record, "name", core_id))
@@ -231,9 +231,9 @@ class TransformerLeakageFemTask(TaskAdapter):
             "description": (f"Executed Elmer 2-D window magnetostatics for {n1}:{n2} turns ({'interleaved' if params['interleaved'] else 'non-interleaved'}) at I1 = {i1:.2f} A: "
                             f"L_leak = {l_leak_fem} H (1-D estimate on the same layout {l_leak_1d} H; magnetics-database 1-D design value {l_leak_mag} H), "
                             f"L_m = {l_m_fem} H; {len(levels)} mesh levels; geometry: {geometry_source}."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Field-Simulation", "locator": "src/aipe_fieldsim/models/transformer_window.py"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Field-Simulation", "locator": "src/aipe_fieldsim/models/transformer_window.py"},
             "provenance": {"created_at": started, "activity": "Mesh the window with Gmsh, solve MgDyn2D with Elmer at two refinement levels, extract energies and inductances, run energy/ampere-turn checks.",
-                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": "0.1.0"},
+                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION},
                            "inputs": [e for e in ["evidence.specification", mag.get("evidence_id"), sim.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
@@ -338,9 +338,9 @@ class HeatSinkFemTask(TaskAdapter):
             "description": (f"Executed Elmer 3-D heat-sink conduction of {geometry_source} with two {device_power:.2f} W TO-247 sources, h = {model.params['h_W_per_m2_K']} W/m^2/K, "
                             f"ambient {t_amb:.1f} K: T_max = {t_max} K, R_th(hotspot) = {r_fem} K/W versus analytical candidate {r_analytical} K/W; "
                             f"film coefficient is an input from the correlation, not a CFD result."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Field-Simulation", "locator": "src/aipe_fieldsim/models/heatsink.py"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Field-Simulation", "locator": "src/aipe_fieldsim/models/heatsink.py"},
             "provenance": {"created_at": started, "activity": "Mesh the finned sink with Gmsh, solve steady conduction with convective boundaries in Elmer at two refinement levels, check the energy balance, compare with the Stage A correlation.",
-                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": "0.1.0"},
+                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION},
                            "inputs": [e for e in ["evidence.specification", semis.get("evidence_id"), thermal.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }

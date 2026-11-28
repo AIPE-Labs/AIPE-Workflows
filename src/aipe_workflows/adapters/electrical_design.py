@@ -14,7 +14,7 @@ from typing import Any
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 
 
 def _q(value: float, unit: str) -> dict[str, Any]:
@@ -81,10 +81,10 @@ class AnalyticSpsTask(TaskAdapter):
             "description": (f"Lossless SPS analysis (aipe_electrical {version}): P = {derived['power']['value']:.1f} W at phi = {math.degrees(phi):.3f} deg, "
                             f"I_L rms = {derived['series_current_rms_primary']['value']:.3f} A, I_L peak = {derived['series_current_peak_primary']['value']:.3f} A; "
                             "ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Electrical-Design", "locator": "src/aipe_electrical/converters/dab_sps.py"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design", "locator": "src/aipe_electrical/converters/dab_sps.py"},
             "provenance": {"created_at": started, "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
                            "tool": {"id": "aipe.electrical-design.dab-sps", "version": version, "name": "aipe_electrical.converters.dab_sps"},
-                           "agent": {"id": "aipe.workflows", "version": "0.1.0"}, "inputs": ["evidence.specification"]},
+                           "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": ["evidence.specification"]},
             "artifacts": [], "review_status": "unreviewed",
         }
         envelope = ExecutionEnvelope(task_id=ctx.task.id, task_version=self.version, capability_id="aipe.electrical-design",
