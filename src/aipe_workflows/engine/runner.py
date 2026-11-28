@@ -12,6 +12,14 @@ Run directory layout::
         tasks/<task-id>/         adapter working directory, envelope.json, log.txt
         artifacts/index.json     hashed artifact index
 
+Portability: every path the engine records (``run.json``, envelopes, Engineering
+State versions) is stored relative to the run directory. Inside envelopes and
+states a file below the run directory is written as ``${RUN_DIR}/<relative
+posix path>``; the engine expands the token again before handing inputs to an
+adapter, so a run directory can be moved, archived or published without
+carrying the path of the machine that produced it, and input hashes do not
+depend on where the run lives.
+
 Re-execution rule: a task is re-run when it has no completed envelope, when its
 input hash changed, or when any upstream task was re-run in this invocation
 (stale downstream results are never reused). ``force`` re-runs everything.
@@ -32,6 +40,73 @@ from .envelope import ExecutionEnvelope, envelope_hash, now_iso
 from .graph import TaskGraph, TaskSpec, WorkflowDefinition
 
 TASK_STATUSES = ("pending", "running", "completed", "failed", "blocked", "skipped", "reused")
+EXECUTED_STATUSES = ("completed", "reused")
+RUN_DIR_TOKEN = "${RUN_DIR}"
+
+
+def _map_strings(value: Any, fn: Callable[[str], str]) -> Any:
+    if isinstance(value, str):
+        return fn(value)
+    if isinstance(value, dict):
+        return {k: _map_strings(v, fn) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_map_strings(v, fn) for v in value]
+    return value
+
+
+def relativise_paths(value: Any, run_dir: str | Path) -> Any:
+    """Replace the absolute run directory inside string leaves with ``${RUN_DIR}`` (also behind ``file://``)."""
+    root = Path(run_dir).resolve()
+    forms = sorted({str(root), root.as_posix()}, key=len, reverse=True)
+
+    def fn(text: str) -> str:
+        for form in forms:
+            if form not in text:
+                continue
+            text = text.replace("file:///" + form.lstrip("/"), RUN_DIR_TOKEN).replace("file://" + form, RUN_DIR_TOKEN).replace(form, RUN_DIR_TOKEN)
+            if text.startswith(RUN_DIR_TOKEN):
+                text = text.replace("\\", "/")  # a bare path: store it with posix separators
+        return text
+
+    return _map_strings(value, fn)
+
+
+def expand_paths(value: Any, run_dir: str | Path) -> Any:
+    """Inverse of :func:`relativise_paths`, applied to the inputs handed to an adapter."""
+    root = Path(run_dir).resolve().as_posix()
+    return _map_strings(value, lambda text: text.replace(RUN_DIR_TOKEN, root) if RUN_DIR_TOKEN in text else text)
+
+
+def resolve_run_path(run_dir: str | Path, stored: Optional[str]) -> Optional[Path]:
+    """Path of a file recorded in ``run.json``.
+
+    Records written since 0.2.0 are relative to the run directory. Records of earlier versions hold the path as it
+    was on the producing machine (absolute, or relative to that process's working directory); for those the part
+    from ``tasks/`` or ``state/`` onwards is looked up in ``run_dir`` so that an archived run stays readable elsewhere.
+    """
+    if not stored:
+        return None
+    run_dir = Path(run_dir)
+    text = str(stored).replace("\\", "/")
+    candidate = Path(text)
+    if not candidate.is_absolute() and (run_dir / candidate).exists():
+        return run_dir / candidate
+    if candidate.exists():
+        return candidate
+    for anchor in ("/tasks/", "/state/"):
+        index = text.rfind(anchor)
+        if index != -1 and (run_dir / text[index + 1:]).exists():
+            return run_dir / text[index + 1:]
+    return candidate if candidate.is_absolute() else run_dir / candidate
+
+
+def _stored_path(run_dir: Path, path: Optional[str | Path]) -> Optional[str]:
+    if path is None:
+        return None
+    try:
+        return Path(path).resolve().relative_to(run_dir.resolve()).as_posix()
+    except ValueError:
+        return str(path)
 
 
 @dataclass
@@ -80,13 +155,31 @@ class RunState:
         return self.state_versions[-1]["path"] if self.state_versions else None
 
     def save(self) -> None:
+        """Write ``run.json`` with every path relative to the run directory (``run_dir`` itself is stored as ".")."""
         self.updated_at = now_iso()
-        path = Path(self.run_dir) / "run.json"
-        path.write_text(json.dumps(self.to_dict(), indent=2, sort_keys=True, default=str), encoding="utf-8")
+        root = Path(self.run_dir)
+        data = self.to_dict()
+        data["run_dir"] = "."
+        if data.get("workflow_source"):
+            data["workflow_source"] = Path(data["workflow_source"]).name
+        for record in data["tasks"].values():
+            record["envelope_path"] = _stored_path(root, record.get("envelope_path"))
+        for version in data["state_versions"]:
+            version["path"] = _stored_path(root, version.get("path"))
+        (root / "run.json").write_text(json.dumps(data, indent=2, sort_keys=True, default=str), encoding="utf-8")
 
     @classmethod
     def load(cls, run_dir: str | Path) -> "RunState":
-        return cls.from_dict(json.loads((Path(run_dir) / "run.json").read_text(encoding="utf-8")))
+        """Load ``run.json``; in memory the paths are resolved against ``run_dir`` as given by the caller."""
+        run_dir = Path(run_dir)
+        state = cls.from_dict(json.loads((run_dir / "run.json").read_text(encoding="utf-8")))
+        state.run_dir = str(run_dir)
+        for record in state.tasks.values():
+            resolved = resolve_run_path(run_dir, record.envelope_path)
+            record.envelope_path = str(resolved) if resolved else None
+        for version in state.state_versions:
+            version["path"] = str(resolve_run_path(run_dir, version.get("path")))
+        return state
 
 
 @dataclass
@@ -181,7 +274,9 @@ class WorkflowRunner:
         self.definition = definition
         self.graph = TaskGraph(definition)
         self.spec = spec
-        self.run_dir = Path(run_dir)
+        # Absolute internally, so that adapters and the tools they call never depend on the working directory;
+        # everything written to disk is made relative to the run directory again (see the module docstring).
+        self.run_dir = Path(run_dir).resolve()
         self.environment = environment
         self.registry = registry or {"capabilities": []}
         self.core_dir = Path(core_dir) if core_dir else None
@@ -326,15 +421,29 @@ class WorkflowRunner:
                 self.log(f"[{task_id}] blocked: {record.message}")
                 self.state.save()
                 continue
-            adapter = load_adapter(task.adapter)
-            blockers = adapter.requirements(self.environment)
+            try:
+                adapter = load_adapter(task.adapter)
+                blockers = adapter.requirements(self.environment)
+            except Exception as exc:  # a broken adapter is a failed task with a reason, never a crashed run left in "running"
+                record.status, record.message = "failed", f"adapter unavailable: {type(exc).__name__}: {exc}"
+                if task.optional:
+                    failed_optional.add(task_id)
+                else:
+                    any_failed = True
+                    blocked.add(task_id)
+                self.log(f"[{task_id}] failed: {record.message}")
+                self.state.save()
+                continue
             if blockers:
                 record.status, record.message = "blocked", "; ".join(blockers)
                 blocked.add(task_id)
                 self.log(f"[{task_id}] blocked: {record.message}")
                 self.state.save()
                 continue
-            input_hash = envelope_hash(inputs, {"adapter": adapter.id, "version": adapter.version}, {"task": task.to_dict()}, task.parameters)
+            # Hash the portable form (paths as ${RUN_DIR}/...), then give the adapter real paths.
+            input_hash = envelope_hash(relativise_paths(inputs, self.run_dir), {"adapter": adapter.id, "version": adapter.version},
+                                       {"task": task.to_dict()}, task.parameters)
+            inputs = expand_paths(inputs, self.run_dir)
             upstream_changed = bool(set(task.depends_on) & rerun_this_invocation)
             if (resume and not force and record.status in ("completed", "reused") and record.input_hash == input_hash
                     and not upstream_changed and record.envelope_path and Path(record.envelope_path).is_file()):
@@ -373,6 +482,13 @@ class WorkflowRunner:
             try:
                 envelope = adapter.execute(ctx)
                 envelope.input_hash = input_hash
+                # Nothing the engine stores may carry the producing machine's path of the run directory.
+                envelope = ExecutionEnvelope.from_dict(relativise_paths(envelope.to_dict(), self.run_dir))
+                # The workflow definition's `outputs` list is the minimum a task promises to its dependants.
+                missing = [name for name in task.outputs if name not in envelope.outputs] if envelope.status == "completed" else []
+                if missing:
+                    envelope.add_error("declared_output_missing", f"declared output(s) not produced: {', '.join(missing)}")
+                    envelope.status = "failed"
             except Exception as exc:
                 task_log("adapter raised " + traceback.format_exc())
                 record.status, record.finished_at, record.message = "failed", now_iso(), f"{type(exc).__name__}: {exc}"

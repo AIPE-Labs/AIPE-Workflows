@@ -3,18 +3,28 @@
 ## Install
 
 Python 3.10 or newer. The engine contains no specialist solver or database; every engineering computation
-is performed by a sibling AIPE repository behind a thin adapter. Clone the repositories next to each other (or
-under one `repos/` folder) and install the packages you need:
+is performed by another AIPE repository behind a thin adapter. Clone the tagged releases into one folder (here
+`../releases`) and install them; `docs/reproducibility.md` has the complete command sequence that CI uses.
 
 ```sh
-python -m pip install -e ../AIPE-Simulation-Skills       # ngspice runner, DAB generator, waveform analysis, control baseline
-python -m pip install -e ../AIPE-Electrical-Design       # aipe_electrical: lossless SPS analysis
-python -m pip install -e ../AIPE-Thermal-Design          # aipe_thermal: cooling comparison, heat-sink screening
-python -m pip install -e ../AIPE-Semiconductor-Database ../AIPE-Magnetics-Database[hdf5]
-python -m pip install -e ../AIPE-Field-Simulation ../AIPE-CAD-Agent   # Gmsh/Elmer models, FreeCAD geometry
-python -m pip install -e .                                # this engine
-aipe-workflows doctor --qualify                           # detect and numerically qualify ngspice, KiCad, FreeCAD, Gmsh, Elmer
+python -m pip install ../releases/AIPE-Simulation-Skills        # v0.2.1  ngspice runner, DAB generator, waveform analysis, control baseline
+python -m pip install ../releases/AIPE-Electrical-Design        # v0.2.0  aipe_electrical: lossless SPS analysis
+python -m pip install ../releases/AIPE-Thermal-Design           # v0.2.0  aipe_thermal: cooling comparison, heat-sink screening
+python -m pip install ../releases/AIPE-Magnetics-Database       # v0.3.0  aipe_magnetics_database: catalogue data
+python -m pip install ../releases/AIPE-Magnetics-Design         # v0.3.0  aipe_magnetics_design: waveform-informed transformer design
+python -m pip install ../releases/AIPE-Semiconductor-Database   # v3.2.0  aipe_devices; its data are read from this checkout, keep it
+python -m pip install -e ".[simulation,plot]"                   # this engine
+export AIPE_SEMICONDUCTOR_DB_DIR=../releases/AIPE-Semiconductor-Database
+aipe-workflows doctor --qualify --checkouts ../releases         # detect and qualify the tools; record the release tags
 ```
+
+AIPE-Core v0.1.0 (schemas and validator) and AIPE-Registry v0.1.0 (capability index) are read from their checkouts
+(`--core`, `--registry`, or the environment variables `AIPE_CORE_DIR` and `AIPE_REGISTRY_DIR`); they are not
+installed. The FEM, CAD and PCB stages additionally need AIPE-Field-Simulation, AIPE-CAD-Agent and AIPE-PCB-Agent,
+which have no tagged release yet, and Gmsh, Elmer, FreeCAD and KiCad.
+
+The workflow definitions live in this repository's `workflows/` folder and are not part of the installed package:
+install the engine in editable mode from a checkout as shown, or pass `--workflow path/to/workflow.yaml`.
 
 The doctor searches `PATH`, the per-tool environment variables (`AIPE_NGSPICE`, `AIPE_KICAD_CLI`, `AIPE_FREECADCMD`,
 `AIPE_ELMERSOLVER`), the portable-tools directory named by `AIPE_TOOLS_DIR` (any directory holding the tool folders, e.g.
@@ -27,19 +37,30 @@ the ngspice and Elmer paths from the doctor's manifest.
 ## Run the DAB benchmark
 
 ```sh
-aipe-workflows capabilities --checkouts ..                        # what the Registry and sibling manifests offer
-aipe-workflows plan examples/dab-10kw/specification.yaml --checkouts ..
-aipe-workflows run  examples/dab-10kw/specification.yaml --checkouts ..
-aipe-workflows status <run-id>
-aipe-workflows verify <run-id>
-aipe-workflows report <run-id>
+R="--registry ../releases/AIPE-Registry/generated/aipe.json --checkouts ../releases --core ../releases/AIPE-Core"
+aipe-workflows capabilities --registry ../releases/AIPE-Registry/generated/aipe.json --checkouts ../releases
+aipe-workflows plan examples/dab-10kw/specification.yaml $R       # what would run, what is blocked and why; executes nothing
+aipe-workflows run  examples/dab-10kw/specification.yaml $R --run-dir runs/dab
+aipe-workflows status runs/dab                                    # executed / not_executed (with reasons) / failed
+aipe-workflows verify runs/dab --core ../releases/AIPE-Core       # gates, artifact hashes, Engineering State against Core
+aipe-workflows report runs/dab
+aipe-workflows compare examples/dab-10kw/results-linux runs/dab   # every output value against the committed reference
+aipe-workflows export runs/dab published/dab                      # copy without bulk solver data, for publication
 ```
+
+Exit codes of `run`: 0 every task executed; 2 the run finished but some tasks were not executed (`blocked`) or an
+optional task failed; 1 a required task failed. A blocked task has no result: `status` lists it under `not_executed`
+with the reason, its gate shows `blocked` (or `partial` when other tasks of the gate ran), and nothing downstream of
+it runs. With only the released capabilities installed the DAB workflow ends with exit code 2: nine tasks executed,
+the five FEM, CAD and PCB tasks not executed.
 
 `run` creates `runs/<run-id>/` with the specification, environment manifest, plan, one execution envelope per task,
 hashed artifacts (netlists, solver logs, HDF5 waveform datasets, FEM case files, CAD metadata, figures), every
 Engineering State version and a verification ledger. Running again reuses completed checkpoints whose inputs are
 unchanged and re-executes everything downstream of a changed input or adapter version; stale results are never
-reused. `report` writes JSON, Markdown and an AIPE-Doc styled HTML review package.
+reused. All paths the engine records are relative to the run directory, so a run can be moved, archived or published
+and still be read, verified and resumed. The environment manifest records the installed version of every AIPE
+package and, for each checkout given with `--checkouts`, its release tag, commit and whether it was modified. `report` writes JSON, Markdown and an AIPE-Doc styled HTML review package.
 
 ## Feedback loops
 
@@ -58,7 +79,7 @@ accept/reject decision with reasons in `iterations.json`.
 ## Clean-checkout acceptance
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File toolscceptanceun_acceptance.ps1 -Workspace D:ipe-acceptance -ToolsDir D:ipe-tools
+powershell -ExecutionPolicy Bypass -File tools\acceptance\run_acceptance.ps1 -Workspace D:\aipe-acceptance -ToolsDir D:\EngineeringTools
 ```
 
 `tools/acceptance/run_acceptance.ps1` (Windows PowerShell 5.1) clones the official repositories named in
@@ -67,7 +88,9 @@ its README's own command, runs `doctor --qualify`, the Core and Registry contrac
 `report` and `status`; every command and exit code is logged. The workflow run may end with exit 2
 (`completed_with_failed_optional`, e.g. while the PCB boards still have open connections) - that status is recorded and
 judged in the report, never hidden; any other failure stops the harness. The executed result of 2026-10-21 is under
-`examples/dab-10kw/results/acceptance-2026-10-21/`.
+`examples/dab-10kw/results/acceptance-2026-10-21/`. The source list was updated to the AIPE-Labs addresses and release
+tags on 2026-11-28; the harness has not been executed on Windows since the recorded result. On Linux the equivalent,
+for the nine tasks that need only released capabilities, is the CI job (`docs/reproducibility.md`).
 
 ## Stages of the DAB workflow
 
@@ -77,7 +100,7 @@ judged in the report, never hidden; any other failure stops the harness. The exe
 | Analytical SPS design | AIPE-Electrical-Design | analytical |
 | Level 1 ideal and Level 2 behavioural ngspice simulation, time-step convergence | AIPE-Simulation-Skills | circuit_simulation |
 | SPS digital control baseline, plant law vs ngspice | AIPE-Simulation-Skills | analytical |
-| Waveform-informed transformer design | AIPE-Magnetics-Database | analytical |
+| Waveform-informed transformer design | AIPE-Magnetics-Design (catalogue data: AIPE-Magnetics-Database) | analytical |
 | Device screening and losses on the executed waveforms | AIPE-Semiconductor-Database | analytical |
 | Cooling comparison and Stage A heat-sink screening | AIPE-Thermal-Design | analytical |
 | Window magnetostatics and heat-sink conduction FEM | AIPE-Field-Simulation (Gmsh + Elmer) | field_simulation |

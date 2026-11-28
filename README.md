@@ -1,57 +1,64 @@
 # AIPE — Workflows
 
-AIPE-Workflows is the system-level engineering workflow engine of the AIPE ecosystem. It turns the
-specialist repositories (electrical and thermal design, circuit and field simulation, device and
-magnetics databases, CAD and PCB agents) into one coordinated, reproducible task graph with
-checkpoints, provenance and verification gates. It owns *how* engineering work is sequenced, checked
-and recorded; every computation is performed by a specialist repository behind a thin adapter and
-enters the AIPE-Core Engineering State with evidence. The first benchmark is the simulation-driven
-10 kW dual active bridge (800 V → 400 V, 100 kHz, single phase shift).
+AIPE-Workflows is the system-level engineering workflow engine of the AIPE ecosystem. It runs a task graph in which
+every computation is done by a specialist AIPE repository behind a thin adapter (electrical, thermal and magnetics
+design, circuit simulation, device and magnetics data, and — not yet released — field simulation, CAD and PCB), and it
+records each result with provenance in the AIPE-Core Engineering State. It owns how the work is sequenced, checked
+and recorded, not what a specialist computes. The benchmark is a simulation-driven 10 kW dual active bridge
+(800 V → 400 V, 100 kHz, single phase shift).
+
+## What runs today
+
+| | Tasks | Evidence |
+| --- | --- | --- |
+| Reproducible: clean Linux runner, every capability at a tagged release, ngspice from apt | 9 of 14: requirements, analytical SPS, ngspice Level 1 and Level 2 with a time-step check, control baseline, transformer design, device screening and losses, cooling comparison and heat-sink screening | CI on every push; committed reference in `examples/dab-10kw/results-linux`; [how to repeat it](docs/reproducibility.md) |
+| Recorded once, not reproduced | the other 5: window and heat-sink FEM (Gmsh + Elmer), transformer and heat-sink CAD (FreeCAD), PCB ERC/DRC (KiCad) | one run on a Windows workstation on 2026-10-21, `examples/dab-10kw/results` |
+
+The five tasks in the second row depend on AIPE-Field-Simulation, AIPE-CAD-Agent and AIPE-PCB-Agent, which have no
+tagged release yet. Where their package or tool is missing the engine records them as `blocked` — not executed, with
+the reason — and their verification gates do not pass. No measurement or hardware qualification exists; the engine
+never asserts those gates.
 
 ## Features
 
-- Versioned `workflow.yaml` task graphs with typed bindings, dependency ordering and JSON-Schema validation
-- Checkpointed execution: input-hash reuse, stale-downstream re-execution, hashed artifacts, execution envelopes
-- Engineering State proposals validated with AIPE-Core's own validator; every state version preserved
+- Versioned `workflow.yaml` task graphs with bindings between tasks, dependency ordering and JSON-Schema validation
+- Checkpointed execution: a task is reused when its input hash is unchanged and re-executed, with everything
+  downstream, when it is not; artifacts are hashed; every task returns one execution envelope
+- Engineering State proposals validated with AIPE-Core's own validator; every state version is kept
+- Honest outcomes: `executed`, `not_executed` (with reasons) and `failed` are reported separately, and a gate passes
+  only if every task of that gate executed
+- Portable run records: no machine paths; the release tag, commit and installed version of every capability used
+- `compare`: every output value of two runs side by side, for regression and cross-platform checks
 - Local tool detection and numerical qualification (ngspice, KiCad, FreeCAD, Gmsh, Elmer)
-- Verification gate ledger from software to hardware qualification; later gates are never implied by earlier ones
-- Feedback loops: `iterate` child runs and `reconcile` of circuit parameters with magnetics/FEM results
-- JSON, Markdown and HTML review packages (AIPE-Doc template)
+- Feedback loops (`iterate`, `reconcile`) and JSON, Markdown and HTML review packages
 
-## Installation
+## Quick start
 
 ```sh
-python -m pip install -e .            # the engine (Python ≥ 3.10)
-aipe-workflows doctor --qualify       # detect and qualify the local engineering tools
+aipe-workflows plan   examples/dab-10kw/specification.yaml --checkouts ../releases   # what would run, what is blocked and why
+aipe-workflows run    examples/dab-10kw/specification.yaml --checkouts ../releases --run-dir runs/dab
+aipe-workflows status runs/dab        # executed / not_executed / failed, as JSON
+aipe-workflows verify runs/dab && aipe-workflows report runs/dab
+aipe-workflows compare examples/dab-10kw/results-linux runs/dab
 ```
 
-Specialist stages need their sibling repositories installed (`docs/usage.md`); a missing tool or package
-blocks the affected tasks and is reported, never faked.
+Installation of the engine and the tagged capabilities: [docs/usage.md](docs/usage.md). The complete, tested command
+sequence from an empty directory: [docs/reproducibility.md](docs/reproducibility.md). Agents: start with
+[AGENTS.md](AGENTS.md).
 
-## Usage
+## Project information
 
-```sh
-aipe-workflows plan examples/dab-10kw/specification.yaml --checkouts ..
-aipe-workflows run  examples/dab-10kw/specification.yaml --checkouts ..
-aipe-workflows verify <run-id> && aipe-workflows report <run-id>
-aipe-workflows reconcile <run-id> --apply --checkouts ..     # re-simulate with the magnetics/FEM parameters
-```
-
-The executed 10 kW DAB review package (report, envelopes, FEM/CAD results, measurement requests) is in
-`examples/dab-10kw/results/`.
-
-## Project Information
-
-- Version: 0.1.0
-- Status: Prototype (software, circuit-simulation and field-simulation gates executed on the benchmark; PCB
-  checks executed, boards not finished; no measurement or hardware qualification)
+- Version: 0.2.0 ([changelog](CHANGELOG.md))
+- Status: prototype. Software, analytical and circuit-simulation gates are reproduced in CI; field-simulation, CAD
+  and PCB results exist as one recorded run; no measurement or hardware qualification
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
-- License: MIT (specialist repositories keep their own licences; vendor data is referenced, never redistributed)
+- License: MIT
 
 ## Documentation
 
-- [Usage and installation of the specialist stack](docs/usage.md)
+- [Usage](docs/usage.md) · [Reproducibility and the Windows/Linux comparison](docs/reproducibility.md) · [Agent guide](AGENTS.md)
 - [Architecture](docs/architecture.md) · [Execution envelope](docs/execution-envelope.md)
-- [DAB workflow definition](workflows/converter_dab/README.md) · [10 kW DAB example and results](examples/dab-10kw/README.md)
-- [Capability matrix](docs/capability-matrix.md) · [Status report 2026-10-21](docs/status-report-2026-10-21.md)
+- [DAB workflow definition](workflows/converter_dab/README.md) · [10 kW DAB example](examples/dab-10kw/README.md)
+- [Review of the engine against the AIPE goals, November 2026](docs/review-2026-11.md)
+- Historical records of 2026-10-21: [capability matrix](docs/capability-matrix.md) · [status report](docs/status-report-2026-10-21.md) · [stabilisation report](docs/integration-stabilisation-v0.1.md)

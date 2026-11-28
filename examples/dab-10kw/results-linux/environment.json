@@ -1,0 +1,281 @@
+{
+  "aipe_distributions": {
+    "aipe-cad": null,
+    "aipe-devices": "3.2.0",
+    "aipe-electrical": "0.2.0",
+    "aipe-fieldsim": null,
+    "aipe-magnetics-database": "0.3.0",
+    "aipe-magnetics-design": "0.3.0",
+    "aipe-simulation-skills": "0.2.1",
+    "aipe-thermal": "0.2.0",
+    "aipe-workflows": "0.2.0"
+  },
+  "checkouts": [
+    {
+      "commit": "a8481c60ddfdced685067227fb16ca534be3eb5b",
+      "dirty": false,
+      "name": "AIPE-Core",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Core.git",
+      "tag": "v0.1.0"
+    },
+    {
+      "commit": "3924f7602201011f49fcdc1ba59846c6b3901f3e",
+      "dirty": false,
+      "name": "AIPE-Electrical-Design",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Electrical-Design.git",
+      "tag": "v0.2.0"
+    },
+    {
+      "commit": "ea0e6a24838df71be045d2d85dfea22b506ea29a",
+      "dirty": false,
+      "name": "AIPE-Magnetics-Database",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database.git",
+      "tag": "v0.3.0"
+    },
+    {
+      "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b",
+      "dirty": false,
+      "name": "AIPE-Magnetics-Design",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design.git",
+      "tag": "v0.3.0"
+    },
+    {
+      "commit": "96426e9d4f2e097a53b65fd783cb660be65b8a46",
+      "dirty": false,
+      "name": "AIPE-Registry",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Registry.git",
+      "tag": "v0.1.0"
+    },
+    {
+      "commit": "474ffcaf4ea67c64f0aa3ee77e242e0433182956",
+      "dirty": false,
+      "name": "AIPE-Semiconductor-Database",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database.git",
+      "tag": "v3.2.0"
+    },
+    {
+      "commit": "493b64a986e1472eef56cc5897d96aefa9564501",
+      "dirty": false,
+      "name": "AIPE-Simulation-Skills",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills.git",
+      "tag": "v0.2.1"
+    },
+    {
+      "commit": "8928b31fdc690448b70521281d1e86e0517748e8",
+      "dirty": false,
+      "name": "AIPE-Thermal-Design",
+      "origin": "https://github.com/AIPE-Labs/AIPE-Thermal-Design.git",
+      "tag": "v0.2.0"
+    }
+  ],
+  "created_at": "2026-11-28T20:35:22Z",
+  "platform": {
+    "machine": "x86_64",
+    "node": "vm",
+    "release": "6.18.44-fc-v880",
+    "system": "Linux",
+    "version": "#1 SMP PREEMPT_DYNAMIC @0"
+  },
+  "python": {
+    "executable": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/venv/bin/python3.11",
+    "implementation": "CPython",
+    "version": "3.11.18"
+  },
+  "python_packages": {
+    "aipe_cad": null,
+    "aipe_devices": "3.2.0",
+    "aipe_electrical": "0.2.0",
+    "aipe_fieldsim": null,
+    "aipe_magnetics_database": "0.3.0",
+    "aipe_magnetics_design": "0.3.0",
+    "aipe_simulation": "0.2.1",
+    "aipe_thermal": "0.2.0",
+    "cadquery": null,
+    "gmsh": null,
+    "h5py": "3.16.0",
+    "jsonschema": "4.25.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pydantic": "2.14.4",
+    "scipy": "1.17.1",
+    "yaml": "6.0.2"
+  },
+  "recommendations": [
+    "KiCad command line missing: winget install KiCad.KiCad --scope user (per-user, no admin) or https://www.kicad.org/download/",
+    "FreeCAD (headless) missing: winget install FreeCAD.FreeCAD --scope user or portable release from https://github.com/FreeCAD/FreeCAD/releases",
+    "Gmsh (python SDK) missing: python -m pip install gmsh (bundles the Gmsh library; GPL applies to redistribution)",
+    "Elmer FEM (ElmerSolver) missing: Portable Windows zip from https://www.nic.funet.fi/pub/sci/physics/elmer/bin/windows/ (no admin) or Windows installer",
+    "OpenFOAM missing: Windows: WSL2 + openfoam.com packages or docker; not provided by winget",
+    "Xyce missing: https://xyce.sandia.gov/downloads/",
+    "LTspice (optional free proprietary) missing: winget install AnalogDevices.LTspice (optional validation route only)"
+  ],
+  "tools": {
+    "elmer": {
+      "found": false,
+      "id": "elmer",
+      "install_hint": "Portable Windows zip from https://www.nic.funet.fi/pub/sci/physics/elmer/bin/windows/ (no admin) or Windows installer",
+      "licence": "GPL-2.0-or-later / LGPL-2.1 (library parts)",
+      "name": "Elmer FEM (ElmerSolver)",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [
+        "field_simulation"
+      ],
+      "source": null,
+      "version": null
+    },
+    "freecad": {
+      "found": false,
+      "id": "freecad",
+      "install_hint": "winget install FreeCAD.FreeCAD --scope user or portable release from https://github.com/FreeCAD/FreeCAD/releases",
+      "licence": "LGPL-2.1-or-later",
+      "name": "FreeCAD (headless)",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [
+        "cad_pcb"
+      ],
+      "source": null,
+      "version": null
+    },
+    "git": {
+      "found": true,
+      "id": "git",
+      "install_hint": "winget install Git.Git",
+      "licence": "GPL-2.0",
+      "name": "Git",
+      "path": "/usr/bin/git",
+      "qualification": null,
+      "qualified": null,
+      "required_for": [],
+      "source": "PATH",
+      "version": "2.43.0",
+      "version_output": "git version 2.43.0"
+    },
+    "gmsh": {
+      "found": false,
+      "id": "gmsh",
+      "install_hint": "python -m pip install gmsh (bundles the Gmsh library; GPL applies to redistribution)",
+      "licence": "GPL-2.0-or-later",
+      "name": "Gmsh (python SDK)",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [
+        "field_simulation"
+      ],
+      "source": null,
+      "version": null
+    },
+    "kicad-cli": {
+      "found": false,
+      "id": "kicad-cli",
+      "install_hint": "winget install KiCad.KiCad --scope user (per-user, no admin) or https://www.kicad.org/download/",
+      "licence": "GPL-3.0-or-later",
+      "name": "KiCad command line",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [
+        "cad_pcb"
+      ],
+      "source": null,
+      "version": null
+    },
+    "ltspice": {
+      "found": false,
+      "id": "ltspice",
+      "install_hint": "winget install AnalogDevices.LTspice (optional validation route only)",
+      "licence": "Analog Devices EULA (free, proprietary)",
+      "name": "LTspice (optional free proprietary)",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [],
+      "source": null,
+      "version": null
+    },
+    "ngspice": {
+      "found": true,
+      "id": "ngspice",
+      "install_hint": "Official release archives: https://sourceforge.net/projects/ngspice/files/ng-spice-rework/ (portable 7z, no admin); not in winget",
+      "licence": "BSD-3-Clause (with some GPL/LGPL components; see COPYING)",
+      "name": "ngspice",
+      "path": "/usr/bin/ngspice",
+      "qualification": {
+        "expected": 0.6321205588285577,
+        "measured": 0.6321194,
+        "passed": true,
+        "returncode": 0,
+        "test": "RC step response at one time constant"
+      },
+      "qualification_dir": "/tmp/aipe-doctor-c5xclpom/ngspice",
+      "qualified": true,
+      "required_for": [
+        "circuit_simulation"
+      ],
+      "source": "PATH",
+      "version": "42",
+      "version_output": "******\n** ngspice-42 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2023, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourcefo"
+    },
+    "node": {
+      "found": true,
+      "id": "node",
+      "install_hint": "https://nodejs.org/",
+      "licence": "MIT",
+      "name": "Node.js",
+      "path": "/opt/node22/bin/node",
+      "qualification": null,
+      "qualified": null,
+      "required_for": [],
+      "source": "PATH",
+      "version": "22.23.5",
+      "version_output": "v22.23.5"
+    },
+    "openfoam": {
+      "found": false,
+      "id": "openfoam",
+      "install_hint": "Windows: WSL2 + openfoam.com packages or docker; not provided by winget",
+      "licence": "GPL-3.0-or-later",
+      "name": "OpenFOAM",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [
+        "field_simulation"
+      ],
+      "source": null,
+      "version": null
+    },
+    "python": {
+      "found": true,
+      "id": "python",
+      "install_hint": "https://www.python.org/downloads/",
+      "licence": "PSF",
+      "name": "Python",
+      "path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/venv/bin/python3.11",
+      "qualification": null,
+      "qualified": null,
+      "required_for": [],
+      "source": "interpreter",
+      "version": "3.11.18",
+      "version_output": "Python 3.11.18"
+    },
+    "xyce": {
+      "found": false,
+      "id": "xyce",
+      "install_hint": "https://xyce.sandia.gov/downloads/",
+      "licence": "GPL-3.0-or-later",
+      "name": "Xyce",
+      "path": null,
+      "qualification": null,
+      "qualified": null,
+      "required_for": [],
+      "source": null,
+      "version": null
+    }
+  },
+  "workspace_root": null
+}

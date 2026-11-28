@@ -26,7 +26,7 @@ from typing import Any, Optional
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
 from .common import find_sibling_repo
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 
 
 def _q(value: float, unit: str) -> dict[str, Any]:
@@ -221,10 +221,10 @@ class DabDeviceScreeningTask(TaskAdapter):
             "description": (f"Device screening on the executed Level {sim.get('level', '?')} waveform stresses (dataset sha256 {str(sim.get('dataset_sha256'))[:12]}...): "
                             + "; ".join(desc_parts) + f". Ranking by confidence tier then estimated loss; package preference '{preferred}'. "
                             "Manufacturer PLECS/datasheet data only; no laboratory measurement."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Semiconductor-Database", "locator": "src/aipe_devices/services/selection/dab.py"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database", "locator": "src/aipe_devices/services/selection/dab.py"},
             "provenance": {"created_at": started, "activity": "Screen canonical and candidate SiC devices against derating, current margin, ZVS condition and junction headroom; evaluate losses of the selected devices on the sampled waveforms.",
                            "tool": {"id": "aipe.semiconductor-database.dab-screening", "version": version},
-                           "agent": {"id": "aipe.workflows", "version": "0.1.0"}, "inputs": [e for e in ["evidence.specification", sim_evidence] if e]},
+                           "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": [e for e in ["evidence.specification", sim_evidence] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
         append = []

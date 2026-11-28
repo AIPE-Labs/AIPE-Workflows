@@ -14,7 +14,7 @@ from typing import Any, Optional
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 
 
 def _num(value: Any) -> Optional[float]:
@@ -146,10 +146,10 @@ class SpsControlBaselineTask(TaskAdapter):
                             f"{envelope.outputs['voltage_loop'].get('f_c_target_Hz')} Hz, PM {envelope.outputs['voltage_loop_phase_margin_deg']} deg) on the cycle-averaged "
                             f"lossless plant; host scenarios {list(scenario_summaries)}; plant law versus executed ngspice Level 1 at "
                             f"{[r.get('phi_deg') for r in rows]} deg: max |dP2/P2| = {envelope.outputs['plant_verification_max_abs_rel_err_p2']}."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Simulation-Skills", "locator": "src/aipe_simulation/control"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills", "locator": "src/aipe_simulation/control"},
             "provenance": {"created_at": started, "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
                            "tool": {"id": "aipe.simulation-skills.control", "version": sim_version},
-                           "agent": {"id": "aipe.workflows", "version": "0.1.0"}, "inputs": [e for e in ["evidence.specification", analytic.get("evidence_id")] if e]},
+                           "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": [e for e in ["evidence.specification", analytic.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
         status = "pass" if (margins_ok and plant_ok and no_unexpected_trips) else "fail"

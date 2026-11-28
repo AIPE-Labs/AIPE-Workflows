@@ -1,0 +1,462 @@
+[
+  {
+    "description": "Initial Engineering State built from the specification",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:22Z",
+    "role": "engineering_state",
+    "sha256": "9aefaa2140f5f351d6f5826e802c4de1b375605f111b140381ba48b08966fa2d",
+    "size_bytes": 7745,
+    "task_id": "requirements",
+    "uri": "tasks/requirements/initial-state.json"
+  },
+  {
+    "description": "Analytical SPS operating point",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:22Z",
+    "role": "analysis_summary",
+    "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+    "size_bytes": 3539,
+    "task_id": "analytic-sps",
+    "uri": "tasks/analytic-sps/analytic-sps.json"
+  },
+  {
+    "description": "Analytical SPS waveform samples, one period",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:22Z",
+    "role": "analysis_waveform",
+    "sha256": "81f2120d272aefa08b53fe50fd0aefd6f095efd03eee37728c8fd8d14654eade",
+    "size_bytes": 23241,
+    "task_id": "analytic-sps",
+    "uri": "tasks/analytic-sps/analytic-waveform-one-period.json"
+  },
+  {
+    "description": "ngspice netlist",
+    "media_type": "text/x-spice",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "netlist",
+    "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+    "size_bytes": 4841,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir"
+  },
+  {
+    "description": "ngspice log",
+    "media_type": "text/plain",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "solver_log",
+    "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+    "size_bytes": 684,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/ngspice/circuit.log"
+  },
+  {
+    "description": "gate timing, switch table, saved vectors",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "model_metadata",
+    "sha256": "645674e5b748c8b4c28ef04605993224fce0eab7f571e58bc02995adca872385",
+    "size_bytes": 6648,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/ngspice/metadata.json"
+  },
+  {
+    "description": "execution record",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "run_record",
+    "sha256": "82849a29508cc91afdb748c83d3e6339261d106ea31e88bb9c9abeff3395c4a9",
+    "size_bytes": 39622,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/ngspice/run.json"
+  },
+  {
+    "description": "HDF5 waveform dataset with units and provenance",
+    "media_type": "application/x-hdf5",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "waveform_dataset",
+    "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+    "size_bytes": 2449138,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5"
+  },
+  {
+    "description": "waveform-derived engineering summary",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "waveform_summary",
+    "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+    "size_bytes": 33634,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/ngspice/summary.json"
+  },
+  {
+    "description": "simulated vs analytical SPS quantities",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:23Z",
+    "role": "comparison",
+    "sha256": "9f8577bf0f9f9120e40fafd951017b9fb6931f4df105c48df01e3d0ae83cceaa",
+    "size_bytes": 942,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/comparison-vs-analytic.json"
+  },
+  {
+    "description": "waveform figure (PNG)",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "figure",
+    "sha256": "48400fcc455ef7873ceb5b5bd42001132feefa97f825ddb4e15b8aebf2344936",
+    "size_bytes": 199763,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/figure-overview.png"
+  },
+  {
+    "description": "waveform figure (PNG)",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "figure",
+    "sha256": "13e41aa06da90231f350736ed465e3f6a1ead5b8cb2fcc72cd3825dda6d8ff8c",
+    "size_bytes": 177104,
+    "task_id": "circuit-sim-level1",
+    "uri": "tasks/circuit-sim-level1/figure-switches.png"
+  },
+  {
+    "description": "ngspice netlist",
+    "media_type": "text/x-spice",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "netlist",
+    "sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
+    "size_bytes": 4880,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.cir"
+  },
+  {
+    "description": "ngspice log",
+    "media_type": "text/plain",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "solver_log",
+    "sha256": "817ace2cc0024d4ba1da07be7e5069eed85110a201c610397112ca8f348c78e7",
+    "size_bytes": 696,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log"
+  },
+  {
+    "description": "gate timing, switch table, saved vectors",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "model_metadata",
+    "sha256": "75203dbd5a47825422650f7488cd152d0775f74c9833ef5911f56b5f70ca4e56",
+    "size_bytes": 6658,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/ngspice/metadata.json"
+  },
+  {
+    "description": "execution record",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "run_record",
+    "sha256": "bc49842161f06336b9983057a4351c894fd704e072c6004c45bad98ceb160b9d",
+    "size_bytes": 38594,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json"
+  },
+  {
+    "description": "HDF5 waveform dataset with units and provenance",
+    "media_type": "application/x-hdf5",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "waveform_dataset",
+    "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8",
+    "size_bytes": 5305893,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5"
+  },
+  {
+    "description": "waveform-derived engineering summary",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "waveform_summary",
+    "sha256": "d926b641d3ca1d0f3b7558eec2ed19a6314dcff73e5748fc756194deaf4c5d38",
+    "size_bytes": 32607,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/ngspice/summary.json"
+  },
+  {
+    "description": "simulated vs analytical SPS quantities",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:24Z",
+    "role": "comparison",
+    "sha256": "ce8f2bf1e8d68d50e57aab2d48aa271c2e7e1a8065c4e76d225b464f051a725e",
+    "size_bytes": 942,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/comparison-vs-analytic.json"
+  },
+  {
+    "description": "waveform figure (PNG)",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:25Z",
+    "role": "figure",
+    "sha256": "2031624f3a7b219fe8bfec6bbf29e5b7978ae26d997ee0ffc570b52697aa9da5",
+    "size_bytes": 201204,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/figure-overview.png"
+  },
+  {
+    "description": "waveform figure (PNG)",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:25Z",
+    "role": "figure",
+    "sha256": "d7daa1f176f9754b6922994e261cd3c0f84ecf9a020437a2a47866c64089c654",
+    "size_bytes": 177399,
+    "task_id": "circuit-sim-level1-convergence",
+    "uri": "tasks/circuit-sim-level1-convergence/figure-switches.png"
+  },
+  {
+    "description": "ngspice netlist",
+    "media_type": "text/x-spice",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "netlist",
+    "sha256": "da56a34b15b5106978c78c98ef73369007935953d266986edea85468f4228dd5",
+    "size_bytes": 6798,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/ngspice/circuit.cir"
+  },
+  {
+    "description": "ngspice log",
+    "media_type": "text/plain",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "solver_log",
+    "sha256": "78fe981f3e89b018b34ec7cebb8a8a8890d7e4bae91f833eb8bf7ef9cefa8d5b",
+    "size_bytes": 685,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
+  },
+  {
+    "description": "gate timing, switch table, saved vectors",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "model_metadata",
+    "sha256": "ce770c6be36c50f720fa299642ac645c247746b90cfd9dfa1160658588431b72",
+    "size_bytes": 6677,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/ngspice/metadata.json"
+  },
+  {
+    "description": "execution record",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "run_record",
+    "sha256": "dbaf5cf813a07f0911b633a238abc6b6b039eea78ea1d8684d5ade293a339a10",
+    "size_bytes": 60820,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/ngspice/run.json"
+  },
+  {
+    "description": "HDF5 waveform dataset with units and provenance",
+    "media_type": "application/x-hdf5",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "waveform_dataset",
+    "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5",
+    "size_bytes": 35859460,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
+  },
+  {
+    "description": "waveform-derived engineering summary",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "waveform_summary",
+    "sha256": "7ca5e510ed7ec63fb1d63dc5638389b3874ae77950b209cc8a84e3a811b8b2df",
+    "size_bytes": 53183,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/ngspice/summary.json"
+  },
+  {
+    "description": "simulated vs analytical SPS quantities",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:35Z",
+    "role": "comparison",
+    "sha256": "c1eddd170fe4365f8ede763e620e30add7af52c390f88efd0a4a274c96b59bc0",
+    "size_bytes": 932,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/comparison-vs-analytic.json"
+  },
+  {
+    "description": "waveform figure (PNG)",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:36Z",
+    "role": "figure",
+    "sha256": "5427607c3c81528b98fd17d3a363e51acf95c512c936694dc0487dcdb4f5d5c5",
+    "size_bytes": 224940,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/figure-overview.png"
+  },
+  {
+    "description": "waveform figure (PNG)",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:36Z",
+    "role": "figure",
+    "sha256": "9a058f45c02cfea2cf0054ed17cc1943d4bb5e45a0266da85a21fa2f6aa4be83",
+    "size_bytes": 193576,
+    "task_id": "circuit-sim-level2",
+    "uri": "tasks/circuit-sim-level2/figure-switches.png"
+  },
+  {
+    "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "comparison",
+    "sha256": "cbefdc951a3c423884c22c796d0d6ba083bb7bb6bc728ae6a82c28561b81b31e",
+    "size_bytes": 4449,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/plant-verification.json"
+  },
+  {
+    "description": "control baseline summary (design, controllers, scenarios)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "analysis_summary",
+    "sha256": "cd22dff5b61882909779815c81a82e8151c69eb0d9685417677e46ab40f2cf83",
+    "size_bytes": 57708,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/summary.json"
+  },
+  {
+    "description": "closed-loop host traces fault",
+    "media_type": "application/x-hdf5",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "waveform_dataset",
+    "sha256": "9b6afb7f240945b95b9f5f602ade815be557baa8c1a419f97e7c50a1c93cf569",
+    "size_bytes": 218108,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/traces_fault.h5"
+  },
+  {
+    "description": "closed-loop host traces input_sag",
+    "media_type": "application/x-hdf5",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "waveform_dataset",
+    "sha256": "b7acd413901784ade45a0ad553e29bafed1139993d264de4b0ad8af82cf69819",
+    "size_bytes": 216874,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/traces_input_sag.h5"
+  },
+  {
+    "description": "closed-loop host traces nominal",
+    "media_type": "application/x-hdf5",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "waveform_dataset",
+    "sha256": "58da430cd10d862fbe7f8e21cdc542311a8c1292cdfb42e12ff3f0609ee1ea9e",
+    "size_bytes": 728454,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/traces_nominal.h5"
+  },
+  {
+    "description": "control baseline figure closed_loop_fault",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "figure",
+    "sha256": "77af4ef39fb44a23e0c0eed6b80abbb807175c05f5dc6f3d49ab827547af18b3",
+    "size_bytes": 290987,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/closed_loop_fault.png"
+  },
+  {
+    "description": "control baseline figure closed_loop_input_sag",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "figure",
+    "sha256": "5c75d85b4660fb242c7d8061fb37c8f64078ecb6f1bb04cda4c0c4aed904102f",
+    "size_bytes": 304118,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/closed_loop_input_sag.png"
+  },
+  {
+    "description": "control baseline figure closed_loop_nominal",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "figure",
+    "sha256": "e5174b2cb9b1c95246193546ef412b4fafbc7405d24c6b732209456849b41c48",
+    "size_bytes": 341290,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/closed_loop_nominal.png"
+  },
+  {
+    "description": "control baseline figure gate_pattern",
+    "media_type": "image/png",
+    "recorded_at": "2026-11-28T20:35:40Z",
+    "role": "figure",
+    "sha256": "47667efbe15fd1a18a6702e17faada0e3aa9518fb3ebd70be2dfc9c6e2f8a3fb",
+    "size_bytes": 221689,
+    "task_id": "control-baseline",
+    "uri": "tasks/control-baseline/control/gate_pattern.png"
+  },
+  {
+    "description": "waveform-informed transformer design result (aipe_magnetics_design)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:42Z",
+    "role": "analysis_summary",
+    "sha256": "15f8de088046b8fc1450c9ba2508caa9c24f5a1012d9dad7630e9e6517d66a7b",
+    "size_bytes": 317121,
+    "task_id": "magnetics-transformer-design",
+    "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
+  },
+  {
+    "description": "device screening report (aipe_devices dab-screen)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:43Z",
+    "role": "analysis_summary",
+    "sha256": "d1d53c5c62451e0cb31a6ee95cab98b7f81b24ba09deba1486e718b1ed917456",
+    "size_bytes": 202075,
+    "task_id": "semiconductor-screening",
+    "uri": "tasks/semiconductor-screening/screening.json"
+  },
+  {
+    "description": "primary device loss evaluation (wolfspeed_c4ms047120k, S3)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:44Z",
+    "role": "analysis_summary",
+    "sha256": "028eb01510d71ce7c92f4d7a42cd3a2111b0709d3a3f85e34fc78c11e2de4bc3",
+    "size_bytes": 38937,
+    "task_id": "semiconductor-screening",
+    "uri": "tasks/semiconductor-screening/losses-primary-S3.json"
+  },
+  {
+    "description": "secondary device loss evaluation (wolfspeed_c3m0025065k, S8)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:45Z",
+    "role": "analysis_summary",
+    "sha256": "afa832e4c8f2c00cff56a7a6e60a1456a3b81fcee635b149cc1d60f819c7a113",
+    "size_bytes": 38899,
+    "task_id": "semiconductor-screening",
+    "uri": "tasks/semiconductor-screening/losses-secondary-S8.json"
+  },
+  {
+    "description": "cooling comparison, primary bridge (4 x 9.04 W)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:45Z",
+    "role": "analysis_summary",
+    "sha256": "1b568caac8ee502dabbb830da28f6a6eae6c93089122e3c78d26e72dd65b52d3",
+    "size_bytes": 27483,
+    "task_id": "thermal-cooling-design",
+    "uri": "tasks/thermal-cooling-design/cooling-comparison-primary.json"
+  },
+  {
+    "description": "cooling comparison, secondary bridge (4 x 17.45 W)",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:35:45Z",
+    "role": "analysis_summary",
+    "sha256": "1011e6ec06bfcad8dc8d73bd8e8cf91a97ac9d5458f5ad6691b20a7a2ce1d36c",
+    "size_bytes": 27604,
+    "task_id": "thermal-cooling-design",
+    "uri": "tasks/thermal-cooling-design/cooling-comparison-secondary.json"
+  },
+  {
+    "description": "Stage A heat-sink Pareto screening, secondary bridge",
+    "media_type": "application/json",
+    "recorded_at": "2026-11-28T20:36:13Z",
+    "role": "analysis_summary",
+    "sha256": "a7caeff5bcf1fa7028fe239d4918dcea01b8f793c2b6033f83fb83e12760acc0",
+    "size_bytes": 16091,
+    "task_id": "thermal-cooling-design",
+    "uri": "tasks/thermal-cooling-design/stage-a-heatsink-screening.json"
+  }
+]

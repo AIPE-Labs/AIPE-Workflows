@@ -7,4 +7,4 @@ sibling repositories or installed packages at run time and report a *blocker*
 instead of failing when the specialist capability is unavailable.
 """
 
-from .common import find_sibling_repo, import_from_checkout  # noqa: F401
+from .common import find_sibling_repo  # noqa: F401

@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1.0",
+  "note": "Bulk solver data is not part of this export. Each omitted file is identified by its path below the run directory, size and SHA-256; `aipe-workflows verify` on this copy therefore reports them as missing artifacts.",
+  "omitted": [
+    {
+      "path": "tasks/circuit-sim-level1/ngspice/circuit.raw",
+      "size_bytes": 2897894,
+      "sha256": "9ccd86863f7b6c5f0ebe78014634fc50bc67a29be441d3aa236360bbc1a6d4a1"
+    },
+    {
+      "path": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
+      "size_bytes": 2449138,
+      "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1"
+    },
+    {
+      "path": "tasks/circuit-sim-level1-convergence/ngspice/circuit.raw",
+      "size_bytes": 6653866,
+      "sha256": "f8a8cfc269bd98fdbdb05f927144dbdabdad00af1a663416d1308532de7983c6"
+    },
+    {
+      "path": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+      "size_bytes": 5305893,
+      "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8"
+    },
+    {
+      "path": "tasks/circuit-sim-level2/ngspice/circuit.raw",
+      "size_bytes": 34750766,
+      "sha256": "e5b1df503b9e66d8a299c40a01c5d03efc13c5019cdfc19a79b8f8a53c7f76a3"
+    },
+    {
+      "path": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
+      "size_bytes": 35859460,
+      "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5"
+    },
+    {
+      "path": "tasks/control-baseline/control/traces_fault.h5",
+      "size_bytes": 218108,
+      "sha256": "9b6afb7f240945b95b9f5f602ade815be557baa8c1a419f97e7c50a1c93cf569"
+    },
+    {
+      "path": "tasks/control-baseline/control/traces_input_sag.h5",
+      "size_bytes": 216874,
+      "sha256": "b7acd413901784ade45a0ad553e29bafed1139993d264de4b0ad8af82cf69819"
+    },
+    {
+      "path": "tasks/control-baseline/control/traces_nominal.h5",
+      "size_bytes": 728454,
+      "sha256": "58da430cd10d862fbe7f8e21cdc542311a8c1292cdfb42e12ff3f0609ee1ea9e"
+    },
+    {
+      "path": "tasks/control-baseline/plant-verification/phi_10/circuit.raw",
+      "size_bytes": 882415,
+      "sha256": "ff35eef86de49360d8b3354f079e48b1c91c9746eedf6c3f3c000dd296420214"
+    },
+    {
+      "path": "tasks/control-baseline/plant-verification/phi_10/waveforms.h5",
+      "size_bytes": 847093,
+      "sha256": "90ef5095749971e5c7c68b96c91b4fffbaf5cb0a99b8068c855ed622989fbb63"
+    },
+    {
+      "path": "tasks/control-baseline/plant-verification/phi_22p5/circuit.raw",
+      "size_bytes": 884153,
+      "sha256": "b63fa64db04212bf78cf8874f8795b28853a29eb853fda388ce7a9871c231cb8"
+    },
+    {
+      "path": "tasks/control-baseline/plant-verification/phi_22p5/waveforms.h5",
+      "size_bytes": 862389,
+      "sha256": "f91d987560b741c3440127a0f7f93d39cff0e1144ae0eec5864f382ac9e4cdf4"
+    },
+    {
+      "path": "tasks/control-baseline/plant-verification/phi_35/circuit.raw",
+      "size_bytes": 879439,
+      "sha256": "6b97c67b5d2573a3e68326a4f786617dbc7ee1ee443d87fa93c4b3b54a3a7984"
+    },
+    {
+      "path": "tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
+      "size_bytes": 867711,
+      "sha256": "6efb3886b1452b18cb2b80f03e661d7e1f269f5c2d71195e0b6c2c88842cd615"
+    }
+  ]
+}
