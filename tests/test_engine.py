@@ -246,7 +246,7 @@ def test_workflow_schema_and_dab_extension_contract():
 def test_shipped_dab_workflow_and_results_satisfy_the_contracts():
     from aipe_workflows.engine.graph import load_workflow_definition
     from aipe_workflows.engineering_state.state import validate_dab_extension
-    definition = load_workflow_definition(ROOT / "workflows" / "converter_dab" / "workflow.yaml")
+    definition = load_workflow_definition(ROOT / "src" / "aipe_workflows" / "definitions" / "converter_dab" / "workflow.yaml")
     assert [t.id for t in definition.tasks][:3] == ["requirements", "analytic-sps", "circuit-sim-level1"]
     final = ROOT / "examples" / "dab-10kw" / "results" / "engineering-state-final.json"
     if final.is_file():
@@ -351,7 +351,10 @@ def test_run_records_are_relative_to_the_run_directory_and_survive_a_move(tmp_pa
     run_dir.rename(moved)
     assert Path(RunState.load(moved).tasks["write"].envelope_path).is_file()
     assert build_ledger(moved).gates["analytical"].status == "pass"
-    resumed = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, moved, {"tools": {}}).run()
+    resuming = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, moved, {"tools": {}})
+    resuming.plan()
+    assert str(tmp_path) not in (moved / "plan.json").read_text(encoding="utf-8")  # the plan of a resumed run names earlier checkpoints
+    resumed = resuming.run()
     assert resumed.tasks["write"].status == "reused" and resumed.tasks["read"].status == "reused"
     forced = WorkflowRunner(_portable_definition(), {"schema_version": "0.1.0"}, moved, {"tools": {}}).run(only={"read"}, force=True)
     assert forced.tasks["read"].status == "completed"
@@ -401,3 +404,78 @@ def test_completed_task_that_omits_a_declared_output_fails(tmp_path):
     # Undeclared extra outputs are allowed: the declaration is a minimum, not a whitelist.
     ok = WorkflowRunner(definition([task("a", outputs=["value"])]), {"schema_version": "0.1.0"}, tmp_path / "run2", {"tools": {}}).run()
     assert ok.status == "completed"
+
+
+# ---------------------------------------------- what invalidates a checkpoint
+
+class VersionedAdapter(EchoAdapter):
+    """Stands for an adapter that calls an installed specialist package."""
+
+    id = "test.versioned"
+    distributions = ("specialist-package",)
+
+
+def _versioned_run(tmp_path, monkeypatch, package_version, tool_version="42", created_at="2026-11-28T10:00:00Z"):
+    import aipe_workflows.engine.runner as runner_module
+
+    monkeypatch.setattr(runner_module, "installed_version", lambda name: package_version if name == "specialist-package" else "0.0.0")
+    tasks = [task("a", adapter="tests.test_engine:VersionedAdapter", tools=["solver"]),
+             task("b", ("a",), inputs={"value": "$task.a.value"})]
+    environment = {"created_at": created_at, "tools": {"solver": {"found": True, "version": tool_version}}}
+    return WorkflowRunner(definition(tasks), {"schema_version": "0.1.0"}, tmp_path / "run", environment).run()
+
+
+def test_checkpoint_is_reused_only_while_package_and_tool_versions_are_unchanged(tmp_path, monkeypatch):
+    first = _versioned_run(tmp_path, monkeypatch, "1.0.0")
+    assert first.tasks["a"].dependency_versions == {"aipe-workflows": "0.0.0", "specialist-package": "1.0.0", "tool:solver": "42"}
+    same = _versioned_run(tmp_path, monkeypatch, "1.0.0")
+    assert (same.tasks["a"].status, same.tasks["b"].status) == ("reused", "reused")
+    # Upgrading the package the adapter calls re-executes the task and everything downstream of it.
+    upgraded = _versioned_run(tmp_path, monkeypatch, "1.1.0")
+    assert (upgraded.tasks["a"].status, upgraded.tasks["b"].status) == ("completed", "completed")
+    assert upgraded.tasks["a"].dependency_versions["specialist-package"] == "1.1.0"
+    # So does another version of an external tool the task names (for example ngspice 42 -> 47).
+    other_solver = _versioned_run(tmp_path, monkeypatch, "1.1.0", tool_version="47")
+    assert (other_solver.tasks["a"].status, other_solver.tasks["b"].status) == ("completed", "completed")
+    assert _calls(tmp_path / "run") == ["a", "b", "a", "b", "a", "b"]
+
+
+def test_environment_manifest_is_refreshed_on_resume_and_the_earlier_one_is_kept(tmp_path, monkeypatch):
+    _versioned_run(tmp_path, monkeypatch, "1.0.0", created_at="2026-11-28T10:00:00Z")
+    _versioned_run(tmp_path, monkeypatch, "1.0.0", tool_version="47", created_at="2026-11-29T09:00:00Z")
+    run_dir = tmp_path / "run"
+    current = json.loads((run_dir / "environment.json").read_text())
+    assert current["created_at"] == "2026-11-29T09:00:00Z" and current["tools"]["solver"]["version"] == "47"
+    kept = json.loads((run_dir / "environment-history" / "environment-2026-11-28T100000Z.json").read_text())
+    assert kept["tools"]["solver"]["version"] == "42"
+
+
+def test_a_tool_installed_after_the_run_was_created_unblocks_its_task_on_resume(tmp_path):
+    tasks = [task("a", tools=["solver"])]
+    missing = {"created_at": "2026-11-28T10:00:00Z", "tools": {}}
+    present = {"created_at": "2026-11-28T11:00:00Z", "tools": {"solver": {"found": True, "version": "1"}}}
+    runner = WorkflowRunner(definition(tasks), {"schema_version": "0.1.0"}, tmp_path / "run", missing)
+    assert runner.plan()["tasks"][0]["blockers"] == ["tool solver not found"]
+    resumed = WorkflowRunner(definition(tasks), {"schema_version": "0.1.0"}, tmp_path / "run", present)
+    assert resumed.plan()["tasks"][0]["blockers"] == []
+
+
+def test_every_specialist_adapter_declares_what_determines_its_result():
+    from aipe_workflows.engine.graph import load_workflow_definition
+    from aipe_workflows.engine.runner import load_adapter
+
+    shipped = load_workflow_definition(ROOT / "src" / "aipe_workflows" / "definitions" / "converter_dab" / "workflow.yaml")
+    for spec in shipped.tasks:
+        if spec.id == "requirements":
+            continue  # builds the initial state from the specification with the engine's own code
+        versions = load_adapter(spec.adapter).dependency_versions({})
+        assert set(versions) - {"aipe-workflows"}, f"{spec.id}: adapter {spec.adapter} names no package or checkout in its input hash"
+
+
+def test_shipped_workflow_definition_is_found_by_id_without_a_source_checkout():
+    from aipe_workflows.cli import DEFINITIONS_DIR, _workflow_path
+
+    path = _workflow_path({"workflow": "aipe.workflow.converter-dab"}, None)
+    assert path.parent.parent == DEFINITIONS_DIR and path.is_file()
+    with pytest.raises(SystemExit, match="shipped"):
+        _workflow_path({"workflow": "aipe.workflow.unknown"}, None)

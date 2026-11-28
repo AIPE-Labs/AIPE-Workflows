@@ -23,6 +23,10 @@ depend on where the run lives.
 Re-execution rule: a task is re-run when it has no completed envelope, when its
 input hash changed, or when any upstream task was re-run in this invocation
 (stale downstream results are never reused). ``force`` re-runs everything.
+The input hash covers the resolved inputs, the task definition and parameters,
+the adapter version, the installed version of the engine and of every package
+the adapter declares, the commit of any data checkout it reads, and the version
+of every external tool the task names.
 """
 
 from __future__ import annotations
@@ -120,6 +124,7 @@ class TaskRecord:
     attempts: int = 0
     message: str = ""
     state_version_after: Optional[int] = None
+    dependency_versions: dict[str, Optional[str]] = field(default_factory=dict)  # what the input hash was computed with
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -199,11 +204,31 @@ class TaskContext:
     run_id: str
 
 
+def installed_version(distribution: str) -> Optional[str]:
+    from importlib import metadata
+
+    try:
+        return metadata.version(distribution)
+    except metadata.PackageNotFoundError:
+        return None
+
+
 class TaskAdapter:
     """Base class for specialist adapters (see adapters/)."""
 
     id = "aipe.workflows.adapter"
     version = "0.1.0"
+    # Installed distributions whose code or data determine this adapter's result. Their versions are part of the
+    # task's input hash, so a checkpoint is not reused after one of them is upgraded or downgraded.
+    distributions: tuple[str, ...] = ()
+
+    def dependency_versions(self, environment: dict[str, Any]) -> dict[str, Optional[str]]:
+        """Version of everything outside the engine that determines the result (read now, never from a stored manifest).
+
+        Adapters that read data from a repository checkout add its commit (see ``adapters.common.checkout_revision``).
+        The engine's own version is always included: the adapters ship with it.
+        """
+        return {name: installed_version(name) for name in ("aipe-workflows", *self.distributions)}
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         """Return human-readable blockers (missing tools, missing packages); empty when runnable."""
@@ -289,6 +314,7 @@ class WorkflowRunner:
         run_json = self.run_dir / "run.json"
         if run_json.is_file():
             self.state = RunState.load(self.run_dir)
+            self._refresh_environment(environment)
             if self.state.spec_sha256 != spec_hash:
                 self.state.messages.append(f"specification changed ({self.state.spec_sha256[:12]} -> {spec_hash[:12]}); all tasks will be re-evaluated")
                 self.state.spec_sha256 = spec_hash
@@ -301,6 +327,25 @@ class WorkflowRunner:
             if initial_state is not None:
                 self._commit_state(initial_state, "initial", validate=True)
             self.state.save()
+
+    def _refresh_environment(self, environment: dict[str, Any]) -> None:
+        """On resume, ``environment.json`` becomes the manifest of this invocation; earlier manifests are kept.
+
+        A run directory outlives the environment it was created in: tools get installed, packages upgraded. Planning
+        and execution always use the manifest inspected now, so a tool installed since the last invocation unblocks
+        its tasks and a changed tool version re-executes them.
+        """
+        path = self.run_dir / "environment.json"
+        if not environment.get("created_at") or not path.is_file():
+            return  # a caller that passes no inspected manifest (tests, library use) keeps what is stored
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        if previous.get("created_at") == environment.get("created_at"):
+            return
+        history = self.run_dir / "environment-history"
+        history.mkdir(exist_ok=True)
+        stamp = str(previous.get("created_at") or "unknown").replace(":", "")
+        (history / f"environment-{stamp}.json").write_text(json.dumps(previous, indent=2, sort_keys=True, default=str), encoding="utf-8")
+        path.write_text(json.dumps(environment, indent=2, sort_keys=True, default=str), encoding="utf-8")
 
     # ------------------------------------------------------------------ state
     def _commit_state(self, state: dict[str, Any], task_id: str, validate: bool = True) -> int:
@@ -368,7 +413,9 @@ class WorkflowRunner:
                                         "validation": entry.get("validation", {}).get("status"), "repository": entry.get("repository")}
                                        if entry else None),
                           "capability_registered": entry is not None, "blockers": blockers, "runnable": not blockers,
-                          "previous": self.state.tasks.get(task.id).to_dict() if task.id in self.state.tasks else None})
+                          "previous": ({**self.state.tasks[task.id].to_dict(),
+                                        "envelope_path": _stored_path(self.run_dir, self.state.tasks[task.id].envelope_path)}
+                                       if task.id in self.state.tasks else None)})
         plan = {"workflow": self.definition.id, "run_id": self.state.run_id, "order": self.graph.order, "levels": self.graph.levels(),
                 "tasks": tasks, "created_at": now_iso()}
         (self.run_dir / "plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True, default=str), encoding="utf-8")
@@ -440,9 +487,14 @@ class WorkflowRunner:
                 self.log(f"[{task_id}] blocked: {record.message}")
                 self.state.save()
                 continue
-            # Hash the portable form (paths as ${RUN_DIR}/...), then give the adapter real paths.
-            input_hash = envelope_hash(relativise_paths(inputs, self.run_dir), {"adapter": adapter.id, "version": adapter.version},
-                                       {"task": task.to_dict()}, task.parameters)
+            # Hash the portable form (paths as ${RUN_DIR}/...), then give the adapter real paths. The hash covers the
+            # installed version of every package the adapter uses and the version of every external tool the task
+            # names, read in this invocation: an upgrade of either re-executes the task and everything downstream.
+            dependencies = adapter.dependency_versions(self.environment)
+            tool_versions = {tool: (self.environment.get("tools", {}).get(tool) or {}).get("version") for tool in task.tools}
+            input_hash = envelope_hash(relativise_paths(inputs, self.run_dir),
+                                       {"adapter": adapter.id, "version": adapter.version, "packages": dependencies},
+                                       {"task": task.to_dict(), "tools": tool_versions}, task.parameters)
             inputs = expand_paths(inputs, self.run_dir)
             upstream_changed = bool(set(task.depends_on) & rerun_this_invocation)
             if (resume and not force and record.status in ("completed", "reused") and record.input_hash == input_hash
@@ -474,6 +526,7 @@ class WorkflowRunner:
 
             record.status, record.started_at, record.attempts = "running", now_iso(), record.attempts + 1
             record.input_hash = input_hash
+            record.dependency_versions = {**dependencies, **{f"tool:{k}": v for k, v in tool_versions.items()}}
             self.state.save()
             ctx = TaskContext(task=task, inputs=inputs, spec=self.spec, state=state, state_sha256=state_sha256(state) if state else "",
                               run_dir=self.run_dir, task_dir=task_dir, environment=self.environment,

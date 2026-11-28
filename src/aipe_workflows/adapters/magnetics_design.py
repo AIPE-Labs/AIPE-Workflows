@@ -34,6 +34,7 @@ def _first(d: dict, *keys, default=None):
 class WaveformInformedTransformerTask(TaskAdapter):
     id = "aipe.magnetics-design.waveform-informed-transformer-design"
     version = "0.2.0"
+    distributions = ("aipe-magnetics-design", "aipe-magnetics-database")
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         problems = []

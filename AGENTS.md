@@ -33,7 +33,8 @@ Setting everything up from an empty directory: `docs/reproducibility.md`.
 ```
 RUN/run.json                    task statuses and messages; paths relative to RUN
 RUN/plan.json                   the plan the run started from
-RUN/environment.json            tools, python packages, aipe_distributions, checkouts (tag, commit, dirty)
+RUN/environment.json            tools, python packages, aipe_distributions, checkouts (tag, commit, dirty) of the
+                                latest invocation; earlier ones in RUN/environment-history/
 RUN/tasks/<task>/envelope.json  outputs, tool and model version, verification metrics, artifacts with SHA-256
 RUN/tasks/<task>/log.txt        the task's log, including the traceback when an adapter raised
 RUN/state/state-NNN.json        Engineering State after each task; the highest number is the final state
@@ -60,6 +61,8 @@ Inside envelopes and states, a file below the run directory is written as `${RUN
 ## Changing this repository
 
 - `python -m pytest -q` must pass; the tests need no solver.
+- A new adapter lists the distributions it calls in `distributions` (and overrides `dependency_versions` if it reads
+  data from a checkout); a test fails otherwise. This is what keeps a checkpoint from being reused after an upgrade.
 - `python tools/ci/check_dab_run.py RUN` is the acceptance check CI applies to a DAB run.
 - If a change alters numerical outputs on purpose, regenerate `examples/dab-10kw/results-linux` with
   `aipe-workflows export`, state in the pull request which values moved and why, and keep the Windows record as it is.

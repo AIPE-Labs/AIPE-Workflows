@@ -77,7 +77,8 @@ def main() -> int:
     expect(sorted(tasks) == sorted(EXECUTED + NOT_EXECUTED), f"unexpected task set: {sorted(tasks)}")
     for task_id in EXECUTED:
         record = tasks.get(task_id, {})
-        expect(record.get("status") == "completed", f"{task_id}: status {record.get('status')} ({record.get('message')}), expected completed")
+        # "reused" is an executed task whose unchanged checkpoint was kept when the run was resumed
+        expect(record.get("status") in ("completed", "reused"), f"{task_id}: status {record.get('status')} ({record.get('message')}), expected completed")
         expect((run_dir / "tasks" / task_id / "envelope.json").is_file(), f"{task_id}: no envelope")
     for task_id in NOT_EXECUTED:
         record = tasks.get(task_id, {})

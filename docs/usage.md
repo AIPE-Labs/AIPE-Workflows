@@ -23,8 +23,8 @@ AIPE-Core v0.1.0 (schemas and validator) and AIPE-Registry v0.1.0 (capability in
 installed. The FEM, CAD and PCB stages additionally need AIPE-Field-Simulation, AIPE-CAD-Agent and AIPE-PCB-Agent,
 which have no tagged release yet, and Gmsh, Elmer, FreeCAD and KiCad.
 
-The workflow definitions live in this repository's `workflows/` folder and are not part of the installed package:
-install the engine in editable mode from a checkout as shown, or pass `--workflow path/to/workflow.yaml`.
+The workflow definitions ship with the package (`aipe_workflows/definitions/`) and are found by the `workflow` id in
+the specification; `--workflow path/to/workflow.yaml` selects another one.
 
 The doctor searches `PATH`, the per-tool environment variables (`AIPE_NGSPICE`, `AIPE_KICAD_CLI`, `AIPE_FREECADCMD`,
 `AIPE_ELMERSOLVER`), the portable-tools directory named by `AIPE_TOOLS_DIR` (any directory holding the tool folders, e.g.
@@ -57,8 +57,12 @@ the five FEM, CAD and PCB tasks not executed.
 `run` creates `runs/<run-id>/` with the specification, environment manifest, plan, one execution envelope per task,
 hashed artifacts (netlists, solver logs, HDF5 waveform datasets, FEM case files, CAD metadata, figures), every
 Engineering State version and a verification ledger. Running again reuses completed checkpoints whose inputs are
-unchanged and re-executes everything downstream of a changed input or adapter version; stale results are never
-reused. All paths the engine records are relative to the run directory, so a run can be moved, archived or published
+unchanged and re-executes everything downstream of a changed input; stale results are never reused. A task's input
+hash covers its resolved inputs and parameters, the adapter version, the installed version of the engine and of every
+specialist package the adapter uses, the commit of a data checkout it reads, and the version of every external tool
+it names — so upgrading a package or a solver re-executes the tasks that depend on it (`status` shows the versions
+each task was computed with under `dependency_versions`). The environment is inspected again on every invocation;
+earlier manifests are kept in `environment-history/`. All paths the engine records are relative to the run directory, so a run can be moved, archived or published
 and still be read, verified and resumed. The environment manifest records the installed version of every AIPE
 package and, for each checkout given with `--checkouts`, its release tag, commit and whether it was modified. `report` writes JSON, Markdown and an AIPE-Doc styled HTML review package.
 
@@ -108,5 +112,5 @@ for the nine tasks that need only released capabilities, is the CI job (`docs/re
 | ERC/DRC of the generated boards | AIPE-PCB-Agent boards, kicad-cli | cad_pcb |
 
 Engineering review, laboratory measurement and hardware qualification are separate gates that no software result
-ever sets. See `docs/architecture.md`, `docs/execution-envelope.md`, `workflows/converter_dab/README.md` and
+ever sets. See `docs/architecture.md`, `docs/execution-envelope.md`, `src/aipe_workflows/definitions/converter_dab/README.md` and
 `examples/dab-10kw/README.md` for the executed results and their reproduction.

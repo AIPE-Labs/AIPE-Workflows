@@ -33,6 +33,7 @@ def _compact_row(row: dict) -> dict:
 class CoolingDesignTask(TaskAdapter):
     id = "aipe.thermal-design.cooling-screening"
     version = "0.2.0"
+    distributions = ("aipe-thermal",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         try:

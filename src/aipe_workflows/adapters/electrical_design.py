@@ -24,6 +24,7 @@ def _q(value: float, unit: str) -> dict[str, Any]:
 class AnalyticSpsTask(TaskAdapter):
     id = "aipe.electrical-design.dab-sps-analysis"
     version = "0.2.0"
+    distributions = ("aipe-electrical",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         try:

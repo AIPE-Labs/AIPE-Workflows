@@ -25,7 +25,7 @@ from typing import Any, Optional
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import find_sibling_repo
+from .common import checkout_revision, find_sibling_repo
 from .common import ENGINE_VERSION, run_suffix
 
 
@@ -78,9 +78,14 @@ def _compact(item: Optional[dict]) -> Optional[dict]:
 class DabDeviceScreeningTask(TaskAdapter):
     id = "aipe.semiconductor-database.dab-screening"
     version = "0.1.0"
+    distributions = ("aipe-devices",)
 
     def _repo(self) -> Optional[Path]:
         return find_sibling_repo("AIPE-Semiconductor-Database", "AIPE_SEMICONDUCTOR_DB_DIR")
+
+    def dependency_versions(self, environment: dict[str, Any]) -> dict[str, Optional[str]]:
+        # The records this task reads come from the checkout, not from an installed package.
+        return {**super().dependency_versions(environment), "checkout:AIPE-Semiconductor-Database": checkout_revision(self._repo())}
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         problems = []

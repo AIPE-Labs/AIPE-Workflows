@@ -47,7 +47,7 @@ compared outputs.
 `outputs`; the full result is in `examples/dab-10kw/comparison-windows-vs-linux/`. Of 2 875 values present on both
 sides, 1 998 are identical, 819 differ by less than 1e-3 and 58 differ by more.
 
-**Design decisions are identical**: core `tdk-e70-33-32` with 20:10 turns; devices C4MS047120K (primary) and
+**Design decisions are identical**: core `tdk-e70-33-32` with 20:10 turns (see the note on the request below); devices C4MS047120K (primary) and
 C3M0025065K (secondary), worst-case switches S3 and S8; best cooling option the liquid cold plate; Stage A knee
 candidate A-001.
 
@@ -70,6 +70,15 @@ candidate A-001.
 | Device loss per switch, primary / secondary | 9.0419 / 17.4462 W | 9.0446 / 17.4493 W | 3.0e-4 / 1.8e-4 |
 | Semiconductor loss, eight devices | 105.952 W | 105.975 W | 2.2e-4 |
 | Junction temperature, best cooling option | 63.040 °C | 63.043 °C | 5.0e-5 |
+
+The transformer numbers come from `aipe_magnetics_design.api.design_transformer_from_waveforms`, called with this
+request: the executed Level 1 waveform (primary and secondary current, primary voltage, magnetising current over the
+steady-state window), frequency 100 kHz, `turns_ratio_target` 2.0 with `turns_ratio_tolerance` 0.05,
+`series_inductance_total` 35 µH, `materials` unset (every catalogue material with sufficient data, in practice N87),
+temperature 373.15 K, `loss_density_target` 300 kW/m³, `max_candidates` 12. Of 35 evaluated candidates 12 are
+feasible; the selected one is E 70/33/32 with 20:10 turns at 35.05 W. AIPE-Magnetics-Design's other entry points, or
+the same one with a different request, give other answers for a 10 kW DAB (its own demonstration reports E 65/32/27
+with 21:10 turns at 39.2 W); a number is only comparable with another produced by the same path and request.
 
 ### The 58 values that differ by more than 1e-3
 

@@ -108,4 +108,4 @@ validation:
     - Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
     - A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.
     - Capability discovery reads manifests as data; it does not execute connectors or install software.
-documentation: [README.md, docs/architecture.md, docs/execution-envelope.md, docs/capability-matrix.md, workflows/converter_dab/README.md, examples/dab-10kw/README.md]
+documentation: [README.md, AGENTS.md, docs/usage.md, docs/reproducibility.md, docs/architecture.md, docs/execution-envelope.md, src/aipe_workflows/definitions/converter_dab/README.md, examples/dab-10kw/README.md]

@@ -73,7 +73,8 @@ and the parametric layout for the window FEM and the transformer CAD.
 
 ## Re-execution rules
 
-A task re-runs when its inputs, parameters or adapter version changed, or when any upstream task
+A task re-runs when its inputs, parameters or adapter version changed, when the installed version of a package or
+tool it uses changed, or when any upstream task
 re-ran in the same invocation; otherwise its checkpoint is reused and its stored state proposal is
 replayed. Failed or blocked tasks block their dependants; optional tasks do not fail the run when blocked.
 A specialist result whose own hard checks fail (for example CAD interference, or ERC/DRC errors and unconnected

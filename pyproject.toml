@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aipe-workflows"
-version = "0.2.0"
+version = "0.2.1"
 description = "AIPE system-level engineering workflow engine: typed DAG execution, capability discovery, environment qualification, checkpoints, verification gates and report assembly for simulation-driven converter design."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,7 +44,7 @@ where = ["src"]
 include = ["aipe_workflows*"]
 
 [tool.setuptools.package-data]
-aipe_workflows = ["schemas/*.json"]
+aipe_workflows = ["schemas/*.json", "definitions/*/workflow.yaml", "definitions/*/README.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
