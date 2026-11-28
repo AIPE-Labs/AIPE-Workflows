@@ -7,6 +7,10 @@ formats.
 
 ### Fixed
 
+- The repository had no `LICENSE` file: MIT was declared in `pyproject.toml`, `aipe.yaml` and the README, but the
+  licence text was not there, so v0.2.0 did not actually give anyone the MIT terms. `LICENSE` (MIT, AIPE
+  contributors) is added, shipped in the built distributions, and a test fails if it is missing or no longer agrees
+  with the declarations.
 - A checkpoint was reused after a specialist package or a solver had been upgraded, because the input hash held only
   the adapter's hand-maintained version. The hash now also covers the installed version of the engine and of every
   package the adapter declares (`TaskAdapter.distributions`), the commit of a data checkout the adapter reads
