@@ -1,0 +1,1322 @@
+{
+  "bridges": {
+    "ideal_switching_instants_in_window": {
+      "primary": [
+        {
+          "direction": -1,
+          "t": 8.250000000000001e-05
+        },
+        {
+          "direction": 1,
+          "t": 8.750000000000001e-05
+        },
+        {
+          "direction": -1,
+          "t": 9.250000000000001e-05
+        },
+        {
+          "direction": 1,
+          "t": 9.750000000000001e-05
+        },
+        {
+          "direction": -1,
+          "t": 0.00010250000000000001
+        },
+        {
+          "direction": 1,
+          "t": 0.00010750000000000001
+        },
+        {
+          "direction": -1,
+          "t": 0.00011250000000000001
+        },
+        {
+          "direction": 1,
+          "t": 0.00011750000000000001
+        }
+      ],
+      "secondary": [
+        {
+          "direction": -1,
+          "t": 8.347222222222223e-05
+        },
+        {
+          "direction": 1,
+          "t": 8.847222222222223e-05
+        },
+        {
+          "direction": -1,
+          "t": 9.347222222222223e-05
+        },
+        {
+          "direction": 1,
+          "t": 9.847222222222223e-05
+        },
+        {
+          "direction": -1,
+          "t": 0.00010347222222222223
+        },
+        {
+          "direction": 1,
+          "t": 0.00010847222222222223
+        },
+        {
+          "direction": -1,
+          "t": 0.00011347222222222223
+        },
+        {
+          "direction": 1,
+          "t": 0.00011847222222222223
+        }
+      ]
+    },
+    "measured_phase_shift": {
+      "available": true,
+      "events": 4,
+      "phi_deg_mean": {
+        "unit": "deg",
+        "value": 34.99949914973247
+      },
+      "t_phi_mean": {
+        "unit": "s",
+        "value": 9.72208309714791e-07
+      },
+      "t_phi_spread": {
+        "unit": "s",
+        "value": 2.168404344971009e-19
+      }
+    },
+    "v_ab": {
+      "avg": {
+        "unit": "V",
+        "value": -0.02931895732039978
+      },
+      "max": {
+        "unit": "V",
+        "value": 800.0443829811111
+      },
+      "min": {
+        "unit": "V",
+        "value": -800.0443394674027
+      },
+      "rms": {
+        "unit": "V",
+        "value": 799.9641837353864
+      }
+    },
+    "v_cd": {
+      "avg": {
+        "unit": "V",
+        "value": -0.013604594208394537
+      },
+      "max": {
+        "unit": "V",
+        "value": 400.09699280861275
+      },
+      "min": {
+        "unit": "V",
+        "value": -400.097079003331
+      },
+      "rms": {
+        "unit": "V",
+        "value": 400.07157530313003
+      }
+    },
+    "v_cd_primary_referred": {
+      "max": {
+        "unit": "V",
+        "value": 800.1939856172255
+      },
+      "rms": {
+        "unit": "V",
+        "value": 800.1431506062601
+      }
+    }
+  },
+  "conventions": {
+    "i_L": "series inductor current from node a towards the transformer",
+    "i_dc1": "-i(V1): current delivered by port 1 into the converter",
+    "i_dc2": "i(V2): current delivered by the converter into port 2",
+    "i_s": "secondary current out of the transformer into node c",
+    "p_1": "v_dc1 * i_dc1 (positive = power entering from port 1)",
+    "p_2": "v_dc2 * i_dc2 (positive = power leaving into port 2)",
+    "switch_current": "positive = drain-to-source conduction",
+    "time_origin": "centre of primary positive half-cycle (S1, S4 on)"
+  },
+  "dataset_sha256": "2085063e0021b3814451e9f3b5e6e52fbb7c110e491e78b7c79b26f723eb5701",
+  "energy_balance": {
+    "note": "p_switches_from_waveforms is the measured average of v_ds*i per switch pair (channel, diode and Coss branch); p_switch_on_resistance_estimate is i_rms^2*Ron for comparison; remaining unaccounted power is ESR/damping/source resistance",
+    "p_capacitor_energy_change": {},
+    "p_in": {
+      "unit": "W",
+      "value": 14326.679098001257
+    },
+    "p_in_effective": {
+      "unit": "W",
+      "value": 14326.679098001257
+    },
+    "p_loss_total": {
+      "unit": "W",
+      "value": 12.139285573432062
+    },
+    "p_out": {
+      "unit": "W",
+      "value": 14314.539812427825
+    },
+    "p_out_effective": {
+      "unit": "W",
+      "value": 14314.539812427825
+    },
+    "p_series_resistance_primary": {
+      "unit": "W",
+      "value": 8.59902030278657
+    },
+    "p_series_resistance_secondary": {
+      "unit": "W",
+      "value": 0.0
+    },
+    "p_switch_on_resistance_estimate": {
+      "unit": "W",
+      "value": 4.431038550297739
+    },
+    "p_switches_from_waveforms": {
+      "unit": "W",
+      "value": 4.59104013317562
+    },
+    "p_unaccounted": {
+      "unit": "W",
+      "value": -1.0507748625301288
+    },
+    "relative_unaccounted": {
+      "unit": "1",
+      "value": -7.334392397165679e-05
+    }
+  },
+  "numerical": {
+    "solver_options": {
+      "abstol": 1e-09,
+      "chgtol": 1e-14,
+      "cycles": 12,
+      "initial_magnetising_current": null,
+      "initial_series_current": 22.22222222222223,
+      "max_step_fraction": 200,
+      "maxord": 2,
+      "method": "gear",
+      "output_from_cycle": 0,
+      "reltol": 0.0001,
+      "timeout_s": 1800.0,
+      "use_initial_conditions": true,
+      "vntol": 1e-06
+    },
+    "t_max_requested": 5.0000000000000004e-08,
+    "timestep": {
+      "dt_max": 5.0000000000001215e-08,
+      "dt_mean": 3.387902315076228e-08,
+      "dt_median": 5.0000000000001215e-08,
+      "dt_min": 3.813092068927649e-11,
+      "n_points": 3543,
+      "t_end": 0.00012000000000000002,
+      "t_start": 5e-10
+    }
+  },
+  "ports": {
+    "efficiency": {
+      "unit": "1",
+      "value": 0.9991526797319606
+    },
+    "efficiency_drift_corrected": {
+      "unit": "1",
+      "value": 0.9991526797319606
+    },
+    "loss_total": {
+      "unit": "W",
+      "value": 12.139285573432062
+    },
+    "port1": {
+      "current_avg": {
+        "unit": "A",
+        "value": 17.90834887250157
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 20.735398372643335
+      },
+      "energy_per_cycle": {
+        "unit": "J",
+        "value": 0.14326679098001258
+      },
+      "power_avg": {
+        "unit": "W",
+        "value": 14326.679098001257
+      },
+      "voltage_avg": {
+        "unit": "V",
+        "value": 800.0
+      },
+      "voltage_ripple_pp": {
+        "unit": "V",
+        "value": 0.0
+      }
+    },
+    "port2": {
+      "current_avg": {
+        "unit": "A",
+        "value": 35.78634953106957
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 42.25591711240595
+      },
+      "energy_per_cycle": {
+        "unit": "J",
+        "value": 0.14314539812427826
+      },
+      "power_avg": {
+        "unit": "W",
+        "value": 14314.539812427825
+      },
+      "voltage_avg": {
+        "unit": "V",
+        "value": 400.0
+      },
+      "voltage_ripple_pp": {
+        "unit": "V",
+        "value": 0.0
+      }
+    },
+    "power_flow_direction": "port1_to_port2"
+  },
+  "run": {
+    "dataset": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
+    "dataset_sha256": "2085063e0021b3814451e9f3b5e6e52fbb7c110e491e78b7c79b26f723eb5701",
+    "n_warnings": 1,
+    "netlist_sha256": "30d9b0cb169d0842789b9a5500f63a00626a92021d86af95e6e78ffdd57b4a1b",
+    "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35",
+    "solver": "42",
+    "warnings": [
+      "Comments and warnings go to log-file: circuit.log"
+    ]
+  },
+  "schema": "aipe-dab-waveform-summary/0.1",
+  "series_path": {
+    "i_L_avg": {
+      "unit": "A",
+      "value": -0.010828485846148041
+    },
+    "i_L_max": {
+      "unit": "A",
+      "value": 22.250403648613688
+    },
+    "i_L_min": {
+      "unit": "A",
+      "value": -22.270829783511385
+    },
+    "i_L_peak_abs": {
+      "unit": "A",
+      "value": 22.270829783511385
+    },
+    "i_L_rms": {
+      "unit": "A",
+      "value": 20.73526018981504
+    },
+    "i_m_avg": {
+      "unit": "A",
+      "value": 0.0008225927307999129
+    },
+    "i_m_peak_abs": {
+      "unit": "A",
+      "value": 2.001068937739445
+    },
+    "i_m_rms": {
+      "unit": "A",
+      "value": 1.1550641157134744
+    },
+    "i_p_ideal_peak_abs": {
+      "unit": "A",
+      "value": 24.269770860671997
+    },
+    "i_p_ideal_rms": {
+      "unit": "A",
+      "value": 21.127992441767436
+    },
+    "i_s_avg": {
+      "unit": "A",
+      "value": -0.023302157231828744
+    },
+    "i_s_peak_abs": {
+      "unit": "A",
+      "value": 48.539541721343994
+    },
+    "i_s_rms": {
+      "unit": "A",
+      "value": 42.25598488353487
+    },
+    "l_ext": {
+      "unit": "H",
+      "value": 3.5e-05
+    },
+    "l_leakage_primary_referred": {
+      "unit": "H",
+      "value": 0.0
+    },
+    "l_total_primary": {
+      "unit": "H",
+      "value": 3.5e-05
+    },
+    "v_L_peak_abs": {
+      "unit": "V",
+      "value": 1600.6560561832105
+    },
+    "v_L_rms": {
+      "unit": "V",
+      "value": 705.5351337680597
+    }
+  },
+  "spec_sha256": "5dbce535b6ca66fde8053db9b4bebb110960dd5abd5011bcbc1a8e85313cba2f",
+  "status": "steady_state",
+  "steady_state": {
+    "converged_from_cycle": 1,
+    "cycles_available": 11,
+    "cycles_in_window": 4,
+    "max_relative_change_in_window": 4.5870045511371173e-10,
+    "ok": true,
+    "per_cycle_metric": [
+      {
+        "cycle": 1,
+        "t_end": 2e-05,
+        "t_start": 1e-05,
+        "value": 20.735303312170025
+      },
+      {
+        "cycle": 2,
+        "t_end": 3.0000000000000004e-05,
+        "t_start": 2e-05,
+        "value": 20.735484057674956
+      },
+      {
+        "cycle": 3,
+        "t_end": 4e-05,
+        "t_start": 3.0000000000000004e-05,
+        "value": 20.735132104285903
+      },
+      {
+        "cycle": 4,
+        "t_end": 5e-05,
+        "t_start": 4e-05,
+        "value": 20.73530332276118
+      },
+      {
+        "cycle": 5,
+        "t_end": 6.000000000000001e-05,
+        "t_start": 5e-05,
+        "value": 20.73530332939781
+      },
+      {
+        "cycle": 6,
+        "t_end": 7.000000000000001e-05,
+        "t_start": 6.000000000000001e-05,
+        "value": 20.735278548520274
+      },
+      {
+        "cycle": 7,
+        "t_end": 8e-05,
+        "t_start": 7.000000000000001e-05,
+        "value": 20.735303324249365
+      },
+      {
+        "cycle": 8,
+        "t_end": 9e-05,
+        "t_start": 8e-05,
+        "value": 20.735303330745285
+      },
+      {
+        "cycle": 9,
+        "t_end": 0.0001,
+        "t_start": 9e-05,
+        "value": 20.735303338265524
+      },
+      {
+        "cycle": 10,
+        "t_end": 0.00011,
+        "t_start": 0.0001,
+        "value": 20.735303346801587
+      },
+      {
+        "cycle": 11,
+        "t_end": 0.00012000000000000002,
+        "t_start": 0.00011,
+        "value": 20.73530335631288
+      }
+    ],
+    "periodicity_error": 6.728916314992958e-06,
+    "periodicity_tol": 0.01,
+    "reason": "periodic steady state reached",
+    "rel_tol": 0.001,
+    "t0": 8e-05,
+    "t1": 0.00012000000000000002
+  },
+  "switches": [
+    {
+      "bridge": "primary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.4999676427630152
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": 8.948760193351841
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 22.2504836472217
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -22.19149083388038
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 14.655590328112734
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 9.488606193103245e-05
+      },
+      "id": "S1",
+      "leg": "A",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "+1 * i_L; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          -22.193360884706323,
+          -22.19350981056161,
+          -22.193657501952234,
+          -22.193803969438715
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -5.400969206111168e-06
+      },
+      "side": "high",
+      "turn_off_current": {
+        "max_abs_A": 22.173683691252297,
+        "mean_abs_A": 22.173460607773748,
+        "values_A": [
+          22.173683691252297,
+          22.17353414420915,
+          22.173385836909908,
+          22.173238758723635
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 7.99985816342686e-05,
+        "values_A": [
+          7.99985816342686e-05,
+          7.999858161937586e-05,
+          7.999858160460659e-05,
+          7.999858158995969e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          800.0130744475904,
+          800.0130742980682,
+          800.0130741497856,
+          800.013074002732
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          799.9778065536129,
+          799.9778064046872,
+          799.9778062569958,
+          799.9778061105281
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 800.0221697337117
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.022191490833961325
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "high side needs leg current < -i_min"
+      }
+    },
+    {
+      "bridge": "primary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.5000043175025084
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": 8.959588679171498
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 22.270909782085266
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -22.169733711761932
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 14.668590680109082
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 9.498496519636914e-05
+      },
+      "id": "S2",
+      "leg": "A",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "+1 * i_L; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          22.17359916157882,
+          22.173449614502037,
+          22.173301307205055,
+          22.173154229081067
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -5.391590649529964e-06
+      },
+      "side": "low",
+      "turn_off_current": {
+        "max_abs_A": 22.193889471819652,
+        "mean_abs_A": 22.193668543991706,
+        "values_A": [
+          22.193446386979037,
+          22.19359531287072,
+          22.19374300429741,
+          22.193889471819652
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 7.999858365485713e-05,
+        "values_A": [
+          7.999858361036345e-05,
+          7.999858362531828e-05,
+          7.999858364014917e-05,
+          7.999858365485713e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          800.0130948843182,
+          800.0130950332193,
+          800.0130951808861,
+          800.0130953273292
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          799.9778263163088,
+          799.9778264658557,
+          799.9778266141631,
+          799.9778267612413
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 800.022191490834
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.022169733711760554
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "low side needs leg current > i_min"
+      }
+    },
+    {
+      "bridge": "primary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.5000043175025084
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": 8.95958867914973
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 22.270909462939017
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -22.169733690912835
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 14.668590680124359
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 9.49849651963181e-05
+      },
+      "id": "S3",
+      "leg": "B",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "-1 * i_L; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          -22.17359916157882,
+          -22.173449614502037,
+          -22.173301307205055,
+          -22.173154229081067
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -5.391590649696595e-06
+      },
+      "side": "high",
+      "turn_off_current": {
+        "max_abs_A": 22.193889356613756,
+        "mean_abs_A": 22.19366851912958,
+        "values_A": [
+          22.193446416982063,
+          22.193595280368296,
+          22.19374302255422,
+          22.193889356613756
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 7.999858365485442e-05,
+        "values_A": [
+          7.999858361035777e-05,
+          7.9998583625317e-05,
+          7.999858364014445e-05,
+          7.999858365485442e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          800.0130948843189,
+          800.0130950332193,
+          800.0130951808858,
+          800.0130953273301
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          799.9778263163148,
+          799.9778264658671,
+          799.9778266141402,
+          799.9778267611619
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 800.0221914902771
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.022169733690930116
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "high side needs leg current < -i_min"
+      }
+    },
+    {
+      "bridge": "primary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.4999676427630152
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": 8.948760193235975
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 22.250483574330108
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -22.191490277075033
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 14.65559032801856
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 9.488606192996368e-05
+      },
+      "id": "S4",
+      "leg": "B",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "-1 * i_L; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          22.193360884706323,
+          22.19350981056161,
+          22.193657501952234,
+          22.193803969438715
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -5.400969206201013e-06
+      },
+      "side": "low",
+      "turn_off_current": {
+        "max_abs_A": 22.17368368519405,
+        "mean_abs_A": 22.17346062899631,
+        "values_A": [
+          22.17368368519405,
+          22.1735341328712,
+          22.173385859774772,
+          22.173238838145227
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 7.999860409776202e-05,
+        "values_A": [
+          7.999853153206091e-05,
+          7.999860409776202e-05,
+          7.999854210113704e-05,
+          7.999851150205625e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          800.0130744475912,
+          800.0130742980689,
+          800.0130741497858,
+          800.0130740027319
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          799.977806553583,
+          799.9778064047197,
+          799.9778062569774,
+          799.9778061106433
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 800.0221697336909
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.02219149027707365
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "low side needs leg current > i_min"
+      }
+    },
+    {
+      "bridge": "secondary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.494969033120608
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": -17.88152368148939
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 48.53057956392877
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -48.496404415695
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 29.86573076841544
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 1.2675104382458855e-05
+      },
+      "id": "S5",
+      "leg": "C",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "-1 * i_s; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          -48.40406382777002,
+          -48.4037983160811,
+          -48.40353575226936,
+          -48.403275182414454
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -0.0001914853272655922
+      },
+      "side": "high",
+      "turn_off_current": {
+        "max_abs_A": 48.42654311069699,
+        "mean_abs_A": 48.42614822989161,
+        "values_A": [
+          48.4257509464979,
+          48.42601769612435,
+          48.42628116624719,
+          48.42654311069699
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 3.999555969376576e-05,
+        "values_A": [
+          3.999555961492428e-05,
+          3.999555964142803e-05,
+          3.999555966772043e-05,
+          3.999555969376576e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          400.0482170442443,
+          400.048217310783,
+          400.04821757482176,
+          400.0482178363867
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          399.95160515906315,
+          399.95160542466147,
+          399.9516056872143,
+          399.95160594775183
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 400.0485395017161
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.04849640441568681
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "high side needs leg current < -i_min"
+      }
+    },
+    {
+      "bridge": "secondary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.5000029271449155
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": -17.90482584960669
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 48.48999971234648
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -48.539501716087294
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 29.893201902324318
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 1.2665967499177056e-05
+      },
+      "id": "S6",
+      "leg": "C",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "-1 * i_s; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          48.448208372327166,
+          48.44847512228161,
+          48.448738442798614,
+          48.44900038821373
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -0.00019170920552961734
+      },
+      "side": "low",
+      "turn_off_current": {
+        "max_abs_A": 48.39484093688017,
+        "mean_abs_A": 48.39444532735162,
+        "values_A": [
+          48.39484093688017,
+          48.39457533858308,
+          48.39431278572262,
+          48.39405224822058
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 3.999555387694116e-05,
+        "values_A": [
+          3.999555387694116e-05,
+          3.9995553850277536e-05,
+          3.9995553823910295e-05,
+          3.999555379775042e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          400.0481738096575,
+          400.0481735443727,
+          400.04817328157304,
+          400.048173021241
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          399.9515742490535,
+          399.9515739823039,
+          399.95157371883374,
+          399.9515734568893
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 400.0484964044157
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.048539501716081714
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "low side needs leg current > i_min"
+      }
+    },
+    {
+      "bridge": "secondary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.5000029271449155
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": -17.904825849580174
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 48.4900027513504
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -48.53950161492685
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 29.893201902372812
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 1.266596749937707e-05
+      },
+      "id": "S7",
+      "leg": "D",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "+1 * i_s; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          -48.448208372327166,
+          -48.44847512228161,
+          -48.448738442798614,
+          -48.44900038821373
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -0.00019170920552955218
+      },
+      "side": "high",
+      "turn_off_current": {
+        "max_abs_A": 48.39484112615203,
+        "mean_abs_A": 48.39444532724261,
+        "values_A": [
+          48.39484112615203,
+          48.394575751957426,
+          48.394312547851776,
+          48.394051883009205
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 3.9995553876981164e-05,
+        "values_A": [
+          3.9995553876981164e-05,
+          3.9995553850307e-05,
+          3.9995553823912226e-05,
+          3.99955537977418e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          400.0481738096722,
+          400.0481735443933,
+          400.0481732815888,
+          400.0481730212591
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          399.95157424907285,
+          399.9515739826403,
+          399.9515737188531,
+          399.9515734571515
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 400.04849640419707
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.04853950161486864
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "high side needs leg current < -i_min"
+      }
+    },
+    {
+      "bridge": "secondary",
+      "conduction_fraction": {
+        "unit": "1",
+        "value": 0.494969033120608
+      },
+      "current_avg": {
+        "unit": "A",
+        "value": -17.881523692375936
+      },
+      "current_peak_forward": {
+        "unit": "A",
+        "value": 48.53057954460472
+      },
+      "current_peak_reverse": {
+        "unit": "A",
+        "value": -48.49640442990324
+      },
+      "current_rms": {
+        "unit": "A",
+        "value": 29.86573078307835
+      },
+      "forward_charge_per_cycle": {
+        "unit": "C",
+        "value": 1.2675104374640061e-05
+      },
+      "id": "S8",
+      "leg": "D",
+      "leg_current_at_switching_instant": {
+        "sign_convention": "+1 * i_s; current leaving the leg mid-node into the AC circuit",
+        "values_A": [
+          48.40406382777002,
+          48.4037983160811,
+          48.40353575226936,
+          48.403275182414454
+        ]
+      },
+      "reverse_charge_per_cycle": {
+        "unit": "C",
+        "value": -0.00019148532736663578
+      },
+      "side": "low",
+      "turn_off_current": {
+        "max_abs_A": 48.426543091314734,
+        "mean_abs_A": 48.4261482105431,
+        "values_A": [
+          48.42575092717385,
+          48.4260176768003,
+          48.42628114688351,
+          48.426543091314734
+        ]
+      },
+      "turn_off_events": 4,
+      "turn_on_current": {
+        "max_abs_A": 3.999555969377913e-05,
+        "values_A": [
+          3.999555961490485e-05,
+          3.9995559641392784e-05,
+          3.999555966766587e-05,
+          3.999555969377913e-05
+        ]
+      },
+      "turn_on_events": 4,
+      "v_ds_after_turn_off": {
+        "values_V": [
+          400.0482170442523,
+          400.04821731078374,
+          400.0482175748255,
+          400.0482178363902
+        ]
+      },
+      "v_ds_before_turn_on": {
+        "values_V": [
+          399.95160515887386,
+          399.95160542424804,
+          399.9516056874522,
+          399.951605948117
+        ]
+      },
+      "v_ds_max": {
+        "unit": "V",
+        "value": 400.04853950161487
+      },
+      "v_ds_min": {
+        "unit": "V",
+        "value": -0.04849640419706702
+      },
+      "zvs_current_condition": {
+        "all_events_met": true,
+        "fraction_met": 1.0,
+        "i_min_A": 0.0,
+        "per_event": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rule": "low side needs leg current > i_min"
+      }
+    }
+  ],
+  "symmetry": {
+    "i_L_half_wave_antisymmetry_error": {
+      "unit": "1",
+      "value": 0.0009576359630745806
+    },
+    "i_L_periodicity_error": {
+      "unit": "1",
+      "value": 6.728916314992958e-06
+    },
+    "i_s_half_wave_antisymmetry_error": {
+      "unit": "1",
+      "value": 0.000942949231598931
+    },
+    "v_ab_periodicity_error": {
+      "unit": "1",
+      "value": 3.7462566344407606e-10
+    }
+  },
+  "transformer": {
+    "flux_linkage_peak_to_peak": {
+      "unit": "s*V",
+      "value": 0.004000653461402711
+    },
+    "magnetising_inductance_primary": {
+      "unit": "H",
+      "value": 0.001
+    },
+    "net_volt_seconds_per_cycle": {
+      "unit": "s*V",
+      "value": -4.005691127136942e-05
+    },
+    "note": "flux density requires N_p and A_e from the magnetics design: B_pp = flux_linkage_pp / (N_p * A_e)",
+    "primary_voltage_rms": {
+      "unit": "V",
+      "value": 800.1432221841683
+    },
+    "turns_ratio_np_ns": {
+      "unit": "1",
+      "value": 2.0
+    },
+    "volt_second_relative_imbalance": {
+      "unit": "1",
+      "value": 0.010012592107221566
+    }
+  },
+  "valid": true,
+  "window": {
+    "cycles": 4,
+    "samples": 1177,
+    "t0": 8e-05,
+    "t1": 0.00012000000000000002
+  },
+  "zvs_overview": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true,
+    "S6": true,
+    "S7": true,
+    "S8": true
+  }
+}

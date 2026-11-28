@@ -1,0 +1,1332 @@
+{
+  "id": "aipe.workflow.dab-10kw-benchmark",
+  "schema_version": "0.1.0",
+  "project": {
+    "id": "project.dab-10kw-benchmark",
+    "name": "AIPE 10 kW DAB simulation-driven benchmark",
+    "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
+    "purpose": "engineering",
+    "created_at": "2026-11-28T20:35:22Z",
+    "updated_at": "2026-11-28T20:35:36Z",
+    "evidence_refs": [
+      "evidence.specification"
+    ]
+  },
+  "requirements": {
+    "nominal_power": {
+      "value": 10000.0,
+      "unit": "W"
+    },
+    "input_voltage": {
+      "value": 800.0,
+      "unit": "V"
+    },
+    "output_voltage": {
+      "value": 400.0,
+      "unit": "V"
+    },
+    "switching_frequency": {
+      "value": 100000.0,
+      "unit": "Hz"
+    },
+    "operating_points": [
+      {
+        "id": "operating-point.nominal",
+        "description": "Requested nominal operating point (design input, not a measurement).",
+        "input_voltage": {
+          "value": 800.0,
+          "unit": "V"
+        },
+        "output_voltage": {
+          "value": 400.0,
+          "unit": "V"
+        },
+        "output_power": {
+          "value": 10000.0,
+          "unit": "W"
+        },
+        "switching_frequency": {
+          "value": 100000.0,
+          "unit": "Hz"
+        },
+        "ambient_temperature": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "constraint.input-voltage-range",
+        "description": "Operating input DC voltage 700 V to 800 V (nominal 800 V); 800 V also the design point for device stress. [basis: source: TIDUES0 Table 1-1 (700-800 V); adopted as AIPE preliminary range]",
+        "evidence_refs": [
+          "evidence.specification",
+          "evidence.reference-designs"
+        ]
+      },
+      {
+        "id": "constraint.output-voltage-range",
+        "description": "Operating output DC voltage 350 V to 450 V around the 400 V nominal; wider range requires EPS/DPS modulation study. [basis: assumption (AIPE preliminary range; TI covers 250-500 V with EPS)]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.rated-power-envelope",
+        "description": "10 kW continuous at nominal voltages in both power-flow directions; derated power at the range corners to be established by simulation. [basis: assumption]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.efficiency-target",
+        "description": "Full-load efficiency target >= 97.5 % and peak >= 98.5 % at nominal voltages. [basis: assumption informed by source: TIDUES0 Table 1-1 (98.0 % full load, 98.8 % peak measured by TI)]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.device-voltage-derating",
+        "description": "Semiconductor DC-bus voltage utilisation <= 70 % of VDS rating at the maximum bus voltage (1200 V class on the 800 V bus, >= 650 V class on the 400 V bus with overshoot margin). [basis: assumption (common industrial derating practice; not a standard citation)]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.junction-temperature-limit",
+        "description": "Design maximum junction temperature 125 degC at 40 degC ambient and rated power; absolute maximum per datasheet (150-175 degC) never reached under fault-free operation. [basis: assumption]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.isolation",
+        "description": "Transformer and all primary-to-secondary barriers rated for reinforced isolation of an 800 V DC system; transformer dielectric test >= 5 kV DC as in the reference design; creepage/clearance per IEC 60664-1 to be verified in the PCB stage. [basis: assumption; source: TIDUES0 BOM (Payton transformer 5000 VDC)]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.magnetic-saturation-margin",
+        "description": "Peak flux density <= 70 % of the core material's saturation flux density at 100 degC under worst-case volt-seconds. [basis: assumption]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.switching-frequency",
+        "description": "Fixed 100 kHz switching frequency for the SPS baseline. [basis: task specification; source: TIDUES0 Table 1-1]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      },
+      {
+        "id": "constraint.zvs-at-rated-load",
+        "description": "All eight switches must satisfy the ZVS current condition at the nominal operating point; light-load ZVS loss is reported, not required for the SPS baseline. [basis: assumption]",
+        "evidence_refs": [
+          "evidence.specification"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      "evidence.specification"
+    ]
+  },
+  "architecture": {
+    "stage": "candidate",
+    "description": "Single-phase isolated bidirectional DAB; two full bridges, eight controlled switches.",
+    "evidence_refs": [
+      "evidence.specification"
+    ]
+  },
+  "converter": {
+    "id": "converter.dab",
+    "topology": "dual-active-bridge",
+    "isolation": "isolated",
+    "design_status": "candidate",
+    "description": "10 kW bidirectional isolated DAB; initial single-phase-shift modulation.",
+    "evidence_refs": [
+      "evidence.specification"
+    ]
+  },
+  "semiconductors": [],
+  "magnetics": [
+    {
+      "id": "magnetics.series-inductance",
+      "role": "dab-series-power-transfer-inductance-total-primary-referred",
+      "kind": "inductor",
+      "design_status": "candidate",
+      "inductance": {
+        "value": 3.5e-05,
+        "unit": "H"
+      },
+      "evidence_refs": [
+        "evidence.analytic-sps-1c932b"
+      ]
+    },
+    {
+      "id": "magnetics.transformer",
+      "role": "dab-isolation-transformer",
+      "kind": "transformer",
+      "design_status": "candidate",
+      "turns_ratio": {
+        "value": 2.0,
+        "unit": "1"
+      },
+      "evidence_refs": [
+        "evidence.analytic-sps-1c932b"
+      ]
+    }
+  ],
+  "passives": [],
+  "control": {
+    "strategy": "single-phase-shift",
+    "description": "SPS modulation; phase shift of the secondary bridge relative to the primary.",
+    "switching_frequency": {
+      "value": 100000.0,
+      "unit": "Hz"
+    },
+    "phase_shift": {
+      "value": 0.39269908169872414,
+      "unit": "rad"
+    },
+    "evidence_refs": [
+      "evidence.analytic-sps-1c932b"
+    ]
+  },
+  "thermal": {
+    "ambient_temperature": {
+      "value": 313.15,
+      "unit": "K"
+    },
+    "evidence_refs": [
+      "evidence.specification",
+      "evidence.reference-designs"
+    ]
+  },
+  "simulation": {
+    "status": "completed",
+    "runs": [
+      {
+        "id": "run.ngspice-circuit-sim-level1-1c932b",
+        "status": "completed",
+        "tool": {
+          "id": "tool.ngspice",
+          "version": "42",
+          "name": "ngspice"
+        },
+        "model": {
+          "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir",
+          "media_type": "text/x-spice",
+          "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+          "description": "ngspice netlist"
+        },
+        "outputs": [
+          {
+            "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
+            "media_type": "text/plain",
+            "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+            "description": "ngspice log"
+          },
+          {
+            "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
+            "media_type": "application/x-hdf5",
+            "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+            "description": "HDF5 waveform dataset with units and provenance"
+          },
+          {
+            "uri": "tasks/circuit-sim-level1/ngspice/summary.json",
+            "media_type": "application/json",
+            "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+            "description": "waveform-derived engineering summary"
+          }
+        ],
+        "operating_point_ref": "operating-point.nominal",
+        "started_at": "2026-11-28T20:35:22Z",
+        "completed_at": "2026-11-28T20:35:24Z",
+        "evidence_refs": [
+          "evidence.sim-circuit-sim-level1-1c932b"
+        ]
+      },
+      {
+        "id": "run.ngspice-circuit-sim-level1-convergence-1c932b",
+        "status": "completed",
+        "tool": {
+          "id": "tool.ngspice",
+          "version": "42",
+          "name": "ngspice"
+        },
+        "model": {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
+          "media_type": "text/x-spice",
+          "sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
+          "description": "ngspice netlist"
+        },
+        "outputs": [
+          {
+            "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
+            "media_type": "text/plain",
+            "sha256": "817ace2cc0024d4ba1da07be7e5069eed85110a201c610397112ca8f348c78e7",
+            "description": "ngspice log"
+          },
+          {
+            "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+            "media_type": "application/x-hdf5",
+            "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8",
+            "description": "HDF5 waveform dataset with units and provenance"
+          },
+          {
+            "uri": "tasks/circuit-sim-level1-convergence/ngspice/summary.json",
+            "media_type": "application/json",
+            "sha256": "d926b641d3ca1d0f3b7558eec2ed19a6314dcff73e5748fc756194deaf4c5d38",
+            "description": "waveform-derived engineering summary"
+          }
+        ],
+        "operating_point_ref": "operating-point.nominal",
+        "started_at": "2026-11-28T20:35:24Z",
+        "completed_at": "2026-11-28T20:35:25Z",
+        "evidence_refs": [
+          "evidence.sim-circuit-sim-level1-convergence-1c932b"
+        ]
+      },
+      {
+        "id": "run.ngspice-circuit-sim-level2-1c932b",
+        "status": "completed",
+        "tool": {
+          "id": "tool.ngspice",
+          "version": "42",
+          "name": "ngspice"
+        },
+        "model": {
+          "uri": "tasks/circuit-sim-level2/ngspice/circuit.cir",
+          "media_type": "text/x-spice",
+          "sha256": "da56a34b15b5106978c78c98ef73369007935953d266986edea85468f4228dd5",
+          "description": "ngspice netlist"
+        },
+        "outputs": [
+          {
+            "uri": "tasks/circuit-sim-level2/ngspice/circuit.log",
+            "media_type": "text/plain",
+            "sha256": "78fe981f3e89b018b34ec7cebb8a8a8890d7e4bae91f833eb8bf7ef9cefa8d5b",
+            "description": "ngspice log"
+          },
+          {
+            "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
+            "media_type": "application/x-hdf5",
+            "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5",
+            "description": "HDF5 waveform dataset with units and provenance"
+          },
+          {
+            "uri": "tasks/circuit-sim-level2/ngspice/summary.json",
+            "media_type": "application/json",
+            "sha256": "7ca5e510ed7ec63fb1d63dc5638389b3874ae77950b209cc8a84e3a811b8b2df",
+            "description": "waveform-derived engineering summary"
+          }
+        ],
+        "operating_point_ref": "operating-point.nominal",
+        "started_at": "2026-11-28T20:35:25Z",
+        "completed_at": "2026-11-28T20:35:36Z",
+        "evidence_refs": [
+          "evidence.sim-circuit-sim-level2-1c932b"
+        ]
+      }
+    ],
+    "evidence_refs": []
+  },
+  "validation": {
+    "status": "simulated",
+    "checks": [
+      {
+        "id": "check.analytic-sps-power-1c932b",
+        "kind": "analytical",
+        "status": "pass",
+        "description": "Closed-form SPS power equals the piecewise waveform integral; deviation from requested power 0.000 W.",
+        "evidence_refs": [
+          "evidence.analytic-sps-1c932b"
+        ]
+      },
+      {
+        "id": "check.sim-circuit-sim-level1-1c932b",
+        "kind": "simulation",
+        "status": "pass",
+        "description": "Executed level 1 DAB simulation reached periodic steady state and matches the analytical SPS reference within 1%.",
+        "evidence_refs": [
+          "evidence.sim-circuit-sim-level1-1c932b"
+        ]
+      },
+      {
+        "id": "check.sim-circuit-sim-level1-convergence-1c932b",
+        "kind": "simulation",
+        "status": "pass",
+        "description": "Executed level 1 DAB simulation reached periodic steady state and matches the analytical SPS reference within 1%.",
+        "evidence_refs": [
+          "evidence.sim-circuit-sim-level1-convergence-1c932b"
+        ]
+      },
+      {
+        "id": "check.sim-circuit-sim-level2-1c932b",
+        "kind": "simulation",
+        "status": "pass",
+        "description": "Executed level 2 DAB simulation reached periodic steady state and matches the analytical SPS reference within 10%.",
+        "evidence_refs": [
+          "evidence.sim-circuit-sim-level2-1c932b"
+        ]
+      }
+    ],
+    "limitations": [
+      "Initial state: requested ratings and documented assumptions only; no component, loss, simulation or measurement claimed."
+    ],
+    "evidence_refs": []
+  },
+  "evidence": [
+    {
+      "id": "evidence.specification",
+      "kind": "assumption",
+      "description": "Workflow specification: requested ratings, operating envelope assumptions and design limits with their stated basis.",
+      "source": {
+        "type": "user_requirement",
+        "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
+      },
+      "provenance": {
+        "created_at": "2026-11-28T20:35:22Z",
+        "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
+        "inputs": []
+      },
+      "artifacts": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.reference-designs",
+      "kind": "source",
+      "description": "Reference designs consulted for operating ranges and component stresses: TI TIDA-010054 design guide TIDUES0 (700-800 V input, 250-500 V output, 100 kHz, 35 uH, 200 ns dead time, 40 degC ambient assumption).",
+      "source": {
+        "type": "document",
+        "reference": "https://www.ti.com/lit/pdf/tidues0",
+        "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
+      },
+      "provenance": {
+        "created_at": "2026-11-28T20:35:22Z",
+        "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
+        "inputs": []
+      },
+      "artifacts": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.analytic-sps-1c932b",
+      "kind": "analytical",
+      "description": "Lossless SPS analysis (aipe_electrical 0.2.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
+      "source": {
+        "type": "repository",
+        "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "locator": "src/aipe_electrical/converters/dab_sps.py"
+      },
+      "provenance": {
+        "created_at": "2026-11-28T20:35:22Z",
+        "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
+        "tool": {
+          "id": "aipe.electrical-design.dab-sps",
+          "version": "0.2.0",
+          "name": "aipe_electrical.converters.dab_sps"
+        },
+        "agent": {
+          "id": "aipe.workflows",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          "evidence.specification"
+        ]
+      },
+      "artifacts": [
+        {
+          "uri": "tasks/analytic-sps/analytic-sps.json",
+          "media_type": "application/json",
+          "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+          "description": "Analytical SPS operating point"
+        },
+        {
+          "uri": "tasks/analytic-sps/analytic-waveform-one-period.json",
+          "media_type": "application/json",
+          "sha256": "81f2120d272aefa08b53fe50fd0aefd6f095efd03eee37728c8fd8d14654eade",
+          "description": "Analytical SPS waveform samples, one period"
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.sim-circuit-sim-level1-1c932b",
+      "kind": "simulation",
+      "description": "Executed ngspice 42 DAB level 1 transient: P_out = 9997.0 W, I_L rms = 13.678 A, periodic steady state over 4 cycles (periodicity error 1.70e-06).",
+      "source": {
+        "type": "repository",
+        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
+        "locator": "src/aipe_simulation/dab"
+      },
+      "provenance": {
+        "created_at": "2026-11-28T20:35:22Z",
+        "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
+        "tool": {
+          "id": "tool.ngspice",
+          "version": "42",
+          "name": "ngspice"
+        },
+        "skill": {
+          "id": "aipe.simulation-skills.dab",
+          "version": "0.2.1"
+        },
+        "agent": {
+          "id": "aipe.workflows",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          "evidence.specification",
+          "evidence.analytic-sps-1c932b"
+        ]
+      },
+      "artifacts": [
+        {
+          "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir",
+          "media_type": "text/x-spice",
+          "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+          "description": "ngspice netlist"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
+          "media_type": "text/plain",
+          "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+          "description": "ngspice log"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/ngspice/metadata.json",
+          "media_type": "application/json",
+          "sha256": "645674e5b748c8b4c28ef04605993224fce0eab7f571e58bc02995adca872385",
+          "description": "gate timing, switch table, saved vectors"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/ngspice/run.json",
+          "media_type": "application/json",
+          "sha256": "82849a29508cc91afdb748c83d3e6339261d106ea31e88bb9c9abeff3395c4a9",
+          "description": "execution record"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
+          "media_type": "application/x-hdf5",
+          "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+          "description": "HDF5 waveform dataset with units and provenance"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/ngspice/summary.json",
+          "media_type": "application/json",
+          "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+          "description": "waveform-derived engineering summary"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/comparison-vs-analytic.json",
+          "media_type": "application/json",
+          "sha256": "9f8577bf0f9f9120e40fafd951017b9fb6931f4df105c48df01e3d0ae83cceaa",
+          "description": "simulated vs analytical SPS quantities"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/figure-overview.png",
+          "media_type": "image/png",
+          "sha256": "48400fcc455ef7873ceb5b5bd42001132feefa97f825ddb4e15b8aebf2344936",
+          "description": "waveform figure (PNG)"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1/figure-switches.png",
+          "media_type": "image/png",
+          "sha256": "13e41aa06da90231f350736ed465e3f6a1ead5b8cb2fcc72cd3825dda6d8ff8c",
+          "description": "waveform figure (PNG)"
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.sim-circuit-sim-level1-convergence-1c932b",
+      "kind": "simulation",
+      "description": "Executed ngspice 42 DAB level 1 transient: P_out = 9997.0 W, I_L rms = 13.677 A, periodic steady state over 4 cycles (periodicity error 1.88e-06).",
+      "source": {
+        "type": "repository",
+        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
+        "locator": "src/aipe_simulation/dab"
+      },
+      "provenance": {
+        "created_at": "2026-11-28T20:35:24Z",
+        "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
+        "tool": {
+          "id": "tool.ngspice",
+          "version": "42",
+          "name": "ngspice"
+        },
+        "skill": {
+          "id": "aipe.simulation-skills.dab",
+          "version": "0.2.1"
+        },
+        "agent": {
+          "id": "aipe.workflows",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          "evidence.specification",
+          "evidence.analytic-sps-1c932b"
+        ]
+      },
+      "artifacts": [
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
+          "media_type": "text/x-spice",
+          "sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
+          "description": "ngspice netlist"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
+          "media_type": "text/plain",
+          "sha256": "817ace2cc0024d4ba1da07be7e5069eed85110a201c610397112ca8f348c78e7",
+          "description": "ngspice log"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/metadata.json",
+          "media_type": "application/json",
+          "sha256": "75203dbd5a47825422650f7488cd152d0775f74c9833ef5911f56b5f70ca4e56",
+          "description": "gate timing, switch table, saved vectors"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json",
+          "media_type": "application/json",
+          "sha256": "bc49842161f06336b9983057a4351c894fd704e072c6004c45bad98ceb160b9d",
+          "description": "execution record"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+          "media_type": "application/x-hdf5",
+          "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8",
+          "description": "HDF5 waveform dataset with units and provenance"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/ngspice/summary.json",
+          "media_type": "application/json",
+          "sha256": "d926b641d3ca1d0f3b7558eec2ed19a6314dcff73e5748fc756194deaf4c5d38",
+          "description": "waveform-derived engineering summary"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/comparison-vs-analytic.json",
+          "media_type": "application/json",
+          "sha256": "ce8f2bf1e8d68d50e57aab2d48aa271c2e7e1a8065c4e76d225b464f051a725e",
+          "description": "simulated vs analytical SPS quantities"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/figure-overview.png",
+          "media_type": "image/png",
+          "sha256": "2031624f3a7b219fe8bfec6bbf29e5b7978ae26d997ee0ffc570b52697aa9da5",
+          "description": "waveform figure (PNG)"
+        },
+        {
+          "uri": "tasks/circuit-sim-level1-convergence/figure-switches.png",
+          "media_type": "image/png",
+          "sha256": "d7daa1f176f9754b6922994e261cd3c0f84ecf9a020437a2a47866c64089c654",
+          "description": "waveform figure (PNG)"
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.sim-circuit-sim-level2-1c932b",
+      "kind": "simulation",
+      "description": "Executed ngspice 42 DAB level 2 transient: P_out = 9608.0 W, I_L rms = 13.300 A, periodic steady state over 4 cycles (periodicity error 1.72e-04).",
+      "source": {
+        "type": "repository",
+        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
+        "locator": "src/aipe_simulation/dab"
+      },
+      "provenance": {
+        "created_at": "2026-11-28T20:35:25Z",
+        "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
+        "tool": {
+          "id": "tool.ngspice",
+          "version": "42",
+          "name": "ngspice"
+        },
+        "skill": {
+          "id": "aipe.simulation-skills.dab",
+          "version": "0.2.1"
+        },
+        "agent": {
+          "id": "aipe.workflows",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          "evidence.specification",
+          "evidence.analytic-sps-1c932b"
+        ]
+      },
+      "artifacts": [
+        {
+          "uri": "tasks/circuit-sim-level2/ngspice/circuit.cir",
+          "media_type": "text/x-spice",
+          "sha256": "da56a34b15b5106978c78c98ef73369007935953d266986edea85468f4228dd5",
+          "description": "ngspice netlist"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/ngspice/circuit.log",
+          "media_type": "text/plain",
+          "sha256": "78fe981f3e89b018b34ec7cebb8a8a8890d7e4bae91f833eb8bf7ef9cefa8d5b",
+          "description": "ngspice log"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/ngspice/metadata.json",
+          "media_type": "application/json",
+          "sha256": "ce770c6be36c50f720fa299642ac645c247746b90cfd9dfa1160658588431b72",
+          "description": "gate timing, switch table, saved vectors"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/ngspice/run.json",
+          "media_type": "application/json",
+          "sha256": "dbaf5cf813a07f0911b633a238abc6b6b039eea78ea1d8684d5ade293a339a10",
+          "description": "execution record"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
+          "media_type": "application/x-hdf5",
+          "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5",
+          "description": "HDF5 waveform dataset with units and provenance"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/ngspice/summary.json",
+          "media_type": "application/json",
+          "sha256": "7ca5e510ed7ec63fb1d63dc5638389b3874ae77950b209cc8a84e3a811b8b2df",
+          "description": "waveform-derived engineering summary"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/comparison-vs-analytic.json",
+          "media_type": "application/json",
+          "sha256": "c1eddd170fe4365f8ede763e620e30add7af52c390f88efd0a4a274c96b59bc0",
+          "description": "simulated vs analytical SPS quantities"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/figure-overview.png",
+          "media_type": "image/png",
+          "sha256": "5427607c3c81528b98fd17d3a363e51acf95c512c936694dc0487dcdb4f5d5c5",
+          "description": "waveform figure (PNG)"
+        },
+        {
+          "uri": "tasks/circuit-sim-level2/figure-switches.png",
+          "media_type": "image/png",
+          "sha256": "9a058f45c02cfea2cf0054ed17cc1943d4bb5e45a0266da85a21fa2f6aa4be83",
+          "description": "waveform figure (PNG)"
+        }
+      ],
+      "review_status": "unreviewed"
+    }
+  ],
+  "extensions": {
+    "aipe.workflows.dab": {
+      "analytic_sps": {
+        "model": "sps-lossless-ideal-transformer",
+        "model_version": "0.2.0",
+        "inputs": {
+          "v1": {
+            "value": 800.0,
+            "unit": "V"
+          },
+          "v2": {
+            "value": 400.0,
+            "unit": "V"
+          },
+          "turns_ratio_np_ns": {
+            "value": 2.0,
+            "unit": "1"
+          },
+          "turns_ratio_ns_np": {
+            "value": 0.5,
+            "unit": "1"
+          },
+          "switching_frequency": {
+            "value": 100000.0,
+            "unit": "Hz"
+          },
+          "series_inductance_total_primary_referred": {
+            "value": 3.5e-05,
+            "unit": "H"
+          },
+          "phase_shift": {
+            "value": 0.39269908169872414,
+            "unit": "rad"
+          },
+          "phase_shift_deg": {
+            "value": 22.5,
+            "unit": "deg"
+          }
+        },
+        "derived": {
+          "v2_primary_referred": {
+            "value": 800.0,
+            "unit": "V"
+          },
+          "voltage_ratio_d": {
+            "value": 1.0,
+            "unit": "1"
+          },
+          "period": {
+            "value": 1e-05,
+            "unit": "s"
+          },
+          "phase_shift_time": {
+            "value": 6.25e-07,
+            "unit": "s"
+          },
+          "power": {
+            "value": 10000.0,
+            "unit": "W"
+          },
+          "power_flow_direction": "port1_to_port2",
+          "power_from_waveform_integral": {
+            "value": 10000.000000000002,
+            "unit": "W"
+          },
+          "max_power_sps": {
+            "value": 22857.14285714286,
+            "unit": "W"
+          },
+          "dc_current_port1": {
+            "value": 12.5,
+            "unit": "A"
+          },
+          "dc_current_port2": {
+            "value": 25.0,
+            "unit": "A"
+          },
+          "series_current_rms_primary": {
+            "value": 13.677530110804833,
+            "unit": "A"
+          },
+          "series_current_peak_primary": {
+            "value": 14.285714285714288,
+            "unit": "A"
+          },
+          "secondary_current_rms": {
+            "value": 27.355060221609666,
+            "unit": "A"
+          },
+          "secondary_current_peak": {
+            "value": 28.571428571428577,
+            "unit": "A"
+          },
+          "primary_switching_current": {
+            "value": -14.285714285714288,
+            "unit": "A"
+          },
+          "secondary_switching_current": {
+            "value": 28.571428571428577,
+            "unit": "A"
+          },
+          "secondary_switching_current_primary_referred": {
+            "value": 14.285714285714288,
+            "unit": "A"
+          }
+        },
+        "zvs_current_direction_conditions": {
+          "primary": true,
+          "secondary": true,
+          "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)",
+          "limits": {
+            "d": 1.0,
+            "primary_min_abs_phi_rad": 0.0,
+            "secondary_min_abs_phi_rad": 0.0,
+            "both_bridges_min_abs_phi_rad": 0.0,
+            "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)"
+          }
+        },
+        "assumptions": [
+          "Ideal switches, zero dead time, stiff DC ports, ideal transformer, magnetising current neglected.",
+          "All series inductance (external plus leakage) lumped and referred to the primary with (N_p/N_s)^2 scaling.",
+          "Currents are exact piecewise-linear results of the lossless model, not simulated or measured values.",
+          "ZVS entries are necessary current-direction conditions only, not a charge-based ZVS confirmation."
+        ],
+        "phase_shift_source": "specified",
+        "phase_shift_for_requested_power_rad": 0.39269908169872414,
+        "phase_shift_for_requested_power_deg": 22.5,
+        "series_current_at_centre_origin_A": 14.285714285714288,
+        "power_deviation_from_request_W": 0.0,
+        "series_inductance_split_consistent": true,
+        "series_inductance_from_split_H": 3.5e-05
+      },
+      "simulation_circuit_sim_level1": {
+        "run_dir": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice",
+        "dataset": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/waveforms.h5",
+        "dataset_sha256": "c9518f367fc06488b2d5fbf2264e12f0ff47e2ec3be6ee5e9f680d7c32c14f0b",
+        "summary_path": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/summary.json",
+        "valid": true,
+        "level": 1,
+        "p_in_W": 10002.069782889843,
+        "p_out_W": 9996.988261108327,
+        "loss_W": 5.08152178151613,
+        "efficiency": 0.999491952976552,
+        "i_dc1_A": 12.502587228612304,
+        "i_dc2_A": 24.992470652770816,
+        "i_L_rms_A": 13.677976308187246,
+        "i_L_peak_A": 14.315121056177189,
+        "i_s_rms_A": 27.929031160820347,
+        "i_s_peak_A": 32.627525091171265,
+        "i_m_peak_A": 2.0007360752619947,
+        "flux_linkage_pp_Vs": 0.00400039970885927,
+        "measured_phase_shift_deg": 22.499999711796512,
+        "switches": {
+          "S1": {
+            "i_rms_A": 9.66943296653156,
+            "i_avg_A": 6.249021941118166,
+            "i_turn_off_mean_abs_A": 14.256121204904472,
+            "i_peak_fwd_A": 14.309931843774393,
+            "i_peak_rev_A": -14.25748760253191,
+            "v_ds_max_V": 800.0142522156849,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4998665290076399
+          },
+          "S2": {
+            "i_rms_A": 9.674249447676386,
+            "i_avg_A": 6.253565287597235,
+            "i_turn_off_mean_abs_A": 14.261393076903449,
+            "i_peak_fwd_A": 14.315201055546655,
+            "i_peak_rev_A": -14.25221568490845,
+            "v_ds_max_V": 800.0142574876025,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.49999999999999967
+          },
+          "S3": {
+            "i_rms_A": 9.674249447587588,
+            "i_avg_A": 6.2535652874941405,
+            "i_turn_off_mean_abs_A": 14.261393160293771,
+            "i_peak_fwd_A": 14.315201174933463,
+            "i_peak_rev_A": -14.252216409309767,
+            "v_ds_max_V": 800.0142574883401,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.49999999999999967
+          },
+          "S4": {
+            "i_rms_A": 9.669432966608369,
+            "i_avg_A": 6.249021941100329,
+            "i_turn_off_mean_abs_A": 14.256121202129375,
+            "i_peak_fwd_A": 14.309931712699601,
+            "i_peak_rev_A": -14.257488340123285,
+            "v_ds_max_V": 800.0142522164093,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4998665290076399
+          },
+          "S5": {
+            "i_rms_A": 19.743205279282144,
+            "i_avg_A": -12.491023268948592,
+            "i_turn_off_mean_abs_A": 32.51441194771799,
+            "i_peak_fwd_A": 32.618535699904896,
+            "i_peak_rev_A": -32.614538362424355,
+            "v_ds_max_V": 400.0326274850875,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4998665290076399
+          },
+          "S6": {
+            "i_rms_A": 19.754357190134385,
+            "i_avg_A": -12.501447383811616,
+            "i_turn_off_mean_abs_A": 32.50146600388027,
+            "i_peak_fwd_A": 32.60558980945589,
+            "i_peak_rev_A": -32.627485087510166,
+            "v_ds_max_V": 400.03261453836245,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.49999999999999967
+          },
+          "S7": {
+            "i_rms_A": 19.75435719010948,
+            "i_avg_A": -12.501447383822223,
+            "i_turn_off_mean_abs_A": 32.50146570821026,
+            "i_peak_fwd_A": 32.60559029877186,
+            "i_peak_rev_A": -32.62748499400914,
+            "v_ds_max_V": 400.03261453844607,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.49999999999999967
+          },
+          "S8": {
+            "i_rms_A": 19.74320526180604,
+            "i_avg_A": -12.491023257917742,
+            "i_turn_off_mean_abs_A": 32.51441193041713,
+            "i_peak_fwd_A": 32.61853568255977,
+            "i_peak_rev_A": -32.61453832965601,
+            "v_ds_max_V": 400.032627484994,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4998665290076399
+          }
+        },
+        "zvs_overview": {
+          "S1": true,
+          "S2": true,
+          "S3": true,
+          "S4": true,
+          "S5": true,
+          "S6": true,
+          "S7": true,
+          "S8": true
+        },
+        "energy_unaccounted_W": -0.7544561448898919,
+        "steady_state": {
+          "ok": true,
+          "reason": "periodic steady state reached",
+          "periodicity_error": 1.6963678800646908e-06,
+          "max_relative_change_in_window": 1.5656898178969564e-10,
+          "cycles_in_window": 4
+        },
+        "comparison_vs_analytic": {
+          "tolerance": 0.01,
+          "pass": true,
+          "items": {
+            "ports.port1.current_avg.value": {
+              "expected": 12.5,
+              "actual": 12.502587228612304,
+              "relative_error": 0.00020697828898434524,
+              "pass": true
+            },
+            "ports.port2.current_avg.value": {
+              "expected": 25.0,
+              "actual": 24.992470652770816,
+              "relative_error": 0.0003011738891673588,
+              "pass": true
+            },
+            "series_path.i_L_rms.value": {
+              "expected": 13.677530110804833,
+              "actual": 13.677976308187246,
+              "relative_error": 3.262265765807547e-05,
+              "pass": true
+            },
+            "series_path.i_L_peak_abs.value": {
+              "expected": 14.285714285714288,
+              "actual": 14.315121056177189,
+              "relative_error": 0.0020584739324030284,
+              "pass": true
+            },
+            "ports.port2.power_avg.value": {
+              "expected": 10000.0,
+              "actual": 9996.988261108327,
+              "relative_error": 0.0003011738891673303,
+              "pass": true
+            }
+          }
+        },
+        "circuit_spec_sha256": "a939a137d45efe4b0269654fcb4b5c31a1377238dd606d73ec7e72a4776beaa2"
+      },
+      "simulation_circuit_sim_level1_convergence": {
+        "run_dir": "${RUN_DIR}/tasks/circuit-sim-level1-convergence/ngspice",
+        "dataset": "${RUN_DIR}/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+        "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+        "summary_path": "${RUN_DIR}/tasks/circuit-sim-level1-convergence/ngspice/summary.json",
+        "valid": true,
+        "level": 1,
+        "p_in_W": 10002.116177760216,
+        "p_out_W": 9997.0123638022,
+        "loss_W": 5.103813958015962,
+        "efficiency": 0.9994897265871232,
+        "i_dc1_A": 12.50264522220027,
+        "i_dc2_A": 24.992530909505497,
+        "i_L_rms_A": 13.677121262531443,
+        "i_L_peak_A": 14.315365760162916,
+        "i_s_rms_A": 27.927302784649978,
+        "i_s_peak_A": 32.62863385677338,
+        "i_m_peak_A": 2.000970065493548,
+        "flux_linkage_pp_Vs": 0.004000403923559949,
+        "measured_phase_shift_deg": 22.499999723834005,
+        "switches": {
+          "S1": {
+            "i_rms_A": 9.668790453926567,
+            "i_avg_A": 6.249089965170302,
+            "i_turn_off_mean_abs_A": 14.25588016091307,
+            "i_peak_fwd_A": 14.309696230338886,
+            "i_peak_rev_A": -14.25788837170694,
+            "v_ds_max_V": 800.0142521358451,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4992638035830034
+          },
+          "S2": {
+            "i_rms_A": 9.673682731040143,
+            "i_avg_A": 6.2535552566731045,
+            "i_turn_off_mean_abs_A": 14.261632636947622,
+            "i_peak_fwd_A": 14.315445759532357,
+            "i_peak_rev_A": -14.252135845178028,
+            "v_ds_max_V": 800.0142578883717,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.499375000000003
+          },
+          "S3": {
+            "i_rms_A": 9.673682731343554,
+            "i_avg_A": 6.253555257029969,
+            "i_turn_off_mean_abs_A": 14.261632671311382,
+            "i_peak_fwd_A": 14.315445764921606,
+            "i_peak_rev_A": -14.252135496237315,
+            "v_ds_max_V": 800.0142578888414,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.499375000000003
+          },
+          "S4": {
+            "i_rms_A": 9.66879045421488,
+            "i_avg_A": 6.249089965148427,
+            "i_turn_off_mean_abs_A": 14.255880100197624,
+            "i_peak_fwd_A": 14.309696176809748,
+            "i_peak_rev_A": -14.257888841352104,
+            "v_ds_max_V": 800.0142521354962,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4992638035830034
+          },
+          "S5": {
+            "i_rms_A": 19.74163499590124,
+            "i_avg_A": -12.490913220600445,
+            "i_turn_off_mean_abs_A": 32.516178956384586,
+            "i_peak_fwd_A": 32.620021159469616,
+            "i_peak_rev_A": -32.61376908997772,
+            "v_ds_max_V": 400.03262859385313,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4992638035830034
+          },
+          "S6": {
+            "i_rms_A": 19.75348297446619,
+            "i_avg_A": -12.501617690709313,
+            "i_turn_off_mean_abs_A": 32.50135448391801,
+            "i_peak_fwd_A": 32.60519689563757,
+            "i_peak_rev_A": -32.62859385311217,
+            "v_ds_max_V": 400.03261376909,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.499375000000003
+          },
+          "S7": {
+            "i_rms_A": 19.753482972092993,
+            "i_avg_A": -12.501617688905048,
+            "i_turn_off_mean_abs_A": 32.50135476302334,
+            "i_peak_fwd_A": 32.60519728064537,
+            "i_peak_rev_A": -32.62859373353422,
+            "v_ds_max_V": 400.0326137691736,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.499375000000003
+          },
+          "S8": {
+            "i_rms_A": 19.74163497842408,
+            "i_avg_A": -12.490913209569252,
+            "i_turn_off_mean_abs_A": 32.516178939060566,
+            "i_peak_fwd_A": 32.62002114206628,
+            "i_peak_rev_A": -32.613769057209375,
+            "v_ds_max_V": 400.03262859373353,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.4992638035830034
+          }
+        },
+        "zvs_overview": {
+          "S1": true,
+          "S2": true,
+          "S3": true,
+          "S4": true,
+          "S5": true,
+          "S6": true,
+          "S7": true,
+          "S8": true
+        },
+        "energy_unaccounted_W": -0.7314563101001466,
+        "steady_state": {
+          "ok": true,
+          "reason": "periodic steady state reached",
+          "periodicity_error": 1.8792092838923596e-06,
+          "max_relative_change_in_window": 1.4090702109844676e-10,
+          "cycles_in_window": 4
+        },
+        "comparison_vs_analytic": {
+          "tolerance": 0.01,
+          "pass": true,
+          "items": {
+            "ports.port1.current_avg.value": {
+              "expected": 12.5,
+              "actual": 12.50264522220027,
+              "relative_error": 0.00021161777602159758,
+              "pass": true
+            },
+            "ports.port2.current_avg.value": {
+              "expected": 25.0,
+              "actual": 24.992530909505497,
+              "relative_error": 0.00029876361978011803,
+              "pass": true
+            },
+            "series_path.i_L_rms.value": {
+              "expected": 13.677530110804833,
+              "actual": 13.677121262531443,
+              "relative_error": 2.9891966610734582e-05,
+              "pass": true
+            },
+            "series_path.i_L_peak_abs.value": {
+              "expected": 14.285714285714288,
+              "actual": 14.315365760162916,
+              "relative_error": 0.0020756032114039153,
+              "pass": true
+            },
+            "ports.port2.power_avg.value": {
+              "expected": 10000.0,
+              "actual": 9997.0123638022,
+              "relative_error": 0.00029876361978003845,
+              "pass": true
+            }
+          }
+        },
+        "circuit_spec_sha256": "0d86a47688f492e8fcfe69c9b127e7651556fe6d1a99cdb8f5276bcab9eec696"
+      },
+      "simulation_circuit_sim_level2": {
+        "run_dir": "${RUN_DIR}/tasks/circuit-sim-level2/ngspice",
+        "dataset": "${RUN_DIR}/tasks/circuit-sim-level2/ngspice/waveforms.h5",
+        "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+        "summary_path": "${RUN_DIR}/tasks/circuit-sim-level2/ngspice/summary.json",
+        "valid": true,
+        "level": 2,
+        "p_in_W": 9694.38396230832,
+        "p_out_W": 9607.951245824595,
+        "loss_W": 131.22551221796755,
+        "efficiency": 0.9910842486928747,
+        "i_dc1_A": 12.12717362257538,
+        "i_dc2_A": 24.504974437535846,
+        "i_L_rms_A": 13.299809326207395,
+        "i_L_peak_A": 14.344913432270154,
+        "i_s_rms_A": 27.108750439188956,
+        "i_s_peak_A": 31.212205542392347,
+        "i_m_peak_A": 2.026761993251431,
+        "flux_linkage_pp_Vs": 0.003951594802947922,
+        "measured_phase_shift_deg": 22.208420757369606,
+        "switches": {
+          "S1": {
+            "i_rms_A": 9.371627098512299,
+            "i_avg_A": 6.045626897012022,
+            "i_turn_off_mean_abs_A": 14.15550105652876,
+            "i_peak_fwd_A": 14.281730149958094,
+            "i_peak_rev_A": -14.99094798018632,
+            "v_ds_max_V": 810.4758223309346,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.5024712233665679
+          },
+          "S2": {
+            "i_rms_A": 9.414542221549693,
+            "i_avg_A": 6.080720398079745,
+            "i_turn_off_mean_abs_A": 14.218101553071497,
+            "i_peak_fwd_A": 14.344179249685478,
+            "i_peak_rev_A": -14.930833007547786,
+            "v_ds_max_V": 810.4858796123302,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.502766948109455
+          },
+          "S3": {
+            "i_rms_A": 9.41454222155318,
+            "i_avg_A": 6.080720398082742,
+            "i_turn_off_mean_abs_A": 14.218101553163288,
+            "i_peak_fwd_A": 14.344179249734225,
+            "i_peak_rev_A": -14.930833007178535,
+            "v_ds_max_V": 810.4858796121702,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.502766948109455
+          },
+          "S4": {
+            "i_rms_A": 9.371627098505348,
+            "i_avg_A": 6.045626897007099,
+            "i_turn_off_mean_abs_A": 14.155501056680194,
+            "i_peak_fwd_A": 14.281730149974578,
+            "i_peak_rev_A": -14.990947980460817,
+            "v_ds_max_V": 810.4758223311568,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.5024712233665679
+          },
+          "S5": {
+            "i_rms_A": 19.184876857446245,
+            "i_avg_A": -12.211606099590425,
+            "i_turn_off_mean_abs_A": 30.516369658896913,
+            "i_peak_fwd_A": 30.64659283906076,
+            "i_peak_rev_A": -33.797527028858894,
+            "v_ds_max_V": 412.2603600804367,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.5007752028288494
+          },
+          "S6": {
+            "i_rms_A": 19.140591710905706,
+            "i_avg_A": -12.180428667601902,
+            "i_turn_off_mean_abs_A": 30.59746621544677,
+            "i_peak_fwd_A": 30.74235982595507,
+            "i_peak_rev_A": -33.72137189635545,
+            "v_ds_max_V": 412.2956688699185,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.5010427514027999
+          },
+          "S7": {
+            "i_rms_A": 19.14059171089962,
+            "i_avg_A": -12.180428667597878,
+            "i_turn_off_mean_abs_A": 30.597466215362005,
+            "i_peak_fwd_A": 30.742359826049324,
+            "i_peak_rev_A": -33.72137189636351,
+            "v_ds_max_V": 412.29566887111764,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.5010427514027999
+          },
+          "S8": {
+            "i_rms_A": 19.18487685779397,
+            "i_avg_A": -12.211606100079594,
+            "i_turn_off_mean_abs_A": 30.51636966192818,
+            "i_peak_fwd_A": 30.64659283303199,
+            "i_peak_rev_A": -33.797527028117344,
+            "v_ds_max_V": 412.26036008061607,
+            "zvs_current_condition_all_events": true,
+            "conduction_fraction": 0.5007752028288494
+          }
+        },
+        "zvs_overview": {
+          "S1": true,
+          "S2": true,
+          "S3": true,
+          "S4": true,
+          "S5": true,
+          "S6": true,
+          "S7": true,
+          "S8": true
+        },
+        "energy_unaccounted_W": 4.212477371130831,
+        "steady_state": {
+          "ok": true,
+          "reason": "periodic steady state reached",
+          "periodicity_error": 0.00017164106150257446,
+          "max_relative_change_in_window": 1.382593699340717e-05,
+          "cycles_in_window": 4
+        },
+        "comparison_vs_analytic": {
+          "tolerance": 0.1,
+          "pass": true,
+          "items": {
+            "ports.port1.current_avg.value": {
+              "expected": 12.5,
+              "actual": 12.12717362257538,
+              "relative_error": 0.029826110193969555,
+              "pass": true
+            },
+            "ports.port2.current_avg.value": {
+              "expected": 25.0,
+              "actual": 24.504974437535846,
+              "relative_error": 0.01980102249856614,
+              "pass": true
+            },
+            "series_path.i_L_rms.value": {
+              "expected": 13.677530110804833,
+              "actual": 13.299809326207395,
+              "relative_error": 0.027616154491156984,
+              "pass": true
+            },
+            "series_path.i_L_peak_abs.value": {
+              "expected": 14.285714285714288,
+              "actual": 14.344913432270154,
+              "relative_error": 0.004143940258910596,
+              "pass": true
+            },
+            "ports.port2.power_avg.value": {
+              "expected": 10000.0,
+              "actual": 9607.951245824595,
+              "relative_error": 0.03920487541754046,
+              "pass": true
+            }
+          }
+        },
+        "circuit_spec_sha256": "fd02137d93835982b512fab509f1b68572bebdeafa92a3b37359af47ce9f0d4a"
+      }
+    }
+  }
+}
