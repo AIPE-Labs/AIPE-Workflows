@@ -25,7 +25,7 @@ from typing import Any, Optional
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
 from .common import find_sibling_repo
-from .common import run_suffix
+from .common import ENGINE_VERSION, run_suffix
 
 
 def _sha256(path: Path) -> str:
@@ -154,9 +154,9 @@ class KicadBoardChecksTask(TaskAdapter):
             "id": evidence_id, "kind": "analytical",
             "description": (f"Executed kicad-cli {kicad.get('version')} ERC and DRC (with schematic parity) on {len(results)} AIPE-PCB-Agent DAB boards: "
                             f"no errors, no unconnected items; warnings ERC {totals['erc_warnings']}, DRC {totals['drc_warnings']}."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-PCB-Agent", "locator": str(p.get("example_dir", "examples/dab-10kw"))},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-PCB-Agent", "locator": str(p.get("example_dir", "examples/dab-10kw"))},
             "provenance": {"created_at": started, "activity": "Run kicad-cli sch erc and pcb drc --schematic-parity on each generated board; store JSON reports and source hashes.",
-                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": "0.1.0"}, "inputs": ["evidence.specification"]},
+                           "tool": dict(envelope.tool), "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": ["evidence.specification"]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
         envelope.state_proposal = {

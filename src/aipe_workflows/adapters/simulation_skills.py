@@ -17,6 +17,7 @@ from typing import Any
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
+from .common import ENGINE_VERSION
 
 
 def run_suffix(run_id: str) -> str:
@@ -167,11 +168,11 @@ class DabNgspiceTask(TaskAdapter):
             "description": (f"Executed ngspice {result.run['ngspice_version']} DAB level {level} transient: P_out = {ports['port2']['power_avg']['value']:.1f} W, "
                             f"I_L rms = {series['i_L_rms']['value']:.3f} A, periodic steady state over {summary['window']['cycles']} cycles "
                             f"(periodicity error {summary['steady_state']['periodicity_error']:.2e})."),
-            "source": {"type": "repository", "reference": "https://github.com/FulongLi/AIPE-Simulation-Skills", "locator": "src/aipe_simulation/dab"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills", "locator": "src/aipe_simulation/dab"},
             "provenance": {"created_at": started, "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
                            "tool": {"id": "tool.ngspice", "version": str(result.run["ngspice_version"]), "name": "ngspice"},
                            "skill": {"id": "aipe.simulation-skills.dab", "version": sim_version},
-                           "agent": {"id": "aipe.workflows", "version": "0.1.0"}, "inputs": ["evidence.specification", *analytic_evidence]},
+                           "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": ["evidence.specification", *analytic_evidence]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }
         check_pass = bool(result.valid and (comparison is None or comparison["pass"]))

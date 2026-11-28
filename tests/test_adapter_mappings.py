@@ -35,7 +35,7 @@ def test_strand_diameter_parsing():
 
 
 def test_window_params_from_magnetics_maps_core_and_layout():
-    pytest.importorskip("aipe_magnetics")
+    pytest.importorskip("aipe_magnetics_database")
     params, notes = window_params_from_magnetics(_magnetics_result())
     assert params["centre_leg_width_m"] == pytest.approx(0.022)
     assert params["window_width_m"] == pytest.approx(0.013)

@@ -105,11 +105,11 @@ tasks:
 
   - id: magnetics-transformer-design
     description: >
-      Waveform-informed transformer design (AIPE-Magnetics-Database): exact harmonics of the executed Level 1 winding currents,
+      Waveform-informed transformer design (AIPE-Magnetics-Design, catalogue data from AIPE-Magnetics-Database): exact harmonics of the executed Level 1 winding currents,
       flux from the integral of the transformer voltage, iGSE core loss, per-layer harmonic Dowell copper loss, 1-D leakage and the
       external inductance still required; ranked integer-turn candidates with saturation, fill and thermal constraints.
     capability: magnetics-waveform-informed-transformer-design
-    adapter: aipe_workflows.adapters.magnetics_database:WaveformInformedTransformerTask
+    adapter: aipe_workflows.adapters.magnetics_design:WaveformInformedTransformerTask
     depends_on: [requirements, analytic-sps, circuit-sim-level1]
     inputs:
       requirements: $task.requirements.requirements
