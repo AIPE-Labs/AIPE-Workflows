@@ -1,0 +1,69 @@
+# Changelog
+
+All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
+formats.
+
+## 0.2.0 — 2026-11-28
+
+First tagged release. The 10 kW DAB workflow is executed in continuous integration on a clean Linux runner against
+tagged releases of every capability it calls, as far as released capabilities reach: nine of fourteen tasks,
+requirements to heat-sink screening. The FEM, CAD and PCB tasks depend on capabilities without a tagged release and
+are reported as not executed.
+
+Runs against: AIPE-Core v0.1.0, AIPE-Registry v0.1.0, AIPE-Electrical-Design v0.2.0, AIPE-Thermal-Design v0.2.0,
+AIPE-Simulation-Skills v0.2.1, AIPE-Semiconductor-Database v3.2.0, AIPE-Magnetics-Database v0.3.0,
+AIPE-Magnetics-Design v0.3.0; ngspice 42.
+
+### Added
+
+- CI job that installs the tagged capabilities and ngspice, runs the DAB workflow, verifies it, checks the outcome
+  with `tools/ci/check_dab_run.py` (executed and not-executed tasks, gates, release tags, relative paths, agreement
+  with the Windows record) and compares every output with a committed reference.
+- `examples/dab-10kw/results-linux`: the reference run on Linux, and `examples/dab-10kw/comparison-windows-vs-linux`:
+  its value-by-value comparison with the run recorded on Windows. `docs/reproducibility.md` explains both.
+- `aipe-workflows compare REFERENCE CANDIDATE`: compares the task outputs of two runs value by value.
+- `aipe-workflows export RUN DEST`: copies a run without bulk solver data and lists what was left out with SHA-256.
+- `run` and `status` print `executed`, `not_executed` (task and reason), `failed` and `gates`.
+- The environment manifest records the installed version of every AIPE package and, for each checkout given with
+  `--checkouts`, its release tag, commit and whether it was modified. `doctor` accepts `--checkouts`.
+- `AGENTS.md`, `docs/review-2026-11.md`, `examples/dab-10kw/results/PROVENANCE.md`.
+
+### Changed
+
+- **Run record format.** `run.json` stores paths relative to the run directory and `run_dir` as `"."`. Envelopes and
+  Engineering State versions write a file below the run directory as `${RUN_DIR}/...`; the engine expands it for
+  adapters. Input hashes are computed on that form, so they no longer depend on the location of the run. Records
+  written by 0.1.0 are still read. A run directory can be moved and then loaded, verified and resumed.
+- The transformer-design adapter is `aipe_workflows.adapters.magnetics_design` and imports `aipe_magnetics_design.api`
+  (AIPE-Magnetics-Design). `aipe_workflows.adapters.magnetics_database` remains as an alias until 0.3.0. Its evidence
+  names `aipe.magnetics-design` as the tool. The FEM adapter reads core records from `aipe_magnetics_database`.
+- A completed task that does not produce an output declared in `workflow.yaml` fails
+  (`declared_output_missing`). Undeclared additional outputs are allowed.
+- An adapter that cannot be imported fails its task instead of crashing the run.
+- Evidence written into the Engineering State names the actual engine version and the AIPE-Labs repositories.
+- Repository address, Core schema identifiers and schema `$id`s point at AIPE-Labs. `aipe.yaml` lists
+  `aipe.magnetics-design` as a dependency and states what CI does and does not reproduce.
+- `tools/acceptance/sources.json` (Windows harness) names AIPE-Labs and the release tags. Not executed since the
+  recorded result of 2026-10-21.
+- The `simulation` extra no longer names `aipe-simulation-skills`; specialist packages are installed from their
+  tagged releases.
+
+### Removed
+
+- `adapters.common.import_from_checkout` (unused).
+
+### Not changed
+
+- `examples/dab-10kw/results`, the run recorded on Windows on 2026-10-21, is kept exactly as recorded, including its
+  absolute paths.
+
+### Known limitations
+
+- The FEM, CAD and PCB tasks have not been executed since 2026-10-21 and never outside one Windows workstation.
+- A checkpoint is reused after an upgrade of a specialist package unless the adapter's own version changed; start a
+  new run directory after changing installed packages (`docs/review-2026-11.md`, item 2).
+- Files written by the specialist tools inside a run still contain absolute paths.
+
+## 0.1.0 — 2026-10-21
+
+Untagged development state: engine, ten adapters, the DAB workflow definition and the results recorded on Windows.

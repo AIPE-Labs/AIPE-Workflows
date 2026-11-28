@@ -5,23 +5,27 @@ design of a dual active bridge DC/DC converter. Each task names the Registry
 capability it needs, the adapter that calls the specialist repository, the
 external tools it depends on and the verification gate its result belongs to.
 
-| Task | Capability (Registry) | Specialist | Gate | Status 2026-10-21 |
-| --- | --- | --- | --- | --- |
-| `requirements` | engineering-state-schema (aipe.core) | Core validator | software | executed |
-| `analytic-sps` | dab-sps-analysis (aipe.electrical-design) | `aipe_electrical.converters.dab_sps` | analytical | executed |
-| `circuit-sim-level1` | switching-circuit-simulation (aipe.simulation-skills) | `aipe_simulation.dab` Level 1 + ngspice | circuit_simulation | executed, matches analytic |
-| `circuit-sim-level1-convergence` | switching-circuit-simulation | same, t_max = T/1600 | circuit_simulation | executed |
-| `circuit-sim-level2` | switching-circuit-simulation | `aipe_simulation.dab` Level 2 behavioural | circuit_simulation | executed |
-| `control-baseline` | averaged-control-analysis (aipe.simulation-skills) | `aipe_simulation.control` + ngspice plant cross-check | analytical | executed |
-| `magnetics-transformer-design` | magnetics-waveform-informed-transformer-design (aipe.magnetics-database) | `aipe_magnetics.api.design_transformer_from_waveforms` on the Level 1 HDF5 dataset | analytical | executed |
-| `semiconductor-screening` | semiconductor-dab-screening (aipe.semiconductor-database) | `aipe_devices dab-screen` / `dab-losses` on the Level 2 summary and HDF5 dataset | analytical | executed |
-| `thermal-cooling-design` | cooling-concept-comparison (aipe.thermal-design) | `aipe_thermal` cooling comparison + Stage A Pareto screening | analytical | executed |
-| `fem-transformer-window` | fem-magnetostatics-2d (aipe.field-simulation) | `aipe_fieldsim` TransformerWindowModel, Gmsh + Elmer, selected core window and layout | field_simulation | executed, two mesh levels |
-| `fem-heatsink` | fem-thermal-conduction (aipe.field-simulation) | `aipe_fieldsim` HeatSinkModel on the Stage A knee candidate, Gmsh + Elmer | field_simulation | executed, two mesh levels |
-| `cad-transformer` | parametric-transformer-cad (aipe.cad-agent) | `aipe-cad build transformer` (FreeCAD console) from the core record and winding layout | cad_pcb | executed |
-| `cad-heatsink` | heat-sink-cad (aipe.cad-agent) | `aipe-cad build heatsink` from the Stage A knee candidate | cad_pcb | executed |
-| `pcb-erc-drc` (optional) | native-erc-drc-verification (aipe.pcb-agent) | `kicad-cli sch erc` / `pcb drc --schematic-parity` on the three AIPE-PCB-Agent DAB boards | cad_pcb | executed; fails with the counts while any board has unconnected items |
-| measurement, hardware qualification | — | human records | experimental, hardware_qualification | never asserted by software |
+| Task | Capability (Registry) | Specialist | Gate | Recorded on Windows, 2026-10-21 | CI on Linux, tagged releases |
+| --- | --- | --- | --- | --- | --- |
+| `requirements` | engineering-state-schema (aipe.core) | Core validator | software | executed | executed on every push |
+| `analytic-sps` | dab-sps-analysis (aipe.electrical-design) | `aipe_electrical.converters.dab_sps` | analytical | executed | executed on every push |
+| `circuit-sim-level1` | switching-circuit-simulation (aipe.simulation-skills) | `aipe_simulation.dab` Level 1 + ngspice | circuit_simulation | executed, matches analytic | executed on every push |
+| `circuit-sim-level1-convergence` | switching-circuit-simulation | same, t_max = T/1600 | circuit_simulation | executed | executed on every push |
+| `circuit-sim-level2` | switching-circuit-simulation | `aipe_simulation.dab` Level 2 behavioural | circuit_simulation | executed | executed on every push |
+| `control-baseline` | averaged-control-analysis (aipe.simulation-skills) | `aipe_simulation.control` + ngspice plant cross-check | analytical | executed | executed on every push |
+| `magnetics-transformer-design` | magnetics-waveform-informed-transformer-design (aipe.magnetics-design) | `aipe_magnetics_design.api.design_transformer_from_waveforms` on the Level 1 HDF5 dataset | analytical | executed | executed on every push |
+| `semiconductor-screening` | semiconductor-dab-screening (aipe.semiconductor-database) | `aipe_devices dab-screen` / `dab-losses` on the Level 2 summary and HDF5 dataset | analytical | executed | executed on every push |
+| `thermal-cooling-design` | cooling-concept-comparison (aipe.thermal-design) | `aipe_thermal` cooling comparison + Stage A Pareto screening | analytical | executed | executed on every push |
+| `fem-transformer-window` | fem-magnetostatics-2d (aipe.field-simulation) | `aipe_fieldsim` TransformerWindowModel, Gmsh + Elmer, selected core window and layout | field_simulation | executed, two mesh levels | **not executed** (capability has no tagged release) |
+| `fem-heatsink` | fem-thermal-conduction (aipe.field-simulation) | `aipe_fieldsim` HeatSinkModel on the Stage A knee candidate, Gmsh + Elmer | field_simulation | executed, two mesh levels | **not executed** (capability has no tagged release) |
+| `cad-transformer` | parametric-transformer-cad (aipe.cad-agent) | `aipe-cad build transformer` (FreeCAD console) from the core record and winding layout | cad_pcb | executed | **not executed** (capability has no tagged release) |
+| `cad-heatsink` | heat-sink-cad (aipe.cad-agent) | `aipe-cad build heatsink` from the Stage A knee candidate | cad_pcb | executed | **not executed** (capability has no tagged release) |
+| `pcb-erc-drc` (optional) | native-erc-drc-verification (aipe.pcb-agent) | `kicad-cli sch erc` / `pcb drc --schematic-parity` on the three AIPE-PCB-Agent DAB boards | cad_pcb | executed; fails with the counts while any board has unconnected items | **not executed** (capability has no tagged release) |
+| measurement, hardware qualification | — | human records | experimental, hardware_qualification | never asserted by software | never asserted by software |
+
+The two status columns are different kinds of evidence: the Windows column is one recorded execution on one machine
+(`examples/dab-10kw/results`); the CI column is repeated on every push against tagged releases
+(`docs/reproducibility.md`). A task that cannot run is recorded as `blocked` with the reason and its gate is not passed.
 
 ## Data flow
 
@@ -63,7 +67,9 @@ and the parametric layout for the window FEM and the transformer CAD.
 3. Append a task to `workflow.yaml` with its `capability`, `adapter`, `depends_on`, `inputs`, `tools`,
    `parameters` and `gate`. The graph is validated at load time; `aipe-workflows plan` shows blockers.
 4. Specialist command lines run with their own checkout as working directory: pass absolute paths for
-   artifacts the adapter reads or writes.
+   artifacts the adapter reads or writes (`ctx.task_dir` is absolute). The engine replaces the run directory with
+   `${RUN_DIR}` in everything it stores and expands it again in the inputs of downstream tasks, so adapters never
+   handle the token themselves.
 
 ## Re-execution rules
 

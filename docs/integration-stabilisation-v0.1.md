@@ -1,5 +1,10 @@
 # AIPE Ecosystem Stabilisation & Integration V0.1 — consolidated report
 
+> **Historical document, written 2026-10-21, not maintained.** This stabilisation report describes the repositories as they were on the
+> owner's Windows workstation before any tagged release: addresses under the personal account, paths on that machine
+> (`D:/Cursor Workspace/...`), package names and pull requests that have since changed. It is kept as a record. For the
+> current state see `README.md`, `docs/reproducibility.md` and `docs/review-2026-11.md`.
+
 Date: 2026-10-21. Coordinator: the AIPE-Workflows integration session. Scope: the stabilisation task "AIPE Ecosystem
 Stabilisation & Integration V0.1" (repair, refactoring and verification across the AIPE repositories after the first
 10 kW DAB development cycle). Every statement below is backed by a file in the referenced repository branch, pull request
