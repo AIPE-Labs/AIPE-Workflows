@@ -14,7 +14,7 @@ architecture freeze:
 | Cooling comparison, Stage A heat-sink screening | AIPE-Thermal-Design `aipe_thermal` (cooling, screening, heat-sink correlation model) | `adapters/thermal_design.py` imports the installed package |
 | Circuit simulation, waveform analysis, SPS control baseline | AIPE-Simulation-Skills `aipe_simulation` | `adapters/simulation_skills.py` (ngspice levels 1-2), `adapters/control_baseline.py` |
 | Device screening and losses on executed waveforms | AIPE-Semiconductor-Database `aipe_devices` CLI | `adapters/semiconductor_database.py` |
-| Waveform-informed transformer design | AIPE-Magnetics-Database `aipe_magnetics.api` | `adapters/magnetics_database.py` |
+| Waveform-informed transformer design | AIPE-Magnetics-Design `aipe_magnetics_design.api`; catalogue data from AIPE-Magnetics-Database `aipe_magnetics_database` | `adapters/magnetics_design.py` |
 | 2-D window magnetostatics, 3-D heat-sink conduction (Gmsh + Elmer) | AIPE-Field-Simulation `aipe_fieldsim` | `adapters/field_simulation.py` |
 | Parametric FreeCAD geometry and geometric checks | AIPE-CAD-Agent `aipe-cad` CLI | `adapters/cad_agent.py` |
 | PCB generation (KiCad automation) and ERC/DRC | AIPE-PCB-Agent | `adapters/pcb_agent.py` runs `kicad-cli` ERC/DRC on the boards AIPE-PCB-Agent generated; generation and routing stay in that repository |
@@ -35,12 +35,13 @@ engineering_state/  Core checkout discovery, canonical validation, apply_proposa
 artifacts/     hashed artifact index (uri, media type, sha256, role, producing task)
 environment/   doctor: tool detection in PATH / env vars / workspace tools / per-user locations, real qualification tests
 capability_discovery/  Registry index + sibling manifests -> capability lookup
-adapters/      requirements, electrical_design, simulation_skills, control_baseline, magnetics_database,
+adapters/      requirements, electrical_design, simulation_skills, control_baseline, magnetics_design,
                semiconductor_database, thermal_design, field_simulation, cad_agent, pcb_agent
 optimisation/  iterate: child runs with changed inputs, observable comparison, accept/reject ledger;
                reconcile: circuit-model parameters versus magnetics/FEM results, derives the iterate child
 verification/  gate ledger: analytical, software, circuit_simulation, field_simulation, cad_pcb, engineering_review,
                experimental, hardware_qualification (never implied by earlier gates)
+comparison/    compare: every task output of two runs, value by value (regression against a reference, cross-platform)
 reporting/     report.json + report.md + AIPE-Doc styled report.html with executed numbers, figures, gate statuses,
                blocked items, reproduction
 ```
@@ -53,8 +54,11 @@ reporting/     report.json + report.md + AIPE-Doc styled report.html with execut
    (`$spec`, `$state`, `$env`, `$task.<id>[.<output>]`), hashed together with the adapter version and
    parameters, and compared with the stored checkpoint. Unchanged tasks are reused; any change (including a
    new adapter version) re-executes the task and everything downstream. A failed or blocked task blocks its
-   dependants. Specialist command lines run with their own checkout as working directory, so adapters pass
-   absolute artifact paths.
+   dependants. A task whose adapter reports a missing tool or package is `blocked`: it is not executed, has no
+   envelope, and its gate cannot pass. Specialist command lines run with their own checkout as working directory, so
+   adapters work with absolute artifact paths; before anything is stored the engine replaces the run directory with
+   `${RUN_DIR}`, and `run.json` holds paths relative to the run directory, so a stored run carries no machine path
+   and input hashes do not depend on where the run lives.
 3. A completed envelope's `state_proposal` is applied to the current Engineering State, validated with the
    sibling AIPE-Core validator and committed as a new `state/state-NNN.json`; earlier versions are never
    modified. Reused checkpoints replay their stored proposal so the state chain is rebuilt deterministically.
@@ -92,3 +96,11 @@ interference or fit failures (clearance items may still be `review`) and every g
 DRC with schematic parity and no unconnected items. None of this validates the converter:
 engineering review, measurement and hardware qualification are separate gates that stay `not_run` until human
 records exist, and no software result ever sets them.
+
+## What is and is not reproduced
+
+Continuous integration executes the first nine tasks of the DAB workflow (requirements to heat-sink screening) on a
+clean Linux runner against tagged releases and compares every output with a committed reference
+(`docs/reproducibility.md`). The `field_simulation` and `cad_pcb` statements above describe what those gates mean
+when their tasks run; the only execution of those tasks so far is the one recorded on a Windows workstation on
+2026-10-21 (`examples/dab-10kw/results`).

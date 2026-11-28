@@ -1,5 +1,10 @@
 # AIPE Ecosystem Capability Matrix for the 10 kW DAB Workflow
 
+> **Historical document, written 2026-10-21, not maintained.** This capability matrix describes the repositories as they were on the
+> owner's Windows workstation before any tagged release: addresses under the personal account, paths on that machine
+> (`D:/Cursor Workspace/...`), package names and pull requests that have since changed. It is kept as a record. For the
+> current state see `README.md`, `docs/reproducibility.md` and `docs/review-2026-11.md`.
+
 Status: evidence-based audit record, 2026-10-21. Target design: 10 kW, 800 V to 400 V, 100 kHz single-phase-shift dual active bridge (`repos/AIPE-Core/examples/dab-10kw/engineering-state.json`). All paths are relative to the workspace root `D:/Cursor Workspace/AIPE-Full-Ecosystem-Integration/`.
 
 ## 1. Purpose and method

@@ -1,5 +1,10 @@
 # AIPE full-ecosystem integration — status report (2026-10-21)
 
+> **Historical document, written 2026-10-21, not maintained.** This status report describes the repositories as they were on the
+> owner's Windows workstation before any tagged release: addresses under the personal account, paths on that machine
+> (`D:/Cursor Workspace/...`), package names and pull requests that have since changed. It is kept as a record. For the
+> current state see `README.md`, `docs/reproducibility.md` and `docs/review-2026-11.md`.
+
 Scope: the AIPE task "Full Ecosystem Integration and Simulation-Driven 10 kW DAB Engineering Workflow".
 Workspace: `D:/Cursor Workspace/AIPE-Full-Ecosystem-Integration/` with the repository checkouts under `repos/`
 (every touched repository on branch `feat/dab-10kw-workflow`), portable tools under `tools/`, executed runs under
