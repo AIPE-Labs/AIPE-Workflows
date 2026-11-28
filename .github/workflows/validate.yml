@@ -1,115 +1,171 @@
 name: Validate AIPE-Workflows
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  engine:
-    name: engine tests, workflow contract, Registry validation
-    runs-on: ubuntu-latest
+  dab-run:
+    name: engine tests and the 10 kW DAB workflow against tagged releases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # The semiconductor data are not bundled in the installed aipe-devices package; they are read from the tagged checkout.
+      AIPE_SEMICONDUCTOR_DB_DIR: ${{ github.workspace }}/releases/AIPE-Semiconductor-Database
     steps:
       - uses: actions/checkout@v4
         with:
           path: AIPE-Workflows
 
-      # Sibling checkouts used by capability discovery and by the manifest validation. Default branches only.
+      # Every capability the workflow calls, at its tagged release (tools/ci/release-tags.json names the same tags and
+      # their commits; tools/ci/check_dab_run.py fails the job if the run was made against anything else).
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Core, path: AIPE-Core }
+        with: { repository: AIPE-Labs/AIPE-Core, ref: v0.1.0, path: releases/AIPE-Core }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Registry, path: AIPE-Registry }
-      # Electrical-Design and Thermal-Design publish their manifests (ids aipe.electrical-design / aipe.thermal-design)
-      # through FulongLi/AIPE-Electrical-Design#3 and FulongLi/AIPE-Thermal-Design#2; the PR heads are checked out until merged.
+        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.1.0, path: releases/AIPE-Registry }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Electrical-Design, path: AIPE-Electrical-Design, ref: refs/pull/3/head }
+        with: { repository: AIPE-Labs/AIPE-Electrical-Design, ref: v0.2.0, path: releases/AIPE-Electrical-Design }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Thermal-Design, path: AIPE-Thermal-Design, ref: refs/pull/2/head }
+        with: { repository: AIPE-Labs/AIPE-Thermal-Design, ref: v0.2.0, path: releases/AIPE-Thermal-Design }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Simulation-Skills, path: AIPE-Simulation-Skills }
+        with: { repository: AIPE-Labs/AIPE-Simulation-Skills, ref: v0.2.1, path: releases/AIPE-Simulation-Skills }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Semiconductor-Database, path: AIPE-Semiconductor-Database }
+        with: { repository: AIPE-Labs/AIPE-Semiconductor-Database, ref: v3.2.0, path: releases/AIPE-Semiconductor-Database }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Magnetics-Database, path: AIPE-Magnetics-Database }
+        with: { repository: AIPE-Labs/AIPE-Magnetics-Database, ref: v0.3.0, path: releases/AIPE-Magnetics-Database }
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-Field-Simulation, path: AIPE-Field-Simulation }
-      # The official CAD repository receives its implementation (and manifest) through FulongLi/AIPE-CAD-Agent#1;
-      # the PR head is checked out until that PR is merged, then the ref line is removed.
+        with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.3.0, path: releases/AIPE-Magnetics-Design }
+
+      # Not graduated, no tagged release: only their manifests are read (as data, for the Registry validation of this
+      # repository's dependency list). Nothing from these two repositories is installed or executed in this job. The
+      # commits are the ones pinned in AIPE-Registry v0.1.0.
       - uses: actions/checkout@v4
-        with: { repository: FulongLi/AIPE-CAD-Agent, path: AIPE-CAD-Agent, ref: refs/pull/1/head }
+        with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: 63d2898f81905abab15c661d980563b273fe94dc, path: incubating/AIPE-Field-Simulation }
+      - uses: actions/checkout@v4
+        with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: b81bf693389daa732dc9ee2c686ab3a897f26f81, path: incubating/AIPE-CAD-Agent }
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install the engine and the Core / Registry validator requirements
+      - name: Install ngspice from apt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version | head -n 3
+
+      - name: Install the tagged capabilities (not editable) and this engine
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e AIPE-Workflows[dev]
-          python -m pip install -r AIPE-Core/requirements-dev.txt
-          python -m pip install -r AIPE-Registry/requirements-dev.txt
+          python -m pip install ./releases/AIPE-Electrical-Design ./releases/AIPE-Thermal-Design ./releases/AIPE-Simulation-Skills \
+            ./releases/AIPE-Semiconductor-Database ./releases/AIPE-Magnetics-Database ./releases/AIPE-Magnetics-Design
+          python -m pip install -e "./AIPE-Workflows[dev,simulation,plot]"
+          python -m pip install -r releases/AIPE-Core/requirements-dev.txt -r releases/AIPE-Registry/requirements-dev.txt
+          python -m pip freeze > pip-freeze.txt
 
-      - name: "Engine unit tests (solver-marked tests deselected; no ngspice on this runner)"
+      - name: Engine unit tests (deprecation warnings from AIPE packages are errors)
         working-directory: AIPE-Workflows
-        run: python -m pytest -q -ra -m "not solver" --junitxml=pytest-engine.xml
+        env:
+          AIPE_CORE_DIR: ${{ github.workspace }}/releases/AIPE-Core
+        run: python -m pytest -q -ra -W "error::DeprecationWarning:aipe_workflows" --junitxml=../pytest-engine.xml
 
-      - name: Workflow definition parses and the task graph resolves
-        working-directory: AIPE-Workflows
-        run: |
-          python - <<'EOF'
-          from aipe_workflows.engine.graph import load_workflow_definition
-          d = load_workflow_definition("workflows/converter_dab/workflow.yaml")
-          print(d.id, len(d.tasks), [t.id for t in d.tasks])
-          assert len(d.tasks) >= 14
-          EOF
-
-      - name: "Environment doctor runs (tools are expected to be absent here; the command itself must succeed)"
+      - name: Environment doctor (ngspice must be found and pass its qualification test)
         working-directory: AIPE-Workflows
         run: |
-          aipe-workflows doctor --json > doctor.json
-          python - <<'EOF'
+          aipe-workflows doctor --qualify --checkouts ../releases --out ../doctor.json
+          python - <<'PY'
           import json
-          tools = json.load(open("doctor.json"))["tools"]
-          print({name: info["found"] for name, info in tools.items()})
-          EOF
+          doctor = json.load(open("../doctor.json"))
+          ng = doctor["tools"]["ngspice"]
+          assert ng["found"] and ng["qualified"], ng
+          PY
 
-      - name: "Plan against the sibling checkouts (capabilities must resolve; only missing tools or packages may block)"
+      - name: Plan (every capability registered; only the FEM, CAD and PCB tasks may be blocked)
         working-directory: AIPE-Workflows
         run: |
           set +e
-          aipe-workflows plan examples/dab-10kw/specification.yaml --checkouts .. --json > plan.json
+          aipe-workflows plan examples/dab-10kw/specification.yaml --registry ../releases/AIPE-Registry/generated/aipe.json \
+            --checkouts ../releases --core ../releases/AIPE-Core --run-dir ../plan-only --json > ../plan.json
           code=$?
           set -e
-          test $code -eq 0 -o $code -eq 2   # 2 = non-optional tasks blocked by missing tools/packages, which is expected on this runner
-          python - <<'EOF'
+          test $code -eq 2   # 2 = non-optional tasks blocked; 0 would mean the FEM/CAD tasks claim to be runnable here
+          python - <<'PY'
           import json
-          plan = json.load(open("plan.json"))
+          plan = json.load(open("../plan.json"))
           unregistered = [t["id"] for t in plan["tasks"] if not t["capability_registered"]]
-          # Acceptable on this runner: a missing external tool or a missing specialist Python package. Anything else
-          # (adapter import error, invalid binding, unregistered capability) is a contract defect and fails the job.
-          ACCEPTABLE = ("tool ", "not installed", "not found", "not importable", "not loadable")
-          bad = {t["id"]: [b for b in t["blockers"] if not any(pat in b for pat in ACCEPTABLE)] for t in plan["tasks"]}
-          bad = {k: v for k, v in bad.items() if v}
-          print("tasks:", len(plan["tasks"]), "| unregistered capabilities:", unregistered, "| unexpected blockers:", bad)
-          assert not unregistered, "every task capability must be registered in a sibling manifest or the Registry index"
-          assert not bad, "blockers other than missing tools/packages mean a broken adapter or contract"
-          EOF
+          blocked = sorted(t["id"] for t in plan["tasks"] if t["blockers"])
+          print("unregistered:", unregistered, "| blocked:", blocked)
+          assert not unregistered, "every task capability must be registered in a tagged manifest or the Registry index"
+          assert blocked == ["cad-heatsink", "cad-transformer", "fem-heatsink", "fem-transformer-window", "pcb-erc-drc"], blocked
+          PY
 
-      - name: "Manifests validate against the Registry schema (explicit complete set; failures fail this job)"
+      - name: Run the 10 kW DAB workflow (requirements to heat-sink screening; executes ngspice)
+        working-directory: AIPE-Workflows
         run: |
-          python AIPE-Registry/scripts/validate.py \
-            AIPE-Workflows/aipe.yaml AIPE-Core/aipe.yaml AIPE-Registry/aipe.yaml \
-            AIPE-Electrical-Design/aipe.yaml AIPE-Thermal-Design/aipe.yaml AIPE-Simulation-Skills/aipe.yaml \
-            AIPE-Semiconductor-Database/aipe.yaml AIPE-Magnetics-Database/aipe.yaml \
-            AIPE-Field-Simulation/aipe.yaml AIPE-CAD-Agent/aipe.yaml \
+          set +e
+          aipe-workflows run examples/dab-10kw/specification.yaml --registry ../releases/AIPE-Registry/generated/aipe.json \
+            --checkouts ../releases --core ../releases/AIPE-Core --run-dir ../run --run-id dab-10kw-ci > ../run-result.json
+          code=$?
+          set -e
+          cat ../run-result.json
+          test $code -eq 2   # completed_with_blocked: nine tasks executed, five reported as not executed
+
+      - name: Verify (artifact hashes, Engineering State against Core v0.1.0) and assemble the report
+        working-directory: AIPE-Workflows
+        run: |
+          aipe-workflows verify ../run --core ../releases/AIPE-Core
+          aipe-workflows report ../run
+
+      - name: "Acceptance: executed and not-executed tasks, gates, release tags, relative paths, agreement with the recorded Windows run"
+        working-directory: AIPE-Workflows
+        run: python tools/ci/check_dab_run.py ../run | tee ../acceptance.md
+
+      - name: "Regression: this run against the committed Linux reference (every output value, relative tolerance 1e-6)"
+        working-directory: AIPE-Workflows
+        run: aipe-workflows compare examples/dab-10kw/results-linux ../run --rel-tol 1e-6 --out ../comparison-linux-reference
+
+      - name: "Report only: every output value against the run recorded on Windows with ngspice 47"
+        working-directory: AIPE-Workflows
+        run: |
+          aipe-workflows compare examples/dab-10kw/results ../run --rel-tol 1e-3 --out ../comparison-windows-recorded || test $? -eq 3
+          sed -n '1,30p' ../comparison-windows-recorded/comparison.md >> "$GITHUB_STEP_SUMMARY"
+          cat ../acceptance.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Manifests validate against the Registry schema (explicit complete set)
+        run: |
+          python releases/AIPE-Registry/scripts/validate.py \
+            AIPE-Workflows/aipe.yaml releases/AIPE-Core/aipe.yaml releases/AIPE-Registry/aipe.yaml \
+            releases/AIPE-Electrical-Design/aipe.yaml releases/AIPE-Thermal-Design/aipe.yaml releases/AIPE-Simulation-Skills/aipe.yaml \
+            releases/AIPE-Semiconductor-Database/aipe.yaml releases/AIPE-Magnetics-Database/aipe.yaml releases/AIPE-Magnetics-Design/aipe.yaml \
+            incubating/AIPE-Field-Simulation/aipe.yaml incubating/AIPE-CAD-Agent/aipe.yaml \
             --today "$(date -u +%F)"
+
+      - name: Export the run without bulk solver data
+        if: always()
+        working-directory: AIPE-Workflows
+        run: test ! -f ../run/run.json || aipe-workflows export ../run ../evidence
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: workflows-ci-evidence
+          name: dab-10kw-ci-evidence
           path: |
-            AIPE-Workflows/pytest-engine.xml
-            AIPE-Workflows/doctor.json
-            AIPE-Workflows/plan.json
+            evidence
+            comparison-linux-reference
+            comparison-windows-recorded
+            acceptance.md
+            run-result.json
+            plan.json
+            doctor.json
+            pip-freeze.txt
+            pytest-engine.xml
           if-no-files-found: ignore

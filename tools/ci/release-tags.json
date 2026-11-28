@@ -1,0 +1,21 @@
+{
+  "comment": "The tagged releases the DAB workflow is executed against in CI. .github/workflows/validate.yml checks out exactly these tags; tools/ci/check_dab_run.py fails the job when a run was made against anything else.",
+  "repositories": {
+    "AIPE-Core": {"tag": "v0.1.0", "commit": "a8481c60ddfdced685067227fb16ca534be3eb5b"},
+    "AIPE-Registry": {"tag": "v0.1.0", "commit": "96426e9d4f2e097a53b65fd783cb660be65b8a46"},
+    "AIPE-Electrical-Design": {"tag": "v0.2.0", "commit": "3924f7602201011f49fcdc1ba59846c6b3901f3e"},
+    "AIPE-Thermal-Design": {"tag": "v0.2.0", "commit": "8928b31fdc690448b70521281d1e86e0517748e8"},
+    "AIPE-Simulation-Skills": {"tag": "v0.2.1", "commit": "493b64a986e1472eef56cc5897d96aefa9564501"},
+    "AIPE-Semiconductor-Database": {"tag": "v3.2.0", "commit": "474ffcaf4ea67c64f0aa3ee77e242e0433182956"},
+    "AIPE-Magnetics-Database": {"tag": "v0.3.0", "commit": "ea0e6a24838df71be045d2d85dfea22b506ea29a"},
+    "AIPE-Magnetics-Design": {"tag": "v0.3.0", "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b"}
+  },
+  "distributions": {
+    "aipe-electrical": "0.2.0",
+    "aipe-thermal": "0.2.0",
+    "aipe-simulation-skills": "0.2.1",
+    "aipe-devices": "3.2.0",
+    "aipe-magnetics-database": "0.3.0",
+    "aipe-magnetics-design": "0.3.0"
+  }
+}
