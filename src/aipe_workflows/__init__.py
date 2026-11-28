@@ -20,4 +20,4 @@ Package layout::
     reporting/            Markdown/JSON report assembly
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"

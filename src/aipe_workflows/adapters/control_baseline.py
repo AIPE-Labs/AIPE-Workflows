@@ -24,6 +24,7 @@ def _num(value: Any) -> Optional[float]:
 class SpsControlBaselineTask(TaskAdapter):
     id = "aipe.simulation-skills.sps-control-baseline"
     version = "0.1.0"
+    distributions = ("aipe-simulation-skills",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         try:

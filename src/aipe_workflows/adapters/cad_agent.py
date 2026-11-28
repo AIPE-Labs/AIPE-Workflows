@@ -79,6 +79,7 @@ def _parse_litz(conductor: str) -> tuple[Optional[int], Optional[float]]:
 class TransformerCadTask(TaskAdapter):
     id = "aipe.cad-agent.transformer"
     version = "0.1.0"
+    distributions = ("aipe-cad", "aipe-magnetics-database")
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         return _requirements(environment)
@@ -226,6 +227,7 @@ class TransformerCadTask(TaskAdapter):
 class HeatSinkCadTask(TaskAdapter):
     id = "aipe.cad-agent.heatsink"
     version = "0.1.0"
+    distributions = ("aipe-cad",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         return _requirements(environment)

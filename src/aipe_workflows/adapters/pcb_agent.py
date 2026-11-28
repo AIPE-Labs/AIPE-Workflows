@@ -24,7 +24,7 @@ from typing import Any, Optional
 
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
-from .common import find_sibling_repo
+from .common import checkout_revision, find_sibling_repo
 from .common import ENGINE_VERSION, run_suffix
 
 
@@ -68,6 +68,10 @@ class KicadBoardChecksTask(TaskAdapter):
 
     def _repo(self) -> Optional[Path]:
         return find_sibling_repo("AIPE-PCB-Agent", "AIPE_PCB_AGENT_DIR")
+
+    def dependency_versions(self, environment: dict[str, Any]) -> dict[str, Optional[str]]:
+        # The records this task reads come from the checkout, not from an installed package.
+        return {**super().dependency_versions(environment), "checkout:AIPE-PCB-Agent": checkout_revision(self._repo())}
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         problems = []
