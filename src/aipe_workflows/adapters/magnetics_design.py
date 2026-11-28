@@ -40,7 +40,8 @@ class WaveformInformedTransformerTask(TaskAdapter):
         try:
             import aipe_magnetics_design.api  # noqa: F401
         except ImportError:
-            problems.append("python package aipe_magnetics_design (AIPE-Magnetics-Design) is not installed: pip install 'aipe-magnetics-design[hdf5] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.3.0'")
+            problems.append("python package aipe_magnetics_design (AIPE-Magnetics-Design v0.3.0) is not installed; install aipe-magnetics-database "
+                            "v0.3.0 first, then aipe-magnetics-design[hdf5] v0.3.0, each from its tagged release under github.com/AIPE-Labs")
         try:
             import h5py  # noqa: F401
         except ImportError:
