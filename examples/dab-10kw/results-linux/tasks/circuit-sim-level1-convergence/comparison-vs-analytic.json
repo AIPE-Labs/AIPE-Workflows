@@ -1,0 +1,36 @@
+{
+  "tolerance": 0.01,
+  "pass": true,
+  "items": {
+    "ports.port1.current_avg.value": {
+      "expected": 12.5,
+      "actual": 12.50264522220027,
+      "relative_error": 0.00021161777602159758,
+      "pass": true
+    },
+    "ports.port2.current_avg.value": {
+      "expected": 25.0,
+      "actual": 24.992530909505497,
+      "relative_error": 0.00029876361978011803,
+      "pass": true
+    },
+    "series_path.i_L_rms.value": {
+      "expected": 13.677530110804833,
+      "actual": 13.677121262531443,
+      "relative_error": 2.9891966610734582e-05,
+      "pass": true
+    },
+    "series_path.i_L_peak_abs.value": {
+      "expected": 14.285714285714288,
+      "actual": 14.315365760162916,
+      "relative_error": 0.0020756032114039153,
+      "pass": true
+    },
+    "ports.port2.power_avg.value": {
+      "expected": 10000.0,
+      "actual": 9997.0123638022,
+      "relative_error": 0.00029876361978003845,
+      "pass": true
+    }
+  }
+}

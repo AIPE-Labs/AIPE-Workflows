@@ -1,0 +1,2302 @@
+{
+  "approval_required": [],
+  "artifacts": [
+    {
+      "description": "waveform-informed transformer design result (aipe_magnetics_design)",
+      "media_type": "application/json",
+      "role": "analysis_summary",
+      "sha256": "15f8de088046b8fc1450c9ba2508caa9c24f5a1012d9dad7630e9e6517d66a7b",
+      "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
+    }
+  ],
+  "capability_id": "aipe.magnetics-database",
+  "diagnostics": [],
+  "environment": {},
+  "evidence_kind": "analytical",
+  "finished_at": "2026-11-28T20:35:42Z",
+  "gate": "analytical",
+  "input_hash": "85e4b349173a116c9aff195bbcf184922bc03185019255f90c33b1bc59b722ba",
+  "inputs": {
+    "dataset_sha256": "c9518f367fc06488b2d5fbf2264e12f0ff47e2ec3be6ee5e9f680d7c32c14f0b",
+    "request": {
+      "frequency": {
+        "unit": "Hz",
+        "value": 100000.0
+      },
+      "loss_density_target": {
+        "unit": "W/m^3",
+        "value": 300000.0
+      },
+      "materials": null,
+      "max_candidates": 12,
+      "series_inductance_total": {
+        "unit": "H",
+        "value": 3.5e-05
+      },
+      "temperature": {
+        "unit": "K",
+        "value": 373.15
+      },
+      "turns_ratio_target": 2.0,
+      "turns_ratio_tolerance": 0.05,
+      "waveforms": {
+        "channels": {
+          "magnetising_current": "i_m",
+          "primary_current": "i_L",
+          "primary_voltage": "v_tp",
+          "secondary_current": "i_s"
+        },
+        "kind": "hdf5",
+        "path": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/waveforms.h5",
+        "window": {
+          "t0": {
+            "unit": "s",
+            "value": 0.0002
+          },
+          "t1": {
+            "unit": "s",
+            "value": 0.00024000000000000003
+          }
+        }
+      }
+    }
+  },
+  "model": {
+    "id": "aipe-magnetics-waveform-informed-transformer",
+    "validity_range": "analytical: exact harmonics, per-layer Dowell, iGSE on the actual flux, 1-D leakage, lumped/network thermal; no FEA, no insulation design",
+    "version": "0.3.0"
+  },
+  "outputs": {
+    "candidate_counts": {
+      "evaluated": 35,
+      "feasible": 12,
+      "infeasible": 23
+    },
+    "candidates_top": [
+      {
+        "arrangement": "P-S-P",
+        "conductor": "litz",
+        "copper_loss_W": 15.907916947102418,
+        "copper_mass_kg": 0.18213664666192864,
+        "core": "core.tdk-e70-33-32",
+        "core_loss_W": 19.137732467396347,
+        "core_loss_notes": [],
+        "core_name": "E 70/33/32",
+        "core_volume_m3": 0.00010200000000000001,
+        "evaluation": "complete",
+        "external_inductance_required_H": 3.3449416011381665e-05,
+        "feasible": true,
+        "flux_density_allowed_T": 0.27299999999999996,
+        "flux_density_max_T": 0.146427510170105,
+        "flux_density_peak_T": 0.14642751016888786,
+        "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+        "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+        "layout": {
+          "bounding_volume_m3": 0.000266868585,
+          "checks": [
+            {
+              "code": "radial_fit",
+              "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 12.50 mm",
+              "passed": true
+            }
+          ],
+          "copper_volume_m3": 2.0389191387207952e-05,
+          "core_exposed_area_m2": 0.01584793,
+          "core_volume_m3": 0.00011335679999999998,
+          "fidelity": "parametric_e_core",
+          "layers": [
+            {
+              "d_in_m": 0.0015999999999999999,
+              "d_out_m": 0.004210076627227638,
+              "mean_turn_length_m": 0.12625289404889212,
+              "section": 0,
+              "turns": 10,
+              "winding": "primary"
+            },
+            {
+              "d_in_m": 0.004410076627227638,
+              "d_out_m": 0.008137089506196531,
+              "mean_turn_length_m": 0.14741808494813602,
+              "section": 1,
+              "turns": 10,
+              "winding": "secondary"
+            },
+            {
+              "d_in_m": 0.008337089506196532,
+              "d_out_m": 0.010947166133424169,
+              "mean_turn_length_m": 0.16858327584737992,
+              "section": 2,
+              "turns": 10,
+              "winding": "primary"
+            }
+          ],
+          "notes": [
+            "parametric E-core layout: per-layer radial position and mean turn length from the core outline"
+          ],
+          "winding_exposed_area_m2": 0.0042268571836540725,
+          "winding_height_m": 0.04041,
+          "window_fill_geometric": 0.24284693795636864
+        },
+        "leakage_inductance_H": 1.5505839886183287e-06,
+        "loss_density_W_per_m3": 187624.82811172886,
+        "magnetising_current_peak_A": 0.5111136105475954,
+        "magnetising_current_share_of_primary_peak": 0.035704635716541366,
+        "magnetising_inductance": {
+          "datasheet_AL_H": 0.0038799999999999998,
+          "datasheet_AL_nH": 9700.0,
+          "effective_permeability": 1698.4455958549222,
+          "reluctance_model_H": 0.003913415232210388,
+          "residual_gap_per_leg_m": 1e-05
+        },
+        "mass_kg": 0.6961366466619286,
+        "material": "material.tdk-n87",
+        "material_grade": "N87",
+        "saturation_flux_density_T": 0.39,
+        "saturation_margin": 0.6245448457176794,
+        "series_inductance_total_H": 3.5e-05,
+        "standard_size_equivalent": false,
+        "tags": {
+          "current_density_A_per_mm2": 4.0,
+          "strand_diameter_mm": 0.1
+        },
+        "temperature_rise_K": 63.08385214301933,
+        "thermal": {
+          "ambient_K": 313.15,
+          "assumptions": [
+            "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "core node = volume average; winding nodes at the section mid-build",
+            "end turns of the outermost winding are its only surface to ambient; inner windings reach ambient through the outer windings and the core",
+            "hot spots: uniformly heated slab estimates (labelled estimates)"
+          ],
+          "converged": true,
+          "cooling": {
+            "ambient_K": 313.15,
+            "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "emissivity": 0.9,
+            "forced_h_W_per_m2K": 40.0,
+            "mode": "forced",
+            "radiation": true
+          },
+          "hotspot_core_K": 350.54468564851254,
+          "hotspot_winding_K": 376.2338521430193,
+          "hotspots_K": {
+            "core": 350.54468564851254,
+            "primary": 374.6845116361849,
+            "primary.s0": 374.6845116361849,
+            "primary.s2": 368.18800785360355,
+            "secondary": 376.2338521430193,
+            "secondary.s1": 376.2338521430193
+          },
+          "iterations": 4,
+          "losses_at_estimated_temperatures": {
+            "core_W": 21.15227314163747,
+            "total_W": 37.053396173325396,
+            "windings_W": {
+              "primary": 9.282071268447861,
+              "secondary": 6.619051763240064
+            }
+          },
+          "method": "thermal_network_electrothermal",
+          "temperature_rise_K": 63.08385214301933,
+          "temperatures_K": {
+            "core": 347.72237475699774,
+            "primary.s0": 374.19260332106694,
+            "primary.s2": 367.6960995384856,
+            "secondary.s1": 375.5322917894371
+          }
+        },
+        "total_loss_W": 35.04564941449877,
+        "turns": {
+          "primary": 20,
+          "secondary": 10
+        },
+        "turns_ratio": 2.0,
+        "turns_ratio_error": 0.0,
+        "turns_ratio_target": 2.0,
+        "violation_codes": [],
+        "violations": [],
+        "warnings": [],
+        "windings": {
+          "primary": {
+            "conductor": "litz 436 x 0.1 mm",
+            "copper_area_m2": 3.4243359924128744e-06,
+            "current_density_A_per_m2": 3994096.931593199,
+            "current_rms_A": 13.677129880040413,
+            "effective_ac_factor": 2.6131238253007334,
+            "harmonics_used": 41,
+            "layers": 2,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.5569897347007635,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.3168552908957643,
+              "total_W": 5.873845025596528
+            },
+            "loss_W": 9.293753600639738,
+            "loss_dc_resistance_W": 3.5565683916911817,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.01901258734884946,
+            "turns": 20
+          },
+          "secondary": {
+            "conductor": "litz 889 x 0.1 mm",
+            "copper_area_m2": 6.982189672603315e-06,
+            "current_density_A_per_m2": 3999800.7051566234,
+            "current_rms_A": 27.927367176016034,
+            "effective_ac_factor": 1.8189425037656954,
+            "harmonics_used": 41,
+            "layers": 1,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.636697485109685,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.4508088736346734,
+              "total_W": 6.087506358744358
+            },
+            "loss_W": 6.614163346462681,
+            "loss_dc_resistance_W": 3.6362685091857503,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.00466225426552214,
+            "turns": 10
+          }
+        },
+        "window_fill": 0.30330836968046193
+      },
+      {
+        "arrangement": "P-S-P",
+        "conductor": "litz",
+        "copper_loss_W": 15.931852349023409,
+        "copper_mass_kg": 0.18241069346874134,
+        "core": "core.tdk-e65-32-27",
+        "core_loss_W": 19.690198556558602,
+        "core_loss_notes": [],
+        "core_name": "E 65/32/27",
+        "core_volume_m3": 7.865e-05,
+        "evaluation": "complete",
+        "external_inductance_required_H": 3.3316783346421594e-05,
+        "feasible": true,
+        "flux_density_allowed_T": 0.27299999999999996,
+        "flux_density_max_T": 0.16994050882953562,
+        "flux_density_peak_T": 0.16994050882812303,
+        "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+        "id": "E65/32/27|N87|22:11|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+        "layout": {
+          "bounding_volume_m3": 0.00021579129,
+          "checks": [
+            {
+              "code": "radial_fit",
+              "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 11.60 mm",
+              "passed": true
+            }
+          ],
+          "copper_volume_m3": 2.0419869413270044e-05,
+          "core_exposed_area_m2": 0.013537283999999997,
+          "core_volume_m3": 8.739284799999997e-05,
+          "fidelity": "parametric_e_core",
+          "layers": [
+            {
+              "d_in_m": 0.0015999999999999999,
+              "d_out_m": 0.004210076627227638,
+              "mean_turn_length_m": 0.1130528940488921,
+              "section": 0,
+              "turns": 11,
+              "winding": "primary"
+            },
+            {
+              "d_in_m": 0.004410076627227638,
+              "d_out_m": 0.008137089506196531,
+              "mean_turn_length_m": 0.13421808494813603,
+              "section": 1,
+              "turns": 11,
+              "winding": "secondary"
+            },
+            {
+              "d_in_m": 0.008337089506196532,
+              "d_out_m": 0.010947166133424169,
+              "mean_turn_length_m": 0.15538327584737993,
+              "section": 2,
+              "turns": 11,
+              "winding": "primary"
+            }
+          ],
+          "notes": [
+            "parametric E-core layout: per-layer radial position and mean turn length from the core outline"
+          ],
+          "winding_exposed_area_m2": 0.004485554335344848,
+          "winding_height_m": 0.041010000000000005,
+          "window_fill_geometric": 0.28312340908945693
+        },
+        "leakage_inductance_H": 1.6832166535784028e-06,
+        "loss_density_W_per_m3": 250352.17490856457,
+        "magnetising_current_peak_A": 0.5336727842348536,
+        "magnetising_current_share_of_primary_peak": 0.037280541859417864,
+        "magnetising_inductance": {
+          "datasheet_AL_H": 0.0038236000000000003,
+          "datasheet_AL_nH": 7900.0,
+          "effective_permeability": 1693.193717277487,
+          "reluctance_model_H": 0.0037479891199150585,
+          "residual_gap_per_leg_m": 1e-05
+        },
+        "mass_kg": 0.5764106934687414,
+        "material": "material.tdk-n87",
+        "material_grade": "N87",
+        "saturation_flux_density_T": 0.39,
+        "saturation_margin": 0.5642551055652933,
+        "series_inductance_total_H": 3.5e-05,
+        "standard_size_equivalent": false,
+        "tags": {
+          "current_density_A_per_mm2": 4.0,
+          "strand_diameter_mm": 0.1
+        },
+        "temperature_rise_K": 64.6178249816939,
+        "thermal": {
+          "ambient_K": 313.15,
+          "assumptions": [
+            "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "core node = volume average; winding nodes at the section mid-build",
+            "end turns of the outermost winding are its only surface to ambient; inner windings reach ambient through the outer windings and the core",
+            "hot spots: uniformly heated slab estimates (labelled estimates)"
+          ],
+          "converged": true,
+          "cooling": {
+            "ambient_K": 313.15,
+            "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "emissivity": 0.9,
+            "forced_h_W_per_m2K": 40.0,
+            "mode": "forced",
+            "radiation": true
+          },
+          "hotspot_core_K": 357.3010507763779,
+          "hotspot_winding_K": 377.7678249816939,
+          "hotspots_K": {
+            "core": 357.3010507763779,
+            "primary": 377.3893238809489,
+            "primary.s0": 377.3893238809489,
+            "primary.s2": 368.78802649812013,
+            "secondary": 377.7678249816939,
+            "secondary.s1": 377.7678249816939
+          },
+          "iterations": 4,
+          "losses_at_estimated_temperatures": {
+            "core_W": 22.376998666515938,
+            "total_W": 38.297287327266886,
+            "windings_W": {
+              "primary": 9.287441702449074,
+              "secondary": 6.632846958301876
+            }
+          },
+          "method": "thermal_network_electrothermal",
+          "temperature_rise_K": 64.6178249816939,
+          "temperatures_K": {
+            "core": 354.1004172035774,
+            "primary.s0": 376.89787040852804,
+            "primary.s2": 368.2965730256993,
+            "secondary.s1": 377.0658586546624
+          }
+        },
+        "total_loss_W": 35.622050905582014,
+        "turns": {
+          "primary": 22,
+          "secondary": 11
+        },
+        "turns_ratio": 2.0,
+        "turns_ratio_error": 0.0,
+        "turns_ratio_target": 2.0,
+        "violation_codes": [],
+        "violations": [],
+        "warnings": [],
+        "windings": {
+          "primary": {
+            "conductor": "litz 436 x 0.1 mm",
+            "copper_area_m2": 3.4243359924128744e-06,
+            "current_density_A_per_m2": 3994096.931593199,
+            "current_rms_A": 13.677129880040413,
+            "effective_ac_factor": 2.6131238253007325,
+            "harmonics_used": 41,
+            "layers": 2,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.562341659733564,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.72605993184803,
+              "total_W": 6.288401591581595
+            },
+            "loss_W": 9.307737186833055,
+            "loss_dc_resistance_W": 3.5619196827620176,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.01904119410618079,
+            "turns": 22
+          },
+          "secondary": {
+            "conductor": "litz 889 x 0.1 mm",
+            "copper_area_m2": 6.982189672603315e-06,
+            "current_density_A_per_m2": 3999800.7051566234,
+            "current_rms_A": 27.927367176016034,
+            "effective_ac_factor": 1.8189425037656952,
+            "harmonics_used": 41,
+            "layers": 1,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.6421693401778645,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.883672492316082,
+              "total_W": 6.5258418324939464
+            },
+            "loss_W": 6.624115162190353,
+            "loss_dc_resistance_W": 3.6417397188073135,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.004669269195891353,
+            "turns": 11
+          }
+        },
+        "window_fill": 0.3571349254265721
+      },
+      {
+        "arrangement": "P-S-P",
+        "conductor": "litz",
+        "copper_loss_W": 13.639850923454624,
+        "copper_mass_kg": 0.1561685742028687,
+        "core": "core.tdk-pm87-70",
+        "core_loss_W": 22.053215015051094,
+        "core_loss_notes": [],
+        "core_name": "PM 87/70",
+        "core_volume_m3": 0.000133,
+        "evaluation": "complete",
+        "external_inductance_required_H": 3.4036313927116314e-05,
+        "feasible": true,
+        "flux_density_allowed_T": 0.27299999999999996,
+        "flux_density_max_T": 0.13737635912937046,
+        "flux_density_peak_T": 0.13737635912822857,
+        "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+        "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+        "layout": {
+          "checks": [
+            {
+              "code": "radial_fit",
+              "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 13.19 mm",
+              "passed": true
+            }
+          ],
+          "copper_volume_m3": 1.7482209134990338e-05,
+          "exposed_area_m2": 0.031021656657872418,
+          "fidelity": "generic_layer_stack",
+          "layers": [
+            {
+              "d_in_m": 0.0015999999999999999,
+              "d_out_m": 0.004210076627227638,
+              "mean_turn_length_m": 0.158,
+              "section": 0,
+              "turns": 8,
+              "winding": "primary"
+            },
+            {
+              "d_in_m": 0.004410076627227638,
+              "d_out_m": 0.008137089506196531,
+              "mean_turn_length_m": 0.158,
+              "section": 1,
+              "turns": 8,
+              "winding": "secondary"
+            },
+            {
+              "d_in_m": 0.008337089506196532,
+              "d_out_m": 0.010947166133424169,
+              "mean_turn_length_m": 0.158,
+              "section": 2,
+              "turns": 8,
+              "winding": "primary"
+            }
+          ],
+          "notes": [
+            "generic layer stack: radial space = coil-former window area / window height; every layer uses the datasheet mean turn length"
+          ],
+          "radial_available_m": 0.013187499999999998,
+          "radial_build_m": 0.011047166133424168,
+          "winding_height_m": 0.0446
+        },
+        "leakage_inductance_H": 9.636860728836848e-07,
+        "loss_density_W_per_m3": 165813.64672970746,
+        "magnetising_current_peak_A": 0.5900829624135386,
+        "magnetising_current_share_of_primary_peak": 0.04122116253750403,
+        "magnetising_inductance": {
+          "datasheet_AL_H": 0.0035840000000000004,
+          "datasheet_AL_nH": 14000.0,
+          "effective_permeability": 1690.5263157894738,
+          "reluctance_model_H": 0.0033896924946381344,
+          "residual_gap_per_leg_m": 1e-05
+        },
+        "mass_kg": 0.9261685742028687,
+        "material": "material.tdk-n87",
+        "material_grade": "N87",
+        "saturation_flux_density_T": 0.39,
+        "saturation_margin": 0.6477529253093065,
+        "series_inductance_total_H": 3.5e-05,
+        "standard_size_equivalent": false,
+        "tags": {
+          "current_density_A_per_mm2": 4.0,
+          "strand_diameter_mm": 0.1
+        },
+        "temperature_rise_K": 24.458565997312974,
+        "thermal": {
+          "ambient_K": 313.15,
+          "assumptions": [
+            "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "uniform surface temperature; no internal gradient (hot spots are not resolved: optimistic)"
+          ],
+          "converged": true,
+          "cooling": {
+            "ambient_K": 313.15,
+            "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "emissivity": 0.9,
+            "forced_h_W_per_m2K": 40.0,
+            "mode": "forced",
+            "radiation": true
+          },
+          "exposed_area_m2": 0.031021656657872418,
+          "heat_transfer_coefficient_W_per_m2K": 47.04201566047098,
+          "hotspot_core_K": 337.60856599731295,
+          "hotspot_winding_K": 337.60856599731295,
+          "losses_at_estimated_temperatures": null,
+          "method": "lumped_surface_estimate",
+          "note": "losses evaluated at the design temperature; surface temperature is a lower bound for the hot spots",
+          "surface_temperature_K": 337.60856599731295,
+          "temperature_rise_K": 24.458565997312974
+        },
+        "total_loss_W": 35.69306593850572,
+        "turns": {
+          "primary": 16,
+          "secondary": 8
+        },
+        "turns_ratio": 2.0,
+        "turns_ratio_error": 0.0,
+        "turns_ratio_target": 2.0,
+        "violation_codes": [],
+        "violations": [],
+        "warnings": [],
+        "windings": {
+          "primary": {
+            "conductor": "litz 436 x 0.1 mm",
+            "copper_area_m2": 3.4243359924128744e-06,
+            "current_density_A_per_m2": 3994096.931593199,
+            "current_rms_A": 13.677129880040413,
+            "effective_ac_factor": 2.613123825300732,
+            "harmonics_used": 41,
+            "layers": 2,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.049853093834139,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 1.043718004257109,
+              "total_W": 4.093571098091248
+            },
+            "loss_W": 7.968699739480071,
+            "loss_dc_resistance_W": 3.04949182366549,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.016301873964378606,
+            "turns": 16
+          },
+          "secondary": {
+            "conductor": "litz 889 x 0.1 mm",
+            "copper_area_m2": 6.982189672603315e-06,
+            "current_density_A_per_m2": 3999800.7051566234,
+            "current_rms_A": 27.927367176016034,
+            "effective_ac_factor": 1.8189425037656946,
+            "harmonics_used": 41,
+            "layers": 1,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.118196537959276,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 1.1040626302632022,
+              "total_W": 4.222259168222478
+            },
+            "loss_W": 5.671151183974552,
+            "loss_dc_resistance_W": 3.1178287231365265,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.0039975348979016155,
+            "turns": 8
+          }
+        },
+        "window_fill": 0.16841231850750765
+      },
+      {
+        "arrangement": "P-S-P",
+        "conductor": "litz",
+        "copper_loss_W": 14.858325417943469,
+        "copper_mass_kg": 0.16928614521733648,
+        "core": "core.tdk-e65-32-27",
+        "core_loss_W": 21.546662733734475,
+        "core_loss_notes": [],
+        "core_name": "E 65/32/27",
+        "core_volume_m3": 7.865e-05,
+        "evaluation": "complete",
+        "external_inductance_required_H": 3.346812516495804e-05,
+        "feasible": true,
+        "flux_density_allowed_T": 0.27299999999999996,
+        "flux_density_max_T": 0.17803291401189444,
+        "flux_density_peak_T": 0.1780329140104146,
+        "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+        "id": "E65/32/27|N87|21:10|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+        "layout": {
+          "bounding_volume_m3": 0.00021579129,
+          "checks": [
+            {
+              "code": "radial_fit",
+              "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 11.60 mm",
+              "passed": true
+            }
+          ],
+          "copper_volume_m3": 1.8950648742565374e-05,
+          "core_exposed_area_m2": 0.013537283999999997,
+          "core_volume_m3": 8.739284799999997e-05,
+          "fidelity": "parametric_e_core",
+          "layers": [
+            {
+              "d_in_m": 0.0015999999999999999,
+              "d_out_m": 0.004210076627227638,
+              "mean_turn_length_m": 0.1130528940488921,
+              "section": 0,
+              "turns": 11,
+              "winding": "primary"
+            },
+            {
+              "d_in_m": 0.004410076627227638,
+              "d_out_m": 0.008137089506196531,
+              "mean_turn_length_m": 0.13421808494813603,
+              "section": 1,
+              "turns": 10,
+              "winding": "secondary"
+            },
+            {
+              "d_in_m": 0.008337089506196532,
+              "d_out_m": 0.010947166133424169,
+              "mean_turn_length_m": 0.15538327584737993,
+              "section": 2,
+              "turns": 10,
+              "winding": "primary"
+            }
+          ],
+          "notes": [
+            "parametric E-core layout: per-layer radial position and mean turn length from the core outline"
+          ],
+          "winding_exposed_area_m2": 0.004077776668495316,
+          "winding_height_m": 0.041010000000000005,
+          "window_fill_geometric": 0.26375742297394766
+        },
+        "leakage_inductance_H": 1.5318748350419592e-06,
+        "loss_density_W_per_m3": 273956.2966781243,
+        "magnetising_current_peak_A": 0.5857089060536717,
+        "magnetising_current_share_of_primary_peak": 0.040915606031651355,
+        "magnetising_inductance": {
+          "datasheet_AL_H": 0.0034839000000000003,
+          "datasheet_AL_nH": 7900.0,
+          "effective_permeability": 1693.193717277487,
+          "reluctance_model_H": 0.003415006615459795,
+          "residual_gap_per_leg_m": 1e-05
+        },
+        "mass_kg": 0.5632861452173366,
+        "material": "material.tdk-n87",
+        "material_grade": "N87",
+        "saturation_flux_density_T": 0.39,
+        "saturation_margin": 0.5435053486874502,
+        "series_inductance_total_H": 3.5e-05,
+        "standard_size_equivalent": false,
+        "tags": {
+          "current_density_A_per_mm2": 4.0,
+          "strand_diameter_mm": 0.1
+        },
+        "temperature_rise_K": 65.94243138993579,
+        "thermal": {
+          "ambient_K": 313.15,
+          "assumptions": [
+            "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "core node = volume average; winding nodes at the section mid-build",
+            "end turns of the outermost winding are its only surface to ambient; inner windings reach ambient through the outer windings and the core",
+            "hot spots: uniformly heated slab estimates (labelled estimates)"
+          ],
+          "converged": true,
+          "cooling": {
+            "ambient_K": 313.15,
+            "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "emissivity": 0.9,
+            "forced_h_W_per_m2K": 40.0,
+            "mode": "forced",
+            "radiation": true
+          },
+          "hotspot_core_K": 360.38779543230066,
+          "hotspot_winding_K": 379.09243138993577,
+          "hotspots_K": {
+            "core": 360.38779543230066,
+            "primary": 379.03267318041986,
+            "primary.s0": 379.03267318041986,
+            "primary.s2": 369.7979148789978,
+            "secondary": 379.09243138993577,
+            "secondary.s1": 379.09243138993577
+          },
+          "iterations": 4,
+          "losses_at_estimated_temperatures": {
+            "core_W": 24.43770765688549,
+            "total_W": 39.28046371690169,
+            "windings_W": {
+              "primary": 8.791392331771924,
+              "secondary": 6.051363728244284
+            }
+          },
+          "method": "thermal_network_electrothermal",
+          "temperature_rise_K": 65.94243138993579,
+          "temperatures_K": {
+            "core": 356.89241391422644,
+            "primary.s0": 378.54162867980455,
+            "primary.s2": 369.3068703783825,
+            "secondary.s1": 378.38796180753667
+          }
+        },
+        "total_loss_W": 36.40498815167794,
+        "turns": {
+          "primary": 21,
+          "secondary": 10
+        },
+        "turns_ratio": 2.1,
+        "turns_ratio_error": 0.050000000000000044,
+        "turns_ratio_target": 2.0,
+        "violation_codes": [],
+        "violations": [],
+        "warnings": [],
+        "windings": {
+          "primary": {
+            "conductor": "litz 436 x 0.1 mm",
+            "copper_area_m2": 3.4243359924128744e-06,
+            "current_density_A_per_m2": 3994096.931593199,
+            "current_rms_A": 13.677129880040413,
+            "effective_ac_factor": 2.6131238253007347,
+            "harmonics_used": 41,
+            "layers": 2,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.3748827338739056,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.333642241465879,
+              "total_W": 5.708524975339785
+            },
+            "loss_W": 8.817941826957833,
+            "loss_dc_resistance_W": 3.374482962338384,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.018039200997384798,
+            "turns": 21
+          },
+          "secondary": {
+            "conductor": "litz 889 x 0.1 mm",
+            "copper_area_m2": 6.982189672603315e-06,
+            "current_density_A_per_m2": 3999800.7051566234,
+            "current_rms_A": 27.927367176016034,
+            "effective_ac_factor": 1.8245186265701263,
+            "harmonics_used": 41,
+            "layers": 1,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.3110630365253306,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.181284231398723,
+              "total_W": 5.492347267924053
+            },
+            "loss_W": 6.040383590985635,
+            "loss_dc_resistance_W": 3.3106724716430125,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.004244790178083048,
+            "turns": 10
+          }
+        },
+        "window_fill": 0.33270646142418664
+      },
+      {
+        "arrangement": "P-S-P",
+        "conductor": "litz",
+        "copper_loss_W": 15.401282508385094,
+        "copper_mass_kg": 0.17697975279630776,
+        "core": "core.tdk-e70-33-32",
+        "core_loss_W": 21.136613225940767,
+        "core_loss_notes": [],
+        "core_name": "E 70/33/32",
+        "core_volume_m3": 0.00010200000000000001,
+        "evaluation": "complete",
+        "external_inductance_required_H": 3.360083529219584e-05,
+        "feasible": true,
+        "flux_density_allowed_T": 0.27299999999999996,
+        "flux_density_max_T": 0.15413422123168946,
+        "flux_density_peak_T": 0.15413422123040826,
+        "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+        "id": "E70/33/32|N87|19:10|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+        "layout": {
+          "bounding_volume_m3": 0.000266868585,
+          "checks": [
+            {
+              "code": "radial_fit",
+              "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 12.50 mm",
+              "passed": true
+            }
+          ],
+          "copper_volume_m3": 1.9811905608004898e-05,
+          "core_exposed_area_m2": 0.01584793,
+          "core_volume_m3": 0.00011335679999999998,
+          "fidelity": "parametric_e_core",
+          "layers": [
+            {
+              "d_in_m": 0.0015999999999999999,
+              "d_out_m": 0.004210076627227638,
+              "mean_turn_length_m": 0.12625289404889212,
+              "section": 0,
+              "turns": 10,
+              "winding": "primary"
+            },
+            {
+              "d_in_m": 0.004410076627227638,
+              "d_out_m": 0.008137089506196531,
+              "mean_turn_length_m": 0.14741808494813602,
+              "section": 1,
+              "turns": 10,
+              "winding": "secondary"
+            },
+            {
+              "d_in_m": 0.008337089506196532,
+              "d_out_m": 0.010947166133424169,
+              "mean_turn_length_m": 0.16858327584737992,
+              "section": 2,
+              "turns": 9,
+              "winding": "primary"
+            }
+          ],
+          "notes": [
+            "parametric E-core layout: per-layer radial position and mean turn length from the core outline"
+          ],
+          "winding_exposed_area_m2": 0.0042268571836540725,
+          "winding_height_m": 0.04041,
+          "window_fill_geometric": 0.23683437322332054
+        },
+        "leakage_inductance_H": 1.3991647078041575e-06,
+        "loss_density_W_per_m3": 207221.6982935369,
+        "magnetising_current_peak_A": 0.5663308704128482,
+        "magnetising_current_share_of_primary_peak": 0.039561923231624795,
+        "magnetising_inductance": {
+          "datasheet_AL_H": 0.0035017,
+          "datasheet_AL_nH": 9700.0,
+          "effective_permeability": 1698.4455958549222,
+          "reluctance_model_H": 0.0035318572470698748,
+          "residual_gap_per_leg_m": 1e-05
+        },
+        "mass_kg": 0.6909797527963077,
+        "material": "material.tdk-n87",
+        "material_grade": "N87",
+        "saturation_flux_density_T": 0.39,
+        "saturation_margin": 0.6047840481238732,
+        "series_inductance_total_H": 3.5e-05,
+        "standard_size_equivalent": false,
+        "tags": {
+          "current_density_A_per_mm2": 4.0,
+          "strand_diameter_mm": 0.1
+        },
+        "temperature_rise_K": 63.521070372950646,
+        "thermal": {
+          "ambient_K": 313.15,
+          "assumptions": [
+            "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "core node = volume average; winding nodes at the section mid-build",
+            "end turns of the outermost winding are its only surface to ambient; inner windings reach ambient through the outer windings and the core",
+            "hot spots: uniformly heated slab estimates (labelled estimates)"
+          ],
+          "converged": true,
+          "cooling": {
+            "ambient_K": 313.15,
+            "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+            "emissivity": 0.9,
+            "forced_h_W_per_m2K": 40.0,
+            "mode": "forced",
+            "radiation": true
+          },
+          "hotspot_core_K": 353.48285369624847,
+          "hotspot_winding_K": 376.6710703729506,
+          "hotspots_K": {
+            "core": 353.48285369624847,
+            "primary": 375.61223614456,
+            "primary.s0": 375.61223614456,
+            "primary.s2": 367.24990504373176,
+            "secondary": 376.6710703729506,
+            "secondary.s1": 376.6710703729506
+          },
+          "iterations": 4,
+          "losses_at_estimated_temperatures": {
+            "core_W": 23.487327292956994,
+            "total_W": 38.88109009154803,
+            "windings_W": {
+              "primary": 8.749060415094428,
+              "secondary": 6.64470238349661
+            }
+          },
+          "method": "thermal_network_electrothermal",
+          "temperature_rise_K": 63.521070372950646,
+          "temperatures_K": {
+            "core": 350.34898060433005,
+            "primary.s0": 375.1204556923877,
+            "primary.s2": 366.75812459155946,
+            "secondary.s1": 375.9667912827789
+          }
+        },
+        "total_loss_W": 36.53789573432586,
+        "turns": {
+          "primary": 19,
+          "secondary": 10
+        },
+        "turns_ratio": 1.9,
+        "turns_ratio_error": -0.050000000000000044,
+        "turns_ratio_target": 2.0,
+        "violation_codes": [],
+        "violations": [],
+        "warnings": [],
+        "windings": {
+          "primary": {
+            "conductor": "litz 436 x 0.1 mm",
+            "copper_area_m2": 3.4243359924128744e-06,
+            "current_density_A_per_m2": 3994096.931593199,
+            "current_rms_A": 13.677129880040413,
+            "effective_ac_factor": 2.613123825300731,
+            "harmonics_used": 41,
+            "layers": 2,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.353605943003048,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 1.9578491084629954,
+              "total_W": 5.3114550514660435
+            },
+            "loss_W": 8.762349523770382,
+            "loss_dc_resistance_W": 3.3532086918085358,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.017925473695619216,
+            "turns": 19
+          },
+          "secondary": {
+            "conductor": "litz 889 x 0.1 mm",
+            "copper_area_m2": 6.982189672603315e-06,
+            "current_density_A_per_m2": 3999800.7051566234,
+            "current_rms_A": 27.927367176016034,
+            "effective_ac_factor": 1.8257543324547647,
+            "harmonics_used": 41,
+            "layers": 1,
+            "litz_1d_reference": {
+              "dc_and_skin_W": 3.636697485109685,
+              "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+              "proximity_W": 2.4711757063795594,
+              "total_W": 6.107873191489245
+            },
+            "loss_W": 6.638932984614712,
+            "loss_dc_resistance_W": 3.6362685091857503,
+            "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+            "r_dc_Ohm": 0.00466225426552214,
+            "turns": 10
+          }
+        },
+        "window_fill": 0.29579886092517055
+      }
+    ],
+    "copper_loss_W": 15.907916947102418,
+    "core_loss_W": 19.137732467396347,
+    "excitation": {
+      "basis": "imported",
+      "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+      "series_inductance_total_H": 3.5e-05,
+      "throughput_power_W": 10000.280228621436
+    },
+    "external_inductance_required_H": 3.3449416011381665e-05,
+    "flux_density_peak_T": 0.14642751016888786,
+    "hot_spot_temperature_rise_K": 63.08385214301933,
+    "leakage_inductance_H": 1.5505839886183287e-06,
+    "loss_model_verification": {
+      "evidence_refs": [
+        "check:igse.ki-approximation-agreement",
+        "check:igse.minor-loop-detection"
+      ],
+      "in_verified_range": true,
+      "level": "L2",
+      "state": "verified",
+      "statement": "Passing evidence up to L2 applies to these conditions for aipe.magnetics.model.igse. 3 ranged record(s) do not cover the supplied conditions."
+    },
+    "magnetising_inductance_H": 0.003913415232210388,
+    "material_comparison_summary": {
+      "reference_core": "core.tdk-e70-33-32",
+      "rows": [
+        {
+          "bsat_T": 0.38,
+          "bsat_status": "looked_up",
+          "core_loss_W": 9.556365211463406,
+          "evaluable_for_design": true,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "3C94",
+          "interpolated": false,
+          "loss_density_W_per_m3": 93689.85501434711,
+          "loss_notes": [
+            "material.ferroxcube-3c94: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3c94-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.ferroxcube",
+          "material": "material.ferroxcube-3c94",
+          "minimum_primary_turns": 12,
+          "missing_data": [
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-3c94-90c"
+          ],
+          "reasons_not_evaluable": [],
+          "saturation_margin": 0.6146644469239793
+        },
+        {
+          "bsat_T": 0.38,
+          "bsat_status": "looked_up",
+          "core_loss_W": 12.733234161607873,
+          "evaluable_for_design": true,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "3C90",
+          "interpolated": false,
+          "loss_density_W_per_m3": 124835.62903537128,
+          "loss_notes": [
+            "material.ferroxcube-3c90: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3c90-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.ferroxcube",
+          "material": "material.ferroxcube-3c90",
+          "minimum_primary_turns": 12,
+          "missing_data": [
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-3c90-90c"
+          ],
+          "reasons_not_evaluable": [],
+          "saturation_margin": 0.6146644469239793
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 13.324985746045053,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "77",
+          "interpolated": false,
+          "loss_density_W_per_m3": 130637.11515730443,
+          "loss_notes": [
+            "material.fair-rite-77: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-77-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.fair-rite",
+          "material": "material.fair-rite-77",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-77-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 14.024439826144443,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "78",
+          "interpolated": false,
+          "loss_density_W_per_m3": 137494.5080994553,
+          "loss_notes": [
+            "material.fair-rite-78: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-78-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.fair-rite",
+          "material": "material.fair-rite-78",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-78-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 18.06410597015683,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "N27",
+          "interpolated": false,
+          "loss_density_W_per_m3": 177099.07813879245,
+          "loss_notes": [
+            "material.tdk-n27: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-n27-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.tdk",
+          "material": "material.tdk-n27",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": true,
+          "parameter_sets": [
+            "set.magnet-fit-n27-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        },
+        {
+          "bsat_T": 0.39,
+          "bsat_status": "looked_up",
+          "core_loss_W": 19.137732467396347,
+          "evaluable_for_design": true,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "N87",
+          "interpolated": false,
+          "loss_density_W_per_m3": 187624.82811172886,
+          "loss_notes": [],
+          "manufacturer_ref": "manufacturer.tdk",
+          "material": "material.tdk-n87",
+          "minimum_primary_turns": 11,
+          "missing_data": [
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": true,
+          "parameter_sets": [
+            "set.tdk-datasheet-fit-n87-100c"
+          ],
+          "reasons_not_evaluable": [],
+          "saturation_margin": 0.6245448457208004
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 27.87655040567802,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "3E6",
+          "interpolated": false,
+          "loss_density_W_per_m3": 273299.51378115703,
+          "loss_notes": [
+            "material.ferroxcube-3e6: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3e6-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.ferroxcube",
+          "material": "material.ferroxcube-3e6",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-3e6-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 32.368427828698,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "N30",
+          "interpolated": false,
+          "loss_density_W_per_m3": 317337.52773233334,
+          "loss_notes": [
+            "material.tdk-n30: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-n30-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.tdk",
+          "material": "material.tdk-n30",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-n30-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 41.806926406731144,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "N49",
+          "interpolated": false,
+          "loss_density_W_per_m3": 409871.827516972,
+          "loss_notes": [
+            "material.tdk-n49: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-n49-90c is used"
+          ],
+          "manufacturer_ref": "manufacturer.tdk",
+          "material": "material.tdk-n49",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-n49-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        },
+        {
+          "bsat_T": null,
+          "bsat_status": null,
+          "core_loss_W": 63.519429907270556,
+          "evaluable_for_design": false,
+          "flux_density_peak_T": 0.14642751016888786,
+          "grade": "3F4",
+          "interpolated": false,
+          "loss_density_W_per_m3": 622739.5088948093,
+          "loss_notes": [
+            "material.ferroxcube-3f4: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3f4-90c is used",
+            "set.magnet-fit-3f4-90c: peak flux density 0.146 T exceeds the set's fitted range"
+          ],
+          "manufacturer_ref": "manufacturer.ferroxcube",
+          "material": "material.ferroxcube-3f4",
+          "minimum_primary_turns": null,
+          "missing_data": [
+            "saturation flux density vs temperature",
+            "density",
+            "Curie temperature",
+            "resistivity",
+            "datasheet core-loss reference points",
+            "B-H loop data (coercivity / remanence)",
+            "DC-bias (premagnetisation) data",
+            "permeability vs amplitude / temperature (complex permeability)"
+          ],
+          "offered_in_reference_core": false,
+          "parameter_sets": [
+            "set.magnet-fit-3f4-90c"
+          ],
+          "reasons_not_evaluable": [
+            "no saturation flux density data"
+          ],
+          "saturation_margin": null
+        }
+      ]
+    },
+    "measurement_requests_count": 10,
+    "result_path": "${RUN_DIR}/tasks/magnetics-transformer-design/magnetics-design-result.json",
+    "selected_candidate": {
+      "arrangement": "P-S-P",
+      "conductor": "litz",
+      "copper_loss_W": 15.907916947102418,
+      "copper_mass_kg": 0.18213664666192864,
+      "core": "core.tdk-e70-33-32",
+      "core_loss_W": 19.137732467396347,
+      "core_loss_notes": [],
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "evaluation": "complete",
+      "external_inductance_required_H": 3.3449416011381665e-05,
+      "feasible": true,
+      "flux_density_allowed_T": 0.27299999999999996,
+      "flux_density_max_T": 0.146427510170105,
+      "flux_density_peak_T": 0.14642751016888786,
+      "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+      "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+      "layout": {
+        "bounding_volume_m3": 0.000266868585,
+        "checks": [
+          {
+            "code": "radial_fit",
+            "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 12.50 mm",
+            "passed": true
+          }
+        ],
+        "copper_volume_m3": 2.0389191387207952e-05,
+        "core_exposed_area_m2": 0.01584793,
+        "core_volume_m3": 0.00011335679999999998,
+        "fidelity": "parametric_e_core",
+        "layers": [
+          {
+            "d_in_m": 0.0015999999999999999,
+            "d_out_m": 0.004210076627227638,
+            "mean_turn_length_m": 0.12625289404889212,
+            "section": 0,
+            "turns": 10,
+            "winding": "primary"
+          },
+          {
+            "d_in_m": 0.004410076627227638,
+            "d_out_m": 0.008137089506196531,
+            "mean_turn_length_m": 0.14741808494813602,
+            "section": 1,
+            "turns": 10,
+            "winding": "secondary"
+          },
+          {
+            "d_in_m": 0.008337089506196532,
+            "d_out_m": 0.010947166133424169,
+            "mean_turn_length_m": 0.16858327584737992,
+            "section": 2,
+            "turns": 10,
+            "winding": "primary"
+          }
+        ],
+        "notes": [
+          "parametric E-core layout: per-layer radial position and mean turn length from the core outline"
+        ],
+        "winding_exposed_area_m2": 0.0042268571836540725,
+        "winding_height_m": 0.04041,
+        "window_fill_geometric": 0.24284693795636864
+      },
+      "leakage_inductance_H": 1.5505839886183287e-06,
+      "loss_density_W_per_m3": 187624.82811172886,
+      "magnetising_current_peak_A": 0.5111136105475954,
+      "magnetising_current_share_of_primary_peak": 0.035704635716541366,
+      "magnetising_inductance": {
+        "datasheet_AL_H": 0.0038799999999999998,
+        "datasheet_AL_nH": 9700.0,
+        "effective_permeability": 1698.4455958549222,
+        "reluctance_model_H": 0.003913415232210388,
+        "residual_gap_per_leg_m": 1e-05
+      },
+      "mass_kg": 0.6961366466619286,
+      "material": "material.tdk-n87",
+      "material_grade": "N87",
+      "saturation_flux_density_T": 0.39,
+      "saturation_margin": 0.6245448457176794,
+      "series_inductance_total_H": 3.5e-05,
+      "standard_size_equivalent": false,
+      "tags": {
+        "current_density_A_per_mm2": 4.0,
+        "strand_diameter_mm": 0.1
+      },
+      "temperature_rise_K": 63.08385214301933,
+      "thermal": {
+        "ambient_K": 313.15,
+        "assumptions": [
+          "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+          "core node = volume average; winding nodes at the section mid-build",
+          "end turns of the outermost winding are its only surface to ambient; inner windings reach ambient through the outer windings and the core",
+          "hot spots: uniformly heated slab estimates (labelled estimates)"
+        ],
+        "converged": true,
+        "cooling": {
+          "ambient_K": 313.15,
+          "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+          "emissivity": 0.9,
+          "forced_h_W_per_m2K": 40.0,
+          "mode": "forced",
+          "radiation": true
+        },
+        "hotspot_core_K": 350.54468564851254,
+        "hotspot_winding_K": 376.2338521430193,
+        "hotspots_K": {
+          "core": 350.54468564851254,
+          "primary": 374.6845116361849,
+          "primary.s0": 374.6845116361849,
+          "primary.s2": 368.18800785360355,
+          "secondary": 376.2338521430193,
+          "secondary.s1": 376.2338521430193
+        },
+        "iterations": 4,
+        "losses_at_estimated_temperatures": {
+          "core_W": 21.15227314163747,
+          "total_W": 37.053396173325396,
+          "windings_W": {
+            "primary": 9.282071268447861,
+            "secondary": 6.619051763240064
+          }
+        },
+        "method": "thermal_network_electrothermal",
+        "temperature_rise_K": 63.08385214301933,
+        "temperatures_K": {
+          "core": 347.72237475699774,
+          "primary.s0": 374.19260332106694,
+          "primary.s2": 367.6960995384856,
+          "secondary.s1": 375.5322917894371
+        }
+      },
+      "total_loss_W": 35.04564941449877,
+      "turns": {
+        "primary": 20,
+        "secondary": 10
+      },
+      "turns_ratio": 2.0,
+      "turns_ratio_error": 0.0,
+      "turns_ratio_target": 2.0,
+      "violation_codes": [],
+      "violations": [],
+      "warnings": [],
+      "windings": {
+        "primary": {
+          "conductor": "litz 436 x 0.1 mm",
+          "copper_area_m2": 3.4243359924128744e-06,
+          "current_density_A_per_m2": 3994096.931593199,
+          "current_rms_A": 13.677129880040413,
+          "effective_ac_factor": 2.6131238253007334,
+          "harmonics_used": 41,
+          "layers": 2,
+          "litz_1d_reference": {
+            "dc_and_skin_W": 3.5569897347007635,
+            "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+            "proximity_W": 2.3168552908957643,
+            "total_W": 5.873845025596528
+          },
+          "loss_W": 9.293753600639738,
+          "loss_dc_resistance_W": 3.5565683916911817,
+          "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+          "r_dc_Ohm": 0.01901258734884946,
+          "turns": 20
+        },
+        "secondary": {
+          "conductor": "litz 889 x 0.1 mm",
+          "copper_area_m2": 6.982189672603315e-06,
+          "current_density_A_per_m2": 3999800.7051566234,
+          "current_rms_A": 27.927367176016034,
+          "effective_ac_factor": 1.8189425037656954,
+          "harmonics_used": 41,
+          "layers": 1,
+          "litz_1d_reference": {
+            "dc_and_skin_W": 3.636697485109685,
+            "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+            "proximity_W": 2.4508088736346734,
+            "total_W": 6.087506358744358
+          },
+          "loss_W": 6.614163346462681,
+          "loss_dc_resistance_W": 3.6362685091857503,
+          "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+          "r_dc_Ohm": 0.00466225426552214,
+          "turns": 10
+        }
+      },
+      "window_fill": 0.30330836968046193
+    },
+    "selected_core": "core.tdk-e70-33-32",
+    "square_current_comparison": {
+      "actual_currents": {
+        "primary_peak_A": 14.315049020673944,
+        "primary_rms_A": 13.677129880040413,
+        "secondary_peak_A": 32.627379417419434,
+        "secondary_rms_A": 27.927367176016034
+      },
+      "copper_loss_W": {
+        "actual_rms_dowell_at_fundamental": {
+          "primary": 9.183628834119107,
+          "secondary": 6.57123410496372
+        },
+        "actual_waveform_per_layer_harmonic_dowell": {
+          "primary": 9.293753600639738,
+          "secondary": 6.614163346462681
+        },
+        "square_rms_dowell_at_fundamental_v02_method": {
+          "primary": 7.6687925337587295,
+          "secondary": 5.264408103135284
+        }
+      },
+      "copper_loss_total_W": {
+        "actual_rms_dowell_at_fundamental": 15.754862939082827,
+        "actual_waveform_per_layer_harmonic_dowell": 15.907916947102418,
+        "square_rms_dowell_at_fundamental_v02_method": 12.933200636894014
+      },
+      "dowell_factor_at_fundamental": {
+        "primary": 2.582160055061448,
+        "secondary": 1.8071366535127462
+      },
+      "note": "same core, turns, conductors and arrangement for all three columns; the square approximation defines only an RMS value, so no harmonic content is attributed to it",
+      "public_design_transformer": {
+        "copper_loss_W": 15.269930686136696,
+        "core_loss_W": 29.487330948903,
+        "current_basis": "P/V square approximation, Dowell at the fundamental, datasheet mean turn length",
+        "flux_density_peak_T": 0.18304597698848613,
+        "status": "ok",
+        "total_loss_W": 44.7572616350397,
+        "turns": {
+          "primary": 16.0,
+          "secondary": 8.0
+        },
+        "window_fill": 0.2193603291453926
+      },
+      "rms_ratio_actual_over_square": {
+        "primary": 1.0943183130648373,
+        "secondary": 1.117245708874919
+      },
+      "square_currents": {
+        "basis": "I_rms = P / V (public design_transformer assumption)",
+        "primary_rms_A": 12.498310333247668,
+        "secondary_rms_A": 24.996620666495335
+      },
+      "throughput_power_W": 10000.280228621436
+    },
+    "total_loss_W": 35.04564941449877,
+    "turns_primary": 20,
+    "turns_ratio_actual": 2.0,
+    "turns_secondary": 10
+  },
+  "source_state_id": "aipe.workflow.dab-10kw-benchmark",
+  "source_state_sha256": "25c4ab4609ee4783d740695dbfaddd67732e788bf223e3cf20a2b7b91da49b60",
+  "started_at": "2026-11-28T20:35:40Z",
+  "state_proposal": {
+    "append": [
+      {
+        "path": "magnetics",
+        "value": {
+          "database_ref": "aipe-magnetics:core.tdk-e70-33-32",
+          "design_status": "candidate",
+          "evidence_refs": [
+            "evidence.magnetics-design-1c932b"
+          ],
+          "id": "magnetics.transformer-design",
+          "inductance": {
+            "unit": "H",
+            "value": 0.003913415232210388
+          },
+          "kind": "transformer",
+          "leakage_inductance": {
+            "unit": "H",
+            "value": 1.5505839886183287e-06
+          },
+          "role": "dab-isolation-transformer-candidate",
+          "turns_ratio": {
+            "unit": "1",
+            "value": 2.0
+          }
+        }
+      },
+      {
+        "path": "magnetics",
+        "value": {
+          "design_status": "candidate",
+          "evidence_refs": [
+            "evidence.magnetics-design-1c932b"
+          ],
+          "id": "magnetics.external-series-inductor",
+          "inductance": {
+            "unit": "H",
+            "value": 3.3449416011381665e-05
+          },
+          "kind": "inductor",
+          "role": "dab-external-series-inductance-required"
+        }
+      },
+      {
+        "path": "validation.checks",
+        "value": {
+          "description": "Waveform-informed transformer candidates found with saturation, fill and thermal constraints satisfied; L_total - L_leak split recorded.",
+          "evidence_refs": [
+            "evidence.magnetics-design-1c932b"
+          ],
+          "id": "check.magnetics-design-1c932b",
+          "kind": "analytical",
+          "status": "pass"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "artifacts": [
+          {
+            "description": "waveform-informed transformer design result (aipe_magnetics_design)",
+            "media_type": "application/json",
+            "sha256": "15f8de088046b8fc1450c9ba2508caa9c24f5a1012d9dad7630e9e6517d66a7b",
+            "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
+          }
+        ],
+        "description": "Waveform-informed transformer design from the executed Level 1 dataset: selected core.tdk-e70-33-32 20:10 turns, L_leak = 1.55 uH, external inductance required 33.45 uH, total loss 35.04564941449877 W at the design temperature; analytical models only (1-D Dowell, iGSE, 1-D leakage).",
+        "id": "evidence.magnetics-design-1c932b",
+        "kind": "analytical",
+        "provenance": {
+          "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
+          "agent": {
+            "id": "aipe.workflows",
+            "version": "0.2.0"
+          },
+          "created_at": "2026-11-28T20:35:40Z",
+          "inputs": [
+            "evidence.specification",
+            "evidence.analytic-sps-1c932b"
+          ],
+          "tool": {
+            "id": "aipe.magnetics-design.waveform-informed-design",
+            "version": "0.3.0"
+          }
+        },
+        "review_status": "unreviewed",
+        "source": {
+          "locator": "src/aipe_magnetics_design/design/transformers/waveform_informed.py",
+          "reference": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
+          "type": "repository"
+        }
+      }
+    ],
+    "extensions": {
+      "aipe.workflows.dab": {
+        "magnetics_design": {
+          "candidate_counts": {
+            "evaluated": 35,
+            "feasible": 12,
+            "infeasible": 23
+          },
+          "copper_loss_W": 15.907916947102418,
+          "core_loss_W": 19.137732467396347,
+          "excitation": {
+            "basis": "imported",
+            "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+            "series_inductance_total_H": 3.5e-05,
+            "throughput_power_W": 10000.280228621436
+          },
+          "external_inductance_required_H": 3.3449416011381665e-05,
+          "flux_density_peak_T": 0.14642751016888786,
+          "hot_spot_temperature_rise_K": 63.08385214301933,
+          "leakage_inductance_H": 1.5505839886183287e-06,
+          "loss_model_verification": {
+            "evidence_refs": [
+              "check:igse.ki-approximation-agreement",
+              "check:igse.minor-loop-detection"
+            ],
+            "in_verified_range": true,
+            "level": "L2",
+            "state": "verified",
+            "statement": "Passing evidence up to L2 applies to these conditions for aipe.magnetics.model.igse. 3 ranged record(s) do not cover the supplied conditions."
+          },
+          "magnetising_inductance_H": 0.003913415232210388,
+          "material_comparison_summary": {
+            "reference_core": "core.tdk-e70-33-32",
+            "rows": [
+              {
+                "bsat_T": 0.38,
+                "bsat_status": "looked_up",
+                "core_loss_W": 9.556365211463406,
+                "evaluable_for_design": true,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "3C94",
+                "interpolated": false,
+                "loss_density_W_per_m3": 93689.85501434711,
+                "loss_notes": [
+                  "material.ferroxcube-3c94: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3c94-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.ferroxcube",
+                "material": "material.ferroxcube-3c94",
+                "minimum_primary_turns": 12,
+                "missing_data": [
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-3c94-90c"
+                ],
+                "reasons_not_evaluable": [],
+                "saturation_margin": 0.6146644469239793
+              },
+              {
+                "bsat_T": 0.38,
+                "bsat_status": "looked_up",
+                "core_loss_W": 12.733234161607873,
+                "evaluable_for_design": true,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "3C90",
+                "interpolated": false,
+                "loss_density_W_per_m3": 124835.62903537128,
+                "loss_notes": [
+                  "material.ferroxcube-3c90: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3c90-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.ferroxcube",
+                "material": "material.ferroxcube-3c90",
+                "minimum_primary_turns": 12,
+                "missing_data": [
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-3c90-90c"
+                ],
+                "reasons_not_evaluable": [],
+                "saturation_margin": 0.6146644469239793
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 13.324985746045053,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "77",
+                "interpolated": false,
+                "loss_density_W_per_m3": 130637.11515730443,
+                "loss_notes": [
+                  "material.fair-rite-77: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-77-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.fair-rite",
+                "material": "material.fair-rite-77",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-77-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 14.024439826144443,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "78",
+                "interpolated": false,
+                "loss_density_W_per_m3": 137494.5080994553,
+                "loss_notes": [
+                  "material.fair-rite-78: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-78-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.fair-rite",
+                "material": "material.fair-rite-78",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-78-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 18.06410597015683,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "N27",
+                "interpolated": false,
+                "loss_density_W_per_m3": 177099.07813879245,
+                "loss_notes": [
+                  "material.tdk-n27: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-n27-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.tdk",
+                "material": "material.tdk-n27",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": true,
+                "parameter_sets": [
+                  "set.magnet-fit-n27-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              },
+              {
+                "bsat_T": 0.39,
+                "bsat_status": "looked_up",
+                "core_loss_W": 19.137732467396347,
+                "evaluable_for_design": true,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "N87",
+                "interpolated": false,
+                "loss_density_W_per_m3": 187624.82811172886,
+                "loss_notes": [],
+                "manufacturer_ref": "manufacturer.tdk",
+                "material": "material.tdk-n87",
+                "minimum_primary_turns": 11,
+                "missing_data": [
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": true,
+                "parameter_sets": [
+                  "set.tdk-datasheet-fit-n87-100c"
+                ],
+                "reasons_not_evaluable": [],
+                "saturation_margin": 0.6245448457208004
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 27.87655040567802,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "3E6",
+                "interpolated": false,
+                "loss_density_W_per_m3": 273299.51378115703,
+                "loss_notes": [
+                  "material.ferroxcube-3e6: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3e6-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.ferroxcube",
+                "material": "material.ferroxcube-3e6",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-3e6-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 32.368427828698,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "N30",
+                "interpolated": false,
+                "loss_density_W_per_m3": 317337.52773233334,
+                "loss_notes": [
+                  "material.tdk-n30: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-n30-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.tdk",
+                "material": "material.tdk-n30",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-n30-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 41.806926406731144,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "N49",
+                "interpolated": false,
+                "loss_density_W_per_m3": 409871.827516972,
+                "loss_notes": [
+                  "material.tdk-n49: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-n49-90c is used"
+                ],
+                "manufacturer_ref": "manufacturer.tdk",
+                "material": "material.tdk-n49",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-n49-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              },
+              {
+                "bsat_T": null,
+                "bsat_status": null,
+                "core_loss_W": 63.519429907270556,
+                "evaluable_for_design": false,
+                "flux_density_peak_T": 0.14642751016888786,
+                "grade": "3F4",
+                "interpolated": false,
+                "loss_density_W_per_m3": 622739.5088948093,
+                "loss_notes": [
+                  "material.ferroxcube-3f4: temperature 100.0 degC is outside the fit temperatures 25..90 degC of the parameter sets covering 100000 Hz; temperature_extrapolated: set set.magnet-fit-3f4-90c is used",
+                  "set.magnet-fit-3f4-90c: peak flux density 0.146 T exceeds the set's fitted range"
+                ],
+                "manufacturer_ref": "manufacturer.ferroxcube",
+                "material": "material.ferroxcube-3f4",
+                "minimum_primary_turns": null,
+                "missing_data": [
+                  "saturation flux density vs temperature",
+                  "density",
+                  "Curie temperature",
+                  "resistivity",
+                  "datasheet core-loss reference points",
+                  "B-H loop data (coercivity / remanence)",
+                  "DC-bias (premagnetisation) data",
+                  "permeability vs amplitude / temperature (complex permeability)"
+                ],
+                "offered_in_reference_core": false,
+                "parameter_sets": [
+                  "set.magnet-fit-3f4-90c"
+                ],
+                "reasons_not_evaluable": [
+                  "no saturation flux density data"
+                ],
+                "saturation_margin": null
+              }
+            ]
+          },
+          "measurement_requests_count": 10,
+          "result_path": "${RUN_DIR}/tasks/magnetics-transformer-design/magnetics-design-result.json",
+          "selected_candidate": {
+            "arrangement": "P-S-P",
+            "conductor": "litz",
+            "copper_loss_W": 15.907916947102418,
+            "copper_mass_kg": 0.18213664666192864,
+            "core": "core.tdk-e70-33-32",
+            "core_loss_W": 19.137732467396347,
+            "core_loss_notes": [],
+            "core_name": "E 70/33/32",
+            "core_volume_m3": 0.00010200000000000001,
+            "evaluation": "complete",
+            "external_inductance_required_H": 3.3449416011381665e-05,
+            "feasible": true,
+            "flux_density_allowed_T": 0.27299999999999996,
+            "flux_density_max_T": 0.146427510170105,
+            "flux_density_peak_T": 0.14642751016888786,
+            "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
+            "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
+            "layout": {
+              "bounding_volume_m3": 0.000266868585,
+              "checks": [
+                {
+                  "code": "radial_fit",
+                  "message": "radial build 11.05 mm (incl. bobbin and insulation) vs available 12.50 mm",
+                  "passed": true
+                }
+              ],
+              "copper_volume_m3": 2.0389191387207952e-05,
+              "core_exposed_area_m2": 0.01584793,
+              "core_volume_m3": 0.00011335679999999998,
+              "fidelity": "parametric_e_core",
+              "layers": [
+                {
+                  "d_in_m": 0.0015999999999999999,
+                  "d_out_m": 0.004210076627227638,
+                  "mean_turn_length_m": 0.12625289404889212,
+                  "section": 0,
+                  "turns": 10,
+                  "winding": "primary"
+                },
+                {
+                  "d_in_m": 0.004410076627227638,
+                  "d_out_m": 0.008137089506196531,
+                  "mean_turn_length_m": 0.14741808494813602,
+                  "section": 1,
+                  "turns": 10,
+                  "winding": "secondary"
+                },
+                {
+                  "d_in_m": 0.008337089506196532,
+                  "d_out_m": 0.010947166133424169,
+                  "mean_turn_length_m": 0.16858327584737992,
+                  "section": 2,
+                  "turns": 10,
+                  "winding": "primary"
+                }
+              ],
+              "notes": [
+                "parametric E-core layout: per-layer radial position and mean turn length from the core outline"
+              ],
+              "winding_exposed_area_m2": 0.0042268571836540725,
+              "winding_height_m": 0.04041,
+              "window_fill_geometric": 0.24284693795636864
+            },
+            "leakage_inductance_H": 1.5505839886183287e-06,
+            "loss_density_W_per_m3": 187624.82811172886,
+            "magnetising_current_peak_A": 0.5111136105475954,
+            "magnetising_current_share_of_primary_peak": 0.035704635716541366,
+            "magnetising_inductance": {
+              "datasheet_AL_H": 0.0038799999999999998,
+              "datasheet_AL_nH": 9700.0,
+              "effective_permeability": 1698.4455958549222,
+              "reluctance_model_H": 0.003913415232210388,
+              "residual_gap_per_leg_m": 1e-05
+            },
+            "mass_kg": 0.6961366466619286,
+            "material": "material.tdk-n87",
+            "material_grade": "N87",
+            "saturation_flux_density_T": 0.39,
+            "saturation_margin": 0.6245448457176794,
+            "series_inductance_total_H": 3.5e-05,
+            "standard_size_equivalent": false,
+            "tags": {
+              "current_density_A_per_mm2": 4.0,
+              "strand_diameter_mm": 0.1
+            },
+            "temperature_rise_K": 63.08385214301933,
+            "thermal": {
+              "ambient_K": 313.15,
+              "assumptions": [
+                "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+                "core node = volume average; winding nodes at the section mid-build",
+                "end turns of the outermost winding are its only surface to ambient; inner windings reach ambient through the outer windings and the core",
+                "hot spots: uniformly heated slab estimates (labelled estimates)"
+              ],
+              "converged": true,
+              "cooling": {
+                "ambient_K": 313.15,
+                "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
+                "emissivity": 0.9,
+                "forced_h_W_per_m2K": 40.0,
+                "mode": "forced",
+                "radiation": true
+              },
+              "hotspot_core_K": 350.54468564851254,
+              "hotspot_winding_K": 376.2338521430193,
+              "hotspots_K": {
+                "core": 350.54468564851254,
+                "primary": 374.6845116361849,
+                "primary.s0": 374.6845116361849,
+                "primary.s2": 368.18800785360355,
+                "secondary": 376.2338521430193,
+                "secondary.s1": 376.2338521430193
+              },
+              "iterations": 4,
+              "losses_at_estimated_temperatures": {
+                "core_W": 21.15227314163747,
+                "total_W": 37.053396173325396,
+                "windings_W": {
+                  "primary": 9.282071268447861,
+                  "secondary": 6.619051763240064
+                }
+              },
+              "method": "thermal_network_electrothermal",
+              "temperature_rise_K": 63.08385214301933,
+              "temperatures_K": {
+                "core": 347.72237475699774,
+                "primary.s0": 374.19260332106694,
+                "primary.s2": 367.6960995384856,
+                "secondary.s1": 375.5322917894371
+              }
+            },
+            "total_loss_W": 35.04564941449877,
+            "turns": {
+              "primary": 20,
+              "secondary": 10
+            },
+            "turns_ratio": 2.0,
+            "turns_ratio_error": 0.0,
+            "turns_ratio_target": 2.0,
+            "violation_codes": [],
+            "violations": [],
+            "warnings": [],
+            "windings": {
+              "primary": {
+                "conductor": "litz 436 x 0.1 mm",
+                "copper_area_m2": 3.4243359924128744e-06,
+                "current_density_A_per_m2": 3994096.931593199,
+                "current_rms_A": 13.677129880040413,
+                "effective_ac_factor": 2.6131238253007334,
+                "harmonics_used": 41,
+                "layers": 2,
+                "litz_1d_reference": {
+                  "dc_and_skin_W": 3.5569897347007635,
+                  "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+                  "proximity_W": 2.3168552908957643,
+                  "total_W": 5.873845025596528
+                },
+                "loss_W": 9.293753600639738,
+                "loss_dc_resistance_W": 3.5565683916911817,
+                "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+                "r_dc_Ohm": 0.01901258734884946,
+                "turns": 20
+              },
+              "secondary": {
+                "conductor": "litz 889 x 0.1 mm",
+                "copper_area_m2": 6.982189672603315e-06,
+                "current_density_A_per_m2": 3999800.7051566234,
+                "current_rms_A": 27.927367176016034,
+                "effective_ac_factor": 1.8189425037656954,
+                "harmonics_used": 41,
+                "layers": 1,
+                "litz_1d_reference": {
+                  "dc_and_skin_W": 3.636697485109685,
+                  "method": "strand skin factor + 1-D window-field proximity (Sullivan 1999), reference only",
+                  "proximity_W": 2.4508088736346734,
+                  "total_W": 6.087506358744358
+                },
+                "loss_W": 6.614163346462681,
+                "loss_dc_resistance_W": 3.6362685091857503,
+                "method": "dowell_per_layer_harmonic_litz_strand_sublayers",
+                "r_dc_Ohm": 0.00466225426552214,
+                "turns": 10
+              }
+            },
+            "window_fill": 0.30330836968046193
+          },
+          "selected_core": "core.tdk-e70-33-32",
+          "square_current_comparison": {
+            "actual_currents": {
+              "primary_peak_A": 14.315049020673944,
+              "primary_rms_A": 13.677129880040413,
+              "secondary_peak_A": 32.627379417419434,
+              "secondary_rms_A": 27.927367176016034
+            },
+            "copper_loss_W": {
+              "actual_rms_dowell_at_fundamental": {
+                "primary": 9.183628834119107,
+                "secondary": 6.57123410496372
+              },
+              "actual_waveform_per_layer_harmonic_dowell": {
+                "primary": 9.293753600639738,
+                "secondary": 6.614163346462681
+              },
+              "square_rms_dowell_at_fundamental_v02_method": {
+                "primary": 7.6687925337587295,
+                "secondary": 5.264408103135284
+              }
+            },
+            "copper_loss_total_W": {
+              "actual_rms_dowell_at_fundamental": 15.754862939082827,
+              "actual_waveform_per_layer_harmonic_dowell": 15.907916947102418,
+              "square_rms_dowell_at_fundamental_v02_method": 12.933200636894014
+            },
+            "dowell_factor_at_fundamental": {
+              "primary": 2.582160055061448,
+              "secondary": 1.8071366535127462
+            },
+            "note": "same core, turns, conductors and arrangement for all three columns; the square approximation defines only an RMS value, so no harmonic content is attributed to it",
+            "public_design_transformer": {
+              "copper_loss_W": 15.269930686136696,
+              "core_loss_W": 29.487330948903,
+              "current_basis": "P/V square approximation, Dowell at the fundamental, datasheet mean turn length",
+              "flux_density_peak_T": 0.18304597698848613,
+              "status": "ok",
+              "total_loss_W": 44.7572616350397,
+              "turns": {
+                "primary": 16.0,
+                "secondary": 8.0
+              },
+              "window_fill": 0.2193603291453926
+            },
+            "rms_ratio_actual_over_square": {
+              "primary": 1.0943183130648373,
+              "secondary": 1.117245708874919
+            },
+            "square_currents": {
+              "basis": "I_rms = P / V (public design_transformer assumption)",
+              "primary_rms_A": 12.498310333247668,
+              "secondary_rms_A": 24.996620666495335
+            },
+            "throughput_power_W": 10000.280228621436
+          },
+          "total_loss_W": 35.04564941449877,
+          "turns_primary": 20,
+          "turns_ratio_actual": 2.0,
+          "turns_secondary": 10
+        }
+      }
+    },
+    "updated_at": "2026-11-28T20:35:42Z"
+  },
+  "status": "completed",
+  "task_id": "magnetics-transformer-design",
+  "task_version": "0.2.0",
+  "tool": {
+    "id": "aipe.magnetics-design.waveform-informed-design",
+    "name": "aipe_magnetics_design",
+    "version": "0.3.0"
+  },
+  "verification": {
+    "core_state_export_valid": true,
+    "evaluated_candidates": 35,
+    "external_inductance_consistent": true,
+    "feasible_candidates": 12
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "schema": "aipe-thermal-stage-a/0.1",
+  "label": "stage-A-secondary-bridge-forced",
+  "stage": "A",
+  "method": "analytical screening: aipe_thermal.heatsink Pareto (seeded DE, weight sweep + epsilon-constraint) per material, merged non-dominated set, shared-sink network check",
+  "task": {
+    "devices": [
+      {
+        "name": "secondary-1",
+        "power_W": 17.449297412431477,
+        "r_jc": 0.45758000000000004,
+        "r_cs": 0.1,
+        "footprint_area_m2": 0.00032,
+        "tj_max_C": 175.0,
+        "tj_design_C": 125.0,
+        "note": "C3M0025065K: database loss at the evaluation Tj, database Rth(j-c)",
+        "loss_model": null
+      },
+      {
+        "name": "secondary-2",
+        "power_W": 17.449297412431477,
+        "r_jc": 0.45758000000000004,
+        "r_cs": 0.1,
+        "footprint_area_m2": 0.00032,
+        "tj_max_C": 175.0,
+        "tj_design_C": 125.0,
+        "note": "C3M0025065K: database loss at the evaluation Tj, database Rth(j-c)",
+        "loss_model": null
+      },
+      {
+        "name": "secondary-3",
+        "power_W": 17.449297412431477,
+        "r_jc": 0.45758000000000004,
+        "r_cs": 0.1,
+        "footprint_area_m2": 0.00032,
+        "tj_max_C": 175.0,
+        "tj_design_C": 125.0,
+        "note": "C3M0025065K: database loss at the evaluation Tj, database Rth(j-c)",
+        "loss_model": null
+      },
+      {
+        "name": "secondary-4",
+        "power_W": 17.449297412431477,
+        "r_jc": 0.45758000000000004,
+        "r_cs": 0.1,
+        "footprint_area_m2": 0.00032,
+        "tj_max_C": 175.0,
+        "tj_design_C": 125.0,
+        "note": "C3M0025065K: database loss at the evaluation Tj, database Rth(j-c)",
+        "loss_model": null
+      }
+    ],
+    "t_ambient_C": 40.0,
+    "cooling": "forced",
+    "materials": [
+      "Al-6063-T5"
+    ],
+    "bounds": {
+      "length": [
+        0.08,
+        0.16
+      ],
+      "width": [
+        0.06,
+        0.12
+      ],
+      "fin_height": [
+        0.015,
+        0.05
+      ],
+      "fin_thickness": [
+        0.002,
+        0.004
+      ],
+      "fin_gap": [
+        0.004,
+        0.012
+      ],
+      "base_thickness": [
+        0.004,
+        0.01
+      ]
+    },
+    "volumetric_flow": null,
+    "fan_curve": null,
+    "n_fans": 1,
+    "fan_efficiency": 0.25,
+    "flow_bounds": [
+      0.003,
+      0.015
+    ],
+    "objectives": [
+      "r_th",
+      "mass",
+      "fan_power_W"
+    ],
+    "seed": 1,
+    "n_weights": 5,
+    "n_epsilon": 3,
+    "maxiter": 25,
+    "popsize": 10,
+    "n_flag": 3,
+    "tj_limit_C": 125.0,
+    "emissivity": 0.0,
+    "label": "stage-A-secondary-bridge-forced"
+  },
+  "fronts_by_material": {
+    "Al-6063-T5": {
+      "n_points": 8,
+      "n_evaluations": 14560,
+      "utopia": {
+        "r_th": 0.16961533265040113,
+        "mass": 0.0874456161947565,
+        "fan_power_W": 0.0032306184376084753
+      },
+      "nadir": {
+        "r_th": 1.2025554875288984,
+        "mass": 1.327960409184956,
+        "fan_power_W": 1.211327458298139
+      },
+      "scale": {
+        "r_th": 1.0329401548784973,
+        "mass": 1.2405147929901994,
+        "fan_power_W": 1.2080968398605305
+      }
+    }
+  },
+  "utopia": {
+    "r_th": 0.16961533265040113,
+    "mass": 0.0874456161947565,
+    "fan_power_W": 0.0032306184376084753
+  },
+  "nadir": {
+    "r_th": 1.2025554875288984,
+    "mass": 1.327960409184956,
+    "fan_power_W": 1.211327458298139
+  },
+  "objectives": [
+    "r_th",
+    "mass",
+    "fan_power_W"
+  ],
+  "n_candidates": 8,
+  "n_feasible": 6,
+  "pareto_set": [
+    {
+      "candidate_id": "A-000",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.08058377612527234,
+        "width": 0.06081514581108807,
+        "fin_height": 0.015360358867284533,
+        "fin_thickness": 0.0020304049983824735,
+        "fin_gap": 0.010400675869908131,
+        "base_thickness": 0.004044539588888208,
+        "volumetric_flow": 0.009408438108903348
+      },
+      "objectives": {
+        "r_th": 1.2025554875288984,
+        "mass": 0.0874456161947565,
+        "fan_power_W": 1.140416590164588
+      },
+      "method": "anchor-min-mass",
+      "junction_check": {
+        "tj_max_C": 133.6643726785967,
+        "t_sink_C": 121.82824003857556,
+        "hottest_device": "secondary-1",
+        "feasible": false,
+        "limit_C": 125.0,
+        "margin_K": -8.664372678596692
+      },
+      "distance_to_utopia": 1.373336292435277,
+      "fem_verification_recommended": false,
+      "flag_reason": null,
+      "performance_summary": {
+        "delta_T_base_K": 83.93498873590937,
+        "h": 54.08325028648425,
+        "fin_efficiency": 0.9799426024890384,
+        "regime": "forced-turbulent",
+        "pressure_drop_Pa": 30.303026309047894,
+        "fan_electrical_power_W": 1.140416590164588,
+        "r_convective": 1.1723715589299073,
+        "r_spreading_max": 0.10494057622934735,
+        "mass_kg": 0.0874456161947565,
+        "envelope_volume_m3": 9.509785937750022e-05,
+        "volumetric_flow": 0.009408438108903348
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-001",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.08099197532160482,
+        "width": 0.06462391382662835,
+        "fin_height": 0.04517684721720107,
+        "fin_thickness": 0.002025704984332154,
+        "fin_gap": 0.004084806218350192,
+        "base_thickness": 0.004112578190442571,
+        "volumetric_flow": 0.006398004819063193
+      },
+      "objectives": {
+        "r_th": 0.4405342816449764,
+        "mass": 0.2782540764293634,
+        "fan_power_W": 0.2939241805895039
+      },
+      "method": "weight-sweep",
+      "junction_check": {
+        "tj_max_C": 80.47743405440373,
+        "t_sink_C": 68.59285867096219,
+        "hottest_device": "secondary-1",
+        "feasible": true,
+        "limit_C": 125.0,
+        "margin_K": 44.52256594559627
+      },
+      "distance_to_utopia": 0.3877469858342147,
+      "fem_verification_recommended": true,
+      "flag_reason": "knee point (closest to utopia among feasible designs)",
+      "performance_summary": {
+        "delta_T_base_K": 30.74805506310479,
+        "h": 31.13473816096437,
+        "fin_efficiency": 0.9086619799378132,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 11.484993716859252,
+        "fan_electrical_power_W": 0.2939241805895039,
+        "r_convective": 0.4096563029894782,
+        "r_spreading_max": 0.108473826500192,
+        "mass_kg": 0.2782540764293634,
+        "envelope_volume_m3": 0.0002579817611765843,
+        "volumetric_flow": 0.006398004819063193
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-002",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.08302153296025067,
+        "width": 0.07579382007160441,
+        "fin_height": 0.03888837384685113,
+        "fin_thickness": 0.00200664633980975,
+        "fin_gap": 0.004069053813392341,
+        "base_thickness": 0.004133798976685307,
+        "volumetric_flow": 0.010360420986987263
+      },
+      "objectives": {
+        "r_th": 0.3527960828492226,
+        "mass": 0.2976313903980268,
+        "fan_power_W": 1.0487345391571776
+      },
+      "method": "weight-sweep",
+      "junction_check": {
+        "tj_max_C": 74.35355435353115,
+        "t_sink_C": 62.26956241424069,
+        "hottest_device": "secondary-1",
+        "feasible": true,
+        "limit_C": 125.0,
+        "margin_K": 50.64644564646885
+      },
+      "distance_to_utopia": 0.899499062230694,
+      "fem_verification_recommended": false,
+      "flag_reason": null,
+      "performance_summary": {
+        "delta_T_base_K": 24.624175283924405,
+        "h": 37.80739448715026,
+        "fin_efficiency": 0.9162569137708462,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 25.306272314474313,
+        "fan_electrical_power_W": 1.0487345391571776,
+        "r_convective": 0.3190610184450047,
+        "r_spreading_max": 0.1223672692415631,
+        "mass_kg": 0.2976313903980268,
+        "envelope_volume_m3": 0.00027071784556039163,
+        "volumetric_flow": 0.010360420986987263
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-003",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.08090750532018653,
+        "width": 0.11738377353141571,
+        "fin_height": 0.04953799403154037,
+        "fin_thickness": 0.0026082011205509274,
+        "fin_gap": 0.0117896551618629,
+        "base_thickness": 0.005368770803942229,
+        "volumetric_flow": 0.003001432856702068
+      },
+      "objectives": {
+        "r_th": 1.1175459132015326,
+        "mass": 0.36346781450761984,
+        "fan_power_W": 0.0032306184376084753
+      },
+      "method": "anchor-min-fan_power_W",
+      "junction_check": {
+        "tj_max_C": 127.73094329722703,
+        "t_sink_C": 115.51156806343633,
+        "hottest_device": "secondary-1",
+        "feasible": false,
+        "limit_C": 125.0,
+        "margin_K": -2.7309432972270287
+      },
+      "distance_to_utopia": 0.9442906200376736,
+      "fem_verification_recommended": false,
+      "flag_reason": null,
+      "performance_summary": {
+        "delta_T_base_K": 78.00156478066575,
+        "h": 12.932355487118205,
+        "fin_efficiency": 0.9617727209572988,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 0.2690896808165012,
+        "fan_electrical_power_W": 0.0032306184376084753,
+        "r_convective": 1.0818711819542846,
+        "r_spreading_max": 0.13187981110773336,
+        "mass_kg": 0.36346781450761984,
+        "envelope_volume_m3": 0.0005214620798410277,
+        "volumetric_flow": 0.003001432856702068
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-004",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.08059754325830204,
+        "width": 0.11701911125675549,
+        "fin_height": 0.04964168320837564,
+        "fin_thickness": 0.0020101645158668736,
+        "fin_gap": 0.004198124308382454,
+        "base_thickness": 0.004965069388500831,
+        "volumetric_flow": 0.003411236796783672
+      },
+      "objectives": {
+        "r_th": 0.4300102207078409,
+        "mass": 0.539023752503657,
+        "fan_power_W": 0.02061059145508397
+      },
+      "method": "weight-sweep",
+      "junction_check": {
+        "tj_max_C": 79.74288417728921,
+        "t_sink_C": 67.43920333394071,
+        "hottest_device": "secondary-1",
+        "feasible": true,
+        "limit_C": 125.0,
+        "margin_K": 45.25711582271079
+      },
+      "distance_to_utopia": 0.44302468286514923,
+      "fem_verification_recommended": true,
+      "flag_reason": "next closest to utopia",
+      "performance_summary": {
+        "delta_T_base_K": 30.01350450361947,
+        "h": 16.675563687145733,
+        "fin_efficiency": 0.9381230725415539,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 1.5104925781256913,
+        "fan_electrical_power_W": 0.02061059145508397,
+        "r_convective": 0.39312762407258994,
+        "r_spreading_max": 0.13745502989682148,
+        "mass_kg": 0.539023752503657,
+        "envelope_volume_m3": 0.0005150210141326854,
+        "volumetric_flow": 0.003411236796783672
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-005",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.0803423715172773,
+        "width": 0.11860037475839302,
+        "fin_height": 0.049303762815648244,
+        "fin_thickness": 0.002046063672224326,
+        "fin_gap": 0.004062484079452867,
+        "base_thickness": 0.005025031723466775,
+        "volumetric_flow": 0.003512608734689231
+      },
+      "objectives": {
+        "r_th": 0.40596038642885673,
+        "mass": 0.5669413432263598,
+        "fan_power_W": 0.024950671997086706
+      },
+      "method": "weight-sweep",
+      "junction_check": {
+        "tj_max_C": 78.06427333307447,
+        "t_sink_C": 65.76688097456807,
+        "hottest_device": "secondary-1",
+        "feasible": true,
+        "limit_C": 125.0,
+        "margin_K": 46.93572666692553
+      },
+      "distance_to_utopia": 0.4495347920665696,
+      "fem_verification_recommended": false,
+      "flag_reason": null,
+      "performance_summary": {
+        "delta_T_base_K": 28.334893660914844,
+        "h": 17.06414369587546,
+        "fin_efficiency": 0.9385692596745742,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 1.77579356837292,
+        "fan_electrical_power_W": 0.024950671997086706,
+        "r_convective": 0.3691678863272006,
+        "r_spreading_max": 0.13707696481362133,
+        "mass_kg": 0.5669413432263598,
+        "envelope_volume_m3": 0.000517679273305244,
+        "volumetric_flow": 0.003512608734689231
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-006",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.11825724768097164,
+        "width": 0.11834883232574457,
+        "fin_height": 0.049992695095024194,
+        "fin_thickness": 0.0020191626582163075,
+        "fin_gap": 0.00400214422194548,
+        "base_thickness": 0.006782799143786553,
+        "volumetric_flow": 0.0061104529200645295
+      },
+      "objectives": {
+        "r_th": 0.26756706551673254,
+        "mass": 0.9009228390224799,
+        "fan_power_W": 0.1142489858291756
+      },
+      "method": "weight-sweep",
+      "junction_check": {
+        "tj_max_C": 68.40480846711556,
+        "t_sink_C": 56.13705329491629,
+        "hottest_device": "secondary-1",
+        "feasible": true,
+        "limit_C": 125.0,
+        "margin_K": 56.59519153288444
+      },
+      "distance_to_utopia": 0.6689210452924848,
+      "fem_verification_recommended": false,
+      "flag_reason": null,
+      "performance_summary": {
+        "delta_T_base_K": 18.675429387556022,
+        "h": 18.539660686784714,
+        "fin_efficiency": 0.9316508258099567,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 4.674325591071287,
+        "fan_electrical_power_W": 0.1142489858291756,
+        "r_convective": 0.23119918403447728,
+        "r_spreading_max": 0.13619616287849642,
+        "mass_kg": 0.9009228390224799,
+        "envelope_volume_m3": 0.000794607514652063,
+        "volumetric_flow": 0.0061104529200645295
+      },
+      "warnings": []
+    },
+    {
+      "candidate_id": "A-007",
+      "material": "Al-6063-T5",
+      "variables": {
+        "length": 0.1584468120800442,
+        "width": 0.11945426806340814,
+        "fin_height": 0.04862559522675326,
+        "fin_thickness": 0.00208131377152295,
+        "fin_gap": 0.004030710653083383,
+        "base_thickness": 0.009041225501020034,
+        "volumetric_flow": 0.014741168951120577
+      },
+      "objectives": {
+        "r_th": 0.16961533265040113,
+        "mass": 1.327960409184956,
+        "fan_power_W": 1.211327458298139
+      },
+      "method": "anchor-min-r_th",
+      "junction_check": {
+        "tj_max_C": 61.56805279172494,
+        "t_sink_C": 49.38304154104607,
+        "hottest_device": "secondary-1",
+        "feasible": true,
+        "limit_C": 125.0,
+        "margin_K": 63.43194720827506
+      },
+      "distance_to_utopia": 1.4142135623730951,
+      "fem_verification_recommended": true,
+      "flag_reason": "lowest thermal resistance",
+      "performance_summary": {
+        "delta_T_base_K": 11.838673494239911,
+        "h": 24.891239731794656,
+        "fin_efficiency": 0.9176366213864084,
+        "regime": "forced-laminar",
+        "pressure_drop_Pa": 20.54327343907923,
+        "fan_electrical_power_W": 1.211327458298139,
+        "r_convective": 0.13443294190116317,
+        "r_spreading_max": 0.13158725539936417,
+        "mass_kg": 1.327960409184956,
+        "envelope_volume_m3": 0.001091468448528146,
+        "volumetric_flow": 0.014741168951120577
+      },
+      "warnings": []
+    }
+  ],
+  "flagged_candidates": [
+    "A-001",
+    "A-007",
+    "A-004"
+  ],
+  "next_stage": "B: FEM/CFD verification of the flagged candidates (not performed; no FEM or CFD result is claimed here)",
+  "disclaimer": "Analytical correlations with the validity notes recorded in each heat-sink evaluation; device powers are the fixed values of the task (no electrothermal closure in the screening)."
+}

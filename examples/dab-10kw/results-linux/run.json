@@ -1,0 +1,232 @@
+{
+  "created_at": "2026-11-28T20:35:22Z",
+  "messages": [],
+  "run_dir": ".",
+  "run_id": "dab-10kw-linux",
+  "spec_sha256": "d38c34a8afa2a50c88aa55099101504ef078729bcb6bf5c87fd04e0bfefa2e68",
+  "state_versions": [
+    {
+      "created_at": "2026-11-28T20:35:22Z",
+      "path": "state/state-000.json",
+      "sha256": "472f575da1c7ae7ca3e3675e033b54a18461915144393219f27339c65f90a1fb",
+      "task_id": "initial",
+      "version": 0
+    },
+    {
+      "created_at": "2026-11-28T20:35:22Z",
+      "path": "state/state-001.json",
+      "sha256": "0612e8f9c41f77810e079f64ba9f94c6bafd6ef7d7e23024047fd74b1a0dd39c",
+      "task_id": "analytic-sps",
+      "version": 1
+    },
+    {
+      "created_at": "2026-11-28T20:35:24Z",
+      "path": "state/state-002.json",
+      "sha256": "5e265308c4bbc5ce8700394bc36866642c51988c8c66d24916d2c8c3785fd46c",
+      "task_id": "circuit-sim-level1",
+      "version": 2
+    },
+    {
+      "created_at": "2026-11-28T20:35:25Z",
+      "path": "state/state-003.json",
+      "sha256": "43bffbab369c59f52694a5dd496cc72c43cf20a440cf132f3834b2a4d7e9e7a8",
+      "task_id": "circuit-sim-level1-convergence",
+      "version": 3
+    },
+    {
+      "created_at": "2026-11-28T20:35:36Z",
+      "path": "state/state-004.json",
+      "sha256": "e425a7b67f376166afd8128a760d57f469327ea65b2e489212279b22aacab2ec",
+      "task_id": "circuit-sim-level2",
+      "version": 4
+    },
+    {
+      "created_at": "2026-11-28T20:35:40Z",
+      "path": "state/state-005.json",
+      "sha256": "25c4ab4609ee4783d740695dbfaddd67732e788bf223e3cf20a2b7b91da49b60",
+      "task_id": "control-baseline",
+      "version": 5
+    },
+    {
+      "created_at": "2026-11-28T20:35:42Z",
+      "path": "state/state-006.json",
+      "sha256": "005237e943ea4082b9c215cbd77ca16c7b2d9c3c53675c46df013afc8e93cd75",
+      "task_id": "magnetics-transformer-design",
+      "version": 6
+    },
+    {
+      "created_at": "2026-11-28T20:35:45Z",
+      "path": "state/state-007.json",
+      "sha256": "14ff7049181eb77feee02edc4b5cf5df6b5673efdeafa570ffde677d7d986ffa",
+      "task_id": "semiconductor-screening",
+      "version": 7
+    },
+    {
+      "created_at": "2026-11-28T20:36:13Z",
+      "path": "state/state-008.json",
+      "sha256": "cdd0a1e9a31e89cd22cb865b6309bfb4fc9e538e7bbdca60d4fc0b07c50d92a9",
+      "task_id": "thermal-cooling-design",
+      "version": 8
+    }
+  ],
+  "status": "completed_with_blocked",
+  "tasks": {
+    "analytic-sps": {
+      "attempts": 1,
+      "envelope_path": "tasks/analytic-sps/envelope.json",
+      "finished_at": "2026-11-28T20:35:22Z",
+      "input_hash": "664c042a0702a390157cfc73ed5ccbc386d139a925feb61c455af433e419d477",
+      "message": "",
+      "started_at": "2026-11-28T20:35:22Z",
+      "state_version_after": 1,
+      "status": "completed",
+      "task_id": "analytic-sps"
+    },
+    "cad-heatsink": {
+      "attempts": 0,
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent; freecad (freecadcmd) not found",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "cad-heatsink"
+    },
+    "cad-transformer": {
+      "attempts": 0,
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent; freecad (freecadcmd) not found",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "cad-transformer"
+    },
+    "circuit-sim-level1": {
+      "attempts": 1,
+      "envelope_path": "tasks/circuit-sim-level1/envelope.json",
+      "finished_at": "2026-11-28T20:35:24Z",
+      "input_hash": "d08ada4184b5e544d03324b1372bcf0172b53c6c844229c489d44437e9d010ac",
+      "message": "",
+      "started_at": "2026-11-28T20:35:22Z",
+      "state_version_after": 2,
+      "status": "completed",
+      "task_id": "circuit-sim-level1"
+    },
+    "circuit-sim-level1-convergence": {
+      "attempts": 1,
+      "envelope_path": "tasks/circuit-sim-level1-convergence/envelope.json",
+      "finished_at": "2026-11-28T20:35:25Z",
+      "input_hash": "022e74e24ac36ebdbb96dfb9ed629f48ccdbbb3f0b44f74d53d40cdb24553ca9",
+      "message": "",
+      "started_at": "2026-11-28T20:35:24Z",
+      "state_version_after": 3,
+      "status": "completed",
+      "task_id": "circuit-sim-level1-convergence"
+    },
+    "circuit-sim-level2": {
+      "attempts": 1,
+      "envelope_path": "tasks/circuit-sim-level2/envelope.json",
+      "finished_at": "2026-11-28T20:35:36Z",
+      "input_hash": "33d31d90b135261095b967af6bf4ec686af7d71bc1516f84dc35ced550335379",
+      "message": "",
+      "started_at": "2026-11-28T20:35:25Z",
+      "state_version_after": 4,
+      "status": "completed",
+      "task_id": "circuit-sim-level2"
+    },
+    "control-baseline": {
+      "attempts": 1,
+      "envelope_path": "tasks/control-baseline/envelope.json",
+      "finished_at": "2026-11-28T20:35:40Z",
+      "input_hash": "b03e71715cdde1b824a1cb368f6e71e2c38dbf14367e66418de427c0ebc2da42",
+      "message": "",
+      "started_at": "2026-11-28T20:35:36Z",
+      "state_version_after": 5,
+      "status": "completed",
+      "task_id": "control-baseline"
+    },
+    "fem-heatsink": {
+      "attempts": 0,
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation; gmsh not found; elmer not found",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "fem-heatsink"
+    },
+    "fem-transformer-window": {
+      "attempts": 0,
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation; gmsh not found; elmer not found",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "fem-transformer-window"
+    },
+    "magnetics-transformer-design": {
+      "attempts": 1,
+      "envelope_path": "tasks/magnetics-transformer-design/envelope.json",
+      "finished_at": "2026-11-28T20:35:42Z",
+      "input_hash": "85e4b349173a116c9aff195bbcf184922bc03185019255f90c33b1bc59b722ba",
+      "message": "",
+      "started_at": "2026-11-28T20:35:40Z",
+      "state_version_after": 6,
+      "status": "completed",
+      "task_id": "magnetics-transformer-design"
+    },
+    "pcb-erc-drc": {
+      "attempts": 0,
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "pcb-erc-drc"
+    },
+    "requirements": {
+      "attempts": 1,
+      "envelope_path": "tasks/requirements/envelope.json",
+      "finished_at": "2026-11-28T20:35:22Z",
+      "input_hash": "b22cfe871987fb05f118f2a8994ef95e1a5bce69779c0cab11bb2b103dae8620",
+      "message": "",
+      "started_at": "2026-11-28T20:35:22Z",
+      "state_version_after": null,
+      "status": "completed",
+      "task_id": "requirements"
+    },
+    "semiconductor-screening": {
+      "attempts": 1,
+      "envelope_path": "tasks/semiconductor-screening/envelope.json",
+      "finished_at": "2026-11-28T20:35:45Z",
+      "input_hash": "e9eb5a08e4209b88b82c668a33384c4188ef40100c3091b18622f2375c5d1539",
+      "message": "",
+      "started_at": "2026-11-28T20:35:42Z",
+      "state_version_after": 7,
+      "status": "completed",
+      "task_id": "semiconductor-screening"
+    },
+    "thermal-cooling-design": {
+      "attempts": 1,
+      "envelope_path": "tasks/thermal-cooling-design/envelope.json",
+      "finished_at": "2026-11-28T20:36:13Z",
+      "input_hash": "9564853dcff70bba4cbd5caf7425d21d6311c61a1bbf3ab314fc4f812bbc15b8",
+      "message": "",
+      "started_at": "2026-11-28T20:35:45Z",
+      "state_version_after": 8,
+      "status": "completed",
+      "task_id": "thermal-cooling-design"
+    }
+  },
+  "updated_at": "2026-11-28T20:36:13Z",
+  "workflow_id": "aipe.workflow.converter-dab",
+  "workflow_source": "workflow.yaml"
+}

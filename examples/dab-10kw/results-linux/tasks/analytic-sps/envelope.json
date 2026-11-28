@@ -1,0 +1,459 @@
+{
+  "approval_required": [],
+  "artifacts": [
+    {
+      "description": "Analytical SPS operating point",
+      "media_type": "application/json",
+      "role": "analysis_summary",
+      "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+      "uri": "tasks/analytic-sps/analytic-sps.json"
+    },
+    {
+      "description": "Analytical SPS waveform samples, one period",
+      "media_type": "application/json",
+      "role": "analysis_waveform",
+      "sha256": "81f2120d272aefa08b53fe50fd0aefd6f095efd03eee37728c8fd8d14654eade",
+      "uri": "tasks/analytic-sps/analytic-waveform-one-period.json"
+    }
+  ],
+  "capability_id": "aipe.electrical-design",
+  "diagnostics": [],
+  "environment": {
+    "aipe_electrical_version": "0.2.0"
+  },
+  "evidence_kind": "analytical",
+  "finished_at": "2026-11-28T20:35:22Z",
+  "gate": "analytical",
+  "input_hash": "664c042a0702a390157cfc73ed5ccbc386d139a925feb61c455af433e419d477",
+  "inputs": {
+    "f_sw_Hz": 100000.0,
+    "l_external_H": 3.5e-05,
+    "l_leakage_primary_H": 0.0,
+    "l_series_total_H": 3.5e-05,
+    "phi_rad": 0.39269908169872414,
+    "turns_ratio_np_ns": 2.0,
+    "v1_V": 800.0,
+    "v2_V": 400.0
+  },
+  "model": {
+    "id": "sps-lossless-ideal-transformer",
+    "validity_range": "|phi| <= pi/2, stiff DC ports, L_m >> L; magnetising current and losses not modelled; ZVS by current direction only",
+    "version": "0.2.0"
+  },
+  "outputs": {
+    "evidence_id": "evidence.analytic-sps-1c932b",
+    "i_L_at_centre_origin_A": 14.285714285714288,
+    "i_L_peak_A": 14.285714285714288,
+    "i_L_rms_A": 13.677530110804833,
+    "i_dc1_A": 12.5,
+    "i_dc2_A": 25.0,
+    "l_total_H": 3.5e-05,
+    "n_ratio": 2.0,
+    "phi_deg": 22.5,
+    "phi_rad": 0.39269908169872414,
+    "power_W": 10000.0,
+    "power_flow_direction": "port1_to_port2",
+    "summary": {
+      "assumptions": [
+        "Ideal switches, zero dead time, stiff DC ports, ideal transformer, magnetising current neglected.",
+        "All series inductance (external plus leakage) lumped and referred to the primary with (N_p/N_s)^2 scaling.",
+        "Currents are exact piecewise-linear results of the lossless model, not simulated or measured values.",
+        "ZVS entries are necessary current-direction conditions only, not a charge-based ZVS confirmation."
+      ],
+      "derived": {
+        "dc_current_port1": {
+          "unit": "A",
+          "value": 12.5
+        },
+        "dc_current_port2": {
+          "unit": "A",
+          "value": 25.0
+        },
+        "max_power_sps": {
+          "unit": "W",
+          "value": 22857.14285714286
+        },
+        "period": {
+          "unit": "s",
+          "value": 1e-05
+        },
+        "phase_shift_time": {
+          "unit": "s",
+          "value": 6.25e-07
+        },
+        "power": {
+          "unit": "W",
+          "value": 10000.0
+        },
+        "power_flow_direction": "port1_to_port2",
+        "power_from_waveform_integral": {
+          "unit": "W",
+          "value": 10000.000000000002
+        },
+        "primary_switching_current": {
+          "unit": "A",
+          "value": -14.285714285714288
+        },
+        "secondary_current_peak": {
+          "unit": "A",
+          "value": 28.571428571428577
+        },
+        "secondary_current_rms": {
+          "unit": "A",
+          "value": 27.355060221609666
+        },
+        "secondary_switching_current": {
+          "unit": "A",
+          "value": 28.571428571428577
+        },
+        "secondary_switching_current_primary_referred": {
+          "unit": "A",
+          "value": 14.285714285714288
+        },
+        "series_current_peak_primary": {
+          "unit": "A",
+          "value": 14.285714285714288
+        },
+        "series_current_rms_primary": {
+          "unit": "A",
+          "value": 13.677530110804833
+        },
+        "v2_primary_referred": {
+          "unit": "V",
+          "value": 800.0
+        },
+        "voltage_ratio_d": {
+          "unit": "1",
+          "value": 1.0
+        }
+      },
+      "inputs": {
+        "phase_shift": {
+          "unit": "rad",
+          "value": 0.39269908169872414
+        },
+        "phase_shift_deg": {
+          "unit": "deg",
+          "value": 22.5
+        },
+        "series_inductance_total_primary_referred": {
+          "unit": "H",
+          "value": 3.5e-05
+        },
+        "switching_frequency": {
+          "unit": "Hz",
+          "value": 100000.0
+        },
+        "turns_ratio_np_ns": {
+          "unit": "1",
+          "value": 2.0
+        },
+        "turns_ratio_ns_np": {
+          "unit": "1",
+          "value": 0.5
+        },
+        "v1": {
+          "unit": "V",
+          "value": 800.0
+        },
+        "v2": {
+          "unit": "V",
+          "value": 400.0
+        }
+      },
+      "model": "sps-lossless-ideal-transformer",
+      "model_version": "0.2.0",
+      "phase_shift_for_requested_power_deg": 22.5,
+      "phase_shift_for_requested_power_rad": 0.39269908169872414,
+      "phase_shift_source": "specified",
+      "power_deviation_from_request_W": 0.0,
+      "series_current_at_centre_origin_A": 14.285714285714288,
+      "series_inductance_from_split_H": 3.5e-05,
+      "series_inductance_split_consistent": true,
+      "zvs_current_direction_conditions": {
+        "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)",
+        "limits": {
+          "both_bridges_min_abs_phi_rad": 0.0,
+          "d": 1.0,
+          "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)",
+          "primary_min_abs_phi_rad": 0.0,
+          "secondary_min_abs_phi_rad": 0.0
+        },
+        "primary": true,
+        "secondary": true
+      }
+    },
+    "zvs_current_direction": {
+      "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)",
+      "primary": true,
+      "secondary": true
+    }
+  },
+  "source_state_id": "aipe.workflow.dab-10kw-benchmark",
+  "source_state_sha256": "472f575da1c7ae7ca3e3675e033b54a18461915144393219f27339c65f90a1fb",
+  "started_at": "2026-11-28T20:35:22Z",
+  "state_proposal": {
+    "append": [
+      {
+        "path": "magnetics",
+        "value": {
+          "design_status": "candidate",
+          "evidence_refs": [
+            "evidence.analytic-sps-1c932b"
+          ],
+          "id": "magnetics.series-inductance",
+          "inductance": {
+            "unit": "H",
+            "value": 3.5e-05
+          },
+          "kind": "inductor",
+          "role": "dab-series-power-transfer-inductance-total-primary-referred"
+        }
+      },
+      {
+        "path": "magnetics",
+        "value": {
+          "design_status": "candidate",
+          "evidence_refs": [
+            "evidence.analytic-sps-1c932b"
+          ],
+          "id": "magnetics.transformer",
+          "kind": "transformer",
+          "role": "dab-isolation-transformer",
+          "turns_ratio": {
+            "unit": "1",
+            "value": 2.0
+          }
+        }
+      },
+      {
+        "path": "validation.checks",
+        "value": {
+          "description": "Closed-form SPS power equals the piecewise waveform integral; deviation from requested power 0.000 W.",
+          "evidence_refs": [
+            "evidence.analytic-sps-1c932b"
+          ],
+          "id": "check.analytic-sps-power-1c932b",
+          "kind": "analytical",
+          "status": "pass"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "artifacts": [
+          {
+            "description": "Analytical SPS operating point",
+            "media_type": "application/json",
+            "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+            "uri": "tasks/analytic-sps/analytic-sps.json"
+          },
+          {
+            "description": "Analytical SPS waveform samples, one period",
+            "media_type": "application/json",
+            "sha256": "81f2120d272aefa08b53fe50fd0aefd6f095efd03eee37728c8fd8d14654eade",
+            "uri": "tasks/analytic-sps/analytic-waveform-one-period.json"
+          }
+        ],
+        "description": "Lossless SPS analysis (aipe_electrical 0.2.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
+        "id": "evidence.analytic-sps-1c932b",
+        "kind": "analytical",
+        "provenance": {
+          "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
+          "agent": {
+            "id": "aipe.workflows",
+            "version": "0.2.0"
+          },
+          "created_at": "2026-11-28T20:35:22Z",
+          "inputs": [
+            "evidence.specification"
+          ],
+          "tool": {
+            "id": "aipe.electrical-design.dab-sps",
+            "name": "aipe_electrical.converters.dab_sps",
+            "version": "0.2.0"
+          }
+        },
+        "review_status": "unreviewed",
+        "source": {
+          "locator": "src/aipe_electrical/converters/dab_sps.py",
+          "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+          "type": "repository"
+        }
+      }
+    ],
+    "extensions": {
+      "aipe.workflows.dab": {
+        "analytic_sps": {
+          "assumptions": [
+            "Ideal switches, zero dead time, stiff DC ports, ideal transformer, magnetising current neglected.",
+            "All series inductance (external plus leakage) lumped and referred to the primary with (N_p/N_s)^2 scaling.",
+            "Currents are exact piecewise-linear results of the lossless model, not simulated or measured values.",
+            "ZVS entries are necessary current-direction conditions only, not a charge-based ZVS confirmation."
+          ],
+          "derived": {
+            "dc_current_port1": {
+              "unit": "A",
+              "value": 12.5
+            },
+            "dc_current_port2": {
+              "unit": "A",
+              "value": 25.0
+            },
+            "max_power_sps": {
+              "unit": "W",
+              "value": 22857.14285714286
+            },
+            "period": {
+              "unit": "s",
+              "value": 1e-05
+            },
+            "phase_shift_time": {
+              "unit": "s",
+              "value": 6.25e-07
+            },
+            "power": {
+              "unit": "W",
+              "value": 10000.0
+            },
+            "power_flow_direction": "port1_to_port2",
+            "power_from_waveform_integral": {
+              "unit": "W",
+              "value": 10000.000000000002
+            },
+            "primary_switching_current": {
+              "unit": "A",
+              "value": -14.285714285714288
+            },
+            "secondary_current_peak": {
+              "unit": "A",
+              "value": 28.571428571428577
+            },
+            "secondary_current_rms": {
+              "unit": "A",
+              "value": 27.355060221609666
+            },
+            "secondary_switching_current": {
+              "unit": "A",
+              "value": 28.571428571428577
+            },
+            "secondary_switching_current_primary_referred": {
+              "unit": "A",
+              "value": 14.285714285714288
+            },
+            "series_current_peak_primary": {
+              "unit": "A",
+              "value": 14.285714285714288
+            },
+            "series_current_rms_primary": {
+              "unit": "A",
+              "value": 13.677530110804833
+            },
+            "v2_primary_referred": {
+              "unit": "V",
+              "value": 800.0
+            },
+            "voltage_ratio_d": {
+              "unit": "1",
+              "value": 1.0
+            }
+          },
+          "inputs": {
+            "phase_shift": {
+              "unit": "rad",
+              "value": 0.39269908169872414
+            },
+            "phase_shift_deg": {
+              "unit": "deg",
+              "value": 22.5
+            },
+            "series_inductance_total_primary_referred": {
+              "unit": "H",
+              "value": 3.5e-05
+            },
+            "switching_frequency": {
+              "unit": "Hz",
+              "value": 100000.0
+            },
+            "turns_ratio_np_ns": {
+              "unit": "1",
+              "value": 2.0
+            },
+            "turns_ratio_ns_np": {
+              "unit": "1",
+              "value": 0.5
+            },
+            "v1": {
+              "unit": "V",
+              "value": 800.0
+            },
+            "v2": {
+              "unit": "V",
+              "value": 400.0
+            }
+          },
+          "model": "sps-lossless-ideal-transformer",
+          "model_version": "0.2.0",
+          "phase_shift_for_requested_power_deg": 22.5,
+          "phase_shift_for_requested_power_rad": 0.39269908169872414,
+          "phase_shift_source": "specified",
+          "power_deviation_from_request_W": 0.0,
+          "series_current_at_centre_origin_A": 14.285714285714288,
+          "series_inductance_from_split_H": 3.5e-05,
+          "series_inductance_split_consistent": true,
+          "zvs_current_direction_conditions": {
+            "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)",
+            "limits": {
+              "both_bridges_min_abs_phi_rad": 0.0,
+              "d": 1.0,
+              "evidence": "necessary current-direction condition of the lossless SPS model at the switching instant; not a charge-based ZVS verification (needs Coss, dead time and magnetising current)",
+              "primary_min_abs_phi_rad": 0.0,
+              "secondary_min_abs_phi_rad": 0.0
+            },
+            "primary": true,
+            "secondary": true
+          }
+        }
+      }
+    },
+    "set": [
+      {
+        "path": "control",
+        "value": {
+          "description": "SPS modulation; phase shift of the secondary bridge relative to the primary.",
+          "evidence_refs": [
+            "evidence.analytic-sps-1c932b"
+          ],
+          "phase_shift": {
+            "unit": "rad",
+            "value": 0.39269908169872414
+          },
+          "strategy": "single-phase-shift",
+          "switching_frequency": {
+            "unit": "Hz",
+            "value": 100000.0
+          }
+        }
+      }
+    ],
+    "status": {
+      "architecture_stage": "candidate",
+      "converter_design_status": "candidate",
+      "validation": "analytically_checked"
+    },
+    "updated_at": "2026-11-28T20:35:22Z"
+  },
+  "status": "completed",
+  "task_id": "analytic-sps",
+  "task_version": "0.2.0",
+  "tool": {
+    "id": "aipe.electrical-design.dab-sps",
+    "name": "aipe_electrical.converters.dab_sps",
+    "version": "0.2.0"
+  },
+  "verification": {
+    "power_deviation_from_request_W": 0.0,
+    "power_equals_waveform_integral": true,
+    "series_inductance_split_consistent": true
+  }
+}
