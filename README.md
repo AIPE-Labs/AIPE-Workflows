@@ -54,7 +54,7 @@ sequence from an empty directory: [docs/reproducibility.md](docs/reproducibility
   and PCB results exist as one recorded run; no measurement or hardware qualification
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
-- License: MIT
+- License: MIT ([LICENSE](LICENSE))
 
 ## Documentation
 
