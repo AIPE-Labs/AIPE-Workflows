@@ -35,7 +35,7 @@ from .environment.doctor import inspect_environment, write_manifest
 from .reporting.report import build_report
 from .verification.gates import build_ledger
 
-PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+DEFINITIONS_DIR = Path(__file__).resolve().parent / "definitions"  # workflow definitions shipped with the package
 
 
 def _load_spec(path: str) -> dict:
@@ -50,14 +50,14 @@ def _workflow_path(spec: dict, explicit: Optional[str]) -> Path:
     if explicit:
         return Path(explicit)
     workflow_id = spec.get("workflow", "")
-    candidates = [PACKAGE_ROOT / "workflows" / workflow_id.split(".")[-1].replace("-", "_") / "workflow.yaml",
-                  PACKAGE_ROOT / "workflows" / "converter_dab" / "workflow.yaml"]
-    for candidate in candidates:
-        if candidate.is_file():
-            data = yaml.safe_load(candidate.read_text(encoding="utf-8"))
-            if data.get("id") == workflow_id or not workflow_id:
-                return candidate
-    raise SystemExit(f"no workflow definition found for {workflow_id!r}; pass --workflow")
+    available = {}
+    for candidate in sorted(DEFINITIONS_DIR.glob("*/workflow.yaml")):
+        available[yaml.safe_load(candidate.read_text(encoding="utf-8")).get("id")] = candidate
+    if workflow_id in available:
+        return available[workflow_id]
+    if not workflow_id and len(available) == 1:
+        return next(iter(available.values()))
+    raise SystemExit(f"no workflow definition found for {workflow_id!r} (shipped: {sorted(available)}); pass --workflow")
 
 
 def _resolve_run(run: str) -> Path:
@@ -120,11 +120,8 @@ def cmd_capabilities(args: argparse.Namespace) -> int:
 
 def _make_runner(args: argparse.Namespace, spec: dict, run_dir: Path, run_id: str) -> WorkflowRunner:
     definition = load_workflow_definition(_workflow_path(spec, args.workflow))
-    env_path = run_dir / "environment.json"
-    if env_path.is_file() and (run_dir / "run.json").is_file():
-        environment = json.loads(env_path.read_text(encoding="utf-8"))
-    else:
-        environment = inspect_environment(workspace_root=args.workspace, qualify=not args.no_qualify, checkouts=args.checkouts).to_dict()
+    # Inspected on every invocation, also when resuming: tools and packages may have changed since the run was created.
+    environment = inspect_environment(workspace_root=args.workspace, qualify=not args.no_qualify, checkouts=args.checkouts).to_dict()
     registry = discover_capabilities(args.registry, args.checkouts)
     core_dir = find_core_dir(args.core)
     initial_state = None if (run_dir / "run.json").is_file() else build_initial_state(spec, now_iso())
@@ -217,7 +214,7 @@ def _iteration_run_factory(args: argparse.Namespace):
 
     def run_factory(spec, child_dir, child_id):
         definition = load_workflow_definition(_workflow_path(spec, args.workflow))
-        environment = json.loads((child_dir / "environment.json").read_text(encoding="utf-8"))
+        environment = inspect_environment(qualify=True, checkouts=args.checkouts).to_dict()  # now, not the parent's stored manifest
         registry = discover_capabilities(args.registry, args.checkouts)
         runner = WorkflowRunner(definition, spec, child_dir, environment, registry=registry, core_dir=find_core_dir(args.core),
                                 run_id=child_id, log=lambda m: print(m, file=sys.stderr))

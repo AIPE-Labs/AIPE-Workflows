@@ -51,8 +51,10 @@ reporting/     report.json + report.md + AIPE-Doc styled report.html with execut
 1. `plan` resolves the task graph, finds the Registry entry for each task capability, loads the adapter and
    collects blockers (missing tools, missing packages, unregistered capability). Nothing is executed.
 2. `run` executes tasks in topological order. Each task's inputs are resolved from bindings
-   (`$spec`, `$state`, `$env`, `$task.<id>[.<output>]`), hashed together with the adapter version and
-   parameters, and compared with the stored checkpoint. Unchanged tasks are reused; any change (including a
+   (`$spec`, `$state`, `$env`, `$task.<id>[.<output>]`), hashed together with the parameters, the adapter version,
+   the installed versions of the engine and of the packages the adapter declares (`TaskAdapter.distributions`), the
+   commit of any data checkout it reads and the versions of the tools the task names, and compared with the stored
+   checkpoint. Unchanged tasks are reused; any change (including a
    new adapter version) re-executes the task and everything downstream. A failed or blocked task blocks its
    dependants. A task whose adapter reports a missing tool or package is `blocked`: it is not executed, has no
    envelope, and its gate cannot pass. Specialist command lines run with their own checkout as working directory, so

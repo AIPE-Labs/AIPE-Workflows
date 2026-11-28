@@ -31,6 +31,7 @@ def run_suffix(run_id: str) -> str:
 class DabNgspiceTask(TaskAdapter):
     id = "aipe.simulation-skills.dab-ngspice"
     version = "0.1.1"
+    distributions = ("aipe-simulation-skills",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         problems = []

@@ -146,6 +146,7 @@ def window_params_from_magnetics(mag: dict) -> tuple[dict[str, Any], list[str]]:
 class TransformerLeakageFemTask(TaskAdapter):
     id = "aipe.field-simulation.transformer-window-2d"
     version = "0.1.1"
+    distributions = ("aipe-fieldsim", "aipe-magnetics-database", "gmsh")
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         return _requirements(environment)
@@ -253,6 +254,7 @@ class TransformerLeakageFemTask(TaskAdapter):
 class HeatSinkFemTask(TaskAdapter):
     id = "aipe.field-simulation.heatsink-3d"
     version = "0.1.0"
+    distributions = ("aipe-fieldsim", "gmsh")
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         return _requirements(environment)
