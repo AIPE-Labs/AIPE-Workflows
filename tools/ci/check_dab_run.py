@@ -62,9 +62,11 @@ HEADLINE = {
                                "I1_A": 1e-4},
     "fem-heatsink": {"T_rise_hotspot_K": 1e-2, "R_th_hotspot_K_per_W": 1e-2, "R_th_footprint_mean_K_per_W": 1e-2, "device_power_W": 1e-3,
                      "h_W_per_m2_K": 1e-3, "R_th_analytical_candidate_K_per_W": 1e-3},
-    # CAD (FreeCAD): exact geometry kernel; differences come only from the inputs (candidate geometry, winding layout).
-    "cad-transformer": {"mass_kg": 1e-4, "volume_m3": 1e-4, "magnetics_mass_kg": 1e-4},
-    "cad-heatsink": {"mass_kg": 1e-4, "volume_m3": 1e-4, "sink_mass_cad_kg": 1e-4, "sink_mass_analytical_kg": 1e-4},
+    # CAD (FreeCAD): the geometry is built from the selected core record, the winding layout and the knee candidate,
+    # which are identical on both platforms, by an exact geometry kernel. FreeCAD 1.1.3 on Linux reproduced every
+    # output of FreeCAD 1.1.4 on Windows exactly; 1e-6 leaves room for kernel rounding only.
+    "cad-transformer": {"mass_kg": 1e-6, "volume_m3": 1e-6, "magnetics_mass_kg": 1e-6},
+    "cad-heatsink": {"mass_kg": 1e-6, "volume_m3": 1e-6, "sink_mass_cad_kg": 1e-6, "sink_mass_analytical_kg": 1e-6},
 }
 
 
