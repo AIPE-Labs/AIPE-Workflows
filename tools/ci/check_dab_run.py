@@ -5,10 +5,10 @@
 
 Exits non-zero, listing every violated expectation, unless all of these hold:
 
-1. the nine tasks that depend only on released capabilities executed, and the five that depend on capabilities
-   without a tagged release (FEM, CAD, PCB) are recorded as blocked with a reason, without an envelope;
-2. the gates say the same: analytical, software and circuit_simulation pass; field_simulation and cad_pcb are
-   blocked; the three human / laboratory gates are not_run;
+1. the thirteen tasks that depend only on released capabilities executed, and the one that depends on a capability
+   without a tagged release (the PCB check) is recorded as blocked with a reason, without an envelope;
+2. the gates say the same: analytical, software, circuit_simulation and field_simulation pass; cad_pcb is partial
+   (the two CAD tasks ran, the PCB check did not); the three human / laboratory gates are not_run;
 3. every checkout the run recorded is exactly at the release tag named in ``release-tags.json`` (and at the commit,
    where one is given there) and unmodified, and the installed package versions match;
 4. no file the engine wrote contains the absolute location of the run directory;
@@ -24,9 +24,10 @@ import sys
 from pathlib import Path
 
 EXECUTED = ["requirements", "analytic-sps", "circuit-sim-level1", "circuit-sim-level1-convergence", "circuit-sim-level2", "control-baseline",
-            "magnetics-transformer-design", "semiconductor-screening", "thermal-cooling-design"]
-NOT_EXECUTED = ["fem-transformer-window", "fem-heatsink", "cad-transformer", "cad-heatsink", "pcb-erc-drc"]
-GATES = {"analytical": "pass", "software": "pass", "circuit_simulation": "pass", "field_simulation": "blocked", "cad_pcb": "blocked",
+            "magnetics-transformer-design", "semiconductor-screening", "thermal-cooling-design",
+            "fem-transformer-window", "fem-heatsink", "cad-transformer", "cad-heatsink"]
+NOT_EXECUTED = ["pcb-erc-drc"]
+GATES = {"analytical": "pass", "software": "pass", "circuit_simulation": "pass", "field_simulation": "pass", "cad_pcb": "partial",
          "engineering_review": "not_run", "experimental": "not_run", "hardware_qualification": "not_run"}
 
 # Design decisions: must be identical on both platforms.
@@ -34,6 +35,10 @@ DECISIONS = {
     "magnetics-transformer-design": ["selected_core", "turns_primary", "turns_secondary"],
     "semiconductor-screening": ["primary_part_number", "secondary_part_number", "primary_worst_case_switch", "secondary_worst_case_switch"],
     "thermal-cooling-design": ["best_option", "worst_bridge", "stage_a_knee_candidate.candidate_id"],
+    "fem-transformer-window": ["turns", "interleaved"],
+    "fem-heatsink": ["candidate_id", "geometry.fin_count"],
+    "cad-transformer": ["core", "body_count", "check_status", "step_reimport.valid", "step_reimport.solids"],
+    "cad-heatsink": ["candidate_id", "device_part_number", "body_count", "check_status", "step_reimport.valid", "step_reimport.solids"],
 }
 # Headline quantities and the relative tolerance between ngspice 42 (Linux) and ngspice 47 (Windows).
 # Port powers, currents and everything derived from them agree to 1e-4. Losses are small differences of the
@@ -49,6 +54,19 @@ HEADLINE = {
                                      "leakage_inductance_H": 1e-9, "hot_spot_temperature_rise_K": 1e-5},
     "semiconductor-screening": {"primary_loss_W": 1e-3, "secondary_loss_W": 1e-3, "semiconductor_loss_total_W_at_tj": 1e-3},
     "thermal-cooling-design": {"tj_max_best_option_C": 1e-3},
+    # FEM (Gmsh + Elmer): the tolerance is the spread between the two mesh levels of the recorded run, i.e. the
+    # discretisation uncertainty the task itself reports (leakage 2.9 %, hot-spot rise 0.33 % of 19.6 K).
+    # AIPE-Field-Simulation 0.2.0 chooses mesh sizes from the winding build and fin thickness, so the meshes are not
+    # those of the October record, and Elmer comes from a rolling nightly package.
+    "fem-transformer-window": {"L_leakage_primary_H_fem": 3e-2, "L_magnetising_primary_H_fem": 3e-2, "L_leakage_primary_H_1d_estimate": 1e-6,
+                               "I1_A": 1e-4},
+    "fem-heatsink": {"T_rise_hotspot_K": 1e-2, "R_th_hotspot_K_per_W": 1e-2, "R_th_footprint_mean_K_per_W": 1e-2, "device_power_W": 1e-3,
+                     "h_W_per_m2_K": 1e-3, "R_th_analytical_candidate_K_per_W": 1e-3},
+    # CAD (FreeCAD): the geometry is built from the selected core record, the winding layout and the knee candidate,
+    # which are identical on both platforms, by an exact geometry kernel. FreeCAD 1.1.3 on Linux reproduced every
+    # output of FreeCAD 1.1.4 on Windows exactly; 1e-6 leaves room for kernel rounding only.
+    "cad-transformer": {"mass_kg": 1e-6, "volume_m3": 1e-6, "magnetics_mass_kg": 1e-6},
+    "cad-heatsink": {"mass_kg": 1e-6, "volume_m3": 1e-6, "sink_mass_cad_kg": 1e-6, "sink_mass_analytical_kg": 1e-6},
 }
 
 
@@ -112,26 +130,44 @@ def main() -> int:
 
     recorded = Path(args.recorded)
     rows = []
+    def outputs_of(task_id):  # a task without an envelope was already reported above; do not crash on it
+        path = run_dir / "tasks" / task_id / "envelope.json"
+        return json.loads(path.read_text(encoding="utf-8"))["outputs"] if path.is_file() else None
+
     for task_id, keys in DECISIONS.items():
-        new = json.loads((run_dir / "tasks" / task_id / "envelope.json").read_text(encoding="utf-8"))["outputs"]
+        new = outputs_of(task_id)
+        if new is None:
+            continue
         old = json.loads((recorded / task_id / "envelope.json").read_text(encoding="utf-8"))["outputs"]
         for key in keys:
-            a, b = _get(old, key), _get(new, key)
+            try:
+                a, b = _get(old, key), _get(new, key)
+            except (KeyError, TypeError) as exc:
+                expect(False, f"{task_id}.{key}: missing ({exc})")
+                continue
             expect(a == b, f"{task_id}.{key}: recorded {a!r}, this run {b!r} (design decisions must be identical)")
             rows.append((task_id, key, a, b, "identical" if a == b else "DIFFERENT"))
     for task_id, keys in HEADLINE.items():
-        new = json.loads((run_dir / "tasks" / task_id / "envelope.json").read_text(encoding="utf-8"))["outputs"]
+        new = outputs_of(task_id)
+        if new is None:
+            continue
         old = json.loads((recorded / task_id / "envelope.json").read_text(encoding="utf-8"))["outputs"]
         for key, tolerance in keys.items():
-            a, b = float(_get(old, key)), float(_get(new, key))
+            try:
+                a, b = float(_get(old, key)), float(_get(new, key))
+            except (KeyError, TypeError) as exc:
+                expect(False, f"{task_id}.{key}: missing ({exc})")
+                continue
             rel = abs(a - b) / max(abs(a), abs(b), 1e-300)
             expect(rel <= tolerance, f"{task_id}.{key}: recorded {a!r}, this run {b!r}, relative difference {rel:.3g} > {tolerance:g}")
             rows.append((task_id, key, a, b, f"{rel:.2e} (limit {tolerance:g})"))
 
-    print("| task | quantity | recorded (Windows, ngspice 47) | this run | relative difference |")
+    print("| task | quantity | recorded (Windows, 2026-10-21) | this run | relative difference |")
     print("|---|---|---:|---:|---|")
     for task_id, key, a, b, verdict in rows:
         fmt = (lambda v: f"{v:.8g}") if isinstance(a, float) else str
+        if task_id.startswith(("fem-", "cad-")) and isinstance(a, float):
+            fmt = lambda v: f"{v:.10g}"  # noqa: E731  (full precision in the log: the first cross-platform record of these)
         print(f"| {task_id} | {key} | {fmt(a)} | {fmt(b)} | {verdict} |")
     print()
     if problems:

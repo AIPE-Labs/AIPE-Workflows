@@ -40,8 +40,8 @@ dependencies:
   - {id: aipe.semiconductor-database, version: 0.1.x, optional: true}   # aipe-devices 3.2.0 (data read from a checkout)
   - {id: aipe.magnetics-design, version: 0.1.x, optional: true}         # aipe-magnetics-design 0.3.0
   - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # aipe-magnetics-database 0.3.0 (catalogue data)
-  - {id: aipe.field-simulation, version: 0.1.x, optional: true}
-  - {id: aipe.cad-agent, version: 0.1.x, optional: true}
+  - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # aipe-fieldsim 0.2.0
+  - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # aipe-cad 0.2.0
 compatibility: {core: 0.1.x, engineering_state: 0.1.x, integration: native}
 tools:
   - id: python
@@ -103,7 +103,8 @@ validation:
   status: tested
   evidence: [tests/test_engine.py, tests/test_compare.py, tests/test_adapter_mappings.py, .github/workflows/validate.yml, examples/dab-10kw/README.md, examples/dab-10kw/results-linux/report/report.md, examples/dab-10kw/results/report.md]
   limitations:
-    - Continuous integration executes 9 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening). The Gmsh/Elmer FEM, FreeCAD geometry and KiCad ERC/DRC tasks depend on capabilities that have no tagged release yet; in CI they are reported as not executed. Their only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), which has not been reproduced elsewhere.
+    - Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task depends on AIPE-PCB-Agent, which has no tagged release; in CI it is reported as not executed. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results). It checks boards generated beforehand and is not driven by this run's design data.
+    - Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.
     - CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.
     - Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
     - A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.

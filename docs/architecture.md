@@ -101,8 +101,8 @@ records exist, and no software result ever sets them.
 
 ## What is and is not reproduced
 
-Continuous integration executes the first nine tasks of the DAB workflow (requirements to heat-sink screening) on a
-clean Linux runner against tagged releases and compares every output with a committed reference
-(`docs/reproducibility.md`). The `field_simulation` and `cad_pcb` statements above describe what those gates mean
-when their tasks run; the only execution of those tasks so far is the one recorded on a Windows workstation on
-2026-10-21 (`examples/dab-10kw/results`).
+Continuous integration executes thirteen of the fourteen tasks of the DAB workflow (requirements to CAD geometry) on a
+clean Linux runner against tagged releases. For the nine tasks up to heat-sink screening it compares every output with
+a committed reference; for the FEM and CAD tasks it checks headline quantities against the run recorded on Windows,
+within the discretisation uncertainty the FEM tasks report (`docs/reproducibility.md`). The PCB check has been
+executed once, on a Windows workstation on 2026-10-21 (`examples/dab-10kw/results`).
