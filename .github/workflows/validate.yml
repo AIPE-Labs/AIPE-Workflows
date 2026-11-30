@@ -71,18 +71,18 @@ jobs:
       - name: Install ngspice from apt
         run: |
           sudo apt-get update
-          sudo apt-get install -y -o Acquire::Retries=5 ngspice
+          sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true ngspice
           ngspice --version | head -n 3
 
       # Elmer FEM is not in the Ubuntu archive. The ElmerCSC PPA is a rolling nightly build that cannot be pinned, so
       # the exact package version is recorded with every run (the recipe is AIPE-Field-Simulation's own CI recipe).
       - name: Install Elmer FEM (ElmerCSC PPA) and the system libraries of the Gmsh wheel
         run: |
-          sudo apt-get install -y -o Acquire::Retries=5 --no-install-recommends software-properties-common \
+          sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true --no-install-recommends software-properties-common \
             libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
           sudo add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa
           sudo apt-get update
-          sudo apt-get install -y -o Acquire::Retries=5 elmerfem-csc
+          sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true elmerfem-csc
           which ElmerSolver ElmerGrid
           dpkg-query -W -f='elmerfem-csc ${Version}\n' elmerfem-csc | tee elmer-package-version.txt
           cp -n /var/cache/apt/archives/*.deb apt-archives/ 2>/dev/null || true
