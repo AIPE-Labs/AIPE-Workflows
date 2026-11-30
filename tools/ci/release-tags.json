@@ -1,5 +1,5 @@
 {
-  "comment": "The tagged releases the DAB workflow is executed against in CI. .github/workflows/validate.yml checks out exactly these tags; tools/ci/check_dab_run.py fails the job when a run was made against another tag, or against another commit where one is given here. AIPE-Electrical-Design is pinned by tag name only: its history may be rewritten, which would move the commit behind v0.2.0 without changing the code at the tag (3924f7602201011f49fcdc1ba59846c6b3901f3e on 2026-11-28).",
+  "comment": "The tagged releases the DAB workflow is executed against in CI. .github/workflows/validate.yml checks out exactly these tags; tools/ci/check_dab_run.py fails the job when a run was made against another tag or another commit.",
   "repositories": {
     "AIPE-Core": {
       "tag": "v0.1.0",
@@ -10,7 +10,8 @@
       "commit": "96426e9d4f2e097a53b65fd783cb660be65b8a46"
     },
     "AIPE-Electrical-Design": {
-      "tag": "v0.2.0"
+      "tag": "v0.2.0",
+      "commit": "f666877b3410882ef0d6794ca7a2901d239f440a"
     },
     "AIPE-Thermal-Design": {
       "tag": "v0.2.0",
@@ -31,6 +32,14 @@
     "AIPE-Magnetics-Design": {
       "tag": "v0.3.0",
       "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b"
+    },
+    "AIPE-Field-Simulation": {
+      "tag": "v0.2.0",
+      "commit": "8c095c4b86af401ffaaf90324ee03cb42bc73371"
+    },
+    "AIPE-CAD-Agent": {
+      "tag": "v0.2.0",
+      "commit": "a50d311b25c278e831e698a6731b33b7bf2e4e43"
     }
   },
   "distributions": {
@@ -39,6 +48,8 @@
     "aipe-simulation-skills": "0.2.1",
     "aipe-devices": "3.2.0",
     "aipe-magnetics-database": "0.3.0",
-    "aipe-magnetics-design": "0.3.0"
+    "aipe-magnetics-design": "0.3.0",
+    "aipe-fieldsim": "0.2.0",
+    "aipe-cad": "0.2.0"
   }
 }
