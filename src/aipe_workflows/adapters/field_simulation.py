@@ -26,7 +26,7 @@ def _requirements(environment: dict[str, Any]) -> list[str]:
     try:
         import aipe_fieldsim  # noqa: F401
     except ImportError:
-        problems.append("python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation")
+        problems.append("python package aipe_fieldsim (AIPE-Field-Simulation v0.2.0) is not installed: install aipe-fieldsim[mesh] from its tagged release under github.com/AIPE-Labs")
     for tool in ("gmsh", "elmer"):
         info = environment.get("tools", {}).get(tool, {})
         if not info.get("found"):

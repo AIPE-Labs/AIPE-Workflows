@@ -33,7 +33,7 @@ def _requirements(environment: dict[str, Any]) -> list[str]:
     try:
         import aipe_cad  # noqa: F401
     except ImportError:
-        problems.append("python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent")
+        problems.append("python package aipe_cad (AIPE-CAD-Agent v0.2.0) is not installed: install aipe-cad from its tagged release under github.com/AIPE-Labs")
     if not environment.get("tools", {}).get("freecad", {}).get("found"):
         problems.append("freecad (freecadcmd) not found")
     return problems
