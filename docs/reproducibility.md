@@ -169,9 +169,10 @@ are:
   0.5 mm (12 892 and 46 570 elements instead of 7 662 and 26 920); for the heat sink 3.04 mm and 2.03 mm instead of
   3 mm and 2 mm (36 578 and 82 173 elements instead of 37 805 and 84 666). These are different meshes, by design of
   that release, not a platform effect;
-- the leakage inductance on those meshes (6 values: 1.9 % on the coarse level, 0.35 % on the fine level) and the two
+- the leakage inductance on those meshes (5 values: 1.9 % on the coarse level, 0.35 % on the fine level) and the two
   ratios derived from it (FEM against the 1-D estimate: −4.35 % in the record, −4.01 % now);
-- residuals of the tasks' own consistency checks (4 values of order 1e-8 to 1e-11, all far inside their limits) and
+- residuals of the tasks' own consistency checks (4 values: three of order 1e-8 or smaller, one 3.3e-3 against
+  3.2e-3) and
   the ratio of FEM to correlation thermal resistance (8.55 % in the record, 8.52 % now);
 - three reworded texts, one of which now states the actual dissipated power instead of a nominal 40 W.
 
