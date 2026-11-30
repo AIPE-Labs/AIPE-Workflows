@@ -54,6 +54,20 @@ jobs:
         with:
           python-version: '3.11'
 
+      # The Ubuntu mirrors the runner uses were unreachable or returned 503 for some packages in two of five runs on
+      # 2026-11-30 (Elmer pulls about 100 MB of dependencies from universe and multiverse). Downloaded packages are
+      # kept between runs; apt verifies each cached file against the signed index and only downloads what is missing.
+      - uses: actions/cache@v4
+        with:
+          path: apt-archives
+          key: apt-archives-noble-${{ github.run_id }}
+          restore-keys: apt-archives-noble-
+      - name: Reuse previously downloaded apt packages
+        run: |
+          mkdir -p apt-archives
+          sudo cp -n apt-archives/*.deb /var/cache/apt/archives/ 2>/dev/null || true
+          ls apt-archives | wc -l
+
       - name: Install ngspice from apt
         run: |
           sudo apt-get update
@@ -71,6 +85,7 @@ jobs:
           sudo apt-get install -y -o Acquire::Retries=5 elmerfem-csc
           which ElmerSolver ElmerGrid
           dpkg-query -W -f='elmerfem-csc ${Version}\n' elmerfem-csc | tee elmer-package-version.txt
+          cp -n /var/cache/apt/archives/*.deb apt-archives/ 2>/dev/null || true
 
       # FreeCAD cannot come from apt on ubuntu-24.04; conda-forge has a pinned build (AIPE-CAD-Agent's own CI recipe).
       # Only freecadcmd is taken from this environment; the workflow itself runs in the setup-python interpreter.
