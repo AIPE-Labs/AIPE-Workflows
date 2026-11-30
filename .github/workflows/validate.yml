@@ -167,7 +167,8 @@ jobs:
       - name: "Report only: every output value against the run recorded on Windows with ngspice 47"
         working-directory: AIPE-Workflows
         run: |
-          aipe-workflows compare examples/dab-10kw/results ../run --rel-tol 1e-3 --out ../comparison-windows-recorded || test $? -eq 3
+          aipe-workflows compare examples/dab-10kw/results ../run --rel-tol 1e-3 --top 45 --out ../comparison-windows-recorded > /dev/null || test $? -eq 3
+          cat ../comparison-windows-recorded/comparison.md
           sed -n '1,30p' ../comparison-windows-recorded/comparison.md >> "$GITHUB_STEP_SUMMARY"
           cat ../acceptance.md >> "$GITHUB_STEP_SUMMARY"
 
