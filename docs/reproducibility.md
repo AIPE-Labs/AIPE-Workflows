@@ -1,18 +1,25 @@
 # Reproducibility of the 10 kW DAB workflow
 
-Two executions of `examples/dab-10kw/specification.yaml` are kept in this repository.
+Three kinds of evidence exist for `examples/dab-10kw/specification.yaml`.
 
-| | Recorded on Windows | Linux, tagged releases |
-| --- | --- | --- |
-| Folder | `examples/dab-10kw/results` | `examples/dab-10kw/results-linux` |
-| Date, machine | 2026-10-21, owner's Windows 11 workstation | 2026-11-28, clean Ubuntu 24.04 container; repeated by CI on every push |
-| ngspice | 47 | 42 (apt) |
-| Specialist code | development checkouts, no tags | tagged releases, listed in `tools/ci/release-tags.json` |
-| Tasks with a result | 14 of 14 | 9 of 14 (FEM, CAD and PCB tasks not executed) |
+| | Recorded on Windows | Linux reference, nine tasks | CI run, thirteen tasks |
+| --- | --- | --- | --- |
+| Where | `examples/dab-10kw/results` | `examples/dab-10kw/results-linux` | artifact `dab-10kw-ci-evidence` of every CI run |
+| Date, machine | 2026-10-21, owner's Windows 11 workstation | 2026-11-28, clean Ubuntu 24.04 container | every push, GitHub `ubuntu-24.04` runner |
+| ngspice | 47 | 42 (apt) | 42 (apt) |
+| Gmsh / Elmer / FreeCAD | 4.15.2 / 9.0 / 1.1.4 | not installed | 4.15.2 (wheel) / ElmerCSC PPA nightly, reports 26.2 / 1.1.3 (conda-forge) |
+| Specialist code | development checkouts, no tags | tagged releases | tagged releases, listed in `tools/ci/release-tags.json` |
+| Tasks with a result | 14 of 14 | 9 of 14 | 13 of 14 (PCB check not executed) |
 
-The first is evidence of what happened on one machine. The second is what anyone can repeat: the CI job in
-`.github/workflows/validate.yml` installs every capability from its tag, installs ngspice from apt, runs the workflow
-and compares the result with `results-linux`.
+The first is evidence of what happened on one machine. The third is what anyone can repeat: the CI job in
+`.github/workflows/validate.yml` installs every capability from its tag and the tools from public package sources,
+runs the workflow, requires the nine tasks up to heat-sink screening to reproduce `results-linux` within 1e-6, and
+checks the FEM and CAD tasks against the Windows record (`tools/ci/check_dab_run.py`). The whole workflow takes about
+90 seconds on the runner.
+
+There is no committed Linux reference for the FEM and CAD tasks. Elmer on the runner is a rolling nightly package
+that cannot be pinned, so a bit-for-bit reference would break without any change here; those tasks are judged within
+their own mesh-convergence spread instead, and the exact Elmer package version is recorded with each run.
 
 ## Repeating it
 
@@ -40,6 +47,12 @@ aipe-workflows compare examples/dab-10kw/results-linux ../run --rel-tol 1e-6    
 
 The run takes about one minute. Two consecutive runs in the same container gave identical values for all 2 911
 compared outputs.
+
+For the FEM and CAD tasks, before `aipe-workflows run`: clone AIPE-Field-Simulation and AIPE-CAD-Agent at v0.2.0 into
+`releases/` and `pip install "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent`; install Elmer
+(`sudo add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa && sudo apt-get install -y elmerfem-csc`, plus
+`libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1` for the Gmsh wheel); install FreeCAD 1.1.3 from
+conda-forge and set `AIPE_FREECADCMD` to its `freecadcmd`. The CI workflow file is the tested form of these steps.
 
 ## Windows record against the Linux run
 
@@ -123,8 +136,65 @@ agreement is expected between the two platforms: 1e-4 on powers and currents, 5e
 - No value of AIPE-Magnetics-Design 0.3.0's new `out_of_range` status occurs in this run; `measurement_requests_count`
   is 10 on both sides.
 
+## FEM and CAD: Windows record against the CI run
+
+Numbers from the CI run of 2026-11-30 on commit 0eff5dc (Elmer package `9.0-0ppa0-202611281412~31443fb3b`, which
+reports 26.2; Gmsh 4.15.2; FreeCAD 1.1.3; AIPE-Field-Simulation v0.2.0; AIPE-CAD-Agent v0.2.0), against the Windows
+record (Elmer 9.0, Gmsh 4.15.2, FreeCAD 1.1.4, development checkouts).
+
+| Quantity | Windows record | CI run | Relative difference | Limit in CI |
+| --- | ---: | ---: | ---: | ---: |
+| Leakage inductance, FEM, fine mesh | 1.483122 µH | 1.488332 µH | 3.5e-3 | 3e-2 |
+| Leakage inductance, FEM, coarse mesh | 1.440194 µH | 1.467610 µH | 1.9e-2 | not checked |
+| Magnetising inductance, FEM | 5.180328 mH | 5.183395 mH | 5.9e-4 | 3e-2 |
+| Leakage inductance, 1-D estimate | 1.550584 µH | 1.550584 µH | 1e-16 | 1e-6 |
+| Peak flux density in the window | 4.46701 mT | 4.46912 mT | 4.7e-4 | not checked |
+| Heat sink: hot-spot rise | 19.62463 K | 19.62229 K | 1.2e-4 | 1e-2 |
+| Heat sink: hot-spot temperature, fine / coarse mesh | 332.7746 / 332.7092 K | 332.772 / 332.709 K | 7.0e-6 / 3.8e-7 | not checked |
+| Heat sink: thermal resistance to hot spot | 0.562432 K/W | 0.562266 K/W | 3.0e-4 | 1e-2 |
+| Heat sink: thermal resistance, footprint mean | 0.543593 K/W | 0.543492 K/W | 1.8e-4 | 1e-2 |
+| Transformer CAD: mass, volume, 16 bodies, STEP re-import | 0.8636961 kg, 194.5944 cm³ | same | 0 | 1e-6 |
+| Heat-sink CAD: mass, volume, 19 bodies, STEP re-import | 0.2903080 kg, 106.0851 cm³ | same | 0 | 1e-6 |
+
+**CAD.** All 155 output values of the two CAD tasks (86 and 69) are identical to the Windows record: masses per
+material, volumes, bounding boxes, body counts, check summaries, clearance findings and warnings. The geometry is
+built from the core record, the winding layout and the knee candidate, which are the same on both sides. The limit
+of 1e-6 allows for rounding in the geometry kernel and nothing else.
+
+**FEM.** Of 130 values present on both sides, 73 are identical, 18 differ by less than 1e-3 and 39 by more. The 39
+are:
+
+- mesh statistics (24 values). AIPE-Field-Simulation 0.2.0 derives the element size from the winding build and the
+  fin thickness instead of using a fixed size: for the transformer window 0.745 mm and 0.373 mm instead of 1 mm and
+  0.5 mm (12 892 and 46 570 elements instead of 7 662 and 26 920); for the heat sink 3.04 mm and 2.03 mm instead of
+  3 mm and 2 mm (36 578 and 82 173 elements instead of 37 805 and 84 666). These are different meshes, by design of
+  that release, not a platform effect;
+- the leakage inductance on those meshes (5 values: 1.9 % on the coarse level, 0.35 % on the fine level) and the two
+  ratios derived from it (FEM against the 1-D estimate: −4.35 % in the record, −4.01 % now);
+- residuals of the tasks' own consistency checks (4 values: three of order 1e-8 or smaller, one 3.3e-3 against
+  3.2e-3) and
+  the ratio of FEM to correlation thermal resistance (8.55 % in the record, 8.52 % now);
+- three reworded texts, one of which now states the actual dissipated power instead of a nominal 40 W.
+
+The finer transformer mesh moves the leakage inductance towards the 1-D estimate, as the convergence trend in the
+record already indicated (1.440 → 1.483 µH between its two levels; 1.468 → 1.488 µH now). The spread between the two
+levels has shrunk from 2.9 % to 1.4 %.
+
+**How the limits were set.** For the FEM results the limit is the spread between the two mesh levels of the Windows
+record, rounded up: 2.9 % for the leakage inductance (limit 3 %), 0.33 % of the hot-spot rise (limit 1 %). That is
+the discretisation uncertainty the task itself reports; agreement tighter than that between two different meshes
+would be luck, and a limit looser than that would hide a real change. The observed differences use about a tenth of
+the limit. Quantities the FEM tasks only pass on (device power, film coefficient, primary current) keep the limits of
+the tasks they come from.
+
+**What this does and does not show.** It shows that the FEM and CAD tasks run from released code on a clean machine
+and give the same engineering answers as the October record. It does not separate the effect of the Elmer build from
+the effect of the changed meshes: both changed at once. AIPE-Field-Simulation's own CI, which runs its models at
+their default parameters, reports agreement with its Windows record "to rounding" for the transformer and within
+1.6e-4 for the heat sink; that is that repository's statement and was not re-checked here.
+
 ## What has not been reproduced
 
-The FEM (Gmsh + Elmer), CAD (FreeCAD) and PCB (KiCad ERC/DRC) tasks, and the `reconcile` iteration that feeds the FEM
-leakage back into the circuit model. Their only evidence is the Windows record. They need AIPE-Field-Simulation,
-AIPE-CAD-Agent and AIPE-PCB-Agent at tagged releases and the four tools on the runner.
+The PCB check (KiCad ERC/DRC on boards generated by AIPE-PCB-Agent) and the `reconcile` iteration that feeds the FEM
+leakage back into the circuit model. Their only evidence is the Windows record. The PCB check needs AIPE-PCB-Agent at
+a tagged release and KiCad on the runner; `reconcile` could now run in CI and does not yet.

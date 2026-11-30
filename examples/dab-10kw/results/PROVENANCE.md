@@ -15,12 +15,12 @@ What to keep in mind when reading it:
 - The files contain absolute paths of that machine (`D:/Cursor Workspace/...`, 185 occurrences). They are part of
   the record and are left as written. `aipe-workflows` 0.2.0 and later can still read such run records (paths are
   looked up relative to the run directory), and writes new records without machine paths.
-- It has been reproduced only in part. Nine of the fourteen tasks are re-executed on a clean Linux runner in
-  continuous integration against tagged releases; that run is in [`../results-linux`](../results-linux) and the
-  value-by-value comparison in [`../comparison-windows-vs-linux`](../comparison-windows-vs-linux)
-  (summary: [`docs/reproducibility.md`](../../../docs/reproducibility.md)).
-- The five FEM, CAD and PCB results in this folder (`fem-*`, `cad-*`, `pcb-erc-drc`, and the iteration example
-  `iteration-reconcile-it03` that depends on the FEM result) exist **only here**. Nobody has reproduced them on
-  another machine. Treat them as one recorded execution, not as a verified result.
+- Thirteen of the fourteen tasks are re-executed on a clean Linux runner in continuous integration against tagged
+  releases. The nine up to heat-sink screening are in [`../results-linux`](../results-linux), with a value-by-value
+  comparison in [`../comparison-windows-vs-linux`](../comparison-windows-vs-linux); the FEM and CAD tasks are checked
+  against this folder in every CI run (summary of all of it: [`docs/reproducibility.md`](../../../docs/reproducibility.md)).
+- The PCB result in this folder (`pcb-erc-drc`) exists **only here**, and so does the iteration example
+  `iteration-reconcile-it03`. Nobody has reproduced them on another machine. Treat them as one recorded execution,
+  not as a verified result.
 - `acceptance-2026-10-21/` is the log of a clean-checkout run on the same machine on the same day; its
   `sources-used.json` names the repository commits that were used.
