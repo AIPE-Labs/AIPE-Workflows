@@ -3,6 +3,38 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
+## 0.3.0 — 2026-11-30
+
+The FEM and CAD tasks of the DAB workflow run in continuous integration: 13 of 14 tasks are now executed on a clean
+Linux runner against tagged releases. Only the PCB check remains not executed.
+
+Additionally runs against: AIPE-Field-Simulation v0.2.0, AIPE-CAD-Agent v0.2.0; Gmsh 4.15.2 (wheel), Elmer FEM from
+the ElmerCSC PPA (a rolling nightly; 26.2, package `9.0-0ppa0-202611281412~31443fb3b` in the first runs), FreeCAD
+1.1.3 from conda-forge.
+
+### Added
+
+- CI installs Elmer, the Gmsh wheel's libraries and FreeCAD, and executes `fem-transformer-window`, `fem-heatsink`,
+  `cad-transformer` and `cad-heatsink`. The whole workflow takes about 90 seconds on the runner.
+- `tools/ci/check_dab_run.py` requires thirteen executed tasks, the `field_simulation` gate at `pass` and `cad_pcb` at
+  `partial`, and checks FEM and CAD headline quantities against the run recorded on Windows: FEM within the spread
+  between the two mesh levels of that record (leakage and magnetising inductance 3 %, hot-spot rise and thermal
+  resistances 1 %), CAD within 1e-6.
+- CI prints the complete value-by-value comparison with the Windows record and records the Elmer package version.
+
+### Changed
+
+- `tools/ci/release-tags.json`: AIPE-Field-Simulation and AIPE-CAD-Agent at v0.2.0; AIPE-Electrical-Design pinned by
+  commit again (f666877, after its history was rewritten).
+- The manifests of AIPE-Field-Simulation and AIPE-CAD-Agent are validated from their tagged releases.
+- Documentation states thirteen executed tasks and one recorded-only task.
+
+### Not changed
+
+- `examples/dab-10kw/results-linux` remains the nine-task reference of 2026-11-28; CI still requires every one of its
+  values to be reproduced within 1e-6. No committed Linux reference exists for the FEM and CAD tasks: their results
+  are in the CI artifact of each run.
+
 ## 0.2.1 — 2026-11-28
 
 ### Fixed

@@ -18,10 +18,18 @@ export AIPE_SEMICONDUCTOR_DB_DIR=../releases/AIPE-Semiconductor-Database
 aipe-workflows doctor --qualify --checkouts ../releases         # detect and qualify the tools; record the release tags
 ```
 
+The FEM and CAD stages need two more releases and three tools:
+
+```sh
+python -m pip install "../releases/AIPE-Field-Simulation[mesh,plots]"   # v0.2.0  aipe_fieldsim; brings the Gmsh wheel
+python -m pip install ../releases/AIPE-CAD-Agent                        # v0.2.0  aipe_cad
+# Elmer FEM: ElmerSolver and ElmerGrid on PATH (Ubuntu 24.04: the ElmerCSC PPA, package elmerfem-csc), or AIPE_ELMERSOLVER
+# FreeCAD:   freecadcmd on PATH (conda-forge: freecad=1.1.3), or AIPE_FREECADCMD=/path/to/freecadcmd
+```
+
 AIPE-Core v0.1.0 (schemas and validator) and AIPE-Registry v0.1.0 (capability index) are read from their checkouts
 (`--core`, `--registry`, or the environment variables `AIPE_CORE_DIR` and `AIPE_REGISTRY_DIR`); they are not
-installed. The FEM, CAD and PCB stages additionally need AIPE-Field-Simulation, AIPE-CAD-Agent and AIPE-PCB-Agent,
-which have no tagged release yet, and Gmsh, Elmer, FreeCAD and KiCad.
+installed. The PCB stage additionally needs AIPE-PCB-Agent, which has no tagged release yet, and KiCad.
 
 The workflow definitions ship with the package (`aipe_workflows/definitions/`) and are found by the `workflow` id in
 the specification; `--workflow path/to/workflow.yaml` selects another one.
@@ -51,8 +59,9 @@ aipe-workflows export runs/dab published/dab                      # copy without
 Exit codes of `run`: 0 every task executed; 2 the run finished but some tasks were not executed (`blocked`) or an
 optional task failed; 1 a required task failed. A blocked task has no result: `status` lists it under `not_executed`
 with the reason, its gate shows `blocked` (or `partial` when other tasks of the gate ran), and nothing downstream of
-it runs. With only the released capabilities installed the DAB workflow ends with exit code 2: nine tasks executed,
-the five FEM, CAD and PCB tasks not executed.
+it runs. With the released capabilities and their tools installed the DAB workflow ends with exit code 2:
+thirteen tasks executed, the PCB check not executed. Without Gmsh, Elmer or FreeCAD the FEM and CAD tasks are reported
+as not executed as well.
 
 `run` creates `runs/<run-id>/` with the specification, environment manifest, plan, one execution envelope per task,
 hashed artifacts (netlists, solver logs, HDF5 waveform datasets, FEM case files, CAD metadata, figures), every
@@ -94,7 +103,7 @@ its README's own command, runs `doctor --qualify`, the Core and Registry contrac
 judged in the report, never hidden; any other failure stops the harness. The executed result of 2026-10-21 is under
 `examples/dab-10kw/results/acceptance-2026-10-21/`. The source list was updated to the AIPE-Labs addresses and release
 tags on 2026-11-28; the harness has not been executed on Windows since the recorded result. On Linux the equivalent,
-for the nine tasks that need only released capabilities, is the CI job (`docs/reproducibility.md`).
+for the thirteen tasks that need only released capabilities, is the CI job (`docs/reproducibility.md`).
 
 ## Stages of the DAB workflow
 

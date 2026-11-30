@@ -2,7 +2,7 @@
 
 AIPE-Workflows is the system-level engineering workflow engine of the AIPE ecosystem. It runs a task graph in which
 every computation is done by a specialist AIPE repository behind a thin adapter (electrical, thermal and magnetics
-design, circuit simulation, device and magnetics data, and — not yet released — field simulation, CAD and PCB), and it
+design, circuit and field simulation, device and magnetics data, CAD, and — not yet released — PCB), and it
 records each result with provenance in the AIPE-Core Engineering State. It owns how the work is sequenced, checked
 and recorded, not what a specialist computes. The benchmark is a simulation-driven 10 kW dual active bridge
 (800 V → 400 V, 100 kHz, single phase shift).
@@ -11,13 +11,14 @@ and recorded, not what a specialist computes. The benchmark is a simulation-driv
 
 | | Tasks | Evidence |
 | --- | --- | --- |
-| Reproducible: clean Linux runner, every capability at a tagged release, ngspice from apt | 9 of 14: requirements, analytical SPS, ngspice Level 1 and Level 2 with a time-step check, control baseline, transformer design, device screening and losses, cooling comparison and heat-sink screening | CI on every push; committed reference in `examples/dab-10kw/results-linux`; [how to repeat it](docs/reproducibility.md) |
-| Recorded once, not reproduced | the other 5: window and heat-sink FEM (Gmsh + Elmer), transformer and heat-sink CAD (FreeCAD), PCB ERC/DRC (KiCad) | one run on a Windows workstation on 2026-10-21, `examples/dab-10kw/results` |
+| Reproducible: clean Linux runner, every capability at a tagged release | 13 of 14: requirements, analytical SPS, ngspice Level 1 and Level 2 with a time-step check, control baseline, transformer design, device screening and losses, cooling comparison and heat-sink screening, window and heat-sink FEM (Gmsh + Elmer), transformer and heat-sink CAD (FreeCAD) | CI on every push; [how to repeat it and how it compares with the Windows record](docs/reproducibility.md) |
+| Recorded once, not reproduced | 1 of 14: PCB ERC/DRC (KiCad) on boards generated beforehand by AIPE-PCB-Agent | one run on a Windows workstation on 2026-10-21, `examples/dab-10kw/results` |
 
-The five tasks in the second row depend on AIPE-Field-Simulation, AIPE-CAD-Agent and AIPE-PCB-Agent, which have no
-tagged release yet. Where their package or tool is missing the engine records them as `blocked` — not executed, with
-the reason — and their verification gates do not pass. No measurement or hardware qualification exists; the engine
-never asserts those gates.
+The PCB task depends on AIPE-PCB-Agent, which has no tagged release yet. Where a package or tool is missing the engine
+records the task as `blocked` — not executed, with the reason — and its verification gate does not pass. The PCB task
+checks boards that were made separately; it is not driven by this run's device selection or heat-sink geometry, so
+the data-driven flow ends at CAD geometry. No measurement or hardware qualification exists; the engine never asserts
+those gates.
 
 ## Features
 
@@ -49,9 +50,9 @@ sequence from an empty directory: [docs/reproducibility.md](docs/reproducibility
 
 ## Project information
 
-- Version: 0.2.1 ([changelog](CHANGELOG.md))
-- Status: prototype. Software, analytical and circuit-simulation gates are reproduced in CI; field-simulation, CAD
-  and PCB results exist as one recorded run; no measurement or hardware qualification
+- Version: 0.3.0 ([changelog](CHANGELOG.md))
+- Status: prototype. Software, analytical, circuit-simulation and field-simulation gates and the CAD tasks are
+  reproduced in CI; the PCB check exists as one recorded run; no measurement or hardware qualification
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: MIT ([LICENSE](LICENSE))
