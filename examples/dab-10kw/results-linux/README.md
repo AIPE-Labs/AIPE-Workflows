@@ -12,6 +12,10 @@ than 1e-6 (relative).
 | Capabilities | AIPE-Core v0.1.0, AIPE-Registry v0.1.0, AIPE-Electrical-Design v0.2.0, AIPE-Thermal-Design v0.2.0, AIPE-Simulation-Skills v0.2.1, AIPE-Semiconductor-Database v3.2.0, AIPE-Magnetics-Database v0.3.0, AIPE-Magnetics-Design v0.3.0 |
 | Where that is recorded | `environment.json`: `checkouts` (repository, tag, commit, unmodified) and `aipe_distributions` (installed versions) |
 
+> This folder is the nine-task run of 2026-11-28 and is kept as the regression reference for those nine tasks. Since
+> 0.3.0 continuous integration also executes the four FEM and CAD tasks; their results are in the CI artifact
+> `dab-10kw-ci-evidence`, not here, and the statement below about them describes this run only.
+
 ## What was executed and what was not
 
 Nine tasks executed: `requirements`, `analytic-sps`, `circuit-sim-level1`, `circuit-sim-level1-convergence`,

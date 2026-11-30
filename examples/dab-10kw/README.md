@@ -11,27 +11,26 @@ component choices only.
 
 | Folder | What it is |
 | --- | --- |
-| [`results-linux/`](results-linux/README.md) | Run on a clean Linux machine against tagged releases with ngspice 42; nine tasks (requirements to heat-sink screening). Continuous integration repeats it on every push and fails on any deviation. **This is the reproducible one.** |
-| [`results/`](results/PROVENANCE.md) | Recorded on the owner's Windows workstation on 2026-10-21 with ngspice 47 and development checkouts; all fourteen tasks including FEM, CAD and PCB. Kept as recorded. The FEM, CAD and PCB results have not been reproduced anywhere else. |
-| [`comparison-windows-vs-linux/`](comparison-windows-vs-linux/comparison.md) | Value-by-value comparison of the nine tasks both have; explained in [`docs/reproducibility.md`](../../docs/reproducibility.md). Design decisions identical, powers and currents within 1e-4, Level 2 loss within 0.33 %. |
+| [`results-linux/`](results-linux/README.md) | Run on a clean Linux machine against tagged releases with ngspice 42; the nine tasks from requirements to heat-sink screening. Continuous integration repeats it on every push and fails on any deviation. |
+| CI run (not a folder) | Continuous integration also executes the FEM and CAD tasks (13 of 14 in all) and checks their headline results against `results/`; the exported run is the CI artifact `dab-10kw-ci-evidence`. Its numbers are in [`docs/reproducibility.md`](../../docs/reproducibility.md). |
+| [`results/`](results/PROVENANCE.md) | Recorded on the owner's Windows workstation on 2026-10-21 with ngspice 47 and development checkouts; all fourteen tasks. Kept as recorded. The PCB result has not been reproduced anywhere else. |
+| [`comparison-windows-vs-linux/`](comparison-windows-vs-linux/comparison.md) | Value-by-value comparison of the nine tasks `results/` and `results-linux/` both have. Design decisions identical, powers and currents within 1e-4, Level 2 loss within 0.33 %. |
 
 ## Reproduce
 
-The exact commands for the nine-task run (clone the tagged releases, install, run, check) are in
-[`docs/reproducibility.md`](../../docs/reproducibility.md); it takes about one minute and needs only Python and
-ngspice.
+The exact commands (clone the tagged releases, install, run, check) are in
+[`docs/reproducibility.md`](../../docs/reproducibility.md). The nine tasks up to heat-sink screening need only Python
+and ngspice and take about one minute; with Gmsh, Elmer and FreeCAD the FEM and CAD tasks run too, about 90 seconds
+in all on a CI runner.
 
-The FEM, CAD and PCB tasks additionally need checkouts of AIPE-Field-Simulation, AIPE-CAD-Agent and
-AIPE-PCB-Agent (no tagged release yet) plus Gmsh, Elmer, FreeCAD and KiCad found by `aipe-workflows doctor`
-(portable builds through `AIPE_TOOLS_DIR`, `AIPE_NGSPICE`, or the per-user Windows locations). Without a tool or
-package the corresponding tasks are reported as blocked; nothing is fabricated in their place. The recorded
-fourteen-task run took about 25 minutes on a laptop.
+The PCB task additionally needs a checkout of AIPE-PCB-Agent (no tagged release yet) and KiCad. Without a tool or
+package the corresponding tasks are reported as blocked; nothing is fabricated in their place.
 
 ## Recorded results (2026-10-21, Windows 11, Python 3.10.11)
 
-Everything below this heading describes `results/`, the Windows record. For the nine tasks that
-`results-linux/` also covers the numbers agree within the tolerances stated above; the sections on the window
-FEM, the heat-sink FEM, the CAD geometry and the PCB checks rest on the Windows record alone.
+Everything below this heading describes `results/`, the Windows record. Thirteen of its fourteen tasks are now
+re-executed on Linux in CI and agree with it within the tolerances in `docs/reproducibility.md`; the section on the
+PCB checks rests on the Windows record alone.
 
 Tools: ngspice 47, Gmsh 4.15.2, Elmer 9.0 (release 26.1), FreeCAD 1.1.4,
 KiCad 10.0.6 (not used by the task graph). The complete review package of the

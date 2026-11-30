@@ -50,9 +50,9 @@ Inside envelopes and states, a file below the run directory is written as `${RUN
 - A gate is passed only when `gates.<gate>` is `pass`. `blocked` and `partial` mean tasks of that gate did not run;
   `not_run` for `engineering_review`, `experimental` and `hardware_qualification` is permanent until a person records
   a review or a measurement. No software result sets those three.
-- Exit code 2 is the expected result of the DAB workflow when only the released capabilities are installed: nine
-  tasks executed, `fem-transformer-window`, `fem-heatsink`, `cad-transformer`, `cad-heatsink` and `pcb-erc-drc` not
-  executed.
+- Exit code 2 is the expected result of the DAB workflow when only the released capabilities are installed: thirteen
+  tasks executed, `pcb-erc-drc` not executed; gate `cad_pcb` is then `partial`. Without Gmsh, Elmer or FreeCAD the
+  four `fem-*` and `cad-*` tasks are not executed either and say so.
 - Every number is a model result (analytical correlation, manufacturer data or executed simulation) with the validity
   range stated in the envelope's `model.validity_range`. None is a measurement.
 - `examples/dab-10kw/results` is a record from one Windows machine and is not to be edited or regenerated in place.
