@@ -13,15 +13,14 @@ formats.
   expectation (wrong release tag or commit, a task not executed, a gate status, a headline quantity outside its
   tolerance) would not have stopped a merge. The logs of the CI runs behind v0.2.0, v0.2.1 and v0.3.0 each show
   "All expectations hold", so no released version passed with a violation. The first violation the check ever printed
-  was on 2026-12-12 (the moved AIPE-CAD-Agent tag, below), and the job stayed green. Every step now runs with
+  was on 2026-12-12 (the moved AIPE-CAD-Agent tag, see below), and the job stayed green. Every step now runs with
   `bash -eo pipefail`, the acceptance step sets `pipefail` itself, and two tests fail if that is undone. The separate
   comparison with `examples/dab-10kw/results-linux` was never piped and has gated throughout.
 
 ### Changed
 
-- `tools/ci/release-tags.json`: AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (a50d311 before that repository's history
-  rewrite; same tree). AIPE-Field-Simulation stays at 8c095c4 until its tag is moved; CI on main will then fail on
-  that one expectation until the pin is updated.
+- `tools/ci/release-tags.json`, after the history rewrites of those repositories (same code at the tags):
+  AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (was a50d311); AIPE-Field-Simulation v0.2.0 is commit 6ef9a17 (was 8c095c4).
 
 ### History rewrite of 2026-12-12
 
