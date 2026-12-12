@@ -3,6 +3,58 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
+## Unreleased
+
+### Fixed
+
+- **The acceptance step of CI could not fail the job from 0.2.0 to 0.3.0.** The step ran
+  `python tools/ci/check_dab_run.py ../run | tee ../acceptance.md` under GitHub's default shell, which has no
+  `pipefail`, so the step took the exit status of `tee`. The check ran and printed its result, and a violated
+  expectation (wrong release tag or commit, a task not executed, a gate status, a headline quantity outside its
+  tolerance) would not have stopped a merge. The logs of the CI runs behind v0.2.0, v0.2.1 and v0.3.0 each show
+  "All expectations hold", so no released version passed with a violation. The first violation the check ever printed
+  was on 2026-12-12 (the moved AIPE-CAD-Agent tag, below), and the job stayed green. Every step now runs with
+  `bash -eo pipefail`, the acceptance step sets `pipefail` itself, and two tests fail if that is undone. The separate
+  comparison with `examples/dab-10kw/results-linux` was never piped and has gated throughout.
+
+### Changed
+
+- `tools/ci/release-tags.json`: AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (a50d311 before that repository's history
+  rewrite; same tree). AIPE-Field-Simulation stays at 8c095c4 until its tag is moved; CI on main will then fail on
+  that one expectation until the pin is updated.
+
+### History rewrite of 2026-12-12
+
+The history of this repository was rewritten on 2026-12-12 to remove a personal file-system path. Code and numerical
+results are unchanged.
+
+- **What was replaced.** In 61 places in 14 files under `examples/dab-10kw/results/` (the run recorded on Windows on
+  2026-10-21), the account directory of an absolute Windows path, in its full and its short form, became `user`. The
+  rest of each path was kept. No file was deleted or renamed.
+- **Twelve recorded hash strings were replaced as well**, because the files they describe changed:
+  - 7 SHA-256 digests of files (the five FEM `case.json` and the two FEM `summary.json`), written in
+    `fem-*/fem/summary.json`, `fem-*/envelope.json`, `engineering-state-final.json` and `report.json`. Each was
+    recomputed from the rewritten file in the convention of the record (the digest of the file with CRLF line
+    endings, as on the recording machine).
+  - 5 canonical hashes of Engineering State versions 8 to 12, written in `report.json` and, for version 8, in
+    `pcb-erc-drc/envelope.json`. They were recomputed by replaying the state chain from
+    `requirements/initial-state.json` through the stored envelopes; before the rewrite the same replay reproduced
+    all 13 recorded state hashes and the stored final state exactly.
+  - After the rewrite the same 84 files of that folder verify against a recorded SHA-256 as before, and the replay
+    reproduces all 13 state hashes, on the tree of every rewritten release commit.
+- **Not verifiable before or after, and left untouched:** `source_state_sha256` values in envelopes that refer to
+  intermediate states of other run chains, which are not stored in the repository.
+- **Checked:** 3,250 output values in 14 tasks are identical before and after; 44 commits before and after, with the
+  same authors, dates, subjects and bodies in the same order. All commit ids changed, and 22 commits that carried a
+  GitHub signature no longer do.
+- **Ids.** main and v0.3.0: 436d5dc8c1d6589d8380f4667e389a834fbf6e53 became
+  1c237d7106a7cd5cdd9e8878f83febce64c73f4b. v0.3.0 was recreated as a Release on the new commit. The tags and Releases
+  v0.2.0 and v0.2.1 were removed by the owner's decision and not recreated; their commits remain in the history of
+  main as a1063ce237908e83a19212720b4f5d1f065e1433 (was 75b4c9fae576a96d64c12bdc7a3b1270327b1538) and
+  483e97f1bd30ec28a6d888c8e237f17b8055296e (was 8e1438d65e4d955e61b3411ba49abf63ba25b8db). The complete old-to-new
+  map of all 44 commits is `docs/history-rewrite-2026-12-commit-map.txt`.
+- **Still as recorded:** the host name of the recording machine and its workspace path on drive D.
+
 ## 0.3.0 — 2026-11-30
 
 The FEM and CAD tasks of the DAB workflow run in continuous integration: 13 of 14 tasks are now executed on a clean

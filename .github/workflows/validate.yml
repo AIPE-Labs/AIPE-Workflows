@@ -9,6 +9,13 @@ on:
 permissions:
   contents: read
 
+# Every run step uses bash with errexit and pipefail. GitHub's default shell for a step has no pipefail, so a step of
+# the form `check | tee file` takes tee's exit status and cannot fail: that was the case for the acceptance step from
+# 0.2.0 to 0.3.0 (see CHANGELOG.md).
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: validate-${{ github.ref }}
   cancel-in-progress: true
@@ -72,7 +79,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true ngspice
-          ngspice --version | head -n 3
+          ngspice --version | sed -n '1,3p'   # sed reads to the end: no broken pipe under pipefail
 
       # Elmer FEM is not in the Ubuntu archive. The ElmerCSC PPA is a rolling nightly build that cannot be pinned, so
       # the exact package version is recorded with every run (the recipe is AIPE-Field-Simulation's own CI recipe).
@@ -173,7 +180,9 @@ jobs:
       - name: "Acceptance: executed and not-executed tasks, gates, release tags, relative paths, agreement with the recorded Windows run"
         if: always()
         working-directory: AIPE-Workflows
-        run: python tools/ci/check_dab_run.py ../run | tee ../acceptance.md
+        run: |
+          set -o pipefail   # the exit status of check_dab_run.py, not of tee, decides this step
+          python tools/ci/check_dab_run.py ../run | tee ../acceptance.md
 
       - name: "Regression: this run against the committed Linux reference (every output value, relative tolerance 1e-6)"
         working-directory: AIPE-Workflows
