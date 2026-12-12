@@ -13,7 +13,7 @@ component choices only.
 | --- | --- |
 | [`results-linux/`](results-linux/README.md) | Run on a clean Linux machine against tagged releases with ngspice 42; the nine tasks from requirements to heat-sink screening. Continuous integration repeats it on every push and fails on any deviation. |
 | CI run (not a folder) | Continuous integration also executes the FEM and CAD tasks (13 of 14 in all) and checks their headline results against `results/`; the exported run is the CI artifact `dab-10kw-ci-evidence`. Its numbers are in [`docs/reproducibility.md`](../../docs/reproducibility.md). |
-| [`results/`](results/PROVENANCE.md) | Recorded on the owner's Windows workstation on 2026-10-21 with ngspice 47 and development checkouts; all fourteen tasks. Kept as recorded. The PCB result has not been reproduced anywhere else. |
+| [`results/`](results/PROVENANCE.md) | Recorded on the owner's Windows workstation on 2026-10-21 with ngspice 47 and development checkouts; all fourteen tasks. Kept as recorded, apart from one path segment replaced on 2026-12-12 (see the linked note). The PCB result has not been reproduced anywhere else. |
 | [`comparison-windows-vs-linux/`](comparison-windows-vs-linux/comparison.md) | Value-by-value comparison of the nine tasks `results/` and `results-linux/` both have. Design decisions identical, powers and currents within 1e-4, Level 2 loss within 0.33 %. |
 
 ## Reproduce

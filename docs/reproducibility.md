@@ -138,7 +138,7 @@ agreement is expected between the two platforms: 1e-4 on powers and currents, 5e
 
 ## FEM and CAD: Windows record against the CI run
 
-Numbers from the CI run of 2026-11-30 on commit 0eff5dc (Elmer package `9.0-0ppa0-202611281412~31443fb3b`, which
+Numbers from the CI run of 2026-11-30 on commit 74a11d8 (0eff5dc before the history rewrite of 2026-12-12; Elmer package `9.0-0ppa0-202611281412~31443fb3b`, which
 reports 26.2; Gmsh 4.15.2; FreeCAD 1.1.3; AIPE-Field-Simulation v0.2.0; AIPE-CAD-Agent v0.2.0), against the Windows
 record (Elmer 9.0, Gmsh 4.15.2, FreeCAD 1.1.4, development checkouts).
 

@@ -1,6 +1,8 @@
 # Provenance of this folder
 
-**Recorded evidence. Not regenerated, not edited.**
+**Recorded evidence. Not regenerated.** Edited once, on 2026-12-12: the account directory of absolute Windows
+paths was replaced by `user` in 61 places and 12 recorded hash strings were recomputed to match; no number changed
+(`CHANGELOG.md`, "History rewrite of 2026-12-12").
 
 | | |
 | --- | --- |
@@ -12,8 +14,8 @@
 
 What to keep in mind when reading it:
 
-- The files contain absolute paths of that machine (`D:/Cursor Workspace/...`, 185 occurrences). They are part of
-  the record and are left as written. `aipe-workflows` 0.2.0 and later can still read such run records (paths are
+- The files contain absolute paths of that machine (`D:/Cursor Workspace/...`). They are part of the record and are
+  left as written, apart from the account directory named above. `aipe-workflows` 0.2.0 and later can still read such run records (paths are
   looked up relative to the run directory), and writes new records without machine paths.
 - Thirteen of the fourteen tasks are re-executed on a clean Linux runner in continuous integration against tagged
   releases. The nine up to heat-sink screening are in [`../results-linux`](../results-linux), with a value-by-value
