@@ -31,12 +31,12 @@ def run_suffix(run_id: str) -> str:
 class DabNgspiceTask(TaskAdapter):
     id = "aipe.simulation-skills.dab-ngspice"
     version = "0.1.1"
-    distributions = ("aipe-simulation-skills",)
+    distributions = ("aipe-electrical",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         problems = []
         try:
-            import aipe_simulation  # noqa: F401
+            import aipe_electrical.topologies.dab.run  # noqa: F401
         except ImportError:
             problems.append("python package aipe_simulation (AIPE-Simulation-Skills) is not installed: pip install -e ../AIPE-Simulation-Skills")
         tool = environment.get("tools", {}).get("ngspice", {})
@@ -47,10 +47,11 @@ class DabNgspiceTask(TaskAdapter):
         return problems
 
     def execute(self, ctx: TaskContext) -> ExecutionEnvelope:
-        from aipe_simulation import __version__ as sim_version
-        from aipe_simulation.dab import DabCircuitSpec, run_dab
-        from aipe_simulation.ngspice.locate import NgspiceInfo
-        from aipe_simulation.waveforms.dab_analysis import compare_with_reference
+        from aipe_electrical import __version__ as sim_version
+        from aipe_electrical.topologies.dab.spec import DabCircuitSpec
+        from aipe_electrical.topologies.dab.run import run_dab
+        from aipe_electrical.ngspice.locate import NgspiceInfo
+        from aipe_electrical.topologies.dab.waveform_analysis import compare_with_reference
 
         started = now_iso()
         p = ctx.task.parameters
@@ -119,8 +120,8 @@ class DabNgspiceTask(TaskAdapter):
         # Figures (optional matplotlib).
         figures = []
         try:
-            from aipe_simulation.waveforms.dataset import WaveformDataset
-            from aipe_simulation.waveforms import plots
+            from aipe_electrical.waveforms.dataset import WaveformDataset
+            from aipe_electrical.waveforms import plots
             ds = WaveformDataset.load_hdf5(run_dir / "waveforms.h5")
             figures.append(plots.plot_dab_overview(ds, summary, ctx.task_dir / "figure-overview.png"))
             figures.append(plots.plot_switch_currents(ds, summary, ctx.task_dir / "figure-switches.png"))

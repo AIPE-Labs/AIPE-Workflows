@@ -24,21 +24,21 @@ def _num(value: Any) -> Optional[float]:
 class SpsControlBaselineTask(TaskAdapter):
     id = "aipe.simulation-skills.sps-control-baseline"
     version = "0.1.0"
-    distributions = ("aipe-simulation-skills",)
+    distributions = ("aipe-electrical",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         try:
-            import aipe_simulation.control  # noqa: F401
+            import aipe_electrical.topologies.dab.control_baseline  # noqa: F401
         except ImportError:
             return ["python package aipe_simulation.control (AIPE-Simulation-Skills >= 0.2) is not installed: pip install -e ../AIPE-Simulation-Skills"]
         return []
 
     def execute(self, ctx: TaskContext) -> ExecutionEnvelope:
-        from aipe_simulation import __version__ as sim_version
-        from aipe_simulation.control.plant import DabSpsPlantParameters
-        from aipe_simulation.control.simulate import ControlDesign, run_baseline
-        from aipe_simulation.control.verify import compare_power_with_ngspice, format_comparison_table
-        from aipe_simulation.ngspice.locate import NgspiceInfo
+        from aipe_electrical import __version__ as sim_version
+        from aipe_electrical.topologies.dab.plant import DabSpsPlantParameters
+        from aipe_electrical.topologies.dab.control_baseline import ControlDesign, run_baseline
+        from aipe_electrical.topologies.dab.crosscheck import compare_power_with_ngspice, format_comparison_table
+        from aipe_electrical.ngspice.locate import NgspiceInfo
 
         started = now_iso()
         p = ctx.task.parameters

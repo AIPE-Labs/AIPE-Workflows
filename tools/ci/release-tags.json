@@ -2,54 +2,49 @@
   "comment": "The tagged releases the DAB workflow is executed against in CI. .github/workflows/validate.yml checks out exactly these tags; tools/ci/check_dab_run.py fails the job when a run was made against another tag or another commit.",
   "repositories": {
     "AIPE-Core": {
-      "tag": "v0.1.0",
-      "commit": "a8481c60ddfdced685067227fb16ca534be3eb5b"
+      "tag": "v0.2.3",
+      "commit": "d1d2de7c032775d761cf32dec61a716f77f168ff"
     },
     "AIPE-Registry": {
-      "tag": "v0.1.0",
-      "commit": "96426e9d4f2e097a53b65fd783cb660be65b8a46"
+      "tag": "v0.3.5",
+      "commit": "7dca1c1155c9a2277f59a855c37d52236c154276"
     },
     "AIPE-Electrical-Design": {
-      "tag": "v0.2.0",
-      "commit": "f666877b3410882ef0d6794ca7a2901d239f440a"
+      "tag": "v0.6.0",
+      "commit": "31d76ee037376651ac481f7f40103d3864a9b8f2"
     },
     "AIPE-Thermal-Design": {
-      "tag": "v0.2.0",
-      "commit": "8928b31fdc690448b70521281d1e86e0517748e8"
-    },
-    "AIPE-Simulation-Skills": {
-      "tag": "v0.2.1",
-      "commit": "493b64a986e1472eef56cc5897d96aefa9564501"
+      "tag": "v0.3.2",
+      "commit": "8d3d846d7bf93bd64e2a47a4c142864fa757efe1"
     },
     "AIPE-Semiconductor-Database": {
-      "tag": "v3.2.0",
-      "commit": "474ffcaf4ea67c64f0aa3ee77e242e0433182956"
+      "tag": "v3.4.1",
+      "commit": "1812ed13b1f50b11b4b3377e80daed84989d22c5"
     },
     "AIPE-Magnetics-Database": {
-      "tag": "v0.3.0",
-      "commit": "ea0e6a24838df71be045d2d85dfea22b506ea29a"
+      "tag": "v0.5.0",
+      "commit": "59bd6138d39edfb177f406f95c3886b46704bd47"
     },
     "AIPE-Magnetics-Design": {
-      "tag": "v0.3.0",
-      "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b"
+      "tag": "v0.8.0",
+      "commit": "ee9d704fedd62c19c558dadad657d865688e4b20"
     },
     "AIPE-Field-Simulation": {
-      "tag": "v0.2.0",
-      "commit": "6ef9a1736a16c966231c0aeafd5836a425002394"
+      "tag": "v0.3.0",
+      "commit": "692243102100314014896636c638906107f0d75a"
     },
     "AIPE-CAD-Agent": {
-      "tag": "v0.2.0",
-      "commit": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b"
+      "tag": "v0.3.0",
+      "commit": "fc5f8980e93d13b066be1aadcf3014843e2278fe"
     }
   },
   "distributions": {
-    "aipe-electrical": "0.2.0",
-    "aipe-thermal": "0.2.0",
-    "aipe-simulation-skills": "0.2.1",
-    "aipe-devices": "3.2.0",
-    "aipe-magnetics-database": "0.3.0",
-    "aipe-magnetics-design": "0.3.0",
-    "aipe-fieldsim": "0.2.0",
-    "aipe-cad": "0.2.0"
+    "aipe-electrical": "0.6.0",
+    "aipe-thermal": "0.3.2",
+    "aipe-devices": "3.4.1",
+    "aipe-magnetics-database": "0.5.0",
+    "aipe-magnetics-design": "0.8.0",
+    "aipe-fieldsim": "0.3.0",
+    "aipe-cad": "0.3.0"
   }
 }
