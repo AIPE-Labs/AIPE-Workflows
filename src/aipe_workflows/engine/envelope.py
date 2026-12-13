@@ -45,7 +45,7 @@ class Diagnostic:
 class ExecutionEnvelope:
     task_id: str
     task_version: str
-    capability_id: str  # Registry capability (repository) id, e.g. aipe.simulation-skills
+    capability_id: str  # Registry capability (repository) id, e.g. aipe.electrical-design
     tool: dict  # {id, version, name?}
     status: str  # completed | failed | blocked | skipped
     started_at: str

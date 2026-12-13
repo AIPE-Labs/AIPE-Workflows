@@ -4,23 +4,11 @@
     {
       "id": "aipe.workflows",
       "code": "dependency_not_given",
-      "count": 11,
-      "reason": "The manifest is validated without the manifests of its eleven dependencies; the validator says for each that its contract line was not checked. The second validation gives them."
+      "count": 10,
+      "reason": "The manifest is validated without the manifests of its ten dependencies; the validator says for each that its contract line was not checked. The second validation gives them."
     }
   ],
   "with_dependency_snapshots": [
-    {
-      "id": "aipe.workflows",
-      "code": "contract_line_mismatch",
-      "messages": [
-        "aipe.electrical-design is consumed as 0.1.x but declares compatibility.core 0.2.x",
-        "aipe.magnetics-design is consumed as 0.1.x but declares compatibility.core 0.2.x",
-        "aipe.registry is consumed as 0.1.x but declares compatibility.core 0.2.x",
-        "aipe.semiconductor-database is consumed as 0.1.x but declares compatibility.core 0.2.x",
-        "aipe.thermal-design is consumed as 0.1.x but declares compatibility.core 0.2.x"
-      ],
-      "reason": "True and not to be hidden: CI executes the workflow against the tags in tools/ci/release-tags.json (Registry v0.1.0, whose index is read as data, Electrical-Design v0.2.0, Thermal-Design v0.2.0, Magnetics-Design v0.3.0, Semiconductor-Database v3.2.0), which were written against the 0.1.x line; the current releases of these five declare 0.2.x and this engine has not been run against them. The warning goes away when the pins are moved and the run passes, not by editing the manifest."
-    },
     {
       "id": "*dependencies*",
       "code": "documentation_drift",

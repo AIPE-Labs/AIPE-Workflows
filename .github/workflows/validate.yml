@@ -36,21 +36,19 @@ jobs:
       # Every capability the workflow calls, at its tagged release (tools/ci/release-tags.json names the same tags and
       # their commits; tools/ci/check_dab_run.py fails the job if the run was made against anything else).
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Core, ref: v0.1.0, path: releases/AIPE-Core }
+        with: { repository: AIPE-Labs/AIPE-Core, ref: v0.2.3, path: releases/AIPE-Core }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.1.0, path: releases/AIPE-Registry }
+        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.3.5, path: releases/AIPE-Registry }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Electrical-Design, ref: v0.2.0, path: releases/AIPE-Electrical-Design }
+        with: { repository: AIPE-Labs/AIPE-Electrical-Design, ref: v0.6.0, path: releases/AIPE-Electrical-Design }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Thermal-Design, ref: v0.2.0, path: releases/AIPE-Thermal-Design }
+        with: { repository: AIPE-Labs/AIPE-Thermal-Design, ref: v0.3.2, path: releases/AIPE-Thermal-Design }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Simulation-Skills, ref: v0.2.1, path: releases/AIPE-Simulation-Skills }
+        with: { repository: AIPE-Labs/AIPE-Semiconductor-Database, ref: v3.4.1, path: releases/AIPE-Semiconductor-Database }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Semiconductor-Database, ref: v3.2.0, path: releases/AIPE-Semiconductor-Database }
+        with: { repository: AIPE-Labs/AIPE-Magnetics-Database, ref: v0.5.0, path: releases/AIPE-Magnetics-Database }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Magnetics-Database, ref: v0.3.0, path: releases/AIPE-Magnetics-Database }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.3.0, path: releases/AIPE-Magnetics-Design }
+        with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.8.0, path: releases/AIPE-Magnetics-Design }
 
       - uses: actions/checkout@v4
         with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: v0.3.0, path: releases/AIPE-Field-Simulation }
@@ -112,7 +110,7 @@ jobs:
       - name: Install the tagged capabilities (not editable) and this engine
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ./releases/AIPE-Electrical-Design ./releases/AIPE-Thermal-Design ./releases/AIPE-Simulation-Skills \
+          python -m pip install ./releases/AIPE-Core "./releases/AIPE-Electrical-Design[sim]" ./releases/AIPE-Thermal-Design \
             ./releases/AIPE-Semiconductor-Database ./releases/AIPE-Magnetics-Database ./releases/AIPE-Magnetics-Design \
             "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent
           python -m pip install -e "./AIPE-Workflows[dev,simulation,plot]"

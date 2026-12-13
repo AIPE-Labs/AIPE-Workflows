@@ -5,11 +5,11 @@ name: AIPE Workflows
 # no language model and takes no decision of its own; an agent (a person's or an AI assistant) drives it.
 type: tool
 domains: [power-engineering, power-electronics]
-description: System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
+description: System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical design with circuit simulation, thermal and magnetics design, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
 # status `experimental`: CHANGELOG.md states that before 1.0 a minor version may change formats, and 0.2.0 did change the
-# run-record format. maturity `prototype`: the documented DAB case runs from start to finish in CI. `usable` is not
-# claimed: this is the first release with a declared install and self-test, so no check outside this repository has
-# shown them passing yet, and the releases CI executes the workflow against are older than the current ones.
+# run-record format. maturity `prototype`: the documented DAB case runs from start to finish in CI. Of the tests of
+# `usable`, one is not met yet: this is the first release with a declared install and self-test, and the Registry's
+# weekly check has not yet shown them passing in a clean environment. To be re-read at the next release.
 status: experimental
 maturity: prototype
 repository: https://github.com/AIPE-Labs/AIPE-Workflows
@@ -21,7 +21,7 @@ inputs:
   - name: workflow-definition
     description: 'Versioned workflow.yaml task graph naming Registry capabilities, adapters, tools and verification gates.'
   - name: engineering-state
-    description: 'Core v0.1 Engineering State consumed and extended through adapters.'
+    description: 'Engineering State 0.1.0 consumed and extended through adapters.'
     schema: 'https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json'
   - name: registry-index
     description: 'Generated AIPE Registry index or sibling aipe.yaml manifests for capability discovery.'
@@ -35,25 +35,21 @@ outputs:
     description: 'report.json, report.md and an AIPE-Doc styled report.html with executed results, figures, gate statuses, blocked items and reproduction commands.'
   - name: iteration-ledger
     description: 'iterations.json of a run: child runs derived with changed inputs, re-executed tasks, observable comparison and accept/reject decisions with reasons.'
-# `version` is the AIPE-Core contract line this engine consumes the capability on, not a package version. The engine is
-# executed in CI against the tags in the comments (tools/ci/release-tags.json), all of which were written against the
-# 0.1.x line, with Engineering State 0.1.0 validated by AIPE-Core v0.1.0. The Registry, Electrical-Design, Thermal-Design,
-# Magnetics-Design and Semiconductor-Database have since moved to 0.2.x in later releases that this engine has not been run against; the Registry
-# validator reports that difference as `contract_line_mismatch`, and it is left standing because it is true
-# (tools/ci/manifest-diagnostics.json lists it with this reason).
+# `version` is the AIPE-Core contract line the capability is consumed on, not a package version. The engine is executed
+# in CI against the release tags in the comments (tools/ci/release-tags.json holds the same tags with their commits).
 dependencies:
-  - {id: aipe.core, version: 0.1.x, optional: false}                    # AIPE-Core v0.1.0
-  - {id: aipe.registry, version: 0.1.x, optional: false}                # AIPE-Registry v0.1.0 (index read as data)
-  - {id: aipe.electrical-design, version: 0.1.x, optional: true}        # v0.2.0, aipe-electrical 0.2.0
-  - {id: aipe.thermal-design, version: 0.1.x, optional: true}           # v0.2.0, aipe-thermal 0.2.0
-  - {id: aipe.simulation-skills, version: 0.1.x, optional: true}        # v0.2.1, aipe-simulation-skills 0.2.1
-  - {id: aipe.semiconductor-database, version: 0.1.x, optional: true}   # v3.2.0, aipe-devices 3.2.0 (data read from a checkout)
-  - {id: aipe.magnetics-design, version: 0.1.x, optional: true}         # v0.3.0, aipe-magnetics-design 0.3.0
-  - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # v0.3.0, aipe-magnetics-database 0.3.0 (catalogue data)
+  - {id: aipe.core, version: 0.2.x, optional: false}                    # AIPE-Core v0.2.3 (schemas and state validator)
+  - {id: aipe.registry, version: 0.2.x, optional: false}                # AIPE-Registry v0.3.5 (index read as data)
+  - {id: aipe.electrical-design, version: 0.2.x, optional: true}        # v0.6.0, aipe-electrical 0.6.0 (analysis, ngspice simulation, control baseline)
+  - {id: aipe.thermal-design, version: 0.2.x, optional: true}           # v0.3.2, aipe-thermal 0.3.2
+  - {id: aipe.semiconductor-database, version: 0.2.x, optional: true}   # v3.4.1, aipe-devices 3.4.1 (data read from a checkout)
+  - {id: aipe.magnetics-design, version: 0.2.x, optional: true}         # v0.8.0, aipe-magnetics-design 0.8.0
+  - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # v0.5.0, aipe-magnetics-database 0.5.0 (catalogue data)
   - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # v0.3.0, aipe-fieldsim 0.3.0
   - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # v0.3.0, aipe-cad 0.3.0
   - {id: aipe.pcb-agent, version: 0.1.x, optional: true}                # called by the pcb-erc-drc task; not executed in CI (see validation.limitations)
-compatibility: {core: 0.1.x, engineering_state: 0.1.x, integration: native}
+# Core 0.2 is used (states are validated by AIPE-Core v0.2.3); the states written are still Engineering State 0.1.0.
+compatibility: {core: 0.2.x, engineering_state: 0.1.x, integration: native}
 quickstart:
   install: 'python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"'
   requires:
@@ -99,7 +95,7 @@ tools:
     interfaces: [cli]
     platforms: [windows, linux, macos]
     url: https://ngspice.sourceforge.io/
-    limitations: [Qualified by an RC step-response test; circuit models are provided by AIPE-Simulation-Skills.]
+    limitations: [Qualified by an RC step-response test; circuit models are provided by AIPE-Electrical-Design.]
   - id: kicad
     name: KiCad
     capabilities: [environment-tool-qualification]

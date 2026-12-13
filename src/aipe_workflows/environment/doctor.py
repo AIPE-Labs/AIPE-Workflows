@@ -260,11 +260,11 @@ TOOL_SPECS: list[ToolSpec] = [
     ToolSpec("node", "Node.js", ["node"], ["--version"], r"v(\d+\.\d+\.\d+)", "MIT", install_hint="https://nodejs.org/", required_for=[]),
 ]
 
-PYTHON_PACKAGES = ["numpy", "scipy", "h5py", "matplotlib", "yaml", "jsonschema", "gmsh", "pydantic", "aipe_simulation", "aipe_electrical", "aipe_thermal",
+PYTHON_PACKAGES = ["numpy", "scipy", "h5py", "matplotlib", "yaml", "jsonschema", "gmsh", "pydantic", "aipe_core", "aipe_electrical", "aipe_thermal",
                    "aipe_magnetics_design", "aipe_magnetics_database", "aipe_devices", "aipe_fieldsim", "aipe_cad", "cadquery"]
 
 # Installed AIPE distributions whose exact version belongs in the provenance of a run.
-AIPE_DISTRIBUTIONS = ["aipe-workflows", "aipe-electrical", "aipe-thermal", "aipe-simulation-skills", "aipe-magnetics-design", "aipe-magnetics-database",
+AIPE_DISTRIBUTIONS = ["aipe-workflows", "aipe-electrical", "aipe-thermal", "aipe-core", "aipe-magnetics-design", "aipe-magnetics-database",
                       "aipe-devices", "aipe-fieldsim", "aipe-cad"]
 
 

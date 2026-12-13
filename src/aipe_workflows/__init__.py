@@ -11,7 +11,7 @@ Package layout::
     engine/               task graph, run state, checkpointed execution
     capability_discovery/ Registry index and sibling-manifest discovery
     environment/          tool detection, qualification tests, environment manifest
-    adapters/             specialist capability adapters (Electrical-Design, Simulation-Skills, ...)
+    adapters/             specialist capability adapters (Electrical-Design, Thermal-Design, ...)
     engineering_state/    Core Engineering State loading, validation and provenance-preserving updates
     artifacts/            hashed artifact store and references
     verification/         engineering validation gates and status ledger

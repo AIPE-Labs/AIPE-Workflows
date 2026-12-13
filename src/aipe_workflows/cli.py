@@ -104,7 +104,7 @@ def _run_id(spec: dict, spec_path: str) -> str:
 
 
 SPECIALISTS = {
-    "aipe-electrical": "AIPE-Electrical-Design", "aipe-simulation-skills": "AIPE-Simulation-Skills", "aipe-magnetics-design": "AIPE-Magnetics-Design",
+    "aipe-electrical": "AIPE-Electrical-Design", "aipe-magnetics-design": "AIPE-Magnetics-Design",
     "aipe-magnetics-database": "AIPE-Magnetics-Database", "aipe-devices": "AIPE-Semiconductor-Database", "aipe-thermal": "AIPE-Thermal-Design",
     "aipe-fieldsim": "AIPE-Field-Simulation", "aipe-cad": "AIPE-CAD-Agent",
 }

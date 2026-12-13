@@ -1,4 +1,4 @@
-"""AIPE-Simulation-Skills control adapter: SPS digital control baseline.
+"""AIPE-Electrical-Design control adapter: SPS digital control baseline.
 
 Designs the cascaded current/voltage loops for the actual converter parameters,
 runs the host closed-loop scenarios (soft start, load step, current limit,
@@ -22,23 +22,23 @@ def _num(value: Any) -> Optional[float]:
 
 
 class SpsControlBaselineTask(TaskAdapter):
-    id = "aipe.simulation-skills.sps-control-baseline"
+    id = "aipe.electrical-design.sps-control-baseline"
     version = "0.1.0"
-    distributions = ("aipe-simulation-skills",)
+    distributions = ("aipe-electrical",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         try:
-            import aipe_simulation.control  # noqa: F401
+            import aipe_electrical.topologies.dab.control_baseline  # noqa: F401
         except ImportError:
-            return ["python package aipe_simulation.control (AIPE-Simulation-Skills >= 0.2) is not installed: pip install -e ../AIPE-Simulation-Skills"]
+            return ["python package aipe_electrical.topologies.dab.control_baseline (AIPE-Electrical-Design >= 0.3) is not installed: install aipe-electrical[sim] from its tagged release"]
         return []
 
     def execute(self, ctx: TaskContext) -> ExecutionEnvelope:
-        from aipe_simulation import __version__ as sim_version
-        from aipe_simulation.control.plant import DabSpsPlantParameters
-        from aipe_simulation.control.simulate import ControlDesign, run_baseline
-        from aipe_simulation.control.verify import compare_power_with_ngspice, format_comparison_table
-        from aipe_simulation.ngspice.locate import NgspiceInfo
+        from aipe_electrical import __version__ as sim_version
+        from aipe_electrical.topologies.dab.plant import DabSpsPlantParameters
+        from aipe_electrical.topologies.dab.control_baseline import ControlDesign, run_baseline
+        from aipe_electrical.topologies.dab.crosscheck import compare_power_with_ngspice, format_comparison_table
+        from aipe_electrical.ngspice.locate import NgspiceInfo
 
         started = now_iso()
         p = ctx.task.parameters
@@ -55,8 +55,8 @@ class SpsControlBaselineTask(TaskAdapter):
         design_kwargs.update({k: v for k, v in (p.get("design") or {}).items() if k in design_names})
         design = ControlDesign(**{k: v for k, v in design_kwargs.items() if k in design_names})
         problems = design.validate()
-        envelope = ExecutionEnvelope(task_id=ctx.task.id, task_version=self.version, capability_id="aipe.simulation-skills",
-                                     tool={"id": "aipe.simulation-skills.control", "version": sim_version, "name": "aipe_simulation.control"},
+        envelope = ExecutionEnvelope(task_id=ctx.task.id, task_version=self.version, capability_id="aipe.electrical-design",
+                                     tool={"id": "aipe.electrical-design.dab-control", "version": sim_version, "name": "aipe_electrical.topologies.dab.control_baseline"},
                                      status="completed", started_at=started, finished_at=now_iso(), source_state_id=ctx.state.get("id", ""),
                                      source_state_sha256=ctx.state_sha256, inputs={"design": design.to_dict()},
                                      model={"id": "dab-sps-cycle-averaged-plant-with-discrete-controllers", "version": sim_version,
@@ -147,9 +147,9 @@ class SpsControlBaselineTask(TaskAdapter):
                             f"{envelope.outputs['voltage_loop'].get('f_c_target_Hz')} Hz, PM {envelope.outputs['voltage_loop_phase_margin_deg']} deg) on the cycle-averaged "
                             f"lossless plant; host scenarios {list(scenario_summaries)}; plant law versus executed ngspice Level 1 at "
                             f"{[r.get('phi_deg') for r in rows]} deg: max |dP2/P2| = {envelope.outputs['plant_verification_max_abs_rel_err_p2']}."),
-            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills", "locator": "src/aipe_simulation/control"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design", "locator": "src/aipe_electrical/topologies/dab"},
             "provenance": {"created_at": started, "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
-                           "tool": {"id": "aipe.simulation-skills.control", "version": sim_version},
+                           "tool": {"id": "aipe.electrical-design.dab-control", "version": sim_version},
                            "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": [e for e in ["evidence.specification", analytic.get("evidence_id")] if e]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }

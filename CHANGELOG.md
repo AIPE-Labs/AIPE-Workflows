@@ -5,9 +5,11 @@ formats.
 
 ## 0.4.0 — 2026-12-13
 
-How to start, declared in the manifest and checked in CI. No task, model or tolerance changed, and the comparison of the DAB
-run with `examples/dab-10kw/results-linux` is the same as in 0.3.0. This section also holds what was
-merged after 0.3.0 without a release (the CI gate defect, the moved pins and the history rewrite).
+Two things: how to start is declared in the manifest and checked in CI, and the DAB workflow is now executed against
+the current release of every capability. No model or tolerance changed, and no number moved: all 2911 values of the
+nine tasks in `examples/dab-10kw/results-linux` are identical with the new releases, and the FEM and CAD tasks stay
+within their tolerances of the recorded run. This section also holds what was merged after 0.3.0 without a release
+(the CI gate defect, the moved pins and the history rewrite).
 
 ### Added
 
@@ -25,8 +27,8 @@ merged after 0.3.0 without a release (the CI gate defect, the moved pins and the
   first plan needs no repository file. `plan --example` without `--run-dir` writes nothing to the working directory.
 - `aipe.yaml`: `quickstart` (install line from the release tag, requirements that pip cannot bring, self-test, first
   command, documentation at the tag) and `tasks` (five plain-language tasks). A dependency entry for `aipe.pcb-agent`.
-- CI: the manifest is validated with the AIPE-Registry v0.3.5 validator, alone and together with the Registry's
-  snapshots of its eleven dependencies; any diagnostic that is not listed with its reason in
+- CI: the manifest is validated with the AIPE-Registry v0.3.5 validator, alone and together with the manifests of its
+  ten dependencies (the Registry's snapshots); any diagnostic that is not listed with its reason in
   `tools/ci/manifest-diagnostics.json` fails the job (`tools/ci/check_manifest.py`). A second job builds the wheel,
   installs it on runners with no specialist package and no tool, and runs the self-test, `describe` and
   `plan --example` in an empty directory (Linux with Python 3.10 and 3.12, Windows with 3.12).
@@ -37,21 +39,35 @@ merged after 0.3.0 without a release (the CI gate defect, the moved pins and the
 
 ### Changed
 
+- **The releases the DAB workflow is executed against in CI** (`tools/ci/release-tags.json`): AIPE-Core v0.2.3 (was
+  v0.1.0), AIPE-Registry v0.3.5 (v0.1.0), AIPE-Electrical-Design v0.6.0 (v0.2.0), AIPE-Thermal-Design v0.3.2 (v0.2.0),
+  AIPE-Semiconductor-Database v3.4.1 (v3.2.0), AIPE-Magnetics-Database v0.5.0 (v0.3.0), AIPE-Magnetics-Design v0.8.0
+  (v0.3.0), AIPE-Field-Simulation v0.3.0 (v0.2.0), AIPE-CAD-Agent v0.3.0 (v0.2.0). Thirteen tasks execute as before;
+  Engineering States validate against AIPE-Core v0.2.3 without errors.
+- **AIPE-Simulation-Skills is no longer called.** Its package `aipe_simulation` (ngspice runner, DAB circuit
+  generator, waveform analysis, control baseline) moved to AIPE-Electrical-Design in that repository's 0.3.0. The three
+  circuit tasks and the control baseline import it from `aipe_electrical.topologies.dab` and `aipe_electrical.ngspice`,
+  following the mapping in AIPE-Electrical-Design's changelog, and the analytical task imports
+  `aipe_electrical.topologies.dab.sps` (was `aipe_electrical.converters.dab_sps`). Their envelopes now name
+  `aipe.electrical-design` as the capability and its repository as the source; the adapter ids are
+  `aipe.electrical-design.dab-ngspice` and `aipe.electrical-design.sps-control-baseline`. The doctor records
+  `aipe-core` instead of `aipe-simulation-skills` among the installed distributions. Releases of AIPE-Electrical-Design
+  before 0.3.0 and of AIPE-Simulation-Skills up to 0.2.1 are no longer supported by these adapters; checkpoints of
+  earlier runs are not reused (the adapter ids are part of the input hash).
+- `aipe.yaml`: the dependency on `aipe.simulation-skills` is removed and the description corrected; `compatibility.core`
+  is `0.2.x` (states are validated by AIPE-Core v0.2.3) while `engineering_state` stays `0.1.x` (the states written
+  are Engineering State 0.1.0); the dependency lines of Core, Registry, Electrical-Design, Thermal-Design,
+  Semiconductor-Database and Magnetics-Design are `0.2.x`. The Registry validator reports no diagnostic about this
+  manifest when the dependencies' manifests are given.
 - `aipe.yaml` `type` is `tool` (was `agent`): the engine executes a fixed task graph deterministically and calls no
   language model. `status` stays `experimental` and `maturity` stays `prototype`, re-read against the Registry's
   definitions; the reasons are written next to the fields.
 - `aipe.yaml` no longer says that AIPE-PCB-Agent has no tagged release (it has v0.2.1 and v0.3.0). The KiCad task is
   not executed in CI because neither KiCad nor AIPE-PCB-Agent is installed there and the task checks boards generated
   beforehand, not boards derived from the run's design data.
-- The Registry validator's `contract_line_mismatch` warnings for the Registry, Electrical-Design, Thermal-Design,
-  Magnetics-Design and Semiconductor-Database are left standing and explained: CI executes the workflow against their older tags
-  (0.1.x contract line), and the engine has not been run against their current releases (0.2.x).
-- CI executes the FEM and CAD tasks against AIPE-Field-Simulation v0.3.0 (commit 6922431) and AIPE-CAD-Agent v0.3.0
-  (commit fc5f898); they were at v0.2.0. With these two moved, the acceptance check holds as before (13 tasks
-  executed, 73 quantities within their tolerances of the recorded run) and the comparison with
-  `examples/dab-10kw/results-linux` is unchanged. The other pins are not moved in this release.
-- `tools/ci/release-tags.json`, after the history rewrites of those repositories (same code at the tags):
-  AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (was a50d311); AIPE-Field-Simulation v0.2.0 is commit 6ef9a17 (was 8c095c4).
+- Between 0.3.0 and this release, `tools/ci/release-tags.json` followed the history rewrites of two repositories (same
+  code at the tags): AIPE-CAD-Agent v0.2.0 became commit 4f5bfc3 (was a50d311), AIPE-Field-Simulation v0.2.0 commit
+  6ef9a17 (was 8c095c4).
 
 ### Fixed
 

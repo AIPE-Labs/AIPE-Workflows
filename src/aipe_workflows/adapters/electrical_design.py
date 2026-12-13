@@ -28,14 +28,14 @@ class AnalyticSpsTask(TaskAdapter):
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         try:
-            import aipe_electrical.converters.dab_sps  # noqa: F401
+            import aipe_electrical.topologies.dab.sps  # noqa: F401
         except ImportError:
             return ["python package aipe_electrical (AIPE-Electrical-Design) is not installed: pip install -e ../AIPE-Electrical-Design"]
         return []
 
     def execute(self, ctx: TaskContext) -> ExecutionEnvelope:
         import aipe_electrical
-        from aipe_electrical.converters import dab_sps as m
+        from aipe_electrical.topologies.dab import sps as m
 
         started = now_iso()
         version = str(getattr(aipe_electrical, "__version__", "unknown"))
