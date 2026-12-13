@@ -43,8 +43,8 @@ merged after 0.3.0 without a release (the CI gate defect, the moved pins and the
 - `aipe.yaml` no longer says that AIPE-PCB-Agent has no tagged release (it has v0.2.1 and v0.3.0). The KiCad task is
   not executed in CI because neither KiCad nor AIPE-PCB-Agent is installed there and the task checks boards generated
   beforehand, not boards derived from the run's design data.
-- The Registry validator's `contract_line_mismatch` warnings for Electrical-Design, Thermal-Design, Magnetics-Design
-  and Semiconductor-Database are left standing and explained: CI executes the workflow against their older tags
+- The Registry validator's `contract_line_mismatch` warnings for the Registry, Electrical-Design, Thermal-Design,
+  Magnetics-Design and Semiconductor-Database are left standing and explained: CI executes the workflow against their older tags
   (0.1.x contract line), and the engine has not been run against their current releases (0.2.x).
 - `tools/ci/release-tags.json`, after the history rewrites of those repositories (same code at the tags):
   AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (was a50d311); AIPE-Field-Simulation v0.2.0 is commit 6ef9a17 (was 8c095c4).

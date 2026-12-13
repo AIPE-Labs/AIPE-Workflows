@@ -62,7 +62,10 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     allowed = json.loads((HERE / "manifest-diagnostics.json").read_text(encoding="utf-8"))
     manifest = yaml.safe_load(args.manifest.read_text(encoding="utf-8"))
-    snapshots = [args.registry / "sources" / "snapshots" / f"{d['id']}.yaml" for d in manifest["dependencies"]]
+    # The Registry's own manifest is taken from the checkout itself: at v0.3.5 its snapshot of itself is older than
+    # the manifest of that tag (compatibility.core 0.1.x in the snapshot, 0.2.x in the manifest).
+    snapshots = [args.registry / "aipe.yaml" if d["id"] == "aipe.registry" else args.registry / "sources" / "snapshots" / f"{d['id']}.yaml"
+                 for d in manifest["dependencies"]]
     failed = False
     for title, manifests, key in (("alone", [args.manifest], "alone"),
                                   (f"with the snapshots of its {len(snapshots)} dependencies", [args.manifest, *snapshots], "with_dependency_snapshots")):

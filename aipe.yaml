@@ -37,7 +37,7 @@ outputs:
     description: 'iterations.json of a run: child runs derived with changed inputs, re-executed tasks, observable comparison and accept/reject decisions with reasons.'
 # `version` is the AIPE-Core contract line this engine consumes the capability on, not a package version. The engine is
 # executed in CI against the tags in the comments (tools/ci/release-tags.json), all of which were written against the
-# 0.1.x line, with Engineering State 0.1.0 validated by AIPE-Core v0.1.0. Electrical-Design, Thermal-Design,
+# 0.1.x line, with Engineering State 0.1.0 validated by AIPE-Core v0.1.0. The Registry, Electrical-Design, Thermal-Design,
 # Magnetics-Design and Semiconductor-Database have since moved to 0.2.x in later releases that this engine has not been run against; the Registry
 # validator reports that difference as `contract_line_mismatch`, and it is left standing because it is true
 # (tools/ci/manifest-diagnostics.json lists it with this reason).
