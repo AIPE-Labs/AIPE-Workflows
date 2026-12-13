@@ -48,7 +48,7 @@ aipe-workflows compare examples/dab-10kw/results-linux ../run --rel-tol 1e-6    
 The run takes about one minute. Two consecutive runs in the same container gave identical values for all 2 911
 compared outputs.
 
-For the FEM and CAD tasks, before `aipe-workflows run`: clone AIPE-Field-Simulation and AIPE-CAD-Agent at v0.2.0 into
+For the FEM and CAD tasks, before `aipe-workflows run`: clone AIPE-Field-Simulation and AIPE-CAD-Agent at v0.3.0 into
 `releases/` and `pip install "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent`; install Elmer
 (`sudo add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa && sudo apt-get install -y elmerfem-csc`, plus
 `libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1` for the Gmsh wheel); install FreeCAD 1.1.3 from

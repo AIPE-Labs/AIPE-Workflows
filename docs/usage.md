@@ -37,8 +37,8 @@ aipe-workflows doctor --qualify --checkouts ../releases         # detect and qua
 The FEM and CAD stages need two more releases and three tools:
 
 ```sh
-python -m pip install "../releases/AIPE-Field-Simulation[mesh,plots]"   # v0.2.0  aipe_fieldsim; brings the Gmsh wheel
-python -m pip install ../releases/AIPE-CAD-Agent                        # v0.2.0  aipe_cad
+python -m pip install "../releases/AIPE-Field-Simulation[mesh,plots]"   # v0.3.0  aipe_fieldsim; brings the Gmsh wheel
+python -m pip install ../releases/AIPE-CAD-Agent                        # v0.3.0  aipe_cad
 # Elmer FEM: ElmerSolver and ElmerGrid on PATH (Ubuntu 24.04: the ElmerCSC PPA, package elmerfem-csc), or AIPE_ELMERSOLVER
 # FreeCAD:   freecadcmd on PATH (conda-forge: freecad=1.1.3), or AIPE_FREECADCMD=/path/to/freecadcmd
 ```

@@ -50,8 +50,8 @@ dependencies:
   - {id: aipe.semiconductor-database, version: 0.1.x, optional: true}   # v3.2.0, aipe-devices 3.2.0 (data read from a checkout)
   - {id: aipe.magnetics-design, version: 0.1.x, optional: true}         # v0.3.0, aipe-magnetics-design 0.3.0
   - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # v0.3.0, aipe-magnetics-database 0.3.0 (catalogue data)
-  - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # v0.2.0, aipe-fieldsim 0.2.0
-  - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # v0.2.0, aipe-cad 0.2.0
+  - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # v0.3.0, aipe-fieldsim 0.3.0
+  - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # v0.3.0, aipe-cad 0.3.0
   - {id: aipe.pcb-agent, version: 0.1.x, optional: true}                # called by the pcb-erc-drc task; not executed in CI (see validation.limitations)
 compatibility: {core: 0.1.x, engineering_state: 0.1.x, integration: native}
 quickstart:

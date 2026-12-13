@@ -5,8 +5,8 @@ formats.
 
 ## 0.4.0 — 2026-12-13
 
-How to start, declared in the manifest and checked in CI. No task, adapter, model or tolerance changed: the DAB run
-and its comparison with `examples/dab-10kw/results-linux` are the same as in 0.3.0. This section also holds what was
+How to start, declared in the manifest and checked in CI. No task, model or tolerance changed, and the comparison of the DAB
+run with `examples/dab-10kw/results-linux` is the same as in 0.3.0. This section also holds what was
 merged after 0.3.0 without a release (the CI gate defect, the moved pins and the history rewrite).
 
 ### Added
@@ -46,6 +46,10 @@ merged after 0.3.0 without a release (the CI gate defect, the moved pins and the
 - The Registry validator's `contract_line_mismatch` warnings for the Registry, Electrical-Design, Thermal-Design,
   Magnetics-Design and Semiconductor-Database are left standing and explained: CI executes the workflow against their older tags
   (0.1.x contract line), and the engine has not been run against their current releases (0.2.x).
+- CI executes the FEM and CAD tasks against AIPE-Field-Simulation v0.3.0 (commit 6922431) and AIPE-CAD-Agent v0.3.0
+  (commit fc5f898); they were at v0.2.0. With these two moved, the acceptance check holds as before (13 tasks
+  executed, 73 quantities within their tolerances of the recorded run) and the comparison with
+  `examples/dab-10kw/results-linux` is unchanged. The other pins are not moved in this release.
 - `tools/ci/release-tags.json`, after the history rewrites of those repositories (same code at the tags):
   AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (was a50d311); AIPE-Field-Simulation v0.2.0 is commit 6ef9a17 (was 8c095c4).
 
