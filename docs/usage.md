@@ -1,6 +1,22 @@
 # Usage
 
-## Install
+## Start here: the engine alone
+
+One line installs the engine from its release tag; nothing else is needed for the three commands below.
+
+```sh
+python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"
+aipe-workflows self-test                      # 22 checks of the engine on a built-in three-task graph; exit 0 when all hold
+aipe-workflows describe                       # every command, what it needs, what it writes, its exit codes (JSON)
+aipe-workflows plan --example dab-10kw --json # which of the 14 DAB tasks could run here, and why the others cannot
+```
+
+All three run from any directory, write nothing there and need no network. The self-test says at its end what it does
+not show: it calls no specialist package and no circuit, field, CAD or PCB tool, and nothing about any DAB result
+follows from it. `plan --example` exits 2 as long as a task is blocked; with only the engine installed that is every
+task but `requirements`. Running the workflow needs what the next section installs.
+
+## Install the specialists
 
 Python 3.10 or newer. The engine contains no specialist solver or database; every engineering computation
 is performed by another AIPE repository behind a thin adapter. Clone the tagged releases into one folder (here

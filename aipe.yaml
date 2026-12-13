@@ -1,9 +1,15 @@
 schema_version: 0.1.0
 id: aipe.workflows
 name: AIPE Workflows
-type: agent
+# type `tool`, not `agent`: the engine executes a fixed task graph deterministically through a command line. It calls
+# no language model and takes no decision of its own; an agent (a person's or an AI assistant) drives it.
+type: tool
 domains: [power-engineering, power-electronics]
 description: System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
+# status `experimental`: CHANGELOG.md states that before 1.0 a minor version may change formats, and 0.2.0 did change the
+# run-record format. maturity `prototype`: the documented DAB case runs from start to finish in CI. `usable` is not
+# claimed: this is the first release with a declared install and self-test, so no check outside this repository has
+# shown them passing yet, and the releases CI executes the workflow against are older than the current ones.
 status: experimental
 maturity: prototype
 repository: https://github.com/AIPE-Labs/AIPE-Workflows
@@ -29,20 +35,52 @@ outputs:
     description: 'report.json, report.md and an AIPE-Doc styled report.html with executed results, figures, gate statuses, blocked items and reproduction commands.'
   - name: iteration-ledger
     description: 'iterations.json of a run: child runs derived with changed inputs, re-executed tasks, observable comparison and accept/reject decisions with reasons.'
-# `version: 0.1.x` is the Registry contract line (the only value its schema accepts). The releases the DAB workflow is
-# executed against in CI are the tags named in the comments and in .github/workflows/validate.yml.
+# `version` is the AIPE-Core contract line this engine consumes the capability on, not a package version. The engine is
+# executed in CI against the tags in the comments (tools/ci/release-tags.json), all of which were written against the
+# 0.1.x line, with Engineering State 0.1.0 validated by AIPE-Core v0.1.0. Electrical-Design, Thermal-Design,
+# Magnetics-Design and Semiconductor-Database have since moved to 0.2.x in later releases that this engine has not been run against; the Registry
+# validator reports that difference as `contract_line_mismatch`, and it is left standing because it is true
+# (tools/ci/manifest-diagnostics.json lists it with this reason).
 dependencies:
   - {id: aipe.core, version: 0.1.x, optional: false}                    # AIPE-Core v0.1.0
-  - {id: aipe.registry, version: 0.1.x, optional: false}                # AIPE-Registry v0.1.0
-  - {id: aipe.electrical-design, version: 0.1.x, optional: true}        # aipe-electrical 0.2.0
-  - {id: aipe.thermal-design, version: 0.1.x, optional: true}           # aipe-thermal 0.2.0
-  - {id: aipe.simulation-skills, version: 0.1.x, optional: true}        # aipe-simulation-skills 0.2.1
-  - {id: aipe.semiconductor-database, version: 0.1.x, optional: true}   # aipe-devices 3.2.0 (data read from a checkout)
-  - {id: aipe.magnetics-design, version: 0.1.x, optional: true}         # aipe-magnetics-design 0.3.0
-  - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # aipe-magnetics-database 0.3.0 (catalogue data)
-  - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # aipe-fieldsim 0.2.0
-  - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # aipe-cad 0.2.0
+  - {id: aipe.registry, version: 0.1.x, optional: false}                # AIPE-Registry v0.1.0 (index read as data)
+  - {id: aipe.electrical-design, version: 0.1.x, optional: true}        # v0.2.0, aipe-electrical 0.2.0
+  - {id: aipe.thermal-design, version: 0.1.x, optional: true}           # v0.2.0, aipe-thermal 0.2.0
+  - {id: aipe.simulation-skills, version: 0.1.x, optional: true}        # v0.2.1, aipe-simulation-skills 0.2.1
+  - {id: aipe.semiconductor-database, version: 0.1.x, optional: true}   # v3.2.0, aipe-devices 3.2.0 (data read from a checkout)
+  - {id: aipe.magnetics-design, version: 0.1.x, optional: true}         # v0.3.0, aipe-magnetics-design 0.3.0
+  - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # v0.3.0, aipe-magnetics-database 0.3.0 (catalogue data)
+  - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # v0.2.0, aipe-fieldsim 0.2.0
+  - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # v0.2.0, aipe-cad 0.2.0
+  - {id: aipe.pcb-agent, version: 0.1.x, optional: true}                # called by the pcb-erc-drc task; not executed in CI (see validation.limitations)
 compatibility: {core: 0.1.x, engineering_state: 0.1.x, integration: native}
+quickstart:
+  install: 'python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"'
+  requires:
+    - python>=3.10
+    - git (the package is installed from its release tag, not from PyPI)
+    - 'only for `run`, not for install, self-test, describe or plan: the specialist packages, each installed from its release tag (docs/usage.md lists them; pip does not bring them with this package)'
+    - 'only for the circuit tasks of `run`: ngspice; for the field tasks: Gmsh (Python wheel) and Elmer FEM; for the CAD tasks: FreeCAD providing freecadcmd; for the PCB task: KiCad providing kicad-cli. A task whose tool is absent is reported as not executed'
+    - 'only for validating Engineering States during `run` and `verify`: a checkout of AIPE-Core (--core)'
+  # self_test runs a built-in three-task graph through the engine in a temporary directory: no specialist, no tool, no network.
+  self_test: aipe-workflows self-test
+  # first_command prints the commands, what each needs, exit codes and the packaged example as JSON. From there:
+  # `aipe-workflows plan --example dab-10kw --json` shows which DAB tasks could run here (exit 2 while some cannot).
+  first_command: aipe-workflows describe
+  entry_points:
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/AGENTS.md'}
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/docs/usage.md'}
+tasks:
+  - task: See which tasks of the 10 kW dual-active-bridge design workflow could run with what is installed, and why not
+    capability: workflow-task-graph
+  - task: Find which circuit, field, CAD and PCB tools are installed and pass a small qualification test
+    capability: environment-tool-qualification
+  - task: Run a converter design workflow from a specification to a checkpointed run record with hashed results
+    capability: engineering-workflow-execution
+  - task: Compare two workflow runs value by value within a stated relative tolerance
+    capability: workflow-run-comparison
+  - task: Assemble a review report of a run with results, gate statuses and the tasks that were not executed
+    capability: engineering-report-assembly
 tools:
   - id: python
     name: Python
@@ -101,9 +139,10 @@ tools:
 connectors: []
 validation:
   status: tested
-  evidence: [tests/test_engine.py, tests/test_compare.py, tests/test_adapter_mappings.py, .github/workflows/validate.yml, examples/dab-10kw/README.md, examples/dab-10kw/results-linux/report/report.md, examples/dab-10kw/results/report.md]
+  evidence: [tests/test_engine.py, tests/test_selftest.py, tests/test_compare.py, tests/test_adapter_mappings.py, .github/workflows/validate.yml, examples/dab-10kw/README.md, examples/dab-10kw/results-linux/report/report.md, examples/dab-10kw/results/report.md]
   limitations:
-    - Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task depends on AIPE-PCB-Agent, which has no tagged release; in CI it is reported as not executed. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results). It checks boards generated beforehand and is not driven by this run's design data.
+    - 'Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task is not executed in CI and is reported there as not executed: neither KiCad nor AIPE-PCB-Agent (released as v0.2.1 and v0.3.0) is installed on the CI runner, and the task checks three boards generated beforehand in an AIPE-PCB-Agent working copy rather than boards derived from this run''s design data, so executing it would not test this run. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), made against a working copy of AIPE-PCB-Agent before its first tag.'
+    - '`aipe-workflows self-test` exercises the engine alone on a built-in three-task graph (planning, execution, checkpoints, artifact hashes, gates, not-executed reporting, input change, run comparison). It calls no specialist capability and no circuit, field, CAD or PCB tool, validates no Engineering State against AIPE-Core unless a checkout is present, and shows nothing about any result of the DAB workflow.'
     - Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.
     - CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.
     - Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.

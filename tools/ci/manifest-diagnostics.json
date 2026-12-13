@@ -1,0 +1,34 @@
+{
+  "comment": "Every diagnostic the AIPE-Registry validator may print for aipe.yaml in CI, each with the reason it is left standing. tools/ci/check_manifest.py fails the job on any diagnostic that is not listed here, and on any entry here that no longer occurs.",
+  "alone": [
+    {
+      "id": "aipe.workflows",
+      "code": "dependency_not_given",
+      "count": 11,
+      "reason": "The manifest is validated without the manifests of its eleven dependencies; the validator says for each that its contract line was not checked. The second validation gives them."
+    }
+  ],
+  "with_dependency_snapshots": [
+    {
+      "id": "aipe.workflows",
+      "code": "contract_line_mismatch",
+      "messages": [
+        "aipe.electrical-design is consumed as 0.1.x but declares compatibility.core 0.2.x",
+        "aipe.magnetics-design is consumed as 0.1.x but declares compatibility.core 0.2.x",
+        "aipe.semiconductor-database is consumed as 0.1.x but declares compatibility.core 0.2.x",
+        "aipe.thermal-design is consumed as 0.1.x but declares compatibility.core 0.2.x"
+      ],
+      "reason": "True and not to be hidden: CI executes the workflow against the tags in tools/ci/release-tags.json (Electrical-Design v0.2.0, Thermal-Design v0.2.0, Magnetics-Design v0.3.0, Semiconductor-Database v3.2.0), which were written against the 0.1.x line; the current releases of these four declare 0.2.x and this engine has not been run against them. The warning goes away when the pins are moved and the run passes, not by editing the manifest."
+    },
+    {
+      "id": "*dependencies*",
+      "code": "documentation_drift",
+      "reason": "The dependency manifests are the Registry's snapshots, which are single files without their repositories; the validator looks for each manifest's documentation and evidence files next to it and cannot find them. The same check on aipe.workflows is not excused: its files are here."
+    },
+    {
+      "id": "*dependencies*",
+      "code": "missing_open_alternative",
+      "reason": "Statements of the validator about optional commercial tools named in the manifests of AIPE-Semiconductor-Database and AIPE-Simulation-Skills; they concern those repositories, and nothing in this manifest."
+    }
+  ]
+}
