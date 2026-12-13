@@ -53,9 +53,9 @@ jobs:
         with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.3.0, path: releases/AIPE-Magnetics-Design }
 
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: v0.2.0, path: releases/AIPE-Field-Simulation }
+        with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: v0.3.0, path: releases/AIPE-Field-Simulation }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.2.0, path: releases/AIPE-CAD-Agent }
+        with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.3.0, path: releases/AIPE-CAD-Agent }
 
       - uses: actions/setup-python@v5
         with:

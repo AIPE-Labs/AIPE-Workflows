@@ -34,12 +34,12 @@
       "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b"
     },
     "AIPE-Field-Simulation": {
-      "tag": "v0.2.0",
-      "commit": "6ef9a1736a16c966231c0aeafd5836a425002394"
+      "tag": "v0.3.0",
+      "commit": "692243102100314014896636c638906107f0d75a"
     },
     "AIPE-CAD-Agent": {
-      "tag": "v0.2.0",
-      "commit": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b"
+      "tag": "v0.3.0",
+      "commit": "fc5f8980e93d13b066be1aadcf3014843e2278fe"
     }
   },
   "distributions": {
@@ -49,7 +49,7 @@
     "aipe-devices": "3.2.0",
     "aipe-magnetics-database": "0.3.0",
     "aipe-magnetics-design": "0.3.0",
-    "aipe-fieldsim": "0.2.0",
-    "aipe-cad": "0.2.0"
+    "aipe-fieldsim": "0.3.0",
+    "aipe-cad": "0.3.0"
   }
 }
