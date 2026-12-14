@@ -479,3 +479,25 @@ def test_shipped_workflow_definition_is_found_by_id_without_a_source_checkout():
     assert path.parent.parent == DEFINITIONS_DIR and path.is_file()
     with pytest.raises(SystemExit, match="shipped"):
         _workflow_path({"workflow": "aipe.workflow.unknown"}, None)
+
+
+def test_export_leaves_bulk_solver_data_out_and_names_each_omitted_file(tmp_path):
+    import hashlib
+
+    from aipe_workflows.artifacts.export import export_run
+
+    run = tmp_path / "run"
+    mesh = run / "tasks" / "fem" / "case" / "mesh"
+    mesh.mkdir(parents=True)
+    (run / "run.json").write_text("{}", encoding="utf-8")
+    (run / "tasks" / "fem" / "envelope.json").write_text("{}", encoding="utf-8")
+    (mesh / "mesh.header").write_text("3 2 1\n", encoding="utf-8")
+    for name in ("mesh.nodes", "mesh.elements", "mesh.boundary", "field.vtu", "body.step"):
+        (mesh / name).write_text(name, encoding="utf-8")
+    result = export_run(run, tmp_path / "out")
+    kept = sorted(p.relative_to(tmp_path / "out").as_posix() for p in (tmp_path / "out").rglob("*") if p.is_file())
+    assert kept == ["OMITTED.json", "run.json", "tasks/fem/case/mesh/mesh.header", "tasks/fem/envelope.json"]
+    omitted = {o["path"]: o for o in json.loads((tmp_path / "out" / "OMITTED.json").read_text())["omitted"]}
+    assert sorted(omitted) == [f"tasks/fem/case/mesh/{n}" for n in ("body.step", "field.vtu", "mesh.boundary", "mesh.elements", "mesh.nodes")]
+    assert omitted["tasks/fem/case/mesh/mesh.nodes"]["sha256"] == hashlib.sha256(b"mesh.nodes").hexdigest()
+    assert result["files_omitted"] == 5
