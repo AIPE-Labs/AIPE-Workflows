@@ -1,8 +1,10 @@
 """``aipe-workflows`` command line.
 
+    aipe-workflows describe                      what each command does and needs, as JSON (read this first)
+    aipe-workflows self-test                     is the installation complete and working? (engine only)
     aipe-workflows doctor [--qualify] [--json]
     aipe-workflows capabilities [--registry PATH] [--checkouts DIR]
-    aipe-workflows plan SPEC [--workflow PATH] [--run-dir DIR]
+    aipe-workflows plan SPEC | --example NAME [--workflow PATH] [--run-dir DIR]
     aipe-workflows run SPEC [--workflow PATH] [--run-dir DIR] [--resume] [--force] [--only TASK ...]
     aipe-workflows status RUN
     aipe-workflows verify RUN
@@ -11,7 +13,8 @@
     aipe-workflows compare REFERENCE CANDIDATE [--rel-tol X] [--out DIR]
     aipe-workflows export RUN DEST
 
-``RUN`` is a run directory or a run id below ``./runs``.
+``RUN`` is a run directory or a run id below ``./runs``. ``--example dab-10kw`` uses the specification shipped with
+the package instead of a file.
 """
 
 from __future__ import annotations
@@ -60,6 +63,21 @@ def _workflow_path(spec: dict, explicit: Optional[str]) -> Path:
     raise SystemExit(f"no workflow definition found for {workflow_id!r} (shipped: {sorted(available)}); pass --workflow")
 
 
+EXAMPLES = {"dab-10kw": ("converter_dab", "example-specification.yaml")}
+
+
+def _spec_argument(args: argparse.Namespace) -> str:
+    """Path of the specification: the positional file, or the one shipped with the package for ``--example``."""
+    if getattr(args, "example", None):
+        if args.spec:
+            raise SystemExit("give either a specification file or --example, not both")
+        folder, name = EXAMPLES[args.example]
+        return str(DEFINITIONS_DIR / folder / name)
+    if not args.spec:
+        raise SystemExit(f"a specification file or --example {{{','.join(EXAMPLES)}}} is required")
+    return args.spec
+
+
 def _resolve_run(run: str) -> Path:
     path = Path(run)
     if path.is_dir():
@@ -83,6 +101,80 @@ def _run_id(spec: dict, spec_path: str) -> str:
     digest = hashlib.sha256(json.dumps(spec, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:6]
     stamp = now_iso().replace(":", "").replace("-", "")[:15]
     return f"{Path(spec_path).stem}-{stamp}-{digest}"
+
+
+SPECIALISTS = {
+    "aipe-electrical": "AIPE-Electrical-Design", "aipe-magnetics-design": "AIPE-Magnetics-Design",
+    "aipe-magnetics-database": "AIPE-Magnetics-Database", "aipe-devices": "AIPE-Semiconductor-Database", "aipe-thermal": "AIPE-Thermal-Design",
+    "aipe-fieldsim": "AIPE-Field-Simulation", "aipe-cad": "AIPE-CAD-Agent",
+}
+
+
+def describe() -> dict:
+    """The command surface as data: what each command does, what it needs beyond this package, and its exit codes."""
+    doc = f"https://github.com/AIPE-Labs/AIPE-Workflows/blob/v{__version__}"
+    none = {"specialist_packages": False, "external_tools": False, "checkout": False}
+
+    def command(cmd, purpose, exit_codes, writes="nothing", **needs):
+        return {"command": cmd, "purpose": purpose, "needs": {**none, **needs}, "writes": writes, "exit_codes": exit_codes, "output": "JSON on stdout"}
+
+    return {
+        "name": "aipe-workflows", "version": __version__, "import_name": "aipe_workflows",
+        "what_it_is": "A workflow engine. It sequences, checkpoints and records tasks; every engineering computation is done by a "
+                      "specialist AIPE package behind an adapter. Installed alone it can describe, plan, inspect and compare, and "
+                      "run nothing of the DAB design flow.",
+        "documentation": {"agent_guide": f"{doc}/AGENTS.md", "usage": f"{doc}/docs/usage.md", "reproducibility": f"{doc}/docs/reproducibility.md"},
+        "packaged": {"workflow_definitions": sorted(p.parent.name for p in DEFINITIONS_DIR.glob("*/workflow.yaml")), "examples": sorted(EXAMPLES)},
+        "commands": [
+            {**command("aipe-workflows describe", "this description", {"0": "always"})},
+            {**command("aipe-workflows self-test", "check the installed engine against stored values on a built-in three-task graph; "
+                       "states what a pass does not show", {"0": "every check passed", "1": "a check failed"},
+                       writes="a temporary directory, removed afterwards"), "output": "text on stdout"},
+            command("aipe-workflows plan --example dab-10kw --json", "the DAB task graph with, per task, the capability it needs and "
+                    "what blocks it on this machine (missing package, missing tool); executes nothing",
+                    {"0": "every required task could run here", "2": "at least one required task is blocked; the blockers say why"},
+                    writes="nothing without --run-dir"),
+            command("aipe-workflows doctor --qualify --json", "which engineering tools and AIPE packages are present, with versions; "
+                    "--qualify runs a small known-answer test on each tool found", {"0": "report written; read tools.<name>.found and .qualified"},
+                    writes="runs/environment/environment-<time>.json in the current directory unless --out is given"),
+            command("aipe-workflows capabilities --registry INDEX --checkouts DIR --json", "capabilities offered by a Registry index and by "
+                    "manifests of checkouts", {"0": "always"}, checkout="an AIPE-Registry checkout and/or checkouts of the specialists"),
+            command("aipe-workflows run SPEC|--example dab-10kw --checkouts DIR --registry INDEX --core CORE --run-dir RUN",
+                    "execute the workflow with checkpoints; tasks whose package or tool is missing are recorded as blocked (not executed) with the reason",
+                    {"0": "every task executed", "2": "finished; some tasks were not executed or an optional task failed", "1": "a required task failed"},
+                    writes="the run directory", specialist_packages="one per stage, see specialists", external_tools="ngspice; Gmsh and Elmer; FreeCAD; KiCad",
+                    checkout="AIPE-Core (state validation), AIPE-Registry (index), AIPE-Semiconductor-Database (device data), AIPE-PCB-Agent (boards)"),
+            command("aipe-workflows status RUN", "task statuses of a run: executed, not_executed with reasons, failed, gates", {"0": "always"}),
+            command("aipe-workflows verify RUN --core CORE", "rebuild the gate ledger, re-hash every artifact, re-validate the final state",
+                    {"0": "no problem found", "1": "an artifact is missing or changed, or the state is invalid"}, writes="RUN/verification.json",
+                    checkout="AIPE-Core for the state validation; without it only gates and hashes are checked"),
+            command("aipe-workflows compare REFERENCE CANDIDATE --rel-tol X --out DIR", "every task output of two runs, value by value",
+                    {"0": "all values within the tolerance", "3": "at least one value outside the tolerance"}, writes="DIR/comparison.{json,md} with --out"),
+            command("aipe-workflows report RUN", "assemble report.json, report.md and report.html from a run", {"0": "written"}, writes="RUN/report/"),
+            command("aipe-workflows export RUN DEST", "copy a run without bulk solver data; omitted files are listed with SHA-256", {"0": "written"}, writes="DEST"),
+            command("aipe-workflows iterate RUN --set PATH=VALUE --reason TEXT", "derive a child run with changed inputs and re-execute what the change invalidates",
+                    {"0": "accepted", "2": "rejected", "1": "failed"}, writes="a sibling run directory", specialist_packages="as for run", external_tools="as for run"),
+            command("aipe-workflows reconcile RUN [--apply]", "compare the circuit model's transformer parameters with the magnetics and FEM results of a run",
+                    {"0": "consistent", "3": "inconsistent"}, writes="RUN/reconciliation.json"),
+        ],
+        "specialists": {"installed_from": "each repository's release tag under https://github.com/AIPE-Labs (not on PyPI)",
+                        "distributions": SPECIALISTS, "tested_against": f"{doc}/tools/ci/release-tags.json"},
+        "run_records": "RUN/run.json, RUN/tasks/<task>/envelope.json, RUN/state/state-NNN.json, RUN/verification.json; paths relative to RUN",
+        "rules_for_reporting": ["a task with status blocked was not executed and has no result",
+                                "a gate is passed only when its status is pass",
+                                "every number is a model result, none is a measurement"],
+    }
+
+
+def cmd_describe(args: argparse.Namespace) -> int:
+    print(json.dumps(describe(), indent=2))
+    return 0
+
+
+def cmd_self_test(args: argparse.Namespace) -> int:
+    from .selftest import run_self_test
+
+    return run_self_test()
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:
@@ -130,11 +222,28 @@ def _make_runner(args: argparse.Namespace, spec: dict, run_dir: Path, run_id: st
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
-    spec = _load_spec(args.spec)
-    run_id = args.run_id or _run_id(spec, args.spec)
-    run_dir = Path(args.run_dir) if args.run_dir else Path("runs") / run_id
-    runner = _make_runner(args, spec, run_dir, run_id)
-    plan = runner.plan()
+    spec_path = _spec_argument(args)
+    spec = _load_spec(spec_path)
+    run_id = args.run_id or _run_id(spec, spec_path)
+    scratch = None
+    if args.run_dir:
+        run_dir = Path(args.run_dir)
+    elif args.example:
+        # A look at the packaged example leaves nothing behind in the current directory.
+        import tempfile
+
+        scratch = tempfile.mkdtemp(prefix="aipe-workflows-plan-")
+        run_dir = Path(scratch) / run_id
+    else:
+        run_dir = Path("runs") / run_id
+    try:
+        runner = _make_runner(args, spec, run_dir, run_id)
+        plan = runner.plan()
+    finally:
+        if scratch:
+            import shutil
+
+            shutil.rmtree(scratch, ignore_errors=True)
     print(json.dumps(plan, indent=2, default=str) if args.json else _plan_text(plan))
     return 0 if all(t["runnable"] for t in plan["tasks"] if not t["optional"]) else 2
 
@@ -154,8 +263,9 @@ def _plan_text(plan: dict) -> str:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    spec = _load_spec(args.spec)
-    run_id = args.run_id or _run_id(spec, args.spec)
+    spec_path = _spec_argument(args)
+    spec = _load_spec(spec_path)
+    run_id = args.run_id or _run_id(spec, spec_path)
     run_dir = Path(args.run_dir) if args.run_dir else Path("runs") / run_id
     runner = _make_runner(args, spec, run_dir, run_id)
     runner.plan()
@@ -312,12 +422,18 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--checkouts")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_capabilities)
+    p = sub.add_parser("describe", help="what each command does, what it needs and its exit codes, as JSON")
+    p.set_defaults(func=cmd_describe)
+    p = sub.add_parser("self-test", help="check the installed engine against stored values; needs no specialist package, tool or checkout")
+    p.set_defaults(func=cmd_self_test)
     p = sub.add_parser("plan", help="resolve the task graph, capabilities and blockers without executing")
-    p.add_argument("spec")
+    p.add_argument("spec", nargs="?")
+    p.add_argument("--example", choices=sorted(EXAMPLES), help="use the specification shipped with the package; without --run-dir nothing is written")
     common(p)
     p.set_defaults(func=cmd_plan)
     p = sub.add_parser("run", help="execute the workflow with checkpoints")
-    p.add_argument("spec")
+    p.add_argument("spec", nargs="?")
+    p.add_argument("--example", choices=sorted(EXAMPLES), help="use the specification shipped with the package")
     common(p)
     p.add_argument("--no-resume", action="store_true", help="ignore existing checkpoints in the run directory")
     p.add_argument("--force", action="store_true", help="re-run every task even if inputs are unchanged")

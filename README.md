@@ -36,6 +36,17 @@ those gates.
 
 ## Quick start
 
+The engine alone, from its release tag (no specialist package, no solver, no checkout needed for these three):
+
+```sh
+python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"
+aipe-workflows self-test                       # is the installation working? says what a pass does not show
+aipe-workflows describe                        # every command, what it needs and its exit codes, as JSON
+aipe-workflows plan --example dab-10kw --json  # which DAB tasks could run on this machine, and why the others cannot
+```
+
+Running the DAB workflow needs the specialist packages at their release tags ([docs/usage.md](docs/usage.md)):
+
 ```sh
 aipe-workflows plan   examples/dab-10kw/specification.yaml --checkouts ../releases   # what would run, what is blocked and why
 aipe-workflows run    examples/dab-10kw/specification.yaml --checkouts ../releases --run-dir runs/dab
@@ -50,7 +61,7 @@ sequence from an empty directory: [docs/reproducibility.md](docs/reproducibility
 
 ## Project information
 
-- Version: 0.3.0 ([changelog](CHANGELOG.md))
+- Version: 0.4.0 ([changelog](CHANGELOG.md))
 - Status: prototype. Software, analytical, circuit-simulation and field-simulation gates and the CAD tasks are
   reproduced in CI; the PCB check exists as one recorded run; no measurement or hardware qualification
 - Developer: Fulong Li

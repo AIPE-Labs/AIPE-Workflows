@@ -36,26 +36,24 @@ jobs:
       # Every capability the workflow calls, at its tagged release (tools/ci/release-tags.json names the same tags and
       # their commits; tools/ci/check_dab_run.py fails the job if the run was made against anything else).
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Core, ref: v0.1.0, path: releases/AIPE-Core }
+        with: { repository: AIPE-Labs/AIPE-Core, ref: v0.2.3, path: releases/AIPE-Core }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.1.0, path: releases/AIPE-Registry }
+        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.3.5, path: releases/AIPE-Registry }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Electrical-Design, ref: v0.2.0, path: releases/AIPE-Electrical-Design }
+        with: { repository: AIPE-Labs/AIPE-Electrical-Design, ref: v0.6.0, path: releases/AIPE-Electrical-Design }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Thermal-Design, ref: v0.2.0, path: releases/AIPE-Thermal-Design }
+        with: { repository: AIPE-Labs/AIPE-Thermal-Design, ref: v0.3.2, path: releases/AIPE-Thermal-Design }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Simulation-Skills, ref: v0.2.1, path: releases/AIPE-Simulation-Skills }
+        with: { repository: AIPE-Labs/AIPE-Semiconductor-Database, ref: v3.4.1, path: releases/AIPE-Semiconductor-Database }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Semiconductor-Database, ref: v3.2.0, path: releases/AIPE-Semiconductor-Database }
+        with: { repository: AIPE-Labs/AIPE-Magnetics-Database, ref: v0.5.0, path: releases/AIPE-Magnetics-Database }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Magnetics-Database, ref: v0.3.0, path: releases/AIPE-Magnetics-Database }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.3.0, path: releases/AIPE-Magnetics-Design }
+        with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.8.0, path: releases/AIPE-Magnetics-Design }
 
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: v0.2.0, path: releases/AIPE-Field-Simulation }
+        with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: v0.3.0, path: releases/AIPE-Field-Simulation }
       - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.2.0, path: releases/AIPE-CAD-Agent }
+        with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.3.0, path: releases/AIPE-CAD-Agent }
 
       - uses: actions/setup-python@v5
         with:
@@ -112,7 +110,7 @@ jobs:
       - name: Install the tagged capabilities (not editable) and this engine
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ./releases/AIPE-Electrical-Design ./releases/AIPE-Thermal-Design ./releases/AIPE-Simulation-Skills \
+          python -m pip install ./releases/AIPE-Core "./releases/AIPE-Electrical-Design[sim]" ./releases/AIPE-Thermal-Design \
             ./releases/AIPE-Semiconductor-Database ./releases/AIPE-Magnetics-Database ./releases/AIPE-Magnetics-Design \
             "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent
           python -m pip install -e "./AIPE-Workflows[dev,simulation,plot]"
@@ -196,15 +194,6 @@ jobs:
           sed -n '1,30p' ../comparison-windows-recorded/comparison.md >> "$GITHUB_STEP_SUMMARY"
           cat ../acceptance.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Manifests validate against the Registry schema (explicit complete set)
-        run: |
-          python releases/AIPE-Registry/scripts/validate.py \
-            AIPE-Workflows/aipe.yaml releases/AIPE-Core/aipe.yaml releases/AIPE-Registry/aipe.yaml \
-            releases/AIPE-Electrical-Design/aipe.yaml releases/AIPE-Thermal-Design/aipe.yaml releases/AIPE-Simulation-Skills/aipe.yaml \
-            releases/AIPE-Semiconductor-Database/aipe.yaml releases/AIPE-Magnetics-Database/aipe.yaml releases/AIPE-Magnetics-Design/aipe.yaml \
-            releases/AIPE-Field-Simulation/aipe.yaml releases/AIPE-CAD-Agent/aipe.yaml \
-            --today "$(date -u +%F)"
-
       - name: Export the run without bulk solver data
         if: always()
         working-directory: AIPE-Workflows
@@ -239,3 +228,63 @@ jobs:
             elmer-package-version.txt
             pytest-engine.xml
           if-no-files-found: ignore
+
+  manifest:
+    name: aipe.yaml passes the AIPE-Registry v0.3.5 validator (alone and with its dependencies' manifests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # The validator and the snapshots of the dependencies' manifests (sources/snapshots) come from this tag. The DAB
+      # job above still reads the v0.1.0 index as data for capability discovery; that is a different use.
+      - uses: actions/checkout@v4
+        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.3.5, path: .registry }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r .registry/requirements-dev.txt
+      # Fails on every diagnostic that is not listed with its reason in tools/ci/manifest-diagnostics.json.
+      - name: Validate alone and together with the Registry's snapshots of the dependencies
+        run: python tools/ci/check_manifest.py .registry
+
+  quickstart:
+    name: the manifest's quickstart from the built wheel, in an empty directory, with no specialist and no tool
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: '3.10' }
+          - { os: ubuntu-24.04, python: '3.12' }
+          - { os: windows-2022, python: '3.12' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build the wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel --outdir dist source
+      # The install line of aipe.yaml with the wheel in place of the tag (the tag does not exist before the release):
+      # the same extras, into an interpreter that has no AIPE package.
+      - name: Install the wheel with the extras the manifest names
+        run: |
+          python -m pip install "$(ls dist/aipe_workflows-*.whl)[simulation,plot]"
+          python -c "from importlib.metadata import distributions; names = sorted({d.metadata['Name'].lower() for d in distributions() if d.metadata['Name'].lower().startswith('aipe')}); print(names); assert names == ['aipe-workflows'], names"
+      - name: Self-test, describe and the first plan in an empty directory
+        run: |
+          mkdir empty && cd empty
+          time aipe-workflows self-test
+          time aipe-workflows describe > ../describe.json
+          python -c "import json; d = json.load(open('../describe.json')); print(d['version'], len(d['commands']), 'commands')"
+          set +e
+          aipe-workflows plan --example dab-10kw --json > ../plan-example.json
+          code=$?
+          set -e
+          test $code -eq 2   # nothing but the engine is installed: the plan says which tasks cannot run, and why
+          python -c "import json; p = json.load(open('../plan-example.json')); print(sum(1 for t in p['tasks'] if t['blockers']), 'of', len(p['tasks']), 'tasks blocked')"
+          test -z "$(ls -A)"   # none of the three wrote to the working directory

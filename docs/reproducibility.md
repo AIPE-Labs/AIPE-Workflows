@@ -27,13 +27,13 @@ their own mesh-convergence spread instead, and the exact Elmer package version i
 # in an empty directory, on Ubuntu 24.04 or similar
 sudo apt-get install -y ngspice
 mkdir releases
-for r in AIPE-Core:v0.1.0 AIPE-Registry:v0.1.0 AIPE-Electrical-Design:v0.2.0 AIPE-Thermal-Design:v0.2.0 \
-         AIPE-Simulation-Skills:v0.2.1 AIPE-Semiconductor-Database:v3.2.0 AIPE-Magnetics-Database:v0.3.0 AIPE-Magnetics-Design:v0.3.0; do
+for r in AIPE-Core:v0.2.3 AIPE-Registry:v0.3.5 AIPE-Electrical-Design:v0.6.0 AIPE-Thermal-Design:v0.3.2 \
+         AIPE-Semiconductor-Database:v3.4.1 AIPE-Magnetics-Database:v0.5.0 AIPE-Magnetics-Design:v0.8.0; do
   git clone --depth 1 --branch "${r##*:}" "https://github.com/AIPE-Labs/${r%%:*}.git" "releases/${r%%:*}"
 done
 git clone https://github.com/AIPE-Labs/AIPE-Workflows.git
 python -m venv venv && . venv/bin/activate
-pip install ./releases/AIPE-Electrical-Design ./releases/AIPE-Thermal-Design ./releases/AIPE-Simulation-Skills \
+pip install ./releases/AIPE-Core "./releases/AIPE-Electrical-Design[sim]" ./releases/AIPE-Thermal-Design \
             ./releases/AIPE-Semiconductor-Database ./releases/AIPE-Magnetics-Database ./releases/AIPE-Magnetics-Design
 pip install -e "./AIPE-Workflows[simulation,plot]" -r releases/AIPE-Core/requirements-dev.txt
 export AIPE_SEMICONDUCTOR_DB_DIR="$PWD/releases/AIPE-Semiconductor-Database"   # device data are read from the checkout
@@ -48,7 +48,7 @@ aipe-workflows compare examples/dab-10kw/results-linux ../run --rel-tol 1e-6    
 The run takes about one minute. Two consecutive runs in the same container gave identical values for all 2 911
 compared outputs.
 
-For the FEM and CAD tasks, before `aipe-workflows run`: clone AIPE-Field-Simulation and AIPE-CAD-Agent at v0.2.0 into
+For the FEM and CAD tasks, before `aipe-workflows run`: clone AIPE-Field-Simulation and AIPE-CAD-Agent at v0.3.0 into
 `releases/` and `pip install "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent`; install Elmer
 (`sudo add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa && sudo apt-get install -y elmerfem-csc`, plus
 `libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1` for the Gmsh wheel); install FreeCAD 1.1.3 from

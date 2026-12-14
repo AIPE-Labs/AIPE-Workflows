@@ -3,7 +3,71 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
-## Unreleased
+## 0.4.0 — 2026-12-13
+
+Two things: how to start is declared in the manifest and checked in CI, and the DAB workflow is now executed against
+the current release of every capability. No model or tolerance changed, and no number moved: all 2911 values of the
+nine tasks in `examples/dab-10kw/results-linux` are identical with the new releases, and the FEM and CAD tasks stay
+within their tolerances of the recorded run. This section also holds what was merged after 0.3.0 without a release
+(the CI gate defect, the moved pins and the history rewrite).
+
+### Added
+
+- `aipe-workflows self-test`: 22 checks of the engine alone on a built-in three-task graph, in a temporary directory
+  that is removed (planning order, execution, checkpoint reuse, resuming after an interruption, artifact hashes and
+  the detection of a changed artifact, a failed task failing its gate, a task that cannot run reported as not
+  executed, an input change recomputing what depends on it, run comparison). 21 results are compared with values
+  worked by hand (`independent`), one with a stored digest (`regression`). It needs no specialist package, no
+  external tool, no checkout and no network, exits non-zero on a failed check, and ends by saying what it does not
+  show: no specialist capability and no circuit, field, CAD or PCB tool is called, and nothing about any result of
+  the DAB workflow follows from it.
+- `aipe-workflows describe`: the commands, what each needs beyond this package, what it writes, its exit codes and the
+  rules for reporting on a run, as JSON.
+- `plan --example dab-10kw` and `run --example dab-10kw`: the DAB specification is shipped inside the package, so the
+  first plan needs no repository file. `plan --example` without `--run-dir` writes nothing to the working directory.
+- `aipe.yaml`: `quickstart` (install line from the release tag, requirements that pip cannot bring, self-test, first
+  command, documentation at the tag) and `tasks` (five plain-language tasks). A dependency entry for `aipe.pcb-agent`.
+- CI: the manifest is validated with the AIPE-Registry v0.3.5 validator, alone and together with the manifests of its
+  ten dependencies (the Registry's snapshots); any diagnostic that is not listed with its reason in
+  `tools/ci/manifest-diagnostics.json` fails the job (`tools/ci/check_manifest.py`). A second job builds the wheel,
+  installs it on runners with no specialist package and no tool, and runs the self-test, `describe` and
+  `plan --example` in an empty directory (Linux with Python 3.10 and 3.12, Windows with 3.12).
+- **Release process.** `.github/workflows/release.yml`: after the validation workflow has succeeded for a push to
+  main, a version in `pyproject.toml` that has a changelog section and no tag is tagged at the tested commit and
+  published as a GitHub Release with that section as notes. Until now the tag and the Release were made by hand. The
+  workflow never moves or deletes a tag.
+
+### Changed
+
+- **The releases the DAB workflow is executed against in CI** (`tools/ci/release-tags.json`): AIPE-Core v0.2.3 (was
+  v0.1.0), AIPE-Registry v0.3.5 (v0.1.0), AIPE-Electrical-Design v0.6.0 (v0.2.0), AIPE-Thermal-Design v0.3.2 (v0.2.0),
+  AIPE-Semiconductor-Database v3.4.1 (v3.2.0), AIPE-Magnetics-Database v0.5.0 (v0.3.0), AIPE-Magnetics-Design v0.8.0
+  (v0.3.0), AIPE-Field-Simulation v0.3.0 (v0.2.0), AIPE-CAD-Agent v0.3.0 (v0.2.0). Thirteen tasks execute as before;
+  Engineering States validate against AIPE-Core v0.2.3 without errors.
+- **AIPE-Simulation-Skills is no longer called.** Its package `aipe_simulation` (ngspice runner, DAB circuit
+  generator, waveform analysis, control baseline) moved to AIPE-Electrical-Design in that repository's 0.3.0. The three
+  circuit tasks and the control baseline import it from `aipe_electrical.topologies.dab` and `aipe_electrical.ngspice`,
+  following the mapping in AIPE-Electrical-Design's changelog, and the analytical task imports
+  `aipe_electrical.topologies.dab.sps` (was `aipe_electrical.converters.dab_sps`). Their envelopes now name
+  `aipe.electrical-design` as the capability and its repository as the source; the adapter ids are
+  `aipe.electrical-design.dab-ngspice` and `aipe.electrical-design.sps-control-baseline`. The doctor records
+  `aipe-core` instead of `aipe-simulation-skills` among the installed distributions. Releases of AIPE-Electrical-Design
+  before 0.3.0 and of AIPE-Simulation-Skills up to 0.2.1 are no longer supported by these adapters; checkpoints of
+  earlier runs are not reused (the adapter ids are part of the input hash).
+- `aipe.yaml`: the dependency on `aipe.simulation-skills` is removed and the description corrected; `compatibility.core`
+  is `0.2.x` (states are validated by AIPE-Core v0.2.3) while `engineering_state` stays `0.1.x` (the states written
+  are Engineering State 0.1.0); the dependency lines of Core, Registry, Electrical-Design, Thermal-Design,
+  Semiconductor-Database and Magnetics-Design are `0.2.x`. The Registry validator reports no diagnostic about this
+  manifest when the dependencies' manifests are given.
+- `aipe.yaml` `type` is `tool` (was `agent`): the engine executes a fixed task graph deterministically and calls no
+  language model. `status` stays `experimental` and `maturity` stays `prototype`, re-read against the Registry's
+  definitions; the reasons are written next to the fields.
+- `aipe.yaml` no longer says that AIPE-PCB-Agent has no tagged release (it has v0.2.1 and v0.3.0). The KiCad task is
+  not executed in CI because neither KiCad nor AIPE-PCB-Agent is installed there and the task checks boards generated
+  beforehand, not boards derived from the run's design data.
+- Between 0.3.0 and this release, `tools/ci/release-tags.json` followed the history rewrites of two repositories (same
+  code at the tags): AIPE-CAD-Agent v0.2.0 became commit 4f5bfc3 (was a50d311), AIPE-Field-Simulation v0.2.0 commit
+  6ef9a17 (was 8c095c4).
 
 ### Fixed
 
@@ -16,11 +80,6 @@ formats.
   was on 2026-12-12 (the moved AIPE-CAD-Agent tag, see below), and the job stayed green. Every step now runs with
   `bash -eo pipefail`, the acceptance step sets `pipefail` itself, and two tests fail if that is undone. The separate
   comparison with `examples/dab-10kw/results-linux` was never piped and has gated throughout.
-
-### Changed
-
-- `tools/ci/release-tags.json`, after the history rewrites of those repositories (same code at the tags):
-  AIPE-CAD-Agent v0.2.0 is commit 4f5bfc3 (was a50d311); AIPE-Field-Simulation v0.2.0 is commit 6ef9a17 (was 8c095c4).
 
 ### History rewrite of 2026-12-12
 

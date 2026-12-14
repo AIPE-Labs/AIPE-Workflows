@@ -1,7 +1,10 @@
-"""AIPE-Simulation-Skills adapter: executed ngspice DAB switching simulation.
+"""AIPE-Electrical-Design circuit adapter: executed ngspice DAB switching simulation.
+
+The simulation package was `aipe_simulation` in AIPE-Simulation-Skills up to its v0.2.1 and lives in
+`aipe_electrical.topologies.dab` since AIPE-Electrical-Design 0.3.0; the module keeps its file name.
 
 Runs the Level 1 (ideal) or Level 2 (non-ideal) DAB model through the
-``aipe_simulation`` package, stores the waveform dataset and summary as
+``aipe_electrical`` package, stores the waveform dataset and summary as
 artifacts, compares the executed result with the analytical SPS reference and
 proposes Core simulation/evidence/validation records. The task fails (not
 "completes with warnings") when the solver fails or periodic steady state is
@@ -29,16 +32,16 @@ def run_suffix(run_id: str) -> str:
 
 
 class DabNgspiceTask(TaskAdapter):
-    id = "aipe.simulation-skills.dab-ngspice"
+    id = "aipe.electrical-design.dab-ngspice"
     version = "0.1.1"
-    distributions = ("aipe-simulation-skills",)
+    distributions = ("aipe-electrical",)
 
     def requirements(self, environment: dict[str, Any]) -> list[str]:
         problems = []
         try:
-            import aipe_simulation  # noqa: F401
+            import aipe_electrical.topologies.dab.run  # noqa: F401
         except ImportError:
-            problems.append("python package aipe_simulation (AIPE-Simulation-Skills) is not installed: pip install -e ../AIPE-Simulation-Skills")
+            problems.append("python package aipe_electrical.topologies.dab (AIPE-Electrical-Design >= 0.3 with its [sim] extra) is not installed: install aipe-electrical[sim] from its tagged release")
         tool = environment.get("tools", {}).get("ngspice", {})
         if not tool.get("found"):
             problems.append("ngspice not found (aipe-workflows doctor lists the official download channel)")
@@ -47,10 +50,11 @@ class DabNgspiceTask(TaskAdapter):
         return problems
 
     def execute(self, ctx: TaskContext) -> ExecutionEnvelope:
-        from aipe_simulation import __version__ as sim_version
-        from aipe_simulation.dab import DabCircuitSpec, run_dab
-        from aipe_simulation.ngspice.locate import NgspiceInfo
-        from aipe_simulation.waveforms.dab_analysis import compare_with_reference
+        from aipe_electrical import __version__ as sim_version
+        from aipe_electrical.topologies.dab.spec import DabCircuitSpec
+        from aipe_electrical.topologies.dab.run import run_dab
+        from aipe_electrical.ngspice.locate import NgspiceInfo
+        from aipe_electrical.topologies.dab.waveform_analysis import compare_with_reference
 
         started = now_iso()
         p = ctx.task.parameters
@@ -80,14 +84,14 @@ class DabNgspiceTask(TaskAdapter):
         tool_info = ctx.environment["tools"]["ngspice"]
         ng = NgspiceInfo(path=tool_info["path"], version=str(tool_info.get("version")), version_output="", source=tool_info.get("source", ""))
         result = run_dab(spec, ctx.task_dir / "ngspice", ngspice=ng)
-        envelope = ExecutionEnvelope(task_id=ctx.task.id, task_version=self.version, capability_id="aipe.simulation-skills",
+        envelope = ExecutionEnvelope(task_id=ctx.task.id, task_version=self.version, capability_id="aipe.electrical-design",
                                      tool={"id": "tool.ngspice", "version": result.run["ngspice_version"], "name": "ngspice"}, status="completed",
                                      started_at=started, finished_at=now_iso(), source_state_id=ctx.state.get("id", ""), source_state_sha256=ctx.state_sha256,
                                      inputs={"circuit_spec": spec.to_dict(), "circuit_spec_sha256": spec.sha256()},
                                      model={"id": f"aipe-dab-ngspice-level{level}", "version": sim_version,
                                             "validity_range": "ideal switches with resistive on-state, E/F ideal transformer with linear magnetising inductance, stiff or RC ports" if level == 1
                                             else "behavioural switches, dead time, linear Coss, DC-link ESR/ESL; no manufacturer device physics"},
-                                     environment={"aipe_simulation": sim_version, "ngspice_path": result.run["ngspice_path"], "platform": result.run["platform"]},
+                                     environment={"aipe_electrical": sim_version, "ngspice_path": result.run["ngspice_path"], "platform": result.run["platform"]},
                                      evidence_kind="simulation", gate="circuit_simulation")
         run_dir = Path(result.run_dir)
         for name, role, desc in (("circuit.cir", "netlist", "ngspice netlist"), ("circuit.log", "solver_log", "ngspice log"),
@@ -119,8 +123,8 @@ class DabNgspiceTask(TaskAdapter):
         # Figures (optional matplotlib).
         figures = []
         try:
-            from aipe_simulation.waveforms.dataset import WaveformDataset
-            from aipe_simulation.waveforms import plots
+            from aipe_electrical.waveforms.dataset import WaveformDataset
+            from aipe_electrical.waveforms import plots
             ds = WaveformDataset.load_hdf5(run_dir / "waveforms.h5")
             figures.append(plots.plot_dab_overview(ds, summary, ctx.task_dir / "figure-overview.png"))
             figures.append(plots.plot_switch_currents(ds, summary, ctx.task_dir / "figure-switches.png"))
@@ -169,10 +173,10 @@ class DabNgspiceTask(TaskAdapter):
             "description": (f"Executed ngspice {result.run['ngspice_version']} DAB level {level} transient: P_out = {ports['port2']['power_avg']['value']:.1f} W, "
                             f"I_L rms = {series['i_L_rms']['value']:.3f} A, periodic steady state over {summary['window']['cycles']} cycles "
                             f"(periodicity error {summary['steady_state']['periodicity_error']:.2e})."),
-            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills", "locator": "src/aipe_simulation/dab"},
+            "source": {"type": "repository", "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design", "locator": "src/aipe_electrical/topologies/dab"},
             "provenance": {"created_at": started, "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
                            "tool": {"id": "tool.ngspice", "version": str(result.run["ngspice_version"]), "name": "ngspice"},
-                           "skill": {"id": "aipe.simulation-skills.dab", "version": sim_version},
+                           "skill": {"id": "aipe.electrical-design.dab-sim", "version": sim_version},
                            "agent": {"id": "aipe.workflows", "version": ENGINE_VERSION}, "inputs": ["evidence.specification", *analytic_evidence]},
             "artifacts": [a.to_core() for a in envelope.artifacts], "review_status": "unreviewed",
         }

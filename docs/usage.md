@@ -1,18 +1,33 @@
 # Usage
 
-## Install
+## Start here: the engine alone
+
+One line installs the engine from its release tag; nothing else is needed for the three commands below.
+
+```sh
+python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"
+aipe-workflows self-test                      # 22 checks of the engine on a built-in three-task graph; exit 0 when all hold
+aipe-workflows describe                       # every command, what it needs, what it writes, its exit codes (JSON)
+aipe-workflows plan --example dab-10kw --json # which of the 14 DAB tasks could run here, and why the others cannot
+```
+
+All three run from any directory, write nothing there and need no network. The self-test says at its end what it does
+not show: it calls no specialist package and no circuit, field, CAD or PCB tool, and nothing about any DAB result
+follows from it. `plan --example` exits 2 as long as a task is blocked; with only the engine installed that is every
+task but `requirements`. Running the workflow needs what the next section installs.
+
+## Install the specialists
 
 Python 3.10 or newer. The engine contains no specialist solver or database; every engineering computation
 is performed by another AIPE repository behind a thin adapter. Clone the tagged releases into one folder (here
 `../releases`) and install them; `docs/reproducibility.md` has the complete command sequence that CI uses.
 
 ```sh
-python -m pip install ../releases/AIPE-Simulation-Skills        # v0.2.1  ngspice runner, DAB generator, waveform analysis, control baseline
-python -m pip install ../releases/AIPE-Electrical-Design        # v0.2.0  aipe_electrical: lossless SPS analysis
-python -m pip install ../releases/AIPE-Thermal-Design           # v0.2.0  aipe_thermal: cooling comparison, heat-sink screening
-python -m pip install ../releases/AIPE-Magnetics-Database       # v0.3.0  aipe_magnetics_database: catalogue data
-python -m pip install ../releases/AIPE-Magnetics-Design         # v0.3.0  aipe_magnetics_design: waveform-informed transformer design
-python -m pip install ../releases/AIPE-Semiconductor-Database   # v3.2.0  aipe_devices; its data are read from this checkout, keep it
+python -m pip install "../releases/AIPE-Electrical-Design[sim]" # v0.6.0  aipe_electrical: SPS analysis, ngspice runner, DAB circuit generator, waveform analysis, control baseline
+python -m pip install ../releases/AIPE-Thermal-Design           # v0.3.2  aipe_thermal: cooling comparison, heat-sink screening
+python -m pip install ../releases/AIPE-Magnetics-Database       # v0.5.0  aipe_magnetics_database: catalogue data
+python -m pip install ../releases/AIPE-Magnetics-Design         # v0.8.0  aipe_magnetics_design: waveform-informed transformer design
+python -m pip install ../releases/AIPE-Semiconductor-Database   # v3.4.1  aipe_devices; its data are read from this checkout, keep it
 python -m pip install -e ".[simulation,plot]"                   # this engine
 export AIPE_SEMICONDUCTOR_DB_DIR=../releases/AIPE-Semiconductor-Database
 aipe-workflows doctor --qualify --checkouts ../releases         # detect and qualify the tools; record the release tags
@@ -21,13 +36,13 @@ aipe-workflows doctor --qualify --checkouts ../releases         # detect and qua
 The FEM and CAD stages need two more releases and three tools:
 
 ```sh
-python -m pip install "../releases/AIPE-Field-Simulation[mesh,plots]"   # v0.2.0  aipe_fieldsim; brings the Gmsh wheel
-python -m pip install ../releases/AIPE-CAD-Agent                        # v0.2.0  aipe_cad
+python -m pip install "../releases/AIPE-Field-Simulation[mesh,plots]"   # v0.3.0  aipe_fieldsim; brings the Gmsh wheel
+python -m pip install ../releases/AIPE-CAD-Agent                        # v0.3.0  aipe_cad
 # Elmer FEM: ElmerSolver and ElmerGrid on PATH (Ubuntu 24.04: the ElmerCSC PPA, package elmerfem-csc), or AIPE_ELMERSOLVER
 # FreeCAD:   freecadcmd on PATH (conda-forge: freecad=1.1.3), or AIPE_FREECADCMD=/path/to/freecadcmd
 ```
 
-AIPE-Core v0.1.0 (schemas and validator) and AIPE-Registry v0.1.0 (capability index) are read from their checkouts
+AIPE-Core v0.2.3 (schemas and validator) and AIPE-Registry v0.3.5 (capability index) are read from their checkouts
 (`--core`, `--registry`, or the environment variables `AIPE_CORE_DIR` and `AIPE_REGISTRY_DIR`); they are not
 installed. The PCB stage additionally needs AIPE-PCB-Agent, which has no tagged release yet, and KiCad.
 
@@ -111,8 +126,8 @@ for the thirteen tasks that need only released capabilities, is the CI job (`doc
 | --- | --- | --- |
 | Requirements → Engineering State | AIPE-Core validator | software |
 | Analytical SPS design | AIPE-Electrical-Design | analytical |
-| Level 1 ideal and Level 2 behavioural ngspice simulation, time-step convergence | AIPE-Simulation-Skills | circuit_simulation |
-| SPS digital control baseline, plant law vs ngspice | AIPE-Simulation-Skills | analytical |
+| Level 1 ideal and Level 2 behavioural ngspice simulation, time-step convergence | AIPE-Electrical-Design | circuit_simulation |
+| SPS digital control baseline, plant law vs ngspice | AIPE-Electrical-Design | analytical |
 | Waveform-informed transformer design | AIPE-Magnetics-Design (catalogue data: AIPE-Magnetics-Database) | analytical |
 | Device screening and losses on the executed waveforms | AIPE-Semiconductor-Database | analytical |
 | Cooling comparison and Stage A heat-sink screening | AIPE-Thermal-Design | analytical |

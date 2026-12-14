@@ -9,10 +9,10 @@ external tools it depends on and the verification gate its result belongs to.
 | --- | --- | --- | --- | --- | --- |
 | `requirements` | engineering-state-schema (aipe.core) | Core validator | software | executed | executed on every push |
 | `analytic-sps` | dab-sps-analysis (aipe.electrical-design) | `aipe_electrical.converters.dab_sps` | analytical | executed | executed on every push |
-| `circuit-sim-level1` | switching-circuit-simulation (aipe.simulation-skills) | `aipe_simulation.dab` Level 1 + ngspice | circuit_simulation | executed, matches analytic | executed on every push |
+| `circuit-sim-level1` | switching-circuit-simulation (aipe.electrical-design) | `aipe_electrical.topologies.dab` Level 1 + ngspice | circuit_simulation | executed, matches analytic | executed on every push |
 | `circuit-sim-level1-convergence` | switching-circuit-simulation | same, t_max = T/1600 | circuit_simulation | executed | executed on every push |
-| `circuit-sim-level2` | switching-circuit-simulation | `aipe_simulation.dab` Level 2 behavioural | circuit_simulation | executed | executed on every push |
-| `control-baseline` | averaged-control-analysis (aipe.simulation-skills) | `aipe_simulation.control` + ngspice plant cross-check | analytical | executed | executed on every push |
+| `circuit-sim-level2` | switching-circuit-simulation | `aipe_electrical.topologies.dab` Level 2 behavioural | circuit_simulation | executed | executed on every push |
+| `control-baseline` | averaged-control-analysis (aipe.electrical-design) | `aipe_electrical.topologies.dab.control_baseline` + ngspice plant cross-check | analytical | executed | executed on every push |
 | `magnetics-transformer-design` | magnetics-waveform-informed-transformer-design (aipe.magnetics-design) | `aipe_magnetics_design.api.design_transformer_from_waveforms` on the Level 1 HDF5 dataset | analytical | executed | executed on every push |
 | `semiconductor-screening` | semiconductor-dab-screening (aipe.semiconductor-database) | `aipe_devices dab-screen` / `dab-losses` on the Level 2 summary and HDF5 dataset | analytical | executed | executed on every push |
 | `thermal-cooling-design` | cooling-concept-comparison (aipe.thermal-design) | `aipe_thermal` cooling comparison + Stage A Pareto screening | analytical | executed | executed on every push |

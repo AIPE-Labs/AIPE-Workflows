@@ -7,6 +7,9 @@ prints JSON on standard output; progress goes to standard error.
 
 | Step | Command | What you get |
 | --- | --- | --- |
+| Is the installation working | `aipe-workflows self-test` | 22 checks of the engine alone (text, one line per check). Exit 0 all hold, 1 otherwise. Needs no specialist, tool or checkout; shows nothing about any DAB result |
+| What commands exist | `aipe-workflows describe` | every command, what it needs, what it writes, its exit codes |
+| What would run, without any file | `aipe-workflows plan --example dab-10kw --json` | the plan of the packaged DAB specification; writes nothing |
 | What tools and releases are present | `aipe-workflows doctor --qualify --checkouts DIR --json` | tools found and qualified, installed AIPE package versions, tag and commit of every checkout in `DIR` |
 | What would run | `aipe-workflows plan SPEC --checkouts DIR --json` | task order, capability and Registry entry per task, `blockers` per task. Executes nothing. Exit 0 all runnable, 2 some blocked |
 | Run | `aipe-workflows run SPEC --checkouts DIR --run-dir RUN` | `status`, `executed`, `not_executed` (task → reason), `failed` (task → reason), `gates` |
