@@ -15,7 +15,7 @@ prints JSON on standard output; progress goes to standard error.
 | Run | `aipe-workflows run SPEC --checkouts DIR --run-dir RUN` | `status`, `executed`, `not_executed` (task → reason), `failed` (task → reason), `gates` |
 | Inspect later | `aipe-workflows status RUN` | the same, plus per-task timestamps, input hashes and envelope paths |
 | Check integrity | `aipe-workflows verify RUN --core CORE` | gate statuses, artifacts whose hash no longer matches, Engineering State errors. Exit 1 on any problem |
-| Compare two runs | `aipe-workflows compare REFERENCE RUN --rel-tol 1e-6 --out DIR` | per task: values compared, identical, differing, outside tolerance. Exit 3 if any value is outside the tolerance |
+| Compare two runs | `aipe-workflows compare REFERENCE RUN --out DIR` | first what differs in tool and package versions, then per task: values compared, identical, differing, outside tolerance. `REFERENCE/tolerances.json` gives the tolerance (per quantity where listed, each with its reason); `--rel-tol X` without such a file. Exit 3 if any value is outside its tolerance, 2 if the tolerance file lists a quantity the reference does not have |
 | Review package | `aipe-workflows report RUN` | `RUN/report/report.{json,md,html}` |
 | Change an input | `aipe-workflows iterate RUN --set converter.phase_shift_deg=20 --reason "..."` | a child run that re-executes only what the change invalidates |
 
@@ -67,7 +67,9 @@ Inside envelopes and states, a file below the run directory is written as `${RUN
 - A new adapter lists the distributions it calls in `distributions` (and overrides `dependency_versions` if it reads
   data from a checkout); a test fails otherwise. This is what keeps a checkpoint from being reused after an upgrade.
 - `python tools/ci/check_dab_run.py RUN` is the acceptance check CI applies to a DAB run.
-- If a change alters numerical outputs on purpose, regenerate `examples/dab-10kw/results-linux` with
-  `aipe-workflows export`, state in the pull request which values moved and why, and keep the Windows record as it is.
+- If a change alters numerical outputs on purpose, have CI produce `examples/dab-10kw/results-linux` again: add a line
+  to `tools/ci/reference-request.txt` on a branch named `reference/<topic>` and push; `reference.yml` commits the new
+  reference and the two-run comparison to that branch. State in the pull request which values moved and why, and keep
+  the Windows record as it is. Do not edit the reference by hand, and do not add a tolerance without an observed spread.
 - The release tags CI runs against are in `tools/ci/release-tags.json` and `.github/workflows/validate.yml`; change
   both together.
