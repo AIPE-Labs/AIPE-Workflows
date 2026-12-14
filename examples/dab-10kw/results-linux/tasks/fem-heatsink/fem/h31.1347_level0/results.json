@@ -1,0 +1,123 @@
+{
+  "fem": {
+    "T_max_K": 332.7091153767,
+    "hotspot_xyz_m": [
+      0.02030598037,
+      0.0322577229186,
+      0.0
+    ],
+    "T_footprint_1_mean_K": 332.02529994345235,
+    "T_footprint_2_mean_K": 332.0238342014881,
+    "T_footprint_1_max_K": 332.7091153767,
+    "T_footprint_2_max_K": 332.7067453945,
+    "Q_convective_W": 34.8985948244518,
+    "Q_convective_vtu_W": 34.898594824436536,
+    "Q_input_W": 34.898594824862954,
+    "energy_balance_residual_rel": 1.178143578877453e-11,
+    "convective_area_m2": 0.07267416410789,
+    "footprint_area_m2": 0.000336,
+    "footprint_areas_m2": [
+      0.000336,
+      0.000336
+    ],
+    "device_powers_W": [
+      17.449297412431477,
+      17.449297412431477
+    ],
+    "R_th_hotspot_K_per_W": 0.5604556709190327,
+    "R_th_footprint_mean_K_per_W": 0.540840316556911
+  },
+  "mesh": {
+    "nodes": 12048,
+    "bulk_elements": 36578,
+    "boundary_elements": 22436,
+    "element_types": {
+      "303": 22436,
+      "504": 36578
+    },
+    "dimension": 3,
+    "bodies": {
+      "1": 36578
+    },
+    "boundaries": {
+      "1": {
+        "elements": 100,
+        "nodes": 64,
+        "bbox_min": [
+          0.0124959876608,
+          0.0218119569133,
+          0.0
+        ],
+        "bbox_max": [
+          0.0284959876608,
+          0.0428119569133,
+          0.0
+        ]
+      },
+      "2": {
+        "elements": 100,
+        "nodes": 64,
+        "bbox_min": [
+          0.0524959876608,
+          0.0218119569133,
+          0.0
+        ],
+        "bbox_max": [
+          0.0684959876608,
+          0.0428119569133,
+          0.0
+        ]
+      },
+      "3": {
+        "elements": 20916,
+        "nodes": 10508,
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_max": [
+          0.0809919753216,
+          0.0646239138266,
+          0.0492894254076
+        ]
+      },
+      "4": {
+        "elements": 1320,
+        "nodes": 734,
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_max": [
+          0.0809919753216,
+          0.0646239138266,
+          0.0
+        ]
+      }
+    },
+    "names": {
+      "bodies": {
+        "heatsink": 1
+      },
+      "boundaries": {
+        "footprint_1": 1,
+        "footprint_2": 2,
+        "convective": 3,
+        "bottom": 4
+      }
+    },
+    "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bbox_max": [
+      0.0809919753216,
+      0.0646239138266,
+      0.0492894254076
+    ],
+    "source": "mesh.msh"
+  }
+}

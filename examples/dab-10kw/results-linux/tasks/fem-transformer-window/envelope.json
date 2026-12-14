@@ -1,0 +1,557 @@
+{
+  "approval_required": [],
+  "artifacts": [
+    {
+      "description": "transformer window FEM summary (levels, results, checks, limitations)",
+      "media_type": "application/json",
+      "role": "fem_summary",
+      "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+      "uri": "tasks/fem-transformer-window/fem/summary.json"
+    },
+    {
+      "description": "leakage_level0/case.sif",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.sif"
+    },
+    {
+      "description": "leakage_level1/case.sif",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.sif"
+    },
+    {
+      "description": "leakage_level0/mesh.msh",
+      "media_type": "model/gmsh",
+      "role": "fem_case_file",
+      "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh"
+    },
+    {
+      "description": "leakage_level1/mesh.msh",
+      "media_type": "model/gmsh",
+      "role": "fem_case_file",
+      "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh"
+    },
+    {
+      "description": "leakage_level0/elmersolver.log",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
+    },
+    {
+      "description": "leakage_level1/elmersolver.log",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
+    },
+    {
+      "description": "leakage_level0/results.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level0/results.json"
+    },
+    {
+      "description": "leakage_level1/results.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "fc5848b76de04542e96f2572a941f8626bfe737a4af66dccd941118e06ace426",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level1/results.json"
+    },
+    {
+      "description": "leakage_level0/case.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
+    },
+    {
+      "description": "leakage_level1/case.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
+    },
+    {
+      "description": "FEM plot convergence_L_leakage",
+      "media_type": "image/png",
+      "role": "figure",
+      "sha256": "a413cc9975a21a10f7197ba6f6170260375189b5d548d282b867044d7481585e",
+      "uri": "tasks/fem-transformer-window/fem/convergence_L_leakage.png"
+    },
+    {
+      "description": "FEM plot B_leakage",
+      "media_type": "image/png",
+      "role": "figure",
+      "sha256": "26d8d9f74ec43b2f3bb7fb8016b4cb5aa4c0f3cda836f4814ee2725f886f0980",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level0/B_leakage.png"
+    },
+    {
+      "description": "FEM plot B_leakage",
+      "media_type": "image/png",
+      "role": "figure",
+      "sha256": "88ff792c6e10549370b5103ecc3ac589c521b169028d7feac05d0b18bea27adc",
+      "uri": "tasks/fem-transformer-window/fem/leakage_level1/B_leakage.png"
+    },
+    {
+      "description": "FEM plot B_magnetising",
+      "media_type": "image/png",
+      "role": "figure",
+      "sha256": "37d4db08b77c2f1131be0028311a068718afd4c9684721cc10eb5ce5209fb425",
+      "uri": "tasks/fem-transformer-window/fem/magnetising/B_magnetising.png"
+    }
+  ],
+  "capability_id": "aipe.field-simulation",
+  "diagnostics": [],
+  "environment": {
+    "elmer": "26.2",
+    "gmsh": "4.15.2"
+  },
+  "evidence_kind": "simulation",
+  "finished_at": "2026-12-14T14:23:58Z",
+  "gate": "field_simulation",
+  "input_hash": "a2d2e077afba65497c1b59319d212337213fae2ca35da93f8746c92fbbc8a466",
+  "inputs": {
+    "geometry_notes": [
+      "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+      "winding blocks from the magnetics parametric layout: primary build 5.22 mm in 2 section(s), secondary build 3.73 mm, section gap 0.20 mm, bobbin/clearance 1.60 mm, axial margin 1.69 mm, copper fill 0.38"
+    ],
+    "geometry_source": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+    "params": {
+      "I1_A": 14.315121056177189,
+      "N1": 20,
+      "N2": 10,
+      "centre_leg_width_m": 0.022,
+      "clearance_centre_m": 0.0015999999999999999,
+      "core_depth_m": 0.032,
+      "fill_factor": 0.3825382663900647,
+      "frequency_Hz": 100000.0,
+      "insulation_gap_m": 0.00019999999999999966,
+      "interleaved": true,
+      "outer_leg_width_m": 0.011250000000000003,
+      "primary_width_m": 0.005220153254455275,
+      "secondary_width_m": 0.0037270128789688934,
+      "strand_diameter_m": 0.0001,
+      "winding_margin_m": 0.0016949999999999986,
+      "window_height_m": 0.0438,
+      "window_width_m": 0.013000000000000001,
+      "yoke_thickness_m": 0.011300000000000001
+    }
+  },
+  "model": {
+    "id": "fieldsim-transformer-window-2d",
+    "validity_range": "2-D planar window magnetostatics with homogenised winding blocks on the selected core's window and the magnetics parametric layout (package default window when the record is unavailable); no 3-D end effects, no core loss; proximity factor is a strand-level estimate",
+    "version": "0.3.0"
+  },
+  "outputs": {
+    "F_R_litz_proximity_estimate": 1.2914482813977246,
+    "I1_A": 14.315121056177189,
+    "L_leakage_primary_H_1d_estimate": 1.550583995728815e-06,
+    "L_leakage_primary_H_fem": 1.4883319352167618e-06,
+    "L_leakage_primary_H_magnetics_design": 1.5505839886183287e-06,
+    "L_magnetising_primary_H_fem": 0.005183395284066601,
+    "L_magnetising_primary_H_reluctance_estimate": 0.004176677444678127,
+    "checks": [
+      {
+        "description": "net current of all blocks in the right window / (N1 I1); should vanish for the leakage solve",
+        "name": "ampere_turn_balance_right_window",
+        "passed": true,
+        "tolerance": 0.002,
+        "value": 1.8935568005424032e-11
+      },
+      {
+        "description": "numpy energy integral vs Elmer CalcFields energy",
+        "name": "elmer_vs_python_energy",
+        "passed": true,
+        "tolerance": 1e-06,
+        "value": 1.2898835046832202e-08
+      },
+      {
+        "description": "integrated J over the first primary block (right window) vs N_block * I1",
+        "name": "primary_block_current",
+        "passed": true,
+        "tolerance": 1e-06,
+        "value": 1.0588709668565619e-11
+      }
+    ],
+    "convergence": [
+      {
+        "elements": 12892,
+        "h_m": 0.0007454025757937787,
+        "level": 0,
+        "nodes": 6556,
+        "value": 1.4676094827215364e-06
+      },
+      {
+        "elements": 46570,
+        "h_m": 0.00037270128789688935,
+        "level": 1,
+        "nodes": 23503,
+        "rel_change_vs_previous": 0.014119868220528046,
+        "value": 1.4883319352167618e-06
+      }
+    ],
+    "geometry_note": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm; homogenised rectangular winding blocks (no individual turns); 2-D planar approximation of the E-core window",
+    "geometry_notes": [
+      "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+      "winding blocks from the magnetics parametric layout: primary build 5.22 mm in 2 section(s), secondary build 3.73 mm, section gap 0.20 mm, bobbin/clearance 1.60 mm, axial margin 1.69 mm, copper fill 0.38"
+    ],
+    "geometry_source": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+    "interleaved": true,
+    "leakage_fem_vs_1d_relative": -0.04014749325643149,
+    "leakage_fem_vs_magnetics_relative": -0.040147488854852406,
+    "limitations": [
+      "2-D planar model: end effects and the real 3-D turn geometry are ignored; energies per unit depth are scaled by MLT/2 (leakage) and the core depth (magnetising).",
+      "Winding blocks carry uniform current density (stranded assumption) in the magnetostatic solves.",
+      "The 100 kHz AC loss factor uses a HOMOGENISED solid-block conductivity (sigma_eff = fill * sigma_cu); each block carries its total N*I (enforced by superposing unit-source solves) but current may redistribute freely inside the block as in a single massive conductor. It is an approximation indicator (close to a one-turn foil of the block width), not a Litz or multi-turn foil winding loss prediction.",
+      "The Litz proximity estimate assumes strand diameter << skin depth and uses the magnetostatic field (no field redistribution).",
+      "No measured validation; core modelled as linear, lossless, mu_r constant."
+    ],
+    "max_B_window_T": 0.004469123584252578,
+    "mesh_levels": [
+      {
+        "L_leakage_H": 1.4676094827215364e-06,
+        "elements": 12892,
+        "h": 0.0007454025757937787,
+        "level": 0,
+        "nodes": 6556
+      },
+      {
+        "L_leakage_H": 1.4883319352167618e-06,
+        "elements": 46570,
+        "h": 0.00037270128789688935,
+        "level": 1,
+        "nodes": 23503
+      }
+    ],
+    "summary_path": "${RUN_DIR}/tasks/fem-transformer-window/fem/summary.json",
+    "turns": [
+      20,
+      10
+    ],
+    "window_geometry": {
+      "centre_leg_width_m": 0.022,
+      "clearance_centre_m": 0.0015999999999999999,
+      "core_depth_m": 0.032,
+      "fill_factor": 0.3825382663900647,
+      "insulation_gap_m": 0.00019999999999999966,
+      "primary_width_m": 0.005220153254455275,
+      "secondary_width_m": 0.0037270128789688934,
+      "strand_diameter_m": 0.0001,
+      "winding_margin_m": 0.0016949999999999986,
+      "window_height_m": 0.0438,
+      "window_width_m": 0.013000000000000001
+    }
+  },
+  "source_state_id": "aipe.workflow.dab-10kw-benchmark",
+  "source_state_sha256": "6a78e75a15e836d2b219dfa1b3fda2629854dd9b98bf932cd1b3889ba46e3446",
+  "started_at": "2026-12-14T14:23:52Z",
+  "state_proposal": {
+    "append": [
+      {
+        "path": "simulation.runs",
+        "value": {
+          "completed_at": "2026-12-14T14:23:58Z",
+          "evidence_refs": [
+            "evidence.fem-transformer-window-4e6680"
+          ],
+          "id": "run.fem-transformer-window-4e6680",
+          "model": {
+            "description": "transformer window FEM summary (levels, results, checks, limitations)",
+            "media_type": "application/json",
+            "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+            "uri": "tasks/fem-transformer-window/fem/summary.json"
+          },
+          "outputs": [
+            {
+              "description": "transformer window FEM summary (levels, results, checks, limitations)",
+              "media_type": "application/json",
+              "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+              "uri": "tasks/fem-transformer-window/fem/summary.json"
+            },
+            {
+              "description": "leakage_level0/case.sif",
+              "media_type": "text/plain",
+              "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.sif"
+            },
+            {
+              "description": "leakage_level1/case.sif",
+              "media_type": "text/plain",
+              "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.sif"
+            },
+            {
+              "description": "leakage_level0/mesh.msh",
+              "media_type": "model/gmsh",
+              "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh"
+            },
+            {
+              "description": "leakage_level1/mesh.msh",
+              "media_type": "model/gmsh",
+              "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh"
+            },
+            {
+              "description": "leakage_level0/elmersolver.log",
+              "media_type": "text/plain",
+              "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
+            },
+            {
+              "description": "leakage_level1/elmersolver.log",
+              "media_type": "text/plain",
+              "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
+            },
+            {
+              "description": "leakage_level0/results.json",
+              "media_type": "application/json",
+              "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level0/results.json"
+            },
+            {
+              "description": "leakage_level1/results.json",
+              "media_type": "application/json",
+              "sha256": "fc5848b76de04542e96f2572a941f8626bfe737a4af66dccd941118e06ace426",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level1/results.json"
+            },
+            {
+              "description": "leakage_level0/case.json",
+              "media_type": "application/json",
+              "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
+            },
+            {
+              "description": "leakage_level1/case.json",
+              "media_type": "application/json",
+              "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+              "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
+            }
+          ],
+          "started_at": "2026-12-14T14:23:52Z",
+          "status": "completed",
+          "tool": {
+            "id": "tool.elmer",
+            "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing",
+            "version": "26.2"
+          }
+        }
+      },
+      {
+        "path": "validation.checks",
+        "value": {
+          "description": "2-D window FEM executed at two mesh levels with energy and ampere-turn consistency checks; leakage compared with the analytical magnetics design.",
+          "evidence_refs": [
+            "evidence.fem-transformer-window-4e6680"
+          ],
+          "id": "check.fem-transformer-window-4e6680",
+          "kind": "simulation",
+          "status": "pass"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "artifacts": [
+          {
+            "description": "transformer window FEM summary (levels, results, checks, limitations)",
+            "media_type": "application/json",
+            "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+            "uri": "tasks/fem-transformer-window/fem/summary.json"
+          },
+          {
+            "description": "leakage_level0/case.sif",
+            "media_type": "text/plain",
+            "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.sif"
+          },
+          {
+            "description": "leakage_level1/case.sif",
+            "media_type": "text/plain",
+            "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.sif"
+          },
+          {
+            "description": "leakage_level0/mesh.msh",
+            "media_type": "model/gmsh",
+            "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh"
+          },
+          {
+            "description": "leakage_level1/mesh.msh",
+            "media_type": "model/gmsh",
+            "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh"
+          },
+          {
+            "description": "leakage_level0/elmersolver.log",
+            "media_type": "text/plain",
+            "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
+          },
+          {
+            "description": "leakage_level1/elmersolver.log",
+            "media_type": "text/plain",
+            "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
+          },
+          {
+            "description": "leakage_level0/results.json",
+            "media_type": "application/json",
+            "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/results.json"
+          },
+          {
+            "description": "leakage_level1/results.json",
+            "media_type": "application/json",
+            "sha256": "fc5848b76de04542e96f2572a941f8626bfe737a4af66dccd941118e06ace426",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/results.json"
+          },
+          {
+            "description": "leakage_level0/case.json",
+            "media_type": "application/json",
+            "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
+          },
+          {
+            "description": "leakage_level1/case.json",
+            "media_type": "application/json",
+            "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
+          },
+          {
+            "description": "FEM plot convergence_L_leakage",
+            "media_type": "image/png",
+            "sha256": "a413cc9975a21a10f7197ba6f6170260375189b5d548d282b867044d7481585e",
+            "uri": "tasks/fem-transformer-window/fem/convergence_L_leakage.png"
+          },
+          {
+            "description": "FEM plot B_leakage",
+            "media_type": "image/png",
+            "sha256": "26d8d9f74ec43b2f3bb7fb8016b4cb5aa4c0f3cda836f4814ee2725f886f0980",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/B_leakage.png"
+          },
+          {
+            "description": "FEM plot B_leakage",
+            "media_type": "image/png",
+            "sha256": "88ff792c6e10549370b5103ecc3ac589c521b169028d7feac05d0b18bea27adc",
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/B_leakage.png"
+          },
+          {
+            "description": "FEM plot B_magnetising",
+            "media_type": "image/png",
+            "sha256": "37d4db08b77c2f1131be0028311a068718afd4c9684721cc10eb5ce5209fb425",
+            "uri": "tasks/fem-transformer-window/fem/magnetising/B_magnetising.png"
+          }
+        ],
+        "description": "Executed Elmer 2-D window magnetostatics for 20:10 turns (interleaved) at I1 = 14.32 A: L_leak = 1.4883319352167618e-06 H (1-D estimate on the same layout 1.550583995728815e-06 H; magnetics-database 1-D design value 1.5505839886183287e-06 H), L_m = 0.005183395284066601 H; 2 mesh levels; geometry: core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm.",
+        "id": "evidence.fem-transformer-window-4e6680",
+        "kind": "simulation",
+        "provenance": {
+          "activity": "Mesh the window with Gmsh, solve MgDyn2D with Elmer at two refinement levels, extract energies and inductances, run energy/ampere-turn checks.",
+          "agent": {
+            "id": "aipe.workflows",
+            "version": "0.4.0"
+          },
+          "created_at": "2026-12-14T14:23:52Z",
+          "inputs": [
+            "evidence.specification"
+          ],
+          "tool": {
+            "id": "tool.elmer",
+            "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing",
+            "version": "26.2"
+          }
+        },
+        "review_status": "unreviewed",
+        "source": {
+          "locator": "src/aipe_fieldsim/models/transformer_window.py",
+          "reference": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
+          "type": "repository"
+        }
+      }
+    ],
+    "extensions": {
+      "aipe.workflows.dab": {
+        "fem_transformer_window": {
+          "F_R_litz_proximity_estimate": 1.2914482813977246,
+          "I1_A": 14.315121056177189,
+          "L_leakage_primary_H_1d_estimate": 1.550583995728815e-06,
+          "L_leakage_primary_H_fem": 1.4883319352167618e-06,
+          "L_leakage_primary_H_magnetics_design": 1.5505839886183287e-06,
+          "L_magnetising_primary_H_fem": 0.005183395284066601,
+          "L_magnetising_primary_H_reluctance_estimate": 0.004176677444678127,
+          "convergence": [
+            {
+              "elements": 12892,
+              "h_m": 0.0007454025757937787,
+              "level": 0,
+              "nodes": 6556,
+              "value": 1.4676094827215364e-06
+            },
+            {
+              "elements": 46570,
+              "h_m": 0.00037270128789688935,
+              "level": 1,
+              "nodes": 23503,
+              "rel_change_vs_previous": 0.014119868220528046,
+              "value": 1.4883319352167618e-06
+            }
+          ],
+          "geometry_note": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm; homogenised rectangular winding blocks (no individual turns); 2-D planar approximation of the E-core window",
+          "geometry_notes": [
+            "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+            "winding blocks from the magnetics parametric layout: primary build 5.22 mm in 2 section(s), secondary build 3.73 mm, section gap 0.20 mm, bobbin/clearance 1.60 mm, axial margin 1.69 mm, copper fill 0.38"
+          ],
+          "geometry_source": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+          "interleaved": true,
+          "leakage_fem_vs_1d_relative": -0.04014749325643149,
+          "leakage_fem_vs_magnetics_relative": -0.040147488854852406,
+          "max_B_window_T": 0.004469123584252578,
+          "summary_path": "${RUN_DIR}/tasks/fem-transformer-window/fem/summary.json",
+          "turns": [
+            20,
+            10
+          ],
+          "window_geometry": {
+            "centre_leg_width_m": 0.022,
+            "clearance_centre_m": 0.0015999999999999999,
+            "core_depth_m": 0.032,
+            "fill_factor": 0.3825382663900647,
+            "insulation_gap_m": 0.00019999999999999966,
+            "primary_width_m": 0.005220153254455275,
+            "secondary_width_m": 0.0037270128789688934,
+            "strand_diameter_m": 0.0001,
+            "winding_margin_m": 0.0016949999999999986,
+            "window_height_m": 0.0438,
+            "window_width_m": 0.013000000000000001
+          }
+        }
+      }
+    },
+    "updated_at": "2026-12-14T14:23:58Z"
+  },
+  "status": "completed",
+  "task_id": "fem-transformer-window",
+  "task_version": "0.1.1",
+  "tool": {
+    "id": "tool.elmer",
+    "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing",
+    "version": "26.2"
+  },
+  "verification": {
+    "checks_passed": true,
+    "finest_level_relative_change": 0.014119868220528046,
+    "leakage_fem_vs_magnetics_relative": -0.040147488854852406,
+    "mesh_levels": 2,
+    "status": "executed"
+  }
+}

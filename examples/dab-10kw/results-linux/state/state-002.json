@@ -6,8 +6,8 @@
     "name": "AIPE 10 kW DAB simulation-driven benchmark",
     "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
     "purpose": "engineering",
-    "created_at": "2026-11-28T20:35:22Z",
-    "updated_at": "2026-11-28T20:35:24Z",
+    "created_at": "2026-12-14T14:23:12Z",
+    "updated_at": "2026-12-14T14:23:15Z",
     "evidence_refs": [
       "evidence.specification"
     ]
@@ -164,7 +164,7 @@
         "unit": "H"
       },
       "evidence_refs": [
-        "evidence.analytic-sps-1c932b"
+        "evidence.analytic-sps-4e6680"
       ]
     },
     {
@@ -177,7 +177,7 @@
         "unit": "1"
       },
       "evidence_refs": [
-        "evidence.analytic-sps-1c932b"
+        "evidence.analytic-sps-4e6680"
       ]
     }
   ],
@@ -194,7 +194,7 @@
       "unit": "rad"
     },
     "evidence_refs": [
-      "evidence.analytic-sps-1c932b"
+      "evidence.analytic-sps-4e6680"
     ]
   },
   "thermal": {
@@ -211,7 +211,7 @@
     "status": "completed",
     "runs": [
       {
-        "id": "run.ngspice-circuit-sim-level1-1c932b",
+        "id": "run.ngspice-circuit-sim-level1-4e6680",
         "status": "completed",
         "tool": {
           "id": "tool.ngspice",
@@ -221,34 +221,34 @@
         "model": {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+          "sha256": "852824bc301720d66ecf829e80718750e38d0b7d4eba1f408213a209b2568985",
           "description": "ngspice netlist"
         },
         "outputs": [
           {
             "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+            "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+            "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
             "uri": "tasks/circuit-sim-level1/ngspice/summary.json",
             "media_type": "application/json",
-            "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+            "sha256": "ce42dc70715cd39b7cadde380c38b52c7aa79ef43617bc5536adea5604a3e582",
             "description": "waveform-derived engineering summary"
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-11-28T20:35:22Z",
-        "completed_at": "2026-11-28T20:35:24Z",
+        "started_at": "2026-12-14T14:23:12Z",
+        "completed_at": "2026-12-14T14:23:15Z",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level1-1c932b"
+          "evidence.sim-circuit-sim-level1-4e6680"
         ]
       }
     ],
@@ -258,21 +258,21 @@
     "status": "simulated",
     "checks": [
       {
-        "id": "check.analytic-sps-power-1c932b",
+        "id": "check.analytic-sps-power-4e6680",
         "kind": "analytical",
         "status": "pass",
         "description": "Closed-form SPS power equals the piecewise waveform integral; deviation from requested power 0.000 W.",
         "evidence_refs": [
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       {
-        "id": "check.sim-circuit-sim-level1-1c932b",
+        "id": "check.sim-circuit-sim-level1-4e6680",
         "kind": "simulation",
         "status": "pass",
         "description": "Executed level 1 DAB simulation reached periodic steady state and matches the analytical SPS reference within 1%.",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level1-1c932b"
+          "evidence.sim-circuit-sim-level1-4e6680"
         ]
       }
     ],
@@ -291,7 +291,7 @@
         "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
         "inputs": []
       },
@@ -308,7 +308,7 @@
         "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
         "inputs": []
       },
@@ -316,25 +316,25 @@
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.analytic-sps-1c932b",
+      "id": "evidence.analytic-sps-4e6680",
       "kind": "analytical",
-      "description": "Lossless SPS analysis (aipe_electrical 0.2.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
+      "description": "Lossless SPS analysis (aipe_electrical 0.6.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
       "source": {
         "type": "repository",
         "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
         "locator": "src/aipe_electrical/converters/dab_sps.py"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
         "tool": {
           "id": "aipe.electrical-design.dab-sps",
-          "version": "0.2.0",
+          "version": "0.6.0",
           "name": "aipe_electrical.converters.dab_sps"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification"
@@ -344,7 +344,7 @@
         {
           "uri": "tasks/analytic-sps/analytic-sps.json",
           "media_type": "application/json",
-          "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+          "sha256": "8dbde98bca4bc14920e2a5b1e77fc3866b8a21f6dc3ecf10dd3ecef686db85fb",
           "description": "Analytical SPS operating point"
         },
         {
@@ -357,16 +357,16 @@
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.sim-circuit-sim-level1-1c932b",
+      "id": "evidence.sim-circuit-sim-level1-4e6680",
       "kind": "simulation",
       "description": "Executed ngspice 42 DAB level 1 transient: P_out = 9997.0 W, I_L rms = 13.678 A, periodic steady state over 4 cycles (periodicity error 1.70e-06).",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "locator": "src/aipe_simulation/dab"
+        "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -374,53 +374,53 @@
           "name": "ngspice"
         },
         "skill": {
-          "id": "aipe.simulation-skills.dab",
-          "version": "0.2.1"
+          "id": "aipe.electrical-design.dab-sim",
+          "version": "0.6.0"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification",
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       "artifacts": [
         {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+          "sha256": "852824bc301720d66ecf829e80718750e38d0b7d4eba1f408213a209b2568985",
           "description": "ngspice netlist"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+          "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
           "description": "ngspice log"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/metadata.json",
           "media_type": "application/json",
-          "sha256": "645674e5b748c8b4c28ef04605993224fce0eab7f571e58bc02995adca872385",
+          "sha256": "6e6c76a77f0b10fe42358729cca3e9fc0c3f457a7aa79e3954d8ecb9a2b32762",
           "description": "gate timing, switch table, saved vectors"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "82849a29508cc91afdb748c83d3e6339261d106ea31e88bb9c9abeff3395c4a9",
+          "sha256": "fa55eb88295f2deff06cedc88209b4bea04473ceaf488037fdee66a1843714b0",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+          "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/summary.json",
           "media_type": "application/json",
-          "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+          "sha256": "ce42dc70715cd39b7cadde380c38b52c7aa79ef43617bc5536adea5604a3e582",
           "description": "waveform-derived engineering summary"
         },
         {
@@ -432,13 +432,13 @@
         {
           "uri": "tasks/circuit-sim-level1/figure-overview.png",
           "media_type": "image/png",
-          "sha256": "48400fcc455ef7873ceb5b5bd42001132feefa97f825ddb4e15b8aebf2344936",
+          "sha256": "5fb0537e149d9d768f652b85860ac9b7cf1b927bfac39ab6e9e5e8261c933c31",
           "description": "waveform figure (PNG)"
         },
         {
           "uri": "tasks/circuit-sim-level1/figure-switches.png",
           "media_type": "image/png",
-          "sha256": "13e41aa06da90231f350736ed465e3f6a1ead5b8cb2fcc72cd3825dda6d8ff8c",
+          "sha256": "50ae983d13237951a0063735adeabdd6799105700e7413247121886973852486",
           "description": "waveform figure (PNG)"
         }
       ],
@@ -449,7 +449,7 @@
     "aipe.workflows.dab": {
       "analytic_sps": {
         "model": "sps-lossless-ideal-transformer",
-        "model_version": "0.2.0",
+        "model_version": "0.6.0",
         "inputs": {
           "v1": {
             "value": 800.0,
@@ -580,7 +580,7 @@
       "simulation_circuit_sim_level1": {
         "run_dir": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice",
         "dataset": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/waveforms.h5",
-        "dataset_sha256": "c9518f367fc06488b2d5fbf2264e12f0ff47e2ec3be6ee5e9f680d7c32c14f0b",
+        "dataset_sha256": "87c8daae2a7485ccd770046cf87a73f82a4eb58ab0fb7b79ec18bcdfcdb8d9de",
         "summary_path": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/summary.json",
         "valid": true,
         "level": 1,
@@ -733,7 +733,7 @@
             }
           }
         },
-        "circuit_spec_sha256": "a939a137d45efe4b0269654fcb4b5c31a1377238dd606d73ec7e72a4776beaa2"
+        "circuit_spec_sha256": "c991ac25a9b35e3cde604a3f65f587ad7d84afb8df99f6ef8ba52769ccb27274"
       }
     }
   }

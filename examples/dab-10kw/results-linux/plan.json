@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-28T20:35:22Z",
+  "created_at": "2026-12-14T14:23:12Z",
   "levels": [
     [
       "requirements"
@@ -46,7 +46,7 @@
     "cad-heatsink",
     "fem-heatsink"
   ],
-  "run_id": "dab-10kw-linux",
+  "run_id": "dab-10kw-linux-reference",
   "tasks": [
     {
       "adapter": "aipe_workflows.adapters.requirements:RequirementsTask",
@@ -101,7 +101,7 @@
     {
       "adapter": "aipe_workflows.adapters.simulation_skills:DabNgspiceTask",
       "adapter_info": {
-        "id": "aipe.simulation-skills.dab-ngspice",
+        "id": "aipe.electrical-design.dab-ngspice",
         "version": "0.1.1"
       },
       "blockers": [],
@@ -116,10 +116,10 @@
       "optional": false,
       "previous": null,
       "registry": {
-        "id": "aipe.simulation-skills",
-        "maturity": "usable",
-        "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "status": "active",
+        "id": "aipe.electrical-design",
+        "maturity": "prototype",
+        "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "status": "experimental",
         "validation": "tested"
       },
       "runnable": true,
@@ -130,7 +130,7 @@
     {
       "adapter": "aipe_workflows.adapters.simulation_skills:DabNgspiceTask",
       "adapter_info": {
-        "id": "aipe.simulation-skills.dab-ngspice",
+        "id": "aipe.electrical-design.dab-ngspice",
         "version": "0.1.1"
       },
       "blockers": [],
@@ -146,10 +146,10 @@
       "optional": true,
       "previous": null,
       "registry": {
-        "id": "aipe.simulation-skills",
-        "maturity": "usable",
-        "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "status": "active",
+        "id": "aipe.electrical-design",
+        "maturity": "prototype",
+        "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "status": "experimental",
         "validation": "tested"
       },
       "runnable": true,
@@ -160,7 +160,7 @@
     {
       "adapter": "aipe_workflows.adapters.simulation_skills:DabNgspiceTask",
       "adapter_info": {
-        "id": "aipe.simulation-skills.dab-ngspice",
+        "id": "aipe.electrical-design.dab-ngspice",
         "version": "0.1.1"
       },
       "blockers": [],
@@ -176,10 +176,10 @@
       "optional": false,
       "previous": null,
       "registry": {
-        "id": "aipe.simulation-skills",
-        "maturity": "usable",
-        "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "status": "active",
+        "id": "aipe.electrical-design",
+        "maturity": "prototype",
+        "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "status": "experimental",
         "validation": "tested"
       },
       "runnable": true,
@@ -190,7 +190,7 @@
     {
       "adapter": "aipe_workflows.adapters.control_baseline:SpsControlBaselineTask",
       "adapter_info": {
-        "id": "aipe.simulation-skills.sps-control-baseline",
+        "id": "aipe.electrical-design.sps-control-baseline",
         "version": "0.1.0"
       },
       "blockers": [],
@@ -205,10 +205,10 @@
       "optional": false,
       "previous": null,
       "registry": {
-        "id": "aipe.simulation-skills",
-        "maturity": "usable",
-        "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "status": "active",
+        "id": "aipe.electrical-design",
+        "maturity": "prototype",
+        "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "status": "experimental",
         "validation": "tested"
       },
       "runnable": true,
@@ -250,11 +250,7 @@
         "id": "aipe.cad-agent.transformer",
         "version": "0.1.0"
       },
-      "blockers": [
-        "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent",
-        "freecad (freecadcmd) not found",
-        "tool freecad not found"
-      ],
+      "blockers": [],
       "capability": "parametric-transformer-cad",
       "capability_registered": true,
       "depends_on": [
@@ -268,11 +264,11 @@
       "registry": {
         "id": "aipe.cad-agent",
         "maturity": "prototype",
-        "repository": "https://github.com/FulongLi/AIPE-CAD-Agent",
+        "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
         "status": "experimental",
         "validation": "tested"
       },
-      "runnable": false,
+      "runnable": true,
       "tools": [
         "freecad"
       ]
@@ -283,13 +279,7 @@
         "id": "aipe.field-simulation.transformer-window-2d",
         "version": "0.1.1"
       },
-      "blockers": [
-        "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation",
-        "gmsh not found",
-        "elmer not found",
-        "tool gmsh not found",
-        "tool elmer not found"
-      ],
+      "blockers": [],
       "capability": "fem-magnetostatics-2d",
       "capability_registered": true,
       "depends_on": [
@@ -304,11 +294,11 @@
       "registry": {
         "id": "aipe.field-simulation",
         "maturity": "prototype",
-        "repository": "https://github.com/FulongLi/AIPE-Field-Simulation",
+        "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
         "status": "experimental",
         "validation": "tested"
       },
-      "runnable": false,
+      "runnable": true,
       "tools": [
         "gmsh",
         "elmer"
@@ -337,7 +327,7 @@
       "registry": {
         "id": "aipe.pcb-agent",
         "maturity": "prototype",
-        "repository": "https://github.com/FulongLi/AIPE-PCB-Agent",
+        "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
         "status": "experimental",
         "validation": "tested"
       },
@@ -406,11 +396,7 @@
         "id": "aipe.cad-agent.heatsink",
         "version": "0.1.0"
       },
-      "blockers": [
-        "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent",
-        "freecad (freecadcmd) not found",
-        "tool freecad not found"
-      ],
+      "blockers": [],
       "capability": "heat-sink-cad",
       "capability_registered": true,
       "depends_on": [
@@ -425,11 +411,11 @@
       "registry": {
         "id": "aipe.cad-agent",
         "maturity": "prototype",
-        "repository": "https://github.com/FulongLi/AIPE-CAD-Agent",
+        "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
         "status": "experimental",
         "validation": "tested"
       },
-      "runnable": false,
+      "runnable": true,
       "tools": [
         "freecad"
       ]
@@ -440,13 +426,7 @@
         "id": "aipe.field-simulation.heatsink-3d",
         "version": "0.1.0"
       },
-      "blockers": [
-        "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation",
-        "gmsh not found",
-        "elmer not found",
-        "tool gmsh not found",
-        "tool elmer not found"
-      ],
+      "blockers": [],
       "capability": "fem-thermal-conduction",
       "capability_registered": true,
       "depends_on": [
@@ -461,11 +441,11 @@
       "registry": {
         "id": "aipe.field-simulation",
         "maturity": "prototype",
-        "repository": "https://github.com/FulongLi/AIPE-Field-Simulation",
+        "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
         "status": "experimental",
         "validation": "tested"
       },
-      "runnable": false,
+      "runnable": true,
       "tools": [
         "gmsh",
         "elmer"

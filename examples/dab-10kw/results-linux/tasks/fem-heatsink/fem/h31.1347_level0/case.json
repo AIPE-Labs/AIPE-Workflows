@@ -1,0 +1,353 @@
+{
+  "schema": "aipe.field-simulation/case-record/0.1",
+  "name": "heatsink_3d-h31.1347-level0",
+  "description": "Aluminium base plate with straight fins; two 20 W TO-247 footprints as heat-flux boundaries on the bottom; convective film coefficient on the exposed faces; Elmer HeatSolve on Gmsh tetrahedra with a mesh-refinement study and an energy-conservation check.",
+  "status": "completed",
+  "created_at": "2026-12-14T14:24:24+00:00",
+  "finished_at": "2026-12-14T14:24:28+00:00",
+  "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level0",
+  "tools": {
+    "elmersolver": {
+      "id": "elmersolver",
+      "name": "Elmer FEM ElmerSolver",
+      "found": true,
+      "path": "/usr/bin/ElmerSolver",
+      "version": "26.2",
+      "revision": null,
+      "compiled": null,
+      "source": "env:AIPE_ELMERSOLVER",
+      "licence": "GPL-2.0-or-later (ElmerSolver), LGPL-2.1 (elmersolver library parts)",
+      "home": "/usr",
+      "notes": [
+        "version from start banner; revision and compile date not reported"
+      ]
+    },
+    "elmergrid": {
+      "id": "elmergrid",
+      "name": "Elmer FEM ElmerGrid",
+      "found": true,
+      "path": "/usr/bin/ElmerGrid",
+      "version": "26.2",
+      "revision": "NA",
+      "compiled": "NA",
+      "source": "PATH",
+      "licence": "GPL-2.0-or-later",
+      "home": "/usr",
+      "notes": []
+    },
+    "gmsh": {
+      "id": "gmsh",
+      "name": "Gmsh (python SDK)",
+      "found": true,
+      "path": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gmsh.py",
+      "version": "4.15.2",
+      "revision": null,
+      "compiled": null,
+      "source": "python-module",
+      "licence": "GPL-2.0-or-later",
+      "home": null,
+      "notes": []
+    },
+    "python": {
+      "executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+      "version": "3.11.18",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2",
+        "gmsh": "4.15.2"
+      },
+      "platform": {
+        "system": "Linux",
+        "release": "7.0.0-1018-aws",
+        "machine": "x86_64"
+      }
+    }
+  },
+  "environment": {
+    "ELMER_HOME": "/usr"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/ElmerGrid",
+        "14",
+        "2",
+        "mesh.msh",
+        "-out",
+        "mesh"
+      ],
+      "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level0",
+      "returncode": 0,
+      "duration_s": 0.065,
+      "log": "elmergrid.log",
+      "started_at": "2026-12-14T14:24:27+00:00"
+    },
+    {
+      "argv": [
+        "/usr/bin/ElmerSolver",
+        "case.sif"
+      ],
+      "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level0",
+      "returncode": 0,
+      "duration_s": 0.766,
+      "log": "elmersolver.log",
+      "started_at": "2026-12-14T14:24:28+00:00"
+    }
+  ],
+  "mesh": {
+    "nodes": 12048,
+    "bulk_elements": 36578,
+    "boundary_elements": 22436,
+    "element_types": {
+      "303": 22436,
+      "504": 36578
+    },
+    "dimension": 3,
+    "bodies": {
+      "1": 36578
+    },
+    "boundaries": {
+      "1": {
+        "elements": 100,
+        "nodes": 64,
+        "bbox_min": [
+          0.0124959876608,
+          0.0218119569133,
+          0.0
+        ],
+        "bbox_max": [
+          0.0284959876608,
+          0.0428119569133,
+          0.0
+        ]
+      },
+      "2": {
+        "elements": 100,
+        "nodes": 64,
+        "bbox_min": [
+          0.0524959876608,
+          0.0218119569133,
+          0.0
+        ],
+        "bbox_max": [
+          0.0684959876608,
+          0.0428119569133,
+          0.0
+        ]
+      },
+      "3": {
+        "elements": 20916,
+        "nodes": 10508,
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_max": [
+          0.0809919753216,
+          0.0646239138266,
+          0.0492894254076
+        ]
+      },
+      "4": {
+        "elements": 1320,
+        "nodes": 734,
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_max": [
+          0.0809919753216,
+          0.0646239138266,
+          0.0
+        ]
+      }
+    },
+    "names": {
+      "bodies": {
+        "heatsink": 1
+      },
+      "boundaries": {
+        "footprint_1": 1,
+        "footprint_2": 2,
+        "convective": 3,
+        "bottom": 4
+      }
+    },
+    "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bbox_max": [
+      0.0809919753216,
+      0.0646239138266,
+      0.0492894254076
+    ],
+    "source": "mesh.msh"
+  },
+  "sif": "case.sif",
+  "inputs": {
+    "base_length_m": 0.08099197532160482,
+    "base_width_m": 0.06462391382662835,
+    "base_thickness_m": 0.004112578190442571,
+    "fin_count": 11,
+    "fin_thickness_m": 0.002025704984332154,
+    "fin_height_m": 0.04517684721720107,
+    "footprint_length_m": 0.016,
+    "footprint_width_m": 0.021,
+    "footprint_offset_m": 0.02,
+    "device_count": 2,
+    "device_power_W": 17.449297412431477,
+    "device_powers_W": null,
+    "h_W_per_m2_K": 31.13473816096437,
+    "T_ambient_K": 313.15,
+    "bottom_convective": false,
+    "k_W_per_m_K": 209.0,
+    "density_kg_per_m3": 2700.0,
+    "heat_capacity_J_per_kg_K": 900.0,
+    "h_levels_m": [
+      0.003038557476,
+      0.002025704984,
+      0.001417993489
+    ],
+    "heat_flux_W_per_m2": [
+      51932.43277509368,
+      51932.43277509368
+    ],
+    "problem": {
+      "physics": "steady heat conduction",
+      "bodies": {
+        "heatsink": {
+          "name": "aluminium",
+          "thermal_conductivity_W_per_m_K": 209.0,
+          "density_kg_per_m3": 2700.0,
+          "heat_capacity_J_per_kg_K": 900.0,
+          "electrical_conductivity_S_per_m": 35000000.0,
+          "relative_permeability": 1.0,
+          "source": "generic wrought heat-sink aluminium; k = 200 W/m/K lies between 6061-T6 (~167) and 6063-T5 (~209)"
+        }
+      },
+      "boundary_conditions": [
+        {
+          "type": "HeatFlux",
+          "name": "footprint_1",
+          "boundaries": [
+            "footprint_1"
+          ],
+          "flux_W_per_m2": 51932.43277509368,
+          "note": "17.4493 W over 336 mm^2"
+        },
+        {
+          "type": "HeatFlux",
+          "name": "footprint_2",
+          "boundaries": [
+            "footprint_2"
+          ],
+          "flux_W_per_m2": 51932.43277509368,
+          "note": "17.4493 W over 336 mm^2"
+        },
+        {
+          "type": "Convection",
+          "name": "convective",
+          "boundaries": [
+            "convective"
+          ],
+          "h_W_per_m2_K": 31.13473816096437,
+          "T_ambient_K": 313.15,
+          "note": ""
+        },
+        {
+          "type": "Adiabatic",
+          "name": "bottom_adiabatic",
+          "boundaries": [
+            "bottom"
+          ],
+          "note": "uncovered bottom: natural BC = adiabatic"
+        }
+      ]
+    }
+  },
+  "solver_time": {
+    "cpu_s": 0.4,
+    "real_s": 0.71
+  },
+  "log_scalars": {},
+  "boundary_geometry_id_offset": 100,
+  "warnings": [],
+  "results_file": "results.json",
+  "artifacts": [
+    {
+      "path": "case.sif",
+      "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+      "bytes": 2735
+    },
+    {
+      "path": "elmergrid.log",
+      "sha256": "457308d8d764cae170128cf68707712d89135881edc1b20c4a3e28b303b74dbf",
+      "bytes": 1773
+    },
+    {
+      "path": "elmersolver.log",
+      "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+      "bytes": 10538
+    },
+    {
+      "path": "mesh/entities.sif",
+      "sha256": "8d38dc8f923a5c930d5be3a1f2cb2a728347991c614e4797af2e13e9d25f41e6",
+      "bytes": 296
+    },
+    {
+      "path": "mesh/heatsink_t0001.vtu",
+      "sha256": "162966c65deb1b9ffebf5e42d62df48d11ec16304db8fbe4c122bf656fed7afc",
+      "bytes": 1949304
+    },
+    {
+      "path": "mesh/mesh.boundary",
+      "sha256": "5409dd66156316040f4ca60a92b86457fb935731e41a0902eda47f9d48f7d211",
+      "bytes": 767278
+    },
+    {
+      "path": "mesh/mesh.elements",
+      "sha256": "889f2dbb2ebb36cd9f289a64fdd0d950c828d92c6088e4a086d5821219301eea",
+      "bytes": 1176516
+    },
+    {
+      "path": "mesh/mesh.header",
+      "sha256": "136ec8d13ad3d5265ca886d73ee7a2df3f70f1b705deb58764853da4b88b1ad6",
+      "bytes": 56
+    },
+    {
+      "path": "mesh/mesh.names",
+      "sha256": "d5e3d5d3a58ef5b593485086d56101ecec8789bb56eb6e098f41b0cdb06da2ee",
+      "bytes": 147
+    },
+    {
+      "path": "mesh/mesh.nodes",
+      "sha256": "15e3d1ddeadd37651fcb28fcc7e96d0d694ee28f534076ac707a6d5389bdcbd3",
+      "bytes": 651921
+    },
+    {
+      "path": "mesh.msh",
+      "sha256": "6e0044121ac5a14b196c4b0c341524f68ff778d7d88539444c92212c7b3cdf5b",
+      "bytes": 2675579
+    },
+    {
+      "path": "results.json",
+      "sha256": "c534f278963bf6a7ce6f8248e569b5f41492f6afd3bee8f011ab0c23e11038bd",
+      "bytes": 2496
+    },
+    {
+      "path": "scalars.dat",
+      "sha256": "1b65540ac7a1d071ee38de6c26e66097e99ad86f09728513f93fed11dfd051b9",
+      "bytes": 221
+    },
+    {
+      "path": "scalars.dat.names",
+      "sha256": "1de653b06bf51150d4f16565b8a25ebd2e8ca7cbee4485e1045e342f2df80f00",
+      "bytes": 572
+    }
+  ]
+}

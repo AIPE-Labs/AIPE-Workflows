@@ -3,79 +3,234 @@
   "note": "Bulk solver data is not part of this export. Each omitted file is identified by its path below the run directory, size and SHA-256; `aipe-workflows verify` on this copy therefore reports them as missing artifacts.",
   "omitted": [
     {
+      "path": "tasks/cad-heatsink/cad/dab_heatsink.FCStd",
+      "size_bytes": 38618,
+      "sha256": "808a52838757cf8422434bb4d23899c1aa8fe81416142385039261f163fd4547"
+    },
+    {
+      "path": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step",
+      "size_bytes": 7896,
+      "sha256": "b3c0728f0f766c0e27358a2429bcc4fb0b115209b0cfa515c4501bd89516a959"
+    },
+    {
+      "path": "tasks/cad-heatsink/cad/dab_heatsink.step",
+      "size_bytes": 281128,
+      "sha256": "5e27243224d23eb18007c98f136ed7a71a087ebd83952c0c85be73ddae478fec"
+    },
+    {
+      "path": "tasks/cad-transformer/cad/dab_transformer.FCStd",
+      "size_bytes": 41628,
+      "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf"
+    },
+    {
+      "path": "tasks/cad-transformer/cad/dab_transformer.keepouts.step",
+      "size_bytes": 7005,
+      "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3"
+    },
+    {
+      "path": "tasks/cad-transformer/cad/dab_transformer.step",
+      "size_bytes": 308017,
+      "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e"
+    },
+    {
       "path": "tasks/circuit-sim-level1/ngspice/circuit.raw",
       "size_bytes": 2897894,
-      "sha256": "9ccd86863f7b6c5f0ebe78014634fc50bc67a29be441d3aa236360bbc1a6d4a1"
+      "sha256": "41113475f925893364640c09207355bc635522576482a067f9cdfcd4d5f44ddf"
     },
     {
       "path": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
-      "size_bytes": 2449138,
-      "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1"
+      "size_bytes": 2610543,
+      "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679"
     },
     {
       "path": "tasks/circuit-sim-level1-convergence/ngspice/circuit.raw",
       "size_bytes": 6653866,
-      "sha256": "f8a8cfc269bd98fdbdb05f927144dbdabdad00af1a663416d1308532de7983c6"
+      "sha256": "7e102c38226d2a0bde507cc568fac9d91f9cdbf320d48d299b399752461dcb51"
     },
     {
       "path": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
-      "size_bytes": 5305893,
-      "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8"
+      "size_bytes": 5673300,
+      "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1"
     },
     {
       "path": "tasks/circuit-sim-level2/ngspice/circuit.raw",
       "size_bytes": 34750766,
-      "sha256": "e5b1df503b9e66d8a299c40a01c5d03efc13c5019cdfc19a79b8f8a53c7f76a3"
+      "sha256": "ca919b782414b7c6ddf11d10c33ed1c402ac65a814cfc7991a8c6aad441ee0f8"
     },
     {
       "path": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
-      "size_bytes": 35859460,
-      "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5"
+      "size_bytes": 37888746,
+      "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997"
     },
     {
       "path": "tasks/control-baseline/control/traces_fault.h5",
       "size_bytes": 218108,
-      "sha256": "9b6afb7f240945b95b9f5f602ade815be557baa8c1a419f97e7c50a1c93cf569"
+      "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3"
     },
     {
       "path": "tasks/control-baseline/control/traces_input_sag.h5",
       "size_bytes": 216874,
-      "sha256": "b7acd413901784ade45a0ad553e29bafed1139993d264de4b0ad8af82cf69819"
+      "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686"
     },
     {
       "path": "tasks/control-baseline/control/traces_nominal.h5",
       "size_bytes": 728454,
-      "sha256": "58da430cd10d862fbe7f8e21cdc542311a8c1292cdfb42e12ff3f0609ee1ea9e"
+      "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_10/circuit.raw",
       "size_bytes": 882415,
-      "sha256": "ff35eef86de49360d8b3354f079e48b1c91c9746eedf6c3f3c000dd296420214"
+      "sha256": "3ce59a2bf4073995fe2811c918b95612b62b292f216c70a26b845725f4e4ce82"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_10/waveforms.h5",
-      "size_bytes": 847093,
-      "sha256": "90ef5095749971e5c7c68b96c91b4fffbaf5cb0a99b8068c855ed622989fbb63"
+      "size_bytes": 899006,
+      "sha256": "9cb831305dd5a3bdac3bb667f8d09f76488f962bfbec5841fbce29bb1e50a152"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_22p5/circuit.raw",
       "size_bytes": 884153,
-      "sha256": "b63fa64db04212bf78cf8874f8795b28853a29eb853fda388ce7a9871c231cb8"
+      "sha256": "d1a7e2982e59c548a4e2f2d8a96c8b6aa84b5fdd1e209303026683e270d82d44"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_22p5/waveforms.h5",
-      "size_bytes": 862389,
-      "sha256": "f91d987560b741c3440127a0f7f93d39cff0e1144ae0eec5864f382ac9e4cdf4"
+      "size_bytes": 916132,
+      "sha256": "f40a0f38244f9a387a661b67da43d1b6aa1136fe3ce9d7d4dffb125a999bc6fa"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_35/circuit.raw",
       "size_bytes": 879439,
-      "sha256": "6b97c67b5d2573a3e68326a4f786617dbc7ee1ee443d87fa93c4b3b54a3a7984"
+      "sha256": "73f39bc8806b5c03cc0ac322042c64975c07875ec316d96bb131eacb7d04f581"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
-      "size_bytes": 867711,
-      "sha256": "6efb3886b1452b18cb2b80f03e661d7e1f269f5c2d71195e0b6c2c88842cd615"
+      "size_bytes": 921079,
+      "sha256": "a733fe0350e811b15f190b0b40ff1bcad4583345cbb16b2c72b1c34d64bf3abf"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/heatsink_t0001.vtu",
+      "size_bytes": 1949304,
+      "sha256": "162966c65deb1b9ffebf5e42d62df48d11ec16304db8fbe4c122bf656fed7afc"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/mesh.boundary",
+      "size_bytes": 767278,
+      "sha256": "5409dd66156316040f4ca60a92b86457fb935731e41a0902eda47f9d48f7d211"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/mesh.elements",
+      "size_bytes": 1176516,
+      "sha256": "889f2dbb2ebb36cd9f289a64fdd0d950c828d92c6088e4a086d5821219301eea"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/mesh.nodes",
+      "size_bytes": 651921,
+      "sha256": "15e3d1ddeadd37651fcb28fcc7e96d0d694ee28f534076ac707a6d5389bdcbd3"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh.msh",
+      "size_bytes": 2675579,
+      "sha256": "6e0044121ac5a14b196c4b0c341524f68ff778d7d88539444c92212c7b3cdf5b"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/heatsink_t0001.vtu",
+      "size_bytes": 4272191,
+      "sha256": "5c97347529ff7a6ae342ffbf988d1091055f3af3e7b29d3a974e02497cc9ef6a"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/mesh.boundary",
+      "size_bytes": 1722569,
+      "sha256": "e56cfb28bd7679e4f2346572cbd118ab2e397729af7f1928353c56d227810dcf"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/mesh.elements",
+      "size_bytes": 2827569,
+      "sha256": "4a74d03fccdd176eaa4bfce3ee138f8f1bf80034d549b55b31d4a64e3a224242"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/mesh.nodes",
+      "size_bytes": 1425543,
+      "sha256": "559a8020ebff49e0d7022725715909cb35ec12f6e8a85fe18de85962a5cbda65"
+    },
+    {
+      "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh.msh",
+      "size_bytes": 6166539,
+      "sha256": "99f7c72d14f7897c381ee213e8c82ee10c25c2b4418f100e48c9edccbbfd8ca4"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh/mesh.boundary",
+      "size_bytes": 5208,
+      "sha256": "3db879999b012c314df7f961dc513981a9ab24845ce67da5a287108a5c80343b"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh/mesh.elements",
+      "size_bytes": 331140,
+      "sha256": "9b7c6eadfc5297eb1343655fe576202c346a1c9d54f362dd1ccdd1b9ecbeea25"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh/mesh.nodes",
+      "size_bytes": 273438,
+      "sha256": "f3b929f939a4559e374a9e69b25cf04fcec9d7987a6eeaa3eef277bd2e1965af"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh/window_t0001.vtu",
+      "size_bytes": 1941387,
+      "sha256": "b9dd9d0f8840276ba8ac361cf24ce531e160947bf55048d8944d05f6febb80c3"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh",
+      "size_bytes": 675700,
+      "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh/mesh.boundary",
+      "size_bytes": 11042,
+      "sha256": "8662e5fd5a3119f0d0eac6753f226d45ce017e5a3509f9007f810636cd787ce5"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh/mesh.elements",
+      "size_bytes": 1321011,
+      "sha256": "38e950e586f2a29dc19de1b1687dafcfae29613d62a07663fb375f5da5766a77"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh/mesh.nodes",
+      "size_bytes": 1014263,
+      "sha256": "4e002acc930a0bc0d38ff01a902dd9a02d25ab71f19ad65c1f29daaa68941b91"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh/window_t0001.vtu",
+      "size_bytes": 6956840,
+      "sha256": "624dec3ac3e0b7efb7a9352387ccd09673205fe89c6c759ec081abb1a3e1b8d0"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh",
+      "size_bytes": 2584576,
+      "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/magnetising/mesh/mesh.boundary",
+      "size_bytes": 11042,
+      "sha256": "8662e5fd5a3119f0d0eac6753f226d45ce017e5a3509f9007f810636cd787ce5"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/magnetising/mesh/mesh.elements",
+      "size_bytes": 1321011,
+      "sha256": "38e950e586f2a29dc19de1b1687dafcfae29613d62a07663fb375f5da5766a77"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/magnetising/mesh/mesh.nodes",
+      "size_bytes": 1014263,
+      "sha256": "4e002acc930a0bc0d38ff01a902dd9a02d25ab71f19ad65c1f29daaa68941b91"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/magnetising/mesh/window_t0001.vtu",
+      "size_bytes": 6956840,
+      "sha256": "a7daf8c2ee94b51b06971b78702e1f3418c4527fc907ce614a46054ddf14cf1a"
+    },
+    {
+      "path": "tasks/fem-transformer-window/fem/magnetising/mesh.msh",
+      "size_bytes": 2584576,
+      "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a"
     }
   ]
 }

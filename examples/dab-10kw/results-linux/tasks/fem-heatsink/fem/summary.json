@@ -1,0 +1,457 @@
+{
+  "schema": "aipe.field-simulation/model-summary/0.1",
+  "package": {
+    "name": "aipe-fieldsim",
+    "version": "0.3.0"
+  },
+  "model": "heatsink_3d",
+  "title": "3-D finned heat sink with two TO-247 sources",
+  "description": "Aluminium base plate with straight fins; two 20 W TO-247 footprints as heat-flux boundaries on the bottom; convective film coefficient on the exposed faces; Elmer HeatSolve on Gmsh tetrahedra with a mesh-refinement study and an energy-conservation check.",
+  "status": "executed",
+  "status_note": "",
+  "created_at": "2026-12-14T14:24:24+00:00",
+  "finished_at": "2026-12-14T14:24:36+00:00",
+  "parameters": {
+    "base_length_m": 0.08099197532160482,
+    "base_width_m": 0.06462391382662835,
+    "base_thickness_m": 0.004112578190442571,
+    "fin_count": 11,
+    "fin_thickness_m": 0.002025704984332154,
+    "fin_height_m": 0.04517684721720107,
+    "footprint_length_m": 0.016,
+    "footprint_width_m": 0.021,
+    "footprint_offset_m": 0.02,
+    "device_count": 2,
+    "device_power_W": 17.449297412431477,
+    "device_powers_W": null,
+    "h_W_per_m2_K": 31.13473816096437,
+    "T_ambient_K": 313.15,
+    "bottom_convective": false,
+    "k_W_per_m_K": 209.0,
+    "density_kg_per_m3": 2700.0,
+    "heat_capacity_J_per_kg_K": 900.0,
+    "h_levels_m": [
+      0.003038557476,
+      0.002025704984,
+      0.001417993489
+    ]
+  },
+  "results": {
+    "T_max_K": {
+      "value": 332.7722914917,
+      "unit": "K",
+      "note": "hotspot (finest mesh)"
+    },
+    "T_rise_hotspot_K": {
+      "value": 19.622291491700025,
+      "unit": "K",
+      "note": "above ambient"
+    },
+    "T_footprint_1_mean_K": {
+      "value": 332.1176063636905,
+      "unit": "K",
+      "note": "area-mean over device footprint 1 (17.4493 W)"
+    },
+    "T_footprint_2_mean_K": {
+      "value": 332.1166253735119,
+      "unit": "K",
+      "note": "area-mean over device footprint 2 (17.4493 W)"
+    },
+    "R_th_hotspot_K_per_W": {
+      "value": 0.562265947674215,
+      "unit": "K/W",
+      "note": "(T_max - T_amb)/34.8986 W"
+    },
+    "R_th_footprint_mean_K_per_W": {
+      "value": 0.543492251300858,
+      "unit": "K/W",
+      "note": "(mean footprint T - T_amb)/34.8986 W"
+    },
+    "Q_convective_W": {
+      "value": 34.89859482507455,
+      "unit": "W",
+      "note": "must equal the 34.8986 W input"
+    },
+    "convective_area_m2": {
+      "value": 0.07267416410789,
+      "unit": "m^2",
+      "note": ""
+    },
+    "h_W_per_m2_K": {
+      "value": 31.13473816096437,
+      "unit": "W/m^2/K",
+      "note": "supplied film coefficient (no CFD)"
+    },
+    "R_th_isothermal_limit_K_per_W": {
+      "value": 0.4419516269839462,
+      "unit": "K/W",
+      "note": "analytic 1/(h A), k -> infinity; lower bound of the hotspot resistance"
+    },
+    "R_th_fin_theory_K_per_W": {
+      "value": 0.4851105715930658,
+      "unit": "K/W",
+      "note": "analytic 1-D fin theory with an isothermal base (fin efficiency 0.9045); no heat spreading from the footprints"
+    },
+    "R_th_footprint_vs_fin_theory_ratio": {
+      "value": 1.1203471602691963,
+      "unit": "1",
+      "note": "FEM mean-footprint resistance / fin theory; the excess is the spreading resistance the 1-D estimate omits"
+    }
+  },
+  "checks": [
+    {
+      "name": "energy_conservation",
+      "value": 6.063067076020336e-12,
+      "tolerance": 1e-06,
+      "passed": true,
+      "description": "|h*(int T dA - T_amb A) - 34.8986 W| / 34.8986 W on the finest mesh (Robin integral from SaveScalars)"
+    },
+    {
+      "name": "vtu_vs_savescalars_convective_heat",
+      "value": 9.53875860538737e-13,
+      "tolerance": 1e-06,
+      "passed": true,
+      "description": "independent numpy boundary integral from the VTU vs SaveScalars"
+    },
+    {
+      "name": "footprint_area",
+      "value": 1.6133960900081909e-16,
+      "tolerance": 1e-09,
+      "passed": true,
+      "description": "imprinted footprint area vs 16 mm x 21 mm"
+    },
+    {
+      "name": "T_max_mesh_sensitivity",
+      "value": 0.0032196094440192567,
+      "tolerance": 0.02,
+      "passed": true,
+      "description": "relative change of the hotspot temperature rise between the two finest meshes"
+    },
+    {
+      "name": "hotspot_above_isothermal_limit",
+      "value": 0.0,
+      "tolerance": 1e-09,
+      "passed": true,
+      "description": "R_th(hotspot) >= 1/(h A): rigorous lower bound (uniform-temperature sink) with the meshed convective area"
+    },
+    {
+      "name": "convective_area_vs_closed_form",
+      "value": 1.260711509128022e-12,
+      "tolerance": 1e-09,
+      "passed": true,
+      "description": "meshed convective area vs the closed-form plate-fin area"
+    }
+  ],
+  "all_checks_passed": true,
+  "limitations": [
+    "The film coefficient h is a supplied uniform value (25 natural / 80 forced air as typical inputs); no CFD or radiation is modelled.",
+    "Heat enters as a uniform flux over each device footprint (no package, TIM or spreading inside the device).",
+    "Uncovered base bottom treated as adiabatic unless bottom_convective is true.",
+    "Linear, temperature-independent aluminium conductivity; no contact resistances."
+  ],
+  "timing": {
+    "level0_s": 3.579,
+    "level1_s": 7.967,
+    "total_s": 11.547
+  },
+  "tools": {
+    "elmersolver": {
+      "id": "elmersolver",
+      "name": "Elmer FEM ElmerSolver",
+      "found": true,
+      "path": "/usr/bin/ElmerSolver",
+      "version": "26.2",
+      "revision": null,
+      "compiled": null,
+      "source": "env:AIPE_ELMERSOLVER",
+      "licence": "GPL-2.0-or-later (ElmerSolver), LGPL-2.1 (elmersolver library parts)",
+      "home": "/usr",
+      "notes": [
+        "version from start banner; revision and compile date not reported"
+      ]
+    },
+    "elmergrid": {
+      "id": "elmergrid",
+      "name": "Elmer FEM ElmerGrid",
+      "found": true,
+      "path": "/usr/bin/ElmerGrid",
+      "version": "26.2",
+      "revision": "NA",
+      "compiled": "NA",
+      "source": "PATH",
+      "licence": "GPL-2.0-or-later",
+      "home": "/usr",
+      "notes": []
+    },
+    "gmsh": {
+      "id": "gmsh",
+      "name": "Gmsh (python SDK)",
+      "found": true,
+      "path": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gmsh.py",
+      "version": "4.15.2",
+      "revision": null,
+      "compiled": null,
+      "source": "python-module",
+      "licence": "GPL-2.0-or-later",
+      "home": null,
+      "notes": []
+    },
+    "python": {
+      "executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+      "version": "3.11.18",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2",
+        "gmsh": "4.15.2"
+      },
+      "platform": {
+        "system": "Linux",
+        "release": "7.0.0-1018-aws",
+        "machine": "x86_64"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "id": "assumption.heatsink_3d.parameters",
+      "kind": "assumption",
+      "description": "Heat sink geometry, h = 31.13473816096437 W/m^2/K film coefficient (supplied value, not a CFD result), T_ambient = 313.15 K, 2 x 17.4493 W on device footprints of 16 mm x 21 mm.",
+      "source": {
+        "type": "assumption",
+        "reference": "declared model assumption"
+      },
+      "provenance": {
+        "activity": "aipe_fieldsim run",
+        "tools": [],
+        "inputs": []
+      },
+      "timestamp": "2026-12-14T14:24:24+00:00",
+      "artifacts": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.heatsink_3d.h31.1347.level0",
+      "kind": "simulation",
+      "description": "Heat sink conduction solve, h = 31.13473816096437 W/m^2/K, level 0: 36578 tetrahedra.",
+      "source": {
+        "type": "computation",
+        "reference": "Elmer FEM case directory (case.json)"
+      },
+      "provenance": {
+        "activity": "aipe_fieldsim run",
+        "tools": [
+          {
+            "id": "elmersolver",
+            "version": "26.2",
+            "name": "Elmer FEM ElmerSolver"
+          },
+          {
+            "id": "elmergrid",
+            "version": "26.2",
+            "name": "Elmer FEM ElmerGrid"
+          },
+          {
+            "id": "gmsh",
+            "version": "4.15.2",
+            "name": "Gmsh (python SDK)"
+          }
+        ],
+        "inputs": [
+          "assumption.heatsink_3d.parameters"
+        ]
+      },
+      "timestamp": "2026-12-14T14:24:24+00:00",
+      "artifacts": [
+        {
+          "uri": "h31.1347_level0/case.json",
+          "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23"
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "evidence.heatsink_3d.h31.1347.level1",
+      "kind": "simulation",
+      "description": "Heat sink conduction solve, h = 31.13473816096437 W/m^2/K, level 1: 82173 tetrahedra.",
+      "source": {
+        "type": "computation",
+        "reference": "Elmer FEM case directory (case.json)"
+      },
+      "provenance": {
+        "activity": "aipe_fieldsim run",
+        "tools": [
+          {
+            "id": "elmersolver",
+            "version": "26.2",
+            "name": "Elmer FEM ElmerSolver"
+          },
+          {
+            "id": "elmergrid",
+            "version": "26.2",
+            "name": "Elmer FEM ElmerGrid"
+          },
+          {
+            "id": "gmsh",
+            "version": "4.15.2",
+            "name": "Gmsh (python SDK)"
+          }
+        ],
+        "inputs": [
+          "assumption.heatsink_3d.parameters"
+        ]
+      },
+      "timestamp": "2026-12-14T14:24:24+00:00",
+      "artifacts": [
+        {
+          "uri": "h31.1347_level1/case.json",
+          "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5"
+        }
+      ],
+      "review_status": "unreviewed"
+    }
+  ],
+  "convergence_T_max": [
+    {
+      "level": 0,
+      "h_m": 0.003038557476,
+      "elements": 36578,
+      "nodes": 12048,
+      "value": 332.7091153767
+    },
+    {
+      "level": 1,
+      "h_m": 0.002025704984,
+      "elements": 82173,
+      "nodes": 25964,
+      "value": 332.7722914917,
+      "rel_change_vs_previous": 0.00018988393187979483
+    }
+  ],
+  "levels": [
+    {
+      "level": 0,
+      "h": 0.003038557476,
+      "elements": 36578,
+      "nodes": 12048,
+      "T_max_K": 332.7091153767,
+      "values": {
+        "T_max_K": 332.7091153767,
+        "hotspot_xyz_m": [
+          0.02030598037,
+          0.0322577229186,
+          0.0
+        ],
+        "T_footprint_1_mean_K": 332.02529994345235,
+        "T_footprint_2_mean_K": 332.0238342014881,
+        "T_footprint_1_max_K": 332.7091153767,
+        "T_footprint_2_max_K": 332.7067453945,
+        "Q_convective_W": 34.8985948244518,
+        "Q_convective_vtu_W": 34.898594824436536,
+        "Q_input_W": 34.898594824862954,
+        "energy_balance_residual_rel": 1.178143578877453e-11,
+        "convective_area_m2": 0.07267416410789,
+        "footprint_area_m2": 0.000336,
+        "footprint_areas_m2": [
+          0.000336,
+          0.000336
+        ],
+        "device_powers_W": [
+          17.449297412431477,
+          17.449297412431477
+        ],
+        "R_th_hotspot_K_per_W": 0.5604556709190327,
+        "R_th_footprint_mean_K_per_W": 0.540840316556911
+      },
+      "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level0"
+    },
+    {
+      "level": 1,
+      "h": 0.002025704984,
+      "elements": 82173,
+      "nodes": 25964,
+      "T_max_K": 332.7722914917,
+      "values": {
+        "T_max_K": 332.7722914917,
+        "hotspot_xyz_m": [
+          0.0605947102835,
+          0.0326133853663,
+          0.0
+        ],
+        "T_footprint_1_mean_K": 332.1176063636905,
+        "T_footprint_2_mean_K": 332.1166253735119,
+        "T_footprint_1_max_K": 332.7706513777,
+        "T_footprint_2_max_K": 332.7722914917,
+        "Q_convective_W": 34.89859482507455,
+        "Q_convective_vtu_W": 34.89859482504126,
+        "Q_input_W": 34.898594824862954,
+        "energy_balance_residual_rel": 6.063067076020336e-12,
+        "convective_area_m2": 0.07267416410789,
+        "footprint_area_m2": 0.000336,
+        "footprint_areas_m2": [
+          0.000336,
+          0.000336
+        ],
+        "device_powers_W": [
+          17.449297412431477,
+          17.449297412431477
+        ],
+        "R_th_hotspot_K_per_W": 0.562265947674215,
+        "R_th_footprint_mean_K_per_W": 0.543492251300858
+      },
+      "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level1"
+    }
+  ],
+  "problem": {
+    "physics": "steady heat conduction",
+    "bodies": {
+      "heatsink": {
+        "name": "aluminium",
+        "thermal_conductivity_W_per_m_K": 209.0,
+        "density_kg_per_m3": 2700.0,
+        "heat_capacity_J_per_kg_K": 900.0,
+        "electrical_conductivity_S_per_m": 35000000.0,
+        "relative_permeability": 1.0,
+        "source": "generic wrought heat-sink aluminium; k = 200 W/m/K lies between 6061-T6 (~167) and 6063-T5 (~209)"
+      }
+    },
+    "boundary_conditions": [
+      {
+        "type": "HeatFlux",
+        "name": "footprint_1",
+        "boundaries": [
+          "footprint_1"
+        ],
+        "flux_W_per_m2": 51932.43277509368,
+        "note": "17.4493 W over 336 mm^2"
+      },
+      {
+        "type": "HeatFlux",
+        "name": "footprint_2",
+        "boundaries": [
+          "footprint_2"
+        ],
+        "flux_W_per_m2": 51932.43277509368,
+        "note": "17.4493 W over 336 mm^2"
+      },
+      {
+        "type": "Convection",
+        "name": "convective",
+        "boundaries": [
+          "convective"
+        ],
+        "h_W_per_m2_K": 31.13473816096437,
+        "T_ambient_K": 313.15,
+        "note": ""
+      },
+      {
+        "type": "Adiabatic",
+        "name": "bottom_adiabatic",
+        "boundaries": [
+          "bottom"
+        ],
+        "note": "uncovered bottom: natural BC = adiabatic"
+      }
+    ]
+  }
+}

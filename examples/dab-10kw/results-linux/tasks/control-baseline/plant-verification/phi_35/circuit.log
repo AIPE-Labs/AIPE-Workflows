@@ -13,17 +13,17 @@ Using transient initial conditions
 
 No. of Data Rows : 3543
 
-Total analysis time (seconds) = 0.041
+Total analysis time (seconds) = 0.022
 
-Total elapsed time (seconds) = 0.044 
+Total elapsed time (seconds) = 0.024 
 
-Total DRAM available = 16087.223 MB.
-DRAM currently available = 14084.430 MB.
+Total DRAM available = 15701.547 MB.
+DRAM currently available = 7080.656 MB.
 Maximum ngspice program size =   21.496 MB.
-Current ngspice program size =   13.441 MB.
+Current ngspice program size =   13.125 MB.
 
-Shared ngspice pages =   11.391 MB.
+Shared ngspice pages =   11.078 MB.
 Text (code) pages =    6.156 MB.
 Stack = 0 bytes.
-Library pages =    2.238 MB.
+Library pages =    2.234 MB.
 

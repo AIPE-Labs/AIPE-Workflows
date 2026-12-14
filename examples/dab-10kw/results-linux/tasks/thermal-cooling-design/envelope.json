@@ -5,34 +5,34 @@
       "description": "cooling comparison, primary bridge (4 x 9.04 W)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "1b568caac8ee502dabbb830da28f6a6eae6c93089122e3c78d26e72dd65b52d3",
+      "sha256": "3a51068441ae98b29f477c23c3115e6852a6bf5d67e4b39ac55674f3b8c2ff84",
       "uri": "tasks/thermal-cooling-design/cooling-comparison-primary.json"
     },
     {
       "description": "cooling comparison, secondary bridge (4 x 17.45 W)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "1011e6ec06bfcad8dc8d73bd8e8cf91a97ac9d5458f5ad6691b20a7a2ce1d36c",
+      "sha256": "082e6568148cc0a3c1fcb8a8ac2d4963b5803b2a675a24fe2b9549b8e5c7ee24",
       "uri": "tasks/thermal-cooling-design/cooling-comparison-secondary.json"
     },
     {
       "description": "Stage A heat-sink Pareto screening, secondary bridge",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "a7caeff5bcf1fa7028fe239d4918dcea01b8f793c2b6033f83fb83e12760acc0",
+      "sha256": "82526defdd861620dc9e082475cad050ec0f5fdc9a48babb91d40e00c0af6d17",
       "uri": "tasks/thermal-cooling-design/stage-a-heatsink-screening.json"
     }
   ],
   "capability_id": "aipe.thermal-design",
   "diagnostics": [],
   "environment": {
-    "aipe_thermal_version": "0.2.0",
+    "aipe_thermal_version": "0.3.2",
     "heatsink_model_version": "1.0.0"
   },
   "evidence_kind": "analytical",
-  "finished_at": "2026-11-28T20:35:45Z",
+  "finished_at": "2026-12-14T14:23:59Z",
   "gate": "analytical",
-  "input_hash": "9564853dcff70bba4cbd5caf7425d21d6311c61a1bbf3ab314fc4f812bbc15b8",
+  "input_hash": "c93d08df72ec00dffc7615fb009e56638086e4b7c6eae3d96f97eafeb787e717",
   "inputs": {
     "device_powers_W": {
       "primary": 9.04455329644879,
@@ -529,8 +529,8 @@
     "worst_bridge": "secondary"
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "14ff7049181eb77feee02edc4b5cf5df6b5673efdeafa570ffde677d7d986ffa",
-  "started_at": "2026-11-28T20:35:45Z",
+  "source_state_sha256": "51c8b1622acf35f38ddac14768026f02b44f0f7c23babb7e2c62bd4a0d4d3f68",
+  "started_at": "2026-12-14T14:23:59Z",
   "state_proposal": {
     "append": [
       {
@@ -538,9 +538,9 @@
         "value": {
           "description": "Best cooling option keeps every junction below the 125 degC design limit with database losses and Rth(j-c); Stage A knee candidate feasible.",
           "evidence_refs": [
-            "evidence.thermal-cooling-1c932b"
+            "evidence.thermal-cooling-4e6680"
           ],
-          "id": "check.thermal-cooling-1c932b",
+          "id": "check.thermal-cooling-4e6680",
           "kind": "analytical",
           "status": "pass"
         }
@@ -552,38 +552,38 @@
           {
             "description": "cooling comparison, primary bridge (4 x 9.04 W)",
             "media_type": "application/json",
-            "sha256": "1b568caac8ee502dabbb830da28f6a6eae6c93089122e3c78d26e72dd65b52d3",
+            "sha256": "3a51068441ae98b29f477c23c3115e6852a6bf5d67e4b39ac55674f3b8c2ff84",
             "uri": "tasks/thermal-cooling-design/cooling-comparison-primary.json"
           },
           {
             "description": "cooling comparison, secondary bridge (4 x 17.45 W)",
             "media_type": "application/json",
-            "sha256": "1011e6ec06bfcad8dc8d73bd8e8cf91a97ac9d5458f5ad6691b20a7a2ce1d36c",
+            "sha256": "082e6568148cc0a3c1fcb8a8ac2d4963b5803b2a675a24fe2b9549b8e5c7ee24",
             "uri": "tasks/thermal-cooling-design/cooling-comparison-secondary.json"
           },
           {
             "description": "Stage A heat-sink Pareto screening, secondary bridge",
             "media_type": "application/json",
-            "sha256": "a7caeff5bcf1fa7028fe239d4918dcea01b8f793c2b6033f83fb83e12760acc0",
+            "sha256": "82526defdd861620dc9e082475cad050ec0f5fdc9a48babb91d40e00c0af6d17",
             "uri": "tasks/thermal-cooling-design/stage-a-heatsink-screening.json"
           }
         ],
-        "description": "Cooling comparison (aipe_thermal 0.2.0) for 4 devices per bridge at 40 degC ambient with database losses/Rth: worst bridge secondary (17.45 W per device); best option 'liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm' Tj,max = 63.0 degC (natural/forced/liquid: liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm 63.0, forced-air-Al-100x100x46-2-fans 64.3, natural-convection-Al-200x200x88 79.2 degC). Stage A forced Pareto screening: 6/8 feasible, knee A-001 flagged for FEM verification. Analytical correlations only.",
-        "id": "evidence.thermal-cooling-1c932b",
+        "description": "Cooling comparison (aipe_thermal 0.3.2) for 4 devices per bridge at 40 degC ambient with database losses/Rth: worst bridge secondary (17.45 W per device); best option 'liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm' Tj,max = 63.0 degC (natural/forced/liquid: liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm 63.0, forced-air-Al-100x100x46-2-fans 64.3, natural-convection-Al-200x200x88 79.2 degC). Stage A forced Pareto screening: 6/8 feasible, knee A-001 flagged for FEM verification. Analytical correlations only.",
+        "id": "evidence.thermal-cooling-4e6680",
         "kind": "analytical",
         "provenance": {
           "activity": "Shared-sink network with correlation-based sink models for three cooling options per bridge; seeded Pareto screening of plate-fin geometries under extrusion bounds.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.2.0"
+            "version": "0.4.0"
           },
-          "created_at": "2026-11-28T20:35:45Z",
+          "created_at": "2026-12-14T14:23:59Z",
           "inputs": [
             "evidence.specification"
           ],
           "tool": {
             "id": "aipe.thermal-design.cooling-screening",
-            "version": "0.2.0"
+            "version": "0.3.2"
           }
         },
         "review_status": "unreviewed",
@@ -778,7 +778,7 @@
           "evidence_refs": [
             "evidence.reference-designs",
             "evidence.specification",
-            "evidence.thermal-cooling-1c932b"
+            "evidence.thermal-cooling-4e6680"
           ],
           "junction_temperature": {
             "unit": "K",
@@ -795,15 +795,15 @@
         }
       }
     ],
-    "updated_at": "2026-11-28T20:36:13Z"
+    "updated_at": "2026-12-14T14:24:21Z"
   },
   "status": "completed",
   "task_id": "thermal-cooling-design",
   "task_version": "0.2.0",
   "tool": {
     "id": "aipe.thermal-design.cooling-screening",
-    "name": "aipe_thermal 0.2.0 (heat-sink model 1.0.0)",
-    "version": "0.2.0"
+    "name": "aipe_thermal 0.3.2 (heat-sink model 1.0.0)",
+    "version": "0.3.2"
   },
   "verification": {
     "best_option_within_absolute_limit": true,

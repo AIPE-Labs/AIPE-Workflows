@@ -108,17 +108,33 @@
       "checks": [
         {
           "errors": [],
-          "message": "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent; freecad (freecadcmd) not found",
-          "status": "blocked",
+          "message": "",
+          "status": "completed",
           "task": "cad-heatsink",
-          "verification": {}
+          "verification": {
+            "build_ok": true,
+            "check_status": "review",
+            "no_hard_failures": true,
+            "sink_mass_cad_vs_analytical_relative": -0.012581387336782079
+          }
         },
         {
           "errors": [],
-          "message": "python package aipe_cad (AIPE-CAD-Agent) is not installed: pip install -e ../AIPE-CAD-Agent; freecad (freecadcmd) not found",
-          "status": "blocked",
+          "message": "",
+          "status": "completed",
           "task": "cad-transformer",
-          "verification": {}
+          "verification": {
+            "build_ok": true,
+            "check_status": "review",
+            "clearance_pairs": {
+              "fail": 0,
+              "no_bodies": 0,
+              "pass": 2,
+              "review": 1
+            },
+            "interference_count": 0,
+            "no_hard_failures": true
+          }
         },
         {
           "errors": [],
@@ -130,7 +146,7 @@
       ],
       "gate": "cad_pcb",
       "notes": [],
-      "status": "blocked"
+      "status": "partial"
     },
     "circuit_simulation": {
       "checks": [
@@ -204,22 +220,50 @@
       "checks": [
         {
           "errors": [],
-          "message": "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation; gmsh not found; elmer not found",
-          "status": "blocked",
+          "message": "",
+          "status": "completed",
           "task": "fem-heatsink",
-          "verification": {}
+          "verification": {
+            "R_th_fem_vs_analytical_relative": 0.08518288297192093,
+            "checks_passed": true,
+            "convergence": [
+              {
+                "elements": 36578,
+                "h_m": 0.003038557476,
+                "level": 0,
+                "nodes": 12048,
+                "value": 332.7091153767
+              },
+              {
+                "elements": 82173,
+                "h_m": 0.002025704984,
+                "level": 1,
+                "nodes": 25964,
+                "rel_change_vs_previous": 0.00018988393187979483,
+                "value": 332.7722914917
+              }
+            ],
+            "energy_balance_ok": true,
+            "status": "executed"
+          }
         },
         {
           "errors": [],
-          "message": "python package aipe_fieldsim (AIPE-Field-Simulation) is not installed: pip install -e ../AIPE-Field-Simulation; gmsh not found; elmer not found",
-          "status": "blocked",
+          "message": "",
+          "status": "completed",
           "task": "fem-transformer-window",
-          "verification": {}
+          "verification": {
+            "checks_passed": true,
+            "finest_level_relative_change": 0.014119868220528046,
+            "leakage_fem_vs_magnetics_relative": -0.040147488854852406,
+            "mesh_levels": 2,
+            "status": "executed"
+          }
         }
       ],
       "gate": "field_simulation",
       "notes": [],
-      "status": "blocked"
+      "status": "pass"
     },
     "hardware_qualification": {
       "checks": [],
@@ -249,5 +293,5 @@
       "status": "pass"
     }
   },
-  "run_id": "dab-10kw-linux"
+  "run_id": "dab-10kw-linux-reference"
 }

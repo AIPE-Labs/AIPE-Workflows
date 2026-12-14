@@ -1,8 +1,8 @@
 {
-  "dataset_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
-  "dataset_sha256": "2085063e0021b3814451e9f3b5e6e52fbb7c110e491e78b7c79b26f723eb5701",
+  "dataset_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
+  "dataset_sha256": "c3eb8fee5831492617bf55db2f8944ed8efbb66ac2eb0ef0e5ba251229bbde51",
   "messages": [],
-  "netlist_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/circuit.cir",
+  "netlist_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/circuit.cir",
   "run": {
     "command": [
       "/usr/bin/ngspice",
@@ -13,35 +13,35 @@
       "circuit.log",
       "circuit.cir"
     ],
-    "dataset_file_sha256": "6efb3886b1452b18cb2b80f03e661d7e1f269f5c2d71195e0b6c2c88842cd615",
-    "dataset_sha256": "2085063e0021b3814451e9f3b5e6e52fbb7c110e491e78b7c79b26f723eb5701",
-    "duration_s": 0.06967358699989745,
+    "dataset_file_sha256": "a733fe0350e811b15f190b0b40ff1bcad4583345cbb16b2c72b1c34d64bf3abf",
+    "dataset_sha256": "c3eb8fee5831492617bf55db2f8944ed8efbb66ac2eb0ef0e5ba251229bbde51",
+    "duration_s": 0.03459837099998708,
     "errors": [],
-    "finished_at": "2026-11-28T20:35:40Z",
-    "log_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/circuit.log",
+    "finished_at": "2026-12-14T14:23:26Z",
+    "log_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/circuit.log",
     "n_points": 3543,
-    "netlist_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/circuit.cir",
-    "netlist_sha256": "30d9b0cb169d0842789b9a5500f63a00626a92021d86af95e6e78ffdd57b4a1b",
+    "netlist_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/circuit.cir",
+    "netlist_sha256": "d5801f5a1b0575574bc6dc23aac318f3f9156144417922bf367c9e2aa4373b9f",
     "ngspice_path": "/usr/bin/ngspice",
     "ngspice_version": "42",
-    "platform": "Linux 6.18.44-fc-v880 x86_64",
+    "platform": "Linux 7.0.0-1018-aws x86_64",
     "producer": {
-      "id": "aipe.simulation-skills.dab",
-      "version": "0.2.1"
+      "id": "aipe.electrical-design.dab",
+      "version": "0.6.0"
     },
-    "raw_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/circuit.raw",
-    "raw_sha256": "6b97c67b5d2573a3e68326a4f786617dbc7ee1ee443d87fa93c4b3b54a3a7984",
+    "raw_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/circuit.raw",
+    "raw_sha256": "73f39bc8806b5c03cc0ac322042c64975c07875ec316d96bb131eacb7d04f581",
     "returncode": 0,
-    "started_at": "2026-11-28T20:35:40Z",
+    "started_at": "2026-12-14T14:23:26Z",
     "stdout_tail": "******\n** ngspice-42 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2023, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n** Creation Date: Sun Mar 31 20:15:14 UTC 2024\n******\n\nBatch mode\n\nSimulation output goes to rawfile: circuit.raw\nComments and warnings go to log-file: circuit.log\n\n",
     "succeeded": true,
     "timed_out": false,
     "warnings": [
       "Comments and warnings go to log-file: circuit.log"
     ],
-    "workdir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35"
+    "workdir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35"
   },
-  "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35",
+  "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35",
   "spec_sha256": "5dbce535b6ca66fde8053db9b4bebb110960dd5abd5011bcbc1a8e85313cba2f",
   "status": "steady_state",
   "succeeded": true,
@@ -190,7 +190,7 @@
       "switch_current": "positive = drain-to-source conduction",
       "time_origin": "centre of primary positive half-cycle (S1, S4 on)"
     },
-    "dataset_sha256": "2085063e0021b3814451e9f3b5e6e52fbb7c110e491e78b7c79b26f723eb5701",
+    "dataset_sha256": "c3eb8fee5831492617bf55db2f8944ed8efbb66ac2eb0ef0e5ba251229bbde51",
     "energy_balance": {
       "note": "p_switches_from_waveforms is the measured average of v_ds*i per switch pair (channel, diode and Coss branch); p_switch_on_resistance_estimate is i_rms^2*Ron for comparison; remaining unaccounted power is ESR/damping/source resistance",
       "p_capacitor_energy_change": {},
@@ -334,11 +334,11 @@
       "power_flow_direction": "port1_to_port2"
     },
     "run": {
-      "dataset": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
-      "dataset_sha256": "2085063e0021b3814451e9f3b5e6e52fbb7c110e491e78b7c79b26f723eb5701",
+      "dataset": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
+      "dataset_sha256": "c3eb8fee5831492617bf55db2f8944ed8efbb66ac2eb0ef0e5ba251229bbde51",
       "n_warnings": 1,
-      "netlist_sha256": "30d9b0cb169d0842789b9a5500f63a00626a92021d86af95e6e78ffdd57b4a1b",
-      "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35",
+      "netlist_sha256": "d5801f5a1b0575574bc6dc23aac318f3f9156144417922bf367c9e2aa4373b9f",
+      "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35",
       "solver": "42",
       "warnings": [
         "Comments and warnings go to log-file: circuit.log"
@@ -1367,6 +1367,6 @@
       "S8": true
     }
   },
-  "summary_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_35/summary.json",
+  "summary_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_35/summary.json",
   "valid": true
 }

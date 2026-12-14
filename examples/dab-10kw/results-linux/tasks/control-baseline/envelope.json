@@ -5,73 +5,73 @@
       "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
       "media_type": "application/json",
       "role": "comparison",
-      "sha256": "cbefdc951a3c423884c22c796d0d6ba083bb7bb6bc728ae6a82c28561b81b31e",
+      "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
       "uri": "tasks/control-baseline/plant-verification.json"
     },
     {
       "description": "control baseline summary (design, controllers, scenarios)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "cd22dff5b61882909779815c81a82e8151c69eb0d9685417677e46ab40f2cf83",
+      "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
       "uri": "tasks/control-baseline/control/summary.json"
     },
     {
       "description": "closed-loop host traces fault",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "9b6afb7f240945b95b9f5f602ade815be557baa8c1a419f97e7c50a1c93cf569",
+      "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
       "uri": "tasks/control-baseline/control/traces_fault.h5"
     },
     {
       "description": "closed-loop host traces input_sag",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "b7acd413901784ade45a0ad553e29bafed1139993d264de4b0ad8af82cf69819",
+      "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
       "uri": "tasks/control-baseline/control/traces_input_sag.h5"
     },
     {
       "description": "closed-loop host traces nominal",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "58da430cd10d862fbe7f8e21cdc542311a8c1292cdfb42e12ff3f0609ee1ea9e",
+      "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
       "uri": "tasks/control-baseline/control/traces_nominal.h5"
     },
     {
       "description": "control baseline figure closed_loop_fault",
       "media_type": "image/png",
       "role": "figure",
-      "sha256": "77af4ef39fb44a23e0c0eed6b80abbb807175c05f5dc6f3d49ab827547af18b3",
+      "sha256": "9020c08001e4a430e14081aff7147cc3354474e59fc3b10bc530bd1552f3b56c",
       "uri": "tasks/control-baseline/control/closed_loop_fault.png"
     },
     {
       "description": "control baseline figure closed_loop_input_sag",
       "media_type": "image/png",
       "role": "figure",
-      "sha256": "5c75d85b4660fb242c7d8061fb37c8f64078ecb6f1bb04cda4c0c4aed904102f",
+      "sha256": "8a00988c3fa764b97d41993f50a2454d02c324a39c06af5c4db2bdc0a4cc22ca",
       "uri": "tasks/control-baseline/control/closed_loop_input_sag.png"
     },
     {
       "description": "control baseline figure closed_loop_nominal",
       "media_type": "image/png",
       "role": "figure",
-      "sha256": "e5174b2cb9b1c95246193546ef412b4fafbc7405d24c6b732209456849b41c48",
+      "sha256": "c9d088233f3f6aa3ba456cb78926f0216d3ed92ddb77515cec32223519a23569",
       "uri": "tasks/control-baseline/control/closed_loop_nominal.png"
     },
     {
       "description": "control baseline figure gate_pattern",
       "media_type": "image/png",
       "role": "figure",
-      "sha256": "47667efbe15fd1a18a6702e17faada0e3aa9518fb3ebd70be2dfc9c6e2f8a3fb",
+      "sha256": "6f266c82a768a68b8ebaf67ebfbf8150ca6bf4003a1ad3ccd74570cba053dcd8",
       "uri": "tasks/control-baseline/control/gate_pattern.png"
     }
   ],
-  "capability_id": "aipe.simulation-skills",
+  "capability_id": "aipe.electrical-design",
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-11-28T20:35:36Z",
+  "finished_at": "2026-12-14T14:23:23Z",
   "gate": "analytical",
-  "input_hash": "b03e71715cdde1b824a1cb368f6e71e2c38dbf14367e66418de427c0ebc2da42",
+  "input_hash": "5f105f7454deaa33c2b4ed06316b72c1995dd063dc4d81390a7209e44ed2f651",
   "inputs": {
     "design": {
       "computation_delay_samples": 1,
@@ -117,7 +117,7 @@
   "model": {
     "id": "dab-sps-cycle-averaged-plant-with-discrete-controllers",
     "validity_range": "cycle-averaged lossless plant with one computation and one measurement sample of delay; no switching dynamics, sensor, ADC or firmware model",
-    "version": "0.2.1"
+    "version": "0.6.0"
   },
   "outputs": {
     "current_loop": {
@@ -421,8 +421,8 @@
     "worst_phase_margin_deg": 55.36086170734188
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "e425a7b67f376166afd8128a760d57f469327ea65b2e489212279b22aacab2ec",
-  "started_at": "2026-11-28T20:35:36Z",
+  "source_state_sha256": "9b28cff561ff358b65837d118b90f03028d1ef432eaf5715e2bc4940de0ae2aa",
+  "started_at": "2026-12-14T14:23:23Z",
   "state_proposal": {
     "append": [
       {
@@ -430,9 +430,9 @@
         "value": {
           "description": "Controller design valid with phase margins above the minimum; cycle-averaged plant matches executed ngspice Level 1 power within tolerance; host scenarios end in the expected modes.",
           "evidence_refs": [
-            "evidence.control-baseline-1c932b"
+            "evidence.control-baseline-4e6680"
           ],
-          "id": "check.control-baseline-1c932b",
+          "id": "check.control-baseline-4e6680",
           "kind": "analytical",
           "status": "pass"
         }
@@ -444,81 +444,81 @@
           {
             "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
             "media_type": "application/json",
-            "sha256": "cbefdc951a3c423884c22c796d0d6ba083bb7bb6bc728ae6a82c28561b81b31e",
+            "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
             "uri": "tasks/control-baseline/plant-verification.json"
           },
           {
             "description": "control baseline summary (design, controllers, scenarios)",
             "media_type": "application/json",
-            "sha256": "cd22dff5b61882909779815c81a82e8151c69eb0d9685417677e46ab40f2cf83",
+            "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
             "uri": "tasks/control-baseline/control/summary.json"
           },
           {
             "description": "closed-loop host traces fault",
             "media_type": "application/x-hdf5",
-            "sha256": "9b6afb7f240945b95b9f5f602ade815be557baa8c1a419f97e7c50a1c93cf569",
+            "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
             "uri": "tasks/control-baseline/control/traces_fault.h5"
           },
           {
             "description": "closed-loop host traces input_sag",
             "media_type": "application/x-hdf5",
-            "sha256": "b7acd413901784ade45a0ad553e29bafed1139993d264de4b0ad8af82cf69819",
+            "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
             "uri": "tasks/control-baseline/control/traces_input_sag.h5"
           },
           {
             "description": "closed-loop host traces nominal",
             "media_type": "application/x-hdf5",
-            "sha256": "58da430cd10d862fbe7f8e21cdc542311a8c1292cdfb42e12ff3f0609ee1ea9e",
+            "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
             "uri": "tasks/control-baseline/control/traces_nominal.h5"
           },
           {
             "description": "control baseline figure closed_loop_fault",
             "media_type": "image/png",
-            "sha256": "77af4ef39fb44a23e0c0eed6b80abbb807175c05f5dc6f3d49ab827547af18b3",
+            "sha256": "9020c08001e4a430e14081aff7147cc3354474e59fc3b10bc530bd1552f3b56c",
             "uri": "tasks/control-baseline/control/closed_loop_fault.png"
           },
           {
             "description": "control baseline figure closed_loop_input_sag",
             "media_type": "image/png",
-            "sha256": "5c75d85b4660fb242c7d8061fb37c8f64078ecb6f1bb04cda4c0c4aed904102f",
+            "sha256": "8a00988c3fa764b97d41993f50a2454d02c324a39c06af5c4db2bdc0a4cc22ca",
             "uri": "tasks/control-baseline/control/closed_loop_input_sag.png"
           },
           {
             "description": "control baseline figure closed_loop_nominal",
             "media_type": "image/png",
-            "sha256": "e5174b2cb9b1c95246193546ef412b4fafbc7405d24c6b732209456849b41c48",
+            "sha256": "c9d088233f3f6aa3ba456cb78926f0216d3ed92ddb77515cec32223519a23569",
             "uri": "tasks/control-baseline/control/closed_loop_nominal.png"
           },
           {
             "description": "control baseline figure gate_pattern",
             "media_type": "image/png",
-            "sha256": "47667efbe15fd1a18a6702e17faada0e3aa9518fb3ebd70be2dfc9c6e2f8a3fb",
+            "sha256": "6f266c82a768a68b8ebaf67ebfbf8150ca6bf4003a1ad3ccd74570cba053dcd8",
             "uri": "tasks/control-baseline/control/gate_pattern.png"
           }
         ],
         "description": "SPS digital control baseline: discrete PI current loop (f_c target 2000.0 Hz, PM 93.6483220589073 deg) and 2P2Z voltage loop (f_c target 300.0 Hz, PM 60.000013744688886 deg) on the cycle-averaged lossless plant; host scenarios ['nominal', 'fault', 'input_sag']; plant law versus executed ngspice Level 1 at [10.0, 22.5, 35.0] deg: max |dP2/P2| = 0.00046754487409634746.",
-        "id": "evidence.control-baseline-1c932b",
+        "id": "evidence.control-baseline-4e6680",
         "kind": "analytical",
         "provenance": {
           "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.2.0"
+            "version": "0.4.0"
           },
-          "created_at": "2026-11-28T20:35:36Z",
+          "created_at": "2026-12-14T14:23:23Z",
           "inputs": [
             "evidence.specification",
-            "evidence.analytic-sps-1c932b"
+            "evidence.analytic-sps-4e6680"
           ],
           "tool": {
-            "id": "aipe.simulation-skills.control",
-            "version": "0.2.1"
+            "id": "aipe.electrical-design.dab-control",
+            "version": "0.6.0"
           }
         },
         "review_status": "unreviewed",
         "source": {
-          "locator": "src/aipe_simulation/control",
-          "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
+          "locator": "src/aipe_electrical/topologies/dab",
+          "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
           "type": "repository"
         }
       }
@@ -731,15 +731,15 @@
         }
       }
     },
-    "updated_at": "2026-11-28T20:35:40Z"
+    "updated_at": "2026-12-14T14:23:26Z"
   },
   "status": "completed",
   "task_id": "control-baseline",
   "task_version": "0.1.0",
   "tool": {
-    "id": "aipe.simulation-skills.control",
-    "name": "aipe_simulation.control",
-    "version": "0.2.1"
+    "id": "aipe.electrical-design.dab-control",
+    "name": "aipe_electrical.topologies.dab.control_baseline",
+    "version": "0.6.0"
   },
   "verification": {
     "design_valid": true,

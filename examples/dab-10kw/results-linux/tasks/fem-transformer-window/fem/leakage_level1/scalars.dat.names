@@ -1,0 +1,10 @@
+Metadata for SaveScalars file: ./scalars.dat
+Elmer version: 26.2
+Elmer compilation date: 2026-12-14
+Solver input file: case.sif
+File started at: 2026/12/14 14:23:55
+ 
+Variables in columns of matrix: 
+   1: max abs: potential
+   2: res: eddy current power
+   3: res: electromagnetic field energy

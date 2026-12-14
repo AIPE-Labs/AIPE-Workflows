@@ -6,8 +6,8 @@
     "name": "AIPE 10 kW DAB simulation-driven benchmark",
     "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
     "purpose": "engineering",
-    "created_at": "2026-11-28T20:35:22Z",
-    "updated_at": "2026-11-28T20:35:22Z",
+    "created_at": "2026-12-14T14:23:12Z",
+    "updated_at": "2026-12-14T14:23:12Z",
     "evidence_refs": [
       "evidence.specification"
     ]
@@ -164,7 +164,7 @@
         "unit": "H"
       },
       "evidence_refs": [
-        "evidence.analytic-sps-1c932b"
+        "evidence.analytic-sps-4e6680"
       ]
     },
     {
@@ -177,7 +177,7 @@
         "unit": "1"
       },
       "evidence_refs": [
-        "evidence.analytic-sps-1c932b"
+        "evidence.analytic-sps-4e6680"
       ]
     }
   ],
@@ -194,7 +194,7 @@
       "unit": "rad"
     },
     "evidence_refs": [
-      "evidence.analytic-sps-1c932b"
+      "evidence.analytic-sps-4e6680"
     ]
   },
   "thermal": {
@@ -216,12 +216,12 @@
     "status": "analytically_checked",
     "checks": [
       {
-        "id": "check.analytic-sps-power-1c932b",
+        "id": "check.analytic-sps-power-4e6680",
         "kind": "analytical",
         "status": "pass",
         "description": "Closed-form SPS power equals the piecewise waveform integral; deviation from requested power 0.000 W.",
         "evidence_refs": [
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       }
     ],
@@ -240,7 +240,7 @@
         "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
         "inputs": []
       },
@@ -257,7 +257,7 @@
         "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
         "inputs": []
       },
@@ -265,25 +265,25 @@
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.analytic-sps-1c932b",
+      "id": "evidence.analytic-sps-4e6680",
       "kind": "analytical",
-      "description": "Lossless SPS analysis (aipe_electrical 0.2.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
+      "description": "Lossless SPS analysis (aipe_electrical 0.6.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
       "source": {
         "type": "repository",
         "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
         "locator": "src/aipe_electrical/converters/dab_sps.py"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
         "tool": {
           "id": "aipe.electrical-design.dab-sps",
-          "version": "0.2.0",
+          "version": "0.6.0",
           "name": "aipe_electrical.converters.dab_sps"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification"
@@ -293,7 +293,7 @@
         {
           "uri": "tasks/analytic-sps/analytic-sps.json",
           "media_type": "application/json",
-          "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+          "sha256": "8dbde98bca4bc14920e2a5b1e77fc3866b8a21f6dc3ecf10dd3ecef686db85fb",
           "description": "Analytical SPS operating point"
         },
         {
@@ -310,7 +310,7 @@
     "aipe.workflows.dab": {
       "analytic_sps": {
         "model": "sps-lossless-ideal-transformer",
-        "model_version": "0.2.0",
+        "model_version": "0.6.0",
         "inputs": {
           "v1": {
             "value": 800.0,

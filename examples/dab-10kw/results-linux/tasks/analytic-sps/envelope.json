@@ -5,7 +5,7 @@
       "description": "Analytical SPS operating point",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+      "sha256": "8dbde98bca4bc14920e2a5b1e77fc3866b8a21f6dc3ecf10dd3ecef686db85fb",
       "uri": "tasks/analytic-sps/analytic-sps.json"
     },
     {
@@ -19,12 +19,12 @@
   "capability_id": "aipe.electrical-design",
   "diagnostics": [],
   "environment": {
-    "aipe_electrical_version": "0.2.0"
+    "aipe_electrical_version": "0.6.0"
   },
   "evidence_kind": "analytical",
-  "finished_at": "2026-11-28T20:35:22Z",
+  "finished_at": "2026-12-14T14:23:12Z",
   "gate": "analytical",
-  "input_hash": "664c042a0702a390157cfc73ed5ccbc386d139a925feb61c455af433e419d477",
+  "input_hash": "aef630c3e0445ae61c42027fb124276cf07aa75ab49d543841fea86e5780d5f6",
   "inputs": {
     "f_sw_Hz": 100000.0,
     "l_external_H": 3.5e-05,
@@ -38,10 +38,10 @@
   "model": {
     "id": "sps-lossless-ideal-transformer",
     "validity_range": "|phi| <= pi/2, stiff DC ports, L_m >> L; magnetising current and losses not modelled; ZVS by current direction only",
-    "version": "0.2.0"
+    "version": "0.6.0"
   },
   "outputs": {
-    "evidence_id": "evidence.analytic-sps-1c932b",
+    "evidence_id": "evidence.analytic-sps-4e6680",
     "i_L_at_centre_origin_A": 14.285714285714288,
     "i_L_peak_A": 14.285714285714288,
     "i_L_rms_A": 13.677530110804833,
@@ -162,7 +162,7 @@
         }
       },
       "model": "sps-lossless-ideal-transformer",
-      "model_version": "0.2.0",
+      "model_version": "0.6.0",
       "phase_shift_for_requested_power_deg": 22.5,
       "phase_shift_for_requested_power_rad": 0.39269908169872414,
       "phase_shift_source": "specified",
@@ -190,8 +190,8 @@
     }
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "472f575da1c7ae7ca3e3675e033b54a18461915144393219f27339c65f90a1fb",
-  "started_at": "2026-11-28T20:35:22Z",
+  "source_state_sha256": "52777caeec076c00c40b2d6ce542c9f0206e80ac1a5161627e4aa75d005fa4af",
+  "started_at": "2026-12-14T14:23:12Z",
   "state_proposal": {
     "append": [
       {
@@ -199,7 +199,7 @@
         "value": {
           "design_status": "candidate",
           "evidence_refs": [
-            "evidence.analytic-sps-1c932b"
+            "evidence.analytic-sps-4e6680"
           ],
           "id": "magnetics.series-inductance",
           "inductance": {
@@ -215,7 +215,7 @@
         "value": {
           "design_status": "candidate",
           "evidence_refs": [
-            "evidence.analytic-sps-1c932b"
+            "evidence.analytic-sps-4e6680"
           ],
           "id": "magnetics.transformer",
           "kind": "transformer",
@@ -231,9 +231,9 @@
         "value": {
           "description": "Closed-form SPS power equals the piecewise waveform integral; deviation from requested power 0.000 W.",
           "evidence_refs": [
-            "evidence.analytic-sps-1c932b"
+            "evidence.analytic-sps-4e6680"
           ],
-          "id": "check.analytic-sps-power-1c932b",
+          "id": "check.analytic-sps-power-4e6680",
           "kind": "analytical",
           "status": "pass"
         }
@@ -245,7 +245,7 @@
           {
             "description": "Analytical SPS operating point",
             "media_type": "application/json",
-            "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+            "sha256": "8dbde98bca4bc14920e2a5b1e77fc3866b8a21f6dc3ecf10dd3ecef686db85fb",
             "uri": "tasks/analytic-sps/analytic-sps.json"
           },
           {
@@ -255,23 +255,23 @@
             "uri": "tasks/analytic-sps/analytic-waveform-one-period.json"
           }
         ],
-        "description": "Lossless SPS analysis (aipe_electrical 0.2.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
-        "id": "evidence.analytic-sps-1c932b",
+        "description": "Lossless SPS analysis (aipe_electrical 0.6.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
+        "id": "evidence.analytic-sps-4e6680",
         "kind": "analytical",
         "provenance": {
           "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.2.0"
+            "version": "0.4.0"
           },
-          "created_at": "2026-11-28T20:35:22Z",
+          "created_at": "2026-12-14T14:23:12Z",
           "inputs": [
             "evidence.specification"
           ],
           "tool": {
             "id": "aipe.electrical-design.dab-sps",
             "name": "aipe_electrical.converters.dab_sps",
-            "version": "0.2.0"
+            "version": "0.6.0"
           }
         },
         "review_status": "unreviewed",
@@ -393,7 +393,7 @@
             }
           },
           "model": "sps-lossless-ideal-transformer",
-          "model_version": "0.2.0",
+          "model_version": "0.6.0",
           "phase_shift_for_requested_power_deg": 22.5,
           "phase_shift_for_requested_power_rad": 0.39269908169872414,
           "phase_shift_source": "specified",
@@ -422,7 +422,7 @@
         "value": {
           "description": "SPS modulation; phase shift of the secondary bridge relative to the primary.",
           "evidence_refs": [
-            "evidence.analytic-sps-1c932b"
+            "evidence.analytic-sps-4e6680"
           ],
           "phase_shift": {
             "unit": "rad",
@@ -441,7 +441,7 @@
       "converter_design_status": "candidate",
       "validation": "analytically_checked"
     },
-    "updated_at": "2026-11-28T20:35:22Z"
+    "updated_at": "2026-12-14T14:23:12Z"
   },
   "status": "completed",
   "task_id": "analytic-sps",
@@ -449,7 +449,7 @@
   "tool": {
     "id": "aipe.electrical-design.dab-sps",
     "name": "aipe_electrical.converters.dab_sps",
-    "version": "0.2.0"
+    "version": "0.6.0"
   },
   "verification": {
     "power_deviation_from_request_W": 0.0,
