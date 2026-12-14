@@ -1,0 +1,6 @@
+{
+  "schema_version": "0.1.0",
+  "comment": "Tolerances of `aipe-workflows compare examples/dab-10kw/results-linux RUN`. Every value is compared at default_rel_tol unless a quantity is listed here with its own tolerance, the spread observed between two runs, and the reason.",
+  "default_rel_tol": 1e-06,
+  "quantities": []
+}

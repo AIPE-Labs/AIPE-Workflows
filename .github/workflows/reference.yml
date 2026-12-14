@@ -1,0 +1,126 @@
+name: Produce the Linux reference
+
+# Produces examples/dab-10kw/results-linux where it is checked: in CI, with the same setup steps as validate.yml.
+# Runs only when tools/ci/reference-request.txt changes in a push to a branch named reference/**. Two jobs on separate
+# runners execute the DAB workflow; a third exports the first run into the reference folder, writes the comparison of
+# the two runs next to it, and commits both to the branch that triggered the workflow. It never writes to another
+# branch and never forces a push. Its own commit does not change the request file and is made with the Actions token,
+# so it cannot start this workflow again. The branch reaches main only through a pull request.
+on:
+  push:
+    branches: ['reference/**']
+    paths: ['tools/ci/reference-request.txt']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: reference-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: DAB workflow, run ${{ matrix.run }}
+    if: github.actor != 'github-actions[bot]'
+    strategy:
+      fail-fast: true
+      matrix:
+        run: [a, b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: AIPE-Workflows
+      - uses: ./AIPE-Workflows/.github/actions/dab-environment
+      - name: Environment doctor (the four tools must be found and qualified)
+        working-directory: AIPE-Workflows
+        run: |
+          aipe-workflows doctor --qualify --checkouts ../releases --out ../doctor.json
+          python - <<'PY'
+          import json
+          doctor = json.load(open("../doctor.json"))
+          for name in ("ngspice", "gmsh", "elmer", "freecad"):
+              tool = doctor["tools"][name]
+              print(name, tool.get("version"), tool.get("qualification"))
+              assert tool["found"] and tool["qualified"], (name, tool)
+          PY
+      - name: Run the 10 kW DAB workflow
+        working-directory: AIPE-Workflows
+        run: |
+          set +e
+          aipe-workflows run examples/dab-10kw/specification.yaml --registry ../releases/AIPE-Registry/generated/aipe.json \
+            --checkouts ../releases --core ../releases/AIPE-Core --run-dir ../run --run-id dab-10kw-linux-reference > ../run-result.json
+          code=$?
+          set -e
+          cat ../run-result.json
+          test $code -eq 2   # thirteen tasks executed, the PCB task reported as not executed
+      - name: Verify, report, record the package builds and the runner image
+        working-directory: AIPE-Workflows
+        run: |
+          aipe-workflows verify ../run --core ../releases/AIPE-Core
+          aipe-workflows report ../run
+          python tools/ci/record_ci_environment.py ../run
+      # A run that does not meet the acceptance check never becomes the reference.
+      - name: Acceptance check
+        working-directory: AIPE-Workflows
+        run: |
+          set -o pipefail
+          python tools/ci/check_dab_run.py ../run | tee ../acceptance.md
+      - name: Export without bulk solver data
+        working-directory: AIPE-Workflows
+        run: aipe-workflows export ../run ../export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-run-${{ matrix.run }}
+          path: export
+          retention-days: 7
+
+  commit:
+    name: Commit run a as the reference, with its comparison against run b
+    needs: run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # this job only: one commit to the branch that triggered the workflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: reference-run-a
+          path: ${{ runner.temp }}/run-a
+      - uses: actions/download-artifact@v4
+        with:
+          name: reference-run-b
+          path: ${{ runner.temp }}/run-b
+      - name: Replace the reference with run a; keep its README and tolerance file; add the two-run comparison
+        env:
+          A: ${{ runner.temp }}/run-a
+          B: ${{ runner.temp }}/run-b
+        run: |
+          ref=examples/dab-10kw/results-linux
+          keep="$RUNNER_TEMP/keep" && mkdir -p "$keep"
+          cp "$ref/README.md" "$ref/tolerances.json" "$keep/"
+          git rm -r -q --cached "$ref" && rm -rf "$ref"
+          cp -r "$A" "$ref"
+          cp "$keep/README.md" "$keep/tolerances.json" "$ref/"
+          # Every difference between the two runs, at a tolerance that lets none pass unlisted (exit 3 when any differ).
+          aipe-workflows compare "$A" "$B" --rel-tol 1e-12 --no-tolerances --top 100000 --out "$ref/two-run-spread" > /dev/null || test $? -eq 3
+          sed -i "s#$A#run a (this folder)#g; s#$B#run b (same commit, another runner)#g" "$ref/two-run-spread/comparison.md" "$ref/two-run-spread/comparison.json"
+          sed -n '1,40p' "$ref/two-run-spread/comparison.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit to the triggering branch (no force, no other ref)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add examples/dab-10kw/results-linux
+          test -z "$(git diff --cached --name-only | grep -v '^examples/dab-10kw/results-linux/' || true)"   # nothing staged outside the reference folder
+          git commit -q -m "Linux reference produced by CI from ${GITHUB_SHA::7} (run a exported; comparison with run b in two-run-spread)"
+          git push origin "HEAD:${GITHUB_REF}"

@@ -71,3 +71,42 @@ def test_acceptance_check_exits_non_zero_on_a_violated_expectation(tmp_path):
                             f'--recorded "{ROOT}/examples/dab-10kw/results" --tags "{ROOT}/tools/ci/release-tags.json" | tee /dev/null'],
                            capture_output=True, text=True)
     assert piped.returncode != 0
+
+
+def test_reference_workflow_writes_only_the_reference_folder_of_the_branch_that_asked():
+    """reference.yml is the one workflow with write permission besides release.yml: its limits are checked here."""
+    text = (ROOT / ".github" / "workflows" / "reference.yml").read_text(encoding="utf-8")
+    workflow = yaml.safe_load(text)
+    trigger = workflow[True] if True in workflow else workflow["on"]   # YAML 1.1 reads the key `on` as a boolean
+    assert list(trigger) == ["push"], "no pull_request, schedule or dispatch trigger"
+    assert trigger["push"] == {"branches": ["reference/**"], "paths": ["tools/ci/reference-request.txt"]}
+    assert workflow["permissions"] == {"contents": "read"}
+    writers = {name: job["permissions"] for name, job in workflow["jobs"].items() if job.get("permissions")}
+    assert writers == {"commit": {"contents": "write"}}
+    assert "github-actions[bot]" in workflow["jobs"]["run"]["if"] and workflow["jobs"]["commit"]["needs"] == "run"
+    script = "\n".join(step.get("run", "") for step in workflow["jobs"]["commit"]["steps"])
+    pushes = [line.strip() for line in script.splitlines() if "git push" in line]
+    assert pushes == ['git push origin "HEAD:${GITHUB_REF}"'], pushes
+    adds = [line.strip() for line in script.splitlines() if line.strip().startswith("git add")]
+    assert adds == ["git add examples/dab-10kw/results-linux"], adds
+    for forbidden in ("--force", "-f ", "+HEAD", "refs/heads/main", "origin main", "git tag", "gh release", "gh pr"):
+        assert forbidden not in script, forbidden
+    # the request file is not inside the folder the workflow commits, so its own commit cannot ask again
+    assert not trigger["push"]["paths"][0].startswith("examples/dab-10kw/results-linux")
+    # the workflow that gates main stays read-only
+    assert _workflow()["permissions"] == {"contents": "read"}
+    assert not any(job.get("permissions") for job in _workflow()["jobs"].values())
+
+
+def test_shared_setup_action_runs_every_step_with_bash_and_the_pinned_tags():
+    import json
+
+    action = yaml.safe_load((ROOT / ".github" / "actions" / "dab-environment" / "action.yml").read_text(encoding="utf-8"))
+    steps = action["runs"]["steps"]
+    assert all(step.get("shell") == "bash" for step in steps if "run" in step)   # composite `bash` is -e -o pipefail
+    pinned = json.loads((ROOT / "tools" / "ci" / "release-tags.json").read_text(encoding="utf-8"))["repositories"]
+    checked_out = {step["with"]["repository"].split("/")[1]: step["with"]["ref"] for step in steps
+                   if step.get("uses", "").startswith("actions/checkout@") and "repository" in step.get("with", {})}
+    assert checked_out == {name: entry["tag"] for name, entry in pinned.items()}
+    for name in ("validate.yml", "reference.yml"):
+        assert "./AIPE-Workflows/.github/actions/dab-environment" in (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
