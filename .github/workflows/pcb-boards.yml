@@ -1,0 +1,97 @@
+name: Routed PCB boards
+
+# The three long-running tasks of the DAB workflow: one routed board per job (AIPE-PCB-Agent with KiCad 10), built for
+# the devices the run selects. Each takes 40 to 100 minutes, so they are not part of the per-pull-request workflow:
+# this one runs once a week and on request, changes nothing in the repository and gates nothing.
+#
+# What a green job means: the build ran and gave a result the adapter could read. It does NOT mean that the board is
+# clean. The outcome (generated_clean or generated_not_clean, with open connections and ERC/DRC counts) is printed in
+# the job summary; as long as a board is not clean its task is recorded as failed and the cad_pcb gate is not passed.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: pcb-boards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  routed:
+    name: ${{ matrix.task }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { task: pcb-primary-routed, minutes: 150 }
+          - { task: pcb-secondary-routed, minutes: 150 }
+          - { task: pcb-control-routed, minutes: 100 }
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: AIPE-Workflows
+      - uses: ./AIPE-Workflows/.github/actions/dab-environment
+      - name: Run the DAB workflow with this one long-running task
+        working-directory: AIPE-Workflows
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set +e
+          aipe-workflows run examples/dab-10kw/specification.yaml --registry ../releases/AIPE-Registry/generated/aipe.json \
+            --checkouts ../releases --core ../releases/AIPE-Core --run-dir ../run --run-id "dab-10kw-$TASK" --with-long "$TASK" > ../run-result.json
+          code=$?
+          set -e
+          cat ../run-result.json
+          test $code -eq 2   # the other two routed boards are not started in this job; a board that is not clean fails its optional task
+      - name: Outcome of the board (a board that is not clean is reported, not hidden; an unreadable result fails the job)
+        if: always()
+        working-directory: AIPE-Workflows
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, pathlib, sys
+          task = os.environ["TASK"]
+          path = pathlib.Path("../run/tasks") / task / "envelope.json"
+          if not path.is_file():
+              record = json.loads(pathlib.Path("../run/run.json").read_text())["tasks"].get(task, {})
+              print(f"### {task}\n\nNo result: status `{record.get('status')}`, {record.get('message')}")
+              sys.exit(1)
+          envelope = json.loads(path.read_text())
+          out, check = envelope["outputs"], envelope["verification"]
+          routing = out.get("routing") or {}
+          print(f"### {task}: `{out['outcome']}`\n")
+          print(f"- task status in the run: **{envelope['status']}** (completed only for `generated_clean`)")
+          print(f"- reason: {out.get('reason')}")
+          print(f"- not clean because: {', '.join(out.get('not_clean_reasons') or []) or 'n/a'}")
+          print(f"- open connections {check.get('open_connections')} of {routing.get('connections_total')}; ERC errors/warnings "
+                f"{check.get('erc_errors')}/{check.get('erc_warnings')}; DRC errors/warnings {check.get('drc_errors')}/{check.get('drc_warnings')}; "
+                f"parity errors {check.get('schematic_parity_errors')}")
+          print(f"- routing stopped by `{routing.get('stopped_by')}`; counts depend on machine speed: {routing.get('counts_depend_on_machine_speed')}")
+          print(f"- devices: {out.get('bridge_devices')}")
+          print(f"- made with AIPE-PCB-Agent {envelope['tool']['version']}, KiCad {envelope['model']['version']}")
+          print(f"- {envelope['model']['validity_range']}")
+          sys.exit(0 if out["outcome"] in ("generated_clean", "generated_not_clean") else 1)
+          PY
+      - name: Export the run without bulk data
+        if: always()
+        working-directory: AIPE-Workflows
+        run: test ! -f ../run/run.json || aipe-workflows export ../run ../evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.task }}
+          path: |
+            evidence
+            run-result.json
+          if-no-files-found: ignore
+          retention-days: 30

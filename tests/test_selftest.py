@@ -68,7 +68,7 @@ def test_packaged_example_is_the_repository_example_and_plans_without_writing(tm
     code = cli.main(["plan", "--example", "dab-10kw", "--json"])
     plan = json.loads(capsys.readouterr().out)
     assert list(work.iterdir()) == []
-    assert len(plan["tasks"]) == 14
+    assert len(plan["tasks"]) == 18
     assert code in (0, 2)   # 2 while a required task has a blocker here; the plan itself is always produced
 
 

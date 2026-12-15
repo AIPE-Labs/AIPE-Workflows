@@ -58,7 +58,7 @@ jobs:
           code=$?
           set -e
           cat ../run-result.json
-          test $code -eq 2   # thirteen tasks executed, the PCB task reported as not executed
+          test $code -eq 2   # fifteen tasks executed, the three routed-board tasks not started
       - name: Verify, report, record the package builds and the runner image
         working-directory: AIPE-Workflows
         run: |
