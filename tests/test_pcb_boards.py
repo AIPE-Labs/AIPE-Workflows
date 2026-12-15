@@ -106,7 +106,7 @@ def test_partial_build_completes_and_says_that_it_is_not_a_board(tmp_path):
     assert envelope["model"]["validity_range"] == ("A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, "
                                                    "pad/net equality, export hashes. Not a statement that the board is correct, complete or "
                                                    "manufacturable. Nothing was fabricated, energised or measured.")
-    assert envelope["tool"]["version"] == "0.4.0" and envelope["model"]["version"] == "10.0.8"
+    assert envelope["tool"]["version"] == "0.4.1" and envelope["model"]["version"] == "10.0.8"
     roles = {a["role"] for a in envelope["artifacts"]}
     assert roles == {"pcb_board_request", "pcb_file", "pcb_board_summary"}
     # the routed board was not asked for: not executed, and the gate is not passed by the partial build
@@ -197,7 +197,7 @@ def test_without_the_tool_or_without_kicad_the_tasks_are_not_executed(tmp_path, 
     monkeypatch.setenv("AIPE_PCB_CLI", str(tmp_path / "no-such-aipe-pcb"))
     state, run_dir = _run(tmp_path / "a")
     assert {t: r.status for t, r in state.tasks.items()} == {"placed": "blocked", "routed": "blocked"}
-    assert "aipe-pcb (AIPE-PCB-Agent 0.4.0 or newer) not found" in state.tasks["placed"].message
+    assert "aipe-pcb (AIPE-PCB-Agent 0.4.1 or newer) not found" in state.tasks["placed"].message
     assert not (run_dir / "tasks" / "placed" / "envelope.json").exists()
     assert build_ledger(run_dir).gates["cad_pcb"].status == "blocked"
     monkeypatch.setenv("AIPE_PCB_CLI", FAKE)
@@ -213,7 +213,7 @@ def test_a_new_pcb_agent_version_or_budget_is_a_new_input(tmp_path, monkeypatch)
     first = json.loads((run_dir / "run.json").read_text())["tasks"]["routed"]["input_hash"]
     again = WorkflowRunner(_definition(), SPEC, run_dir, {"tools": {}}, registry={"capabilities": []}).run(with_long=set())
     assert again.tasks["routed"].status == "reused" and again.tasks["routed"].input_hash == first
-    monkeypatch.setenv("FAKE_AIPE_PCB_VERSION", "0.4.1")
+    monkeypatch.setenv("FAKE_AIPE_PCB_VERSION", "0.4.2")
     pcb_boards._doctor_cache.clear()
     upgraded = WorkflowRunner(_definition(), SPEC, run_dir, {"tools": {}}, registry={"capabilities": []}).run(with_long=set())
     assert upgraded.tasks["routed"].status == "completed" and upgraded.tasks["routed"].input_hash != first

@@ -38,8 +38,8 @@
       "commit": "fc5f8980e93d13b066be1aadcf3014843e2278fe"
     },
     "AIPE-PCB-Agent": {
-      "tag": "v0.4.0",
-      "commit": "6abb8f86fa21be39d0dc9d58d29eceab9b334773"
+      "tag": "v0.4.1",
+      "commit": "b20ae9ebc4bcb076524dca0d722154b1f491782b"
     }
   },
   "distributions": {
@@ -53,6 +53,6 @@
     "aipe-cad": "0.3.0"
   },
   "command_line_tools": {
-    "aipe-pcb-agent": "0.4.0"
+    "aipe-pcb-agent": "0.4.1"
   }
 }

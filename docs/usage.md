@@ -5,7 +5,7 @@
 One line installs the engine from its release tag; nothing else is needed for the three commands below.
 
 ```sh
-python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.5.0"
+python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.5.1"
 aipe-workflows self-test                      # 22 checks of the engine on a built-in three-task graph; exit 0 when all hold
 aipe-workflows describe                       # every command, what it needs, what it writes, its exit codes (JSON)
 aipe-workflows plan --example dab-10kw --json # which of the 18 DAB tasks could run here, and why the others cannot
@@ -46,12 +46,12 @@ AIPE-Core v0.2.3 (schemas and validator) and AIPE-Registry v0.3.5 (capability in
 (`--core`, `--registry`, or the environment variables `AIPE_CORE_DIR` and `AIPE_REGISTRY_DIR`); they are not
 installed.
 
-The PCB tasks need KiCad 10 and AIPE-PCB-Agent v0.4.0 or newer **in an environment of its own** (its wheel installs a
+The PCB tasks need KiCad 10 and AIPE-PCB-Agent v0.4.1 or newer **in an environment of its own** (its wheel installs a
 top-level package named `automation`); the engine calls only its `aipe-pcb` script, found on `PATH` or named in
 `AIPE_PCB_CLI`:
 
 ```sh
-python -m venv ../pcb-agent && ../pcb-agent/bin/pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.0"
+python -m venv ../pcb-agent && ../pcb-agent/bin/pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.1"
 export AIPE_PCB_CLI="$PWD/../pcb-agent/bin/aipe-pcb"
 $AIPE_PCB_CLI doctor --require-kicad      # exit 3 and the missing parts when boards cannot be generated here
 ```

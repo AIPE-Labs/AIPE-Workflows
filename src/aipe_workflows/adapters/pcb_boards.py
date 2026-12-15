@@ -1,7 +1,8 @@
 """AIPE-PCB-Agent adapter: boards for this run's devices, through the ``aipe-pcb`` command line.
 
 Written against the interface contract of AIPE-PCB-Agent, ``docs/workflows-interface.md`` as agreed at commit
-c09fe8d with the announced additions ("Changes since c09fe8d", read at commit 2b9efa4 of its 0.4.0 release branch).
+c09fe8d with the announced additions ("Changes since c09fe8d"), as released in v0.4.1 (commit b20ae9e). Version
+0.4.0 could not build a routed board from its wheel (Shapely was not installed with it); 0.4.1 is the first that can.
 Nothing of that package is imported: it installs into an environment of its own, and this adapter calls its console
 script as a subprocess. The script is ``aipe-pcb`` on ``PATH`` or the command in ``AIPE_PCB_CLI``.
 
@@ -34,12 +35,12 @@ from typing import Any, Optional
 from ..engine.envelope import ExecutionEnvelope, now_iso
 from ..engine.runner import TaskAdapter, TaskContext
 
-CONTRACT = "AIPE-PCB-Agent docs/workflows-interface.md, agreed at c09fe8d, additions read at 2b9efa4"
+CONTRACT = "AIPE-PCB-Agent docs/workflows-interface.md, agreed at c09fe8d, as released in v0.4.1 (b20ae9e)"
 REQUEST_SCHEMA = "aipe.pcb-agent/board-request/1"
 BOARD_SIDE = {"primary-power": "primary", "secondary-power": "secondary", "control": None}
 # Exit codes of `aipe-pcb build` (section 5 of the contract).
 EXIT_OUTCOME = {0: "generated_clean", 1: "failed", 2: "refused", 3: "not_executed", 4: "generated_not_clean", 5: "partial"}
-NOT_INSTALLED = ("aipe-pcb (AIPE-PCB-Agent 0.4.0 or newer) not found: install it into an environment of its own and put its "
+NOT_INSTALLED = ("aipe-pcb (AIPE-PCB-Agent 0.4.1 or newer) not found: install it into an environment of its own and put its "
                  "`aipe-pcb` script on PATH or name it in AIPE_PCB_CLI")
 
 _doctor_cache: dict[tuple[str, ...], dict] = {}
@@ -161,7 +162,8 @@ class _PcbBoardTask(TaskAdapter):
         versions = super().dependency_versions(environment)
         command = cli_command()
         tools = ((doctor(command).get("json") or {}).get("tools") or {}) if command else {}
-        for name in ("aipe_pcb_agent", "kicad", "pcbnew", "python", "numpy"):
+        # host_numpy and host_shapely (AIPE-PCB-Agent 0.4.1): the copper stage runs in aipe-pcb's own interpreter.
+        for name in ("aipe_pcb_agent", "kicad", "pcbnew", "python", "numpy", "host_numpy", "host_shapely"):
             versions[f"aipe-pcb:{name}"] = tools.get(name)
         return versions
 

@@ -23,7 +23,7 @@ The exact commands (clone the tagged releases, install, run, check) are in
 and ngspice and take about one minute; with Gmsh, Elmer and FreeCAD the FEM and CAD tasks run too, about 90 seconds
 in all on a CI runner.
 
-The PCB tasks additionally need KiCad 10 and AIPE-PCB-Agent v0.4.0 in an environment of its own (`docs/usage.md`).
+The PCB tasks additionally need KiCad 10 and AIPE-PCB-Agent v0.4.1 in an environment of its own (`docs/usage.md`).
 Without a tool or package the corresponding tasks are reported as blocked; nothing is fabricated in their place.
 
 ## Recorded results (2026-10-21, Windows 11, Python 3.10.11)
