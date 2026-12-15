@@ -13,6 +13,7 @@ prints JSON on standard output; progress goes to standard error.
 | What tools and releases are present | `aipe-workflows doctor --qualify --checkouts DIR --json` | tools found and qualified, installed AIPE package versions, tag and commit of every checkout in `DIR` |
 | What would run | `aipe-workflows plan SPEC --checkouts DIR --json` | task order, capability and Registry entry per task, `blockers` per task. Executes nothing. Exit 0 all runnable, 2 some blocked |
 | Run | `aipe-workflows run SPEC --checkouts DIR --run-dir RUN` | `status`, `executed`, `not_executed` (task → reason), `failed` (task → reason), `gates` |
+| Run the long tasks too | `aipe-workflows run SPEC ... --with-long [TASK ...]` | the same; tasks marked `long_running` (tens of minutes or more) are started only with this option, all of them or those named. Without it each is in `not_executed` with the reason `long-running task not started`, and its gate is not passed |
 | Inspect later | `aipe-workflows status RUN` | the same, plus per-task timestamps, input hashes and envelope paths |
 | Check integrity | `aipe-workflows verify RUN --core CORE` | gate statuses, artifacts whose hash no longer matches, Engineering State errors. Exit 1 on any problem |
 | Compare two runs | `aipe-workflows compare REFERENCE RUN --out DIR` | first what differs in tool and package versions, then per task: values compared, identical, differing, outside tolerance. `REFERENCE/tolerances.json` gives the tolerance (per quantity where listed, each with its reason); `--rel-tol X` without such a file. Exit 3 if any value is outside its tolerance, 2 if the tolerance file lists a quantity the reference does not have |
@@ -50,6 +51,8 @@ Inside envelopes and states, a file below the run directory is written as `${RUN
 
 - A task with status `blocked` was **not executed**. It has no envelope and no result. Report it as not executed and
   give the reason from `not_executed`; never count it as passed, and never fill in a value for it.
+- A long-running task that was not started is not executed like any other: no envelope, no result, gate not passed. A
+  result it produced earlier in the same run directory is kept only while its inputs and tool versions are unchanged.
 - A gate is passed only when `gates.<gate>` is `pass`. `blocked` and `partial` mean tasks of that gate did not run;
   `not_run` for `engineering_review`, `experimental` and `hardware_qualification` is permanent until a person records
   a review or a measurement. No software result sets those three.

@@ -33,7 +33,8 @@
           "parameters": {"type": "object"},
           "tools": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"}, "uniqueItems": true},
           "gate": {"enum": ["analytical", "software", "circuit_simulation", "field_simulation", "cad_pcb", "engineering_review", "experimental", "hardware_qualification"]},
-          "optional": {"type": "boolean"}
+          "optional": {"type": "boolean"},
+          "long_running": {"type": "boolean"}
         }
       }
     }

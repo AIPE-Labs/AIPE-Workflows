@@ -31,7 +31,7 @@ import yaml
 from . import __version__
 from .capability_discovery.registry import discover_capabilities
 from .engine.envelope import now_iso
-from .engine.graph import load_workflow_definition
+from .engine.graph import WorkflowDefinitionError, load_workflow_definition
 from .engine.runner import RunState, WorkflowRunner
 from .engineering_state.state import build_initial_state, find_core_dir
 from .environment.doctor import inspect_environment, write_manifest
@@ -140,7 +140,9 @@ def describe() -> dict:
             command("aipe-workflows capabilities --registry INDEX --checkouts DIR --json", "capabilities offered by a Registry index and by "
                     "manifests of checkouts", {"0": "always"}, checkout="an AIPE-Registry checkout and/or checkouts of the specialists"),
             command("aipe-workflows run SPEC|--example dab-10kw --checkouts DIR --registry INDEX --core CORE --run-dir RUN",
-                    "execute the workflow with checkpoints; tasks whose package or tool is missing are recorded as blocked (not executed) with the reason",
+                    "execute the workflow with checkpoints; tasks whose package or tool is missing are recorded as blocked (not executed) with the reason; "
+                    "tasks marked long_running in the workflow definition are started only with --with-long [TASK ...] (after SPEC) and are otherwise "
+                    "recorded as not executed",
                     {"0": "every task executed", "2": "finished; some tasks were not executed or an optional task failed", "1": "a required task failed"},
                     writes="the run directory", specialist_packages="one per stage, see specialists", external_tools="ngspice; Gmsh and Elmer; FreeCAD; KiCad",
                     checkout="AIPE-Core (state validation), AIPE-Registry (index), AIPE-Semiconductor-Database (device data), AIPE-PCB-Agent (boards)"),
@@ -271,7 +273,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     run_dir = Path(args.run_dir) if args.run_dir else Path("runs") / run_id
     runner = _make_runner(args, spec, run_dir, run_id)
     runner.plan()
-    state = runner.run(resume=not args.no_resume, force=args.force, only=set(args.only) if args.only else None)
+    try:
+        state = runner.run(resume=not args.no_resume, force=args.force, only=set(args.only) if args.only else None,
+                           with_long=None if args.with_long is None else set(args.with_long))
+    except WorkflowDefinitionError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     ledger = build_ledger(run_dir)
     print(json.dumps({"run_id": state.run_id, "run_dir": str(run_dir), "status": state.status,
                       "tasks": {k: v.status for k, v in state.tasks.items()}, **_outcome(state),
@@ -446,6 +453,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--no-resume", action="store_true", help="ignore existing checkpoints in the run directory")
     p.add_argument("--force", action="store_true", help="re-run every task even if inputs are unchanged")
     p.add_argument("--only", nargs="*", help="run only these tasks (and whatever they invalidate downstream)")
+    p.add_argument("--with-long", nargs="*", metavar="TASK", help="also start the long-running tasks (tens of minutes or more each): all of "
+                                                                 "them, or only those named (write it after SPEC). Without this option they are reported as not executed")
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("status", help="show the checkpoint state of a run")
     p.add_argument("run")

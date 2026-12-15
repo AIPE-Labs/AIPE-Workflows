@@ -55,8 +55,16 @@ class TaskSpec:
     tools: list[str] = field(default_factory=list)
     description: str = ""
     parameters: dict[str, Any] = field(default_factory=dict)
+    # A task that takes tens of minutes or more. `run` starts it only when asked (run --with-long); otherwise it is
+    # reported as not executed, with that reason.
+    long_running: bool = False
 
     def to_dict(self) -> dict:
+        # `long_running` is written only when set: this dictionary is part of every task's input hash, and a key added
+        # to all tasks would invalidate the checkpoints of every existing run.
+        return {**self._base_dict(), **({"long_running": True} if self.long_running else {})}
+
+    def _base_dict(self) -> dict:
         return {"id": self.id, "capability": self.capability, "adapter": self.adapter, "depends_on": list(self.depends_on),
                 "inputs": dict(self.inputs), "outputs": list(self.outputs), "gate": self.gate, "optional": self.optional,
                 "tools": list(self.tools), "description": self.description, "parameters": dict(self.parameters)}
@@ -133,7 +141,8 @@ def parse_workflow_definition(data: dict, source_path: Optional[str] = None) -> 
                               depends_on=list(raw.get("depends_on", []) or []), inputs=dict(inputs),
                               outputs=list(raw.get("outputs", []) or []), gate=gate, optional=bool(raw.get("optional", False)),
                               tools=list(raw.get("tools", []) or []), description=raw.get("description", ""),
-                              parameters=dict(raw.get("parameters", {}) or {})))
+                              parameters=dict(raw.get("parameters", {}) or {}),
+                              long_running=bool(raw.get("long_running", False))))
     definition = WorkflowDefinition(id=data["id"], name=data["name"], description=data["description"], tasks=tasks,
                                     engineering_state_version=state["schema_version"], source_path=source_path,
                                     metadata=dict(data.get("metadata", {}) or {}))

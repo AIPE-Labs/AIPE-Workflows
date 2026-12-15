@@ -45,7 +45,9 @@ def build_ledger(run_dir: str | Path) -> GateLedger:
         envelope_path = resolve_run_path(run_dir, record.get("envelope_path"))
         gate = None
         envelope = None
-        if envelope_path and Path(envelope_path).is_file():
+        # A task that was not executed in this run has no result: an envelope left on disk by an earlier execution
+        # with other inputs is not read, so neither its gate nor its verification metrics appear under this task.
+        if record["status"] != "blocked" and envelope_path and Path(envelope_path).is_file():
             envelope = json.loads(Path(envelope_path).read_text(encoding="utf-8"))
             gate = envelope.get("gate")
         if gate is None:

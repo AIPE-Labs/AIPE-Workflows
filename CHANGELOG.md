@@ -25,8 +25,21 @@ formats.
 - `tools/ci/record_ci_environment.py`: writes the package builds (ngspice, Elmer, Gmsh, FreeCAD) and the runner image
   of a CI run into `RUN/ci-environment.json`.
 
+- **Long-running tasks.** A task of a workflow definition can be marked `long_running: true` (tens of minutes or
+  more). `aipe-workflows run` starts such a task only when asked: `--with-long` for all of them, `--with-long TASK ...`
+  for those named (written after SPEC). Not asked, the task is recorded as not executed with the reason
+  `long-running task not started`, has no envelope, and what depends on it is not executed either; its gate reads
+  `partial` or `blocked`, never `pass`, and the run exits 2. A result the task produced earlier in the same run
+  directory is reused while its inputs and versions are unchanged; after a change it is not reused and not restarted
+  unasked. `plan` shows `long_running` per task. No task of the DAB workflow is marked yet; the attribute is written
+  into a task's input hash only when set, so existing checkpoints stay valid.
+
 ### Changed
 
+- The gate ledger no longer reads an envelope left on disk by an earlier execution when the task was not executed in
+  the current invocation (for example after an input change that blocked it): such a task appears under the gate of
+  the workflow definition, with no verification metrics. Before, the old envelope's gate and metrics were shown next
+  to the status `blocked`.
 - CI compares every run with the thirteen-task reference at 1e-6; until now the four FEM and CAD tasks were checked
   only through headline quantities against the Windows record. That check stays.
 - `aipe-workflows export` also leaves out the node, element and boundary tables of Elmer meshes (13 MB in the DAB
