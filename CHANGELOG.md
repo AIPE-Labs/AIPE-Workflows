@@ -34,6 +34,20 @@ formats.
   unasked. `plan` shows `long_running` per task. No task of the DAB workflow is marked yet; the attribute is written
   into a task's input hash only when set, so existing checkpoints stay valid.
 
+- **Adapter for AIPE-PCB-Agent's command line, not yet part of the DAB workflow.** `aipe_workflows.adapters.pcb_boards`
+  is written against the interface text agreed between the two repositories (AIPE-PCB-Agent
+  `docs/workflows-interface.md`, commit c09fe8d with its announced additions) and calls only the `aipe-pcb` script
+  (`PATH` or `AIPE_PCB_CLI`); nothing of that package is imported. It writes the board request in PCB-Agent's format
+  (the selected discrete device per side, never the top-ranked one, with the nominal bus voltage of the
+  specification), and maps every outcome of the contract: only `generated_clean` completes a routed-board task; a
+  board with open connections or any finding fails it with the counts kept; a partial build (devices placed, ERC run)
+  completes as what it is and cannot pass a gate; refused, failed, not executed after the start, a timeout and an
+  unreadable answer are failed tasks with the reason; without the tool or without KiCad the tasks are not executed.
+  PCB-Agent's own statement of what its result is and is not is quoted verbatim as the validity range.
+  **Tested only against a stand-in script** (`tests/fake_aipe_pcb.py`, 19 tests, summaries validated against
+  PCB-Agent's schemas); it has not run against the real tool or KiCad. The DAB workflow still contains the earlier
+  `pcb-erc-drc` task; the new tasks replace it when AIPE-PCB-Agent v0.4.0 is released and the run against it is green.
+
 ### Changed
 
 - The gate ledger no longer reads an envelope left on disk by an earlier execution when the task was not executed in
