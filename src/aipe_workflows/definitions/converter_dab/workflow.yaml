@@ -290,20 +290,101 @@ tasks:
               step_reimport, analytic_vs_cad, files, warnings]
     gate: cad_pcb
 
-  - id: pcb-erc-drc
+  - id: pcb-primary-devices
     description: >
-      Executed KiCad ERC and DRC (with schematic parity) on the three DAB boards generated and routed by AIPE-PCB-Agent
-      (primary power, secondary power, control). The task only checks; it fails with the counts when any board has ERC/DRC
-      errors, unconnected items or parity errors, so the cad_pcb gate is never shown as passed with unrouted connections.
-    capability: native-erc-drc-verification
-    adapter: aipe_workflows.adapters.pcb_agent:KicadBoardChecksTask
-    depends_on: [requirements]
-    tools: [kicad-cli]
+      Partial build of the primary-power board with AIPE-PCB-Agent for the devices this run selected: requirement set from the
+      board request, schematic, ERC and placement (KiCad). It shows that the selected primary bridge device is on the board
+      and gives the ERC result. Nothing is routed and no DRC is run: the result is not a board and cannot pass the gate.
+    capability: requirement-driven-pcb-generation
+    adapter: aipe_workflows.adapters.pcb_boards:PcbDevicePlacementTask
+    depends_on: [requirements, semiconductor-screening]
     optional: true
     inputs:
       requirements: $task.requirements.requirements
+      semiconductors: $task.semiconductor-screening
     parameters:
-      example_dir: examples/dab-10kw
+      board: primary-power
       timeout_s: 900
-    outputs: [boards, sources, totals, all_clean, kicad_version, pcb_agent_verification_records, example_dir]
+    outputs: [board, outcome, what_this_is, reason, stages_completed, selection_applied, bridge_devices, erc, statement, not_driven_by_the_run, tools]
+    gate: cad_pcb
+
+  - id: pcb-secondary-devices
+    description: >
+      Partial build of the secondary-power board with AIPE-PCB-Agent for the devices this run selected: requirement set from the
+      board request, schematic, ERC and placement (KiCad). It shows that the selected secondary bridge device is on the board
+      and gives the ERC result. Nothing is routed and no DRC is run: the result is not a board and cannot pass the gate.
+    capability: requirement-driven-pcb-generation
+    adapter: aipe_workflows.adapters.pcb_boards:PcbDevicePlacementTask
+    depends_on: [requirements, semiconductor-screening]
+    optional: true
+    inputs:
+      requirements: $task.requirements.requirements
+      semiconductors: $task.semiconductor-screening
+    parameters:
+      board: secondary-power
+      timeout_s: 900
+    outputs: [board, outcome, what_this_is, reason, stages_completed, selection_applied, bridge_devices, erc, statement, not_driven_by_the_run, tools]
+    gate: cad_pcb
+
+  - id: pcb-primary-routed
+    description: >
+      Full build of the primary-power board with AIPE-PCB-Agent: schematic, placement, pours, routing, then ERC, DRC with
+      schematic parity, netlist equality and exports (KiCad). Tens of minutes: started only with `run --with-long`.
+      Completed only when the board is generated and clean; open connections or any ERC/DRC finding fail the task with
+      the counts, so the cad_pcb gate is never shown as passed with an unfinished board.
+    capability: native-erc-drc-verification
+    adapter: aipe_workflows.adapters.pcb_boards:PcbRoutedBoardTask
+    depends_on: [requirements, semiconductor-screening]
+    optional: true
+    long_running: true
+    inputs:
+      requirements: $task.requirements.requirements
+      semiconductors: $task.semiconductor-screening
+    parameters:
+      board: primary-power
+      timeout_s: 6900
+    outputs: [board, outcome, what_this_is, reason, not_clean_reasons, stages_completed, selection_applied, bridge_devices, erc, drc, routing,
+              netlist_equality, exports, statement, not_driven_by_the_run, tools]
+    gate: cad_pcb
+
+  - id: pcb-secondary-routed
+    description: >
+      Full build of the secondary-power board with AIPE-PCB-Agent: schematic, placement, pours, routing, then ERC, DRC with
+      schematic parity, netlist equality and exports (KiCad). Tens of minutes: started only with `run --with-long`.
+      Completed only when the board is generated and clean; open connections or any ERC/DRC finding fail the task with
+      the counts, so the cad_pcb gate is never shown as passed with an unfinished board.
+    capability: native-erc-drc-verification
+    adapter: aipe_workflows.adapters.pcb_boards:PcbRoutedBoardTask
+    depends_on: [requirements, semiconductor-screening]
+    optional: true
+    long_running: true
+    inputs:
+      requirements: $task.requirements.requirements
+      semiconductors: $task.semiconductor-screening
+    parameters:
+      board: secondary-power
+      timeout_s: 6900
+    outputs: [board, outcome, what_this_is, reason, not_clean_reasons, stages_completed, selection_applied, bridge_devices, erc, drc, routing,
+              netlist_equality, exports, statement, not_driven_by_the_run, tools]
+    gate: cad_pcb
+
+  - id: pcb-control-routed
+    description: >
+      Full build of the control board with AIPE-PCB-Agent: schematic, placement, pours, routing, then ERC, DRC with
+      schematic parity, netlist equality and exports (KiCad). Tens of minutes: started only with `run --with-long`.
+      Completed only when the board is generated and clean; open connections or any ERC/DRC finding fail the task with
+      the counts, so the cad_pcb gate is never shown as passed with an unfinished board.
+    capability: native-erc-drc-verification
+    adapter: aipe_workflows.adapters.pcb_boards:PcbRoutedBoardTask
+    depends_on: [requirements, semiconductor-screening]
+    optional: true
+    long_running: true
+    inputs:
+      requirements: $task.requirements.requirements
+      semiconductors: $task.semiconductor-screening
+    parameters:
+      board: control
+      timeout_s: 3600
+    outputs: [board, outcome, what_this_is, reason, not_clean_reasons, stages_completed, selection_applied, bridge_devices, erc, drc, routing,
+              netlist_equality, exports, statement, not_driven_by_the_run, tools]
     gate: cad_pcb

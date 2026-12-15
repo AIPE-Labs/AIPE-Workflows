@@ -143,8 +143,8 @@ def run_self_test(out: Callable[[str], None] = print) -> int:
         graph = TaskGraph(definition)
         position = {task_id: i for i, task_id in enumerate(graph.order)}
         check("independent", "DAB task graph: tasks, and every task ordered after all it depends on",
-              [len(definition.tasks), all(position[d] < position[t.id] for t in definition.tasks for d in t.depends_on)], [14, True],
-              "the definition names fourteen tasks; the order property is the definition of a topological order")
+              [len(definition.tasks), all(position[d] < position[t.id] for t in definition.tasks for d in t.depends_on)], [18, True],
+              "the definition names eighteen tasks; the order property is the definition of a topological order")
         spec = _load_spec(str(DEFINITIONS_DIR / "converter_dab" / "example-specification.yaml"))
         check("independent", "packaged example specification: rated point (W, V in, V out, Hz)",
               [spec["requirements"][k] for k in ("nominal_power_W", "input_voltage_V", "output_voltage_V", "switching_frequency_Hz")],

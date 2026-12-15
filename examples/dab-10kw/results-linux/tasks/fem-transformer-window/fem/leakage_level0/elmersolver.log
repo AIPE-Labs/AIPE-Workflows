@@ -1,4 +1,4 @@
-ELMER SOLVER (v 26.2) STARTED AT: 2026/12/14 14:23:53
+ELMER SOLVER (v 26.2) STARTED AT: 2026/12/15 16:18:55
 ParCommInit: Initialize #PEs: 1
 MAIN: OMP_NUM_THREADS not set. Using only 1 thread per task.
 MAIN: 
@@ -34,7 +34,7 @@ LoadInputFile: Number of Solvers: 4
 LoadInputFile: Number of Bodies: 8
 ElmerMeshReader: Base mesh name: ./mesh
 PrepareMesh: Preparing mesh for the future
-LoadMesh: Elapsed REAL time:     0.0119 (s)
+LoadMesh: Elapsed REAL time:     0.0126 (s)
 MAIN: -------------------------------------
 OptimizeBandwidth: Initial bandwidth for mgdyn2d: 6513
 OptimizeBandwidth: Optimized bandwidth for mgdyn2d: 159
@@ -98,5 +98,5 @@ VtuOutputSolver: Saving number of partitions: 1
 ResultOutputSolver: -------------------------------------
 MAIN: *** Elmer Solver: ALL DONE ***
 MAIN: The end
-SOLVER TOTAL TIME(CPU,REAL):         0.25        0.56
-ELMER SOLVER FINISHED AT: 2026/12/14 14:23:53
+SOLVER TOTAL TIME(CPU,REAL):         0.27        0.56
+ELMER SOLVER FINISHED AT: 2026/12/15 16:18:56

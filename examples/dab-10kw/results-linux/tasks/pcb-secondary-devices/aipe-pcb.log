@@ -1,0 +1,10 @@
+== new-project (exit 0)
+aipe-pcb: written: requirement set written with the board request applied
+
+== build (exit 5)
+aipe-pcb: secondary-power: router budget 6000 s of routing (wall time, the default of this board); work budget: none
+aipe-pcb: secondary-power: schematic ...
+aipe-pcb: secondary-power: schematic ok in 9.1 s
+aipe-pcb: secondary-power: floorplan ...
+aipe-pcb: secondary-power: floorplan ok in 85.0 s
+aipe-pcb: partial: only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings

@@ -5,10 +5,14 @@
 
 Exits non-zero, listing every violated expectation, unless all of these hold:
 
-1. the thirteen tasks that depend only on released capabilities executed, and the one that depends on a capability
-   without a tagged release (the PCB check) is recorded as blocked with a reason, without an envelope;
+1. fifteen tasks executed: the thirteen from requirements to CAD geometry and the two partial PCB builds; the three
+   routed-board tasks are long-running, were not started, and are recorded as not executed with that reason, without
+   an envelope;
 2. the gates say the same: analytical, software, circuit_simulation and field_simulation pass; cad_pcb is partial
-   (the two CAD tasks ran, the PCB check did not); the three human / laboratory gates are not_run;
+   (the CAD tasks and the partial PCB builds ran, no routed board exists); the three human / laboratory gates are
+   not_run;
+2a. each partial PCB build is what it claims and no more: outcome `partial`, the device this run selected is on the
+   board, ERC ran without errors, no DRC and no routing result, made with the pinned AIPE-PCB-Agent release;
 3. every checkout the run recorded is exactly at the release tag named in ``release-tags.json`` (and at the commit,
    where one is given there) and unmodified, and the installed package versions match;
 4. no file the engine wrote contains the absolute location of the run directory;
@@ -25,8 +29,11 @@ from pathlib import Path
 
 EXECUTED = ["requirements", "analytic-sps", "circuit-sim-level1", "circuit-sim-level1-convergence", "circuit-sim-level2", "control-baseline",
             "magnetics-transformer-design", "semiconductor-screening", "thermal-cooling-design",
-            "fem-transformer-window", "fem-heatsink", "cad-transformer", "cad-heatsink"]
-NOT_EXECUTED = ["pcb-erc-drc"]
+            "fem-transformer-window", "fem-heatsink", "cad-transformer", "cad-heatsink",
+            "pcb-primary-devices", "pcb-secondary-devices"]
+NOT_EXECUTED = ["pcb-primary-routed", "pcb-secondary-routed", "pcb-control-routed"]
+# Partial PCB build -> the output of the device screening that names the device it must carry.
+PCB_PARTIAL = {"pcb-primary-devices": "primary_part_number", "pcb-secondary-devices": "secondary_part_number"}
 GATES = {"analytical": "pass", "software": "pass", "circuit_simulation": "pass", "field_simulation": "pass", "cad_pcb": "partial",
          "engineering_review": "not_run", "experimental": "not_run", "hardware_qualification": "not_run"}
 
@@ -103,6 +110,7 @@ def main() -> int:
         expect(record.get("status") == "blocked", f"{task_id}: status {record.get('status')}, expected blocked (not executed)")
         expect(bool(record.get("message")), f"{task_id}: blocked without a reason")
         expect(not (run_dir / "tasks" / task_id / "envelope.json").exists(), f"{task_id}: has an envelope although it was not executed")
+        expect("long-running task not started" in str(record.get("message")), f"{task_id}: not executed for another reason: {record.get('message')}")
 
     gates = {g: s["status"] for g, s in json.loads((run_dir / "verification.json").read_text(encoding="utf-8"))["gates"].items()}
     expect(gates == GATES, f"gate statuses {gates}, expected {GATES}")
@@ -121,6 +129,27 @@ def main() -> int:
     for dist, version in wanted["distributions"].items():
         got = environment.get("aipe_distributions", {}).get(dist)
         expect(got == version, f"installed {dist} is {got}, expected {version}")
+
+    screening_path = run_dir / "tasks" / "semiconductor-screening" / "envelope.json"
+    screening = json.loads(screening_path.read_text(encoding="utf-8"))["outputs"] if screening_path.is_file() else {}
+    pcb_release = wanted.get("command_line_tools", {}).get("aipe-pcb-agent")
+    for task_id, selected in PCB_PARTIAL.items():
+        path = run_dir / "tasks" / task_id / "envelope.json"
+        if not path.is_file():
+            continue   # reported above
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+        out = envelope["outputs"]
+        expect(out.get("outcome") == "partial", f"{task_id}: outcome {out.get('outcome')}, expected partial")
+        expect(out.get("selection_applied") is True, f"{task_id}: selection_applied is {out.get('selection_applied')}")
+        expect((out.get("bridge_devices") or {}).get("mpn") == screening.get(selected),
+               f"{task_id}: board carries {(out.get('bridge_devices') or {}).get('mpn')}, the run selected {screening.get(selected)}")
+        erc, drc = out.get("erc") or {}, out.get("drc") or {}
+        expect(erc.get("executed") is True and erc.get("errors") == 0, f"{task_id}: ERC executed={erc.get('executed')} errors={erc.get('errors')}")
+        expect(not drc.get("executed") and not out.get("routing"), f"{task_id}: a partial build reports a DRC or routing result")
+        expect(envelope["verification"].get("clean") is False, f"{task_id}: a partial build is marked clean")
+        expect(envelope["tool"].get("version") == pcb_release, f"{task_id}: made with aipe-pcb-agent {envelope['tool'].get('version')}, expected {pcb_release}")
+        expect("Not a statement that the board is correct" in envelope["model"].get("validity_range", ""),
+               f"{task_id}: the validity range does not quote AIPE-PCB-Agent's statement")
 
     location = str(run_dir.resolve())
     for path in [run_dir / "run.json", run_dir / "plan.json", run_dir / "verification.json", run_dir / "artifacts" / "index.json",

@@ -53,7 +53,7 @@ jobs:
               assert tool["found"] and tool["qualified"], (name, tool)
           PY
 
-      - name: Plan (every capability registered; only the PCB task may be blocked)
+      - name: Plan (every capability registered; no task blocked)
         working-directory: AIPE-Workflows
         run: |
           set +e
@@ -61,7 +61,7 @@ jobs:
             --checkouts ../releases --core ../releases/AIPE-Core --run-dir ../plan-only --json > ../plan.json
           code=$?
           set -e
-          test $code -eq 0   # the only blocked task, pcb-erc-drc, is optional
+          test $code -eq 0
           python - <<'PY'
           import json
           plan = json.load(open("../plan.json"))
@@ -69,10 +69,12 @@ jobs:
           blocked = sorted(t["id"] for t in plan["tasks"] if t["blockers"])
           print("unregistered:", unregistered, "| blocked:", blocked)
           assert not unregistered, "every task capability must be registered in a tagged manifest or the Registry index"
-          assert blocked == ["pcb-erc-drc"], blocked
+          assert blocked == [], blocked
+          long_running = sorted(t["id"] for t in plan["tasks"] if t["long_running"])
+          assert long_running == ["pcb-control-routed", "pcb-primary-routed", "pcb-secondary-routed"], long_running
           PY
 
-      - name: Run the 10 kW DAB workflow (requirements to CAD geometry; executes ngspice, Gmsh + Elmer and FreeCAD)
+      - name: Run the 10 kW DAB workflow (requirements to CAD geometry and partial PCB builds; executes ngspice, Gmsh + Elmer, FreeCAD and KiCad)
         working-directory: AIPE-Workflows
         run: |
           set +e
@@ -81,10 +83,10 @@ jobs:
           code=$?
           set -e
           cat ../run-result.json
-          for t in fem-transformer-window fem-heatsink cad-transformer cad-heatsink; do
+          for t in fem-transformer-window fem-heatsink cad-transformer cad-heatsink pcb-primary-devices pcb-secondary-devices; do
             test ! -f "../run/tasks/$t/log.txt" || { echo "::group::$t log"; tail -n 60 "../run/tasks/$t/log.txt"; echo "::endgroup::"; }
           done
-          test $code -eq 2   # completed_with_blocked: thirteen tasks executed, the PCB task reported as not executed
+          test $code -eq 2   # completed_with_blocked: fifteen tasks executed, the three routed-board tasks not started
 
       - name: Verify (artifact hashes, Engineering State against Core v0.1.0) and assemble the report
         working-directory: AIPE-Workflows

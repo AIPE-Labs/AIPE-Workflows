@@ -5,35 +5,35 @@
       "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
       "media_type": "application/json",
       "role": "comparison",
-      "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
+      "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
       "uri": "tasks/control-baseline/plant-verification.json"
     },
     {
       "description": "control baseline summary (design, controllers, scenarios)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
+      "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
       "uri": "tasks/control-baseline/control/summary.json"
     },
     {
       "description": "closed-loop host traces fault",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
+      "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
       "uri": "tasks/control-baseline/control/traces_fault.h5"
     },
     {
       "description": "closed-loop host traces input_sag",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
+      "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
       "uri": "tasks/control-baseline/control/traces_input_sag.h5"
     },
     {
       "description": "closed-loop host traces nominal",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
+      "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
       "uri": "tasks/control-baseline/control/traces_nominal.h5"
     },
     {
@@ -69,9 +69,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-14T14:23:23Z",
+  "finished_at": "2026-12-15T16:18:26Z",
   "gate": "analytical",
-  "input_hash": "5f105f7454deaa33c2b4ed06316b72c1995dd063dc4d81390a7209e44ed2f651",
+  "input_hash": "aa66ae3cdb414099e4919037093abe81023efb8a8ce9134156f5aa2986af9651",
   "inputs": {
     "design": {
       "computation_delay_samples": 1,
@@ -421,8 +421,8 @@
     "worst_phase_margin_deg": 55.36086170734188
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "9b28cff561ff358b65837d118b90f03028d1ef432eaf5715e2bc4940de0ae2aa",
-  "started_at": "2026-12-14T14:23:23Z",
+  "source_state_sha256": "82a171b89038ad73d7617bda0bffb81e9ca9187d5c6d15f2c81fe0ea6d39e088",
+  "started_at": "2026-12-15T16:18:26Z",
   "state_proposal": {
     "append": [
       {
@@ -444,31 +444,31 @@
           {
             "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
             "media_type": "application/json",
-            "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
+            "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
             "uri": "tasks/control-baseline/plant-verification.json"
           },
           {
             "description": "control baseline summary (design, controllers, scenarios)",
             "media_type": "application/json",
-            "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
+            "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
             "uri": "tasks/control-baseline/control/summary.json"
           },
           {
             "description": "closed-loop host traces fault",
             "media_type": "application/x-hdf5",
-            "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
+            "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
             "uri": "tasks/control-baseline/control/traces_fault.h5"
           },
           {
             "description": "closed-loop host traces input_sag",
             "media_type": "application/x-hdf5",
-            "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
+            "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
             "uri": "tasks/control-baseline/control/traces_input_sag.h5"
           },
           {
             "description": "closed-loop host traces nominal",
             "media_type": "application/x-hdf5",
-            "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
+            "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
             "uri": "tasks/control-baseline/control/traces_nominal.h5"
           },
           {
@@ -503,9 +503,9 @@
           "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:23:23Z",
+          "created_at": "2026-12-15T16:18:26Z",
           "inputs": [
             "evidence.specification",
             "evidence.analytic-sps-4e6680"
@@ -731,7 +731,7 @@
         }
       }
     },
-    "updated_at": "2026-12-14T14:23:26Z"
+    "updated_at": "2026-12-15T16:18:29Z"
   },
   "status": "completed",
   "task_id": "control-baseline",

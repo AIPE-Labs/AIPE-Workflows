@@ -3,8 +3,8 @@
   "name": "heatsink_3d-h31.1347-level1",
   "description": "Aluminium base plate with straight fins; two 20 W TO-247 footprints as heat-flux boundaries on the bottom; convective film coefficient on the exposed faces; Elmer HeatSolve on Gmsh tetrahedra with a mesh-refinement study and an energy-conservation check.",
   "status": "completed",
-  "created_at": "2026-12-14T14:24:28+00:00",
-  "finished_at": "2026-12-14T14:24:36+00:00",
+  "created_at": "2026-12-15T16:22:41+00:00",
+  "finished_at": "2026-12-15T16:22:49+00:00",
   "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level1",
   "tools": {
     "elmersolver": {
@@ -59,7 +59,7 @@
       },
       "platform": {
         "system": "Linux",
-        "release": "7.0.0-1018-aws",
+        "release": "7.0.0-1020-azure",
         "machine": "x86_64"
       }
     }
@@ -79,9 +79,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level1",
       "returncode": 0,
-      "duration_s": 0.165,
+      "duration_s": 0.164,
       "log": "elmergrid.log",
-      "started_at": "2026-12-14T14:24:34+00:00"
+      "started_at": "2026-12-15T16:22:47+00:00"
     },
     {
       "argv": [
@@ -90,9 +90,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level1",
       "returncode": 0,
-      "duration_s": 1.268,
+      "duration_s": 1.367,
       "log": "elmersolver.log",
-      "started_at": "2026-12-14T14:24:36+00:00"
+      "started_at": "2026-12-15T16:22:48+00:00"
     }
   ],
   "mesh": {
@@ -271,8 +271,8 @@
     }
   },
   "solver_time": {
-    "cpu_s": 0.92,
-    "real_s": 1.24
+    "cpu_s": 0.99,
+    "real_s": 1.31
   },
   "log_scalars": {},
   "boundary_geometry_id_offset": 100,
@@ -291,7 +291,7 @@
     },
     {
       "path": "elmersolver.log",
-      "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+      "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
       "bytes": 10539
     },
     {
@@ -301,7 +301,7 @@
     },
     {
       "path": "mesh/heatsink_t0001.vtu",
-      "sha256": "5c97347529ff7a6ae342ffbf988d1091055f3af3e7b29d3a974e02497cc9ef6a",
+      "sha256": "f7ad167738fffbbda728cb84dc3eee181fe1875af6d2c92c9f4e47944628aee0",
       "bytes": 4272191
     },
     {
@@ -346,7 +346,7 @@
     },
     {
       "path": "scalars.dat.names",
-      "sha256": "cb7d10db060a77ca2b2197eb25ef8232118a3eacc58afbc3fd8fbb214eec2c26",
+      "sha256": "dc29ac242cbd27db3b43eab0b5d4274840b716eb123b6858526701d1c415e822",
       "bytes": 572
     }
   ]

@@ -53,6 +53,7 @@ def record() -> dict:
         "runner": {"image_os": os.environ.get("ImageOS"), "image_version": os.environ.get("ImageVersion"),
                    "machine": platform.machine(), "python": platform.python_version()},
         "packages": {"ngspice (apt)": _dpkg("ngspice"), "elmerfem-csc (apt, ElmerCSC PPA)": _dpkg("elmerfem-csc"),
+                     "kicad (apt, KiCad PPA)": _dpkg("kicad"),
                      "gmsh (wheel)": _wheel("gmsh"), "numpy (wheel)": _wheel("numpy"), "scipy (wheel)": _wheel("scipy"),
                      "freecad (conda)": freecad},
     }

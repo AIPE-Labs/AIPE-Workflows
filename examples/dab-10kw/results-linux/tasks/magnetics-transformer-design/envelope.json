@@ -5,7 +5,7 @@
       "description": "waveform-informed transformer design result (aipe_magnetics_design)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
+      "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
       "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
     }
   ],
@@ -13,9 +13,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-14T14:23:27Z",
+  "finished_at": "2026-12-15T16:18:30Z",
   "gate": "analytical",
-  "input_hash": "b505b2506618ae18fca766ae2113312de9f6c828ac5bd1117338f2a4e00d1bac",
+  "input_hash": "5b52abc93f448c959160709dacc957efbef628e1a46a71ecb5e5e850bdeb834b",
   "inputs": {
     "dataset_sha256": "87c8daae2a7485ccd770046cf87a73f82a4eb58ab0fb7b79ec18bcdfcdb8d9de",
     "request": {
@@ -1583,8 +1583,8 @@
     "turns_secondary": 10
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "e68022bb166007df06ac2918a7d8059646cd4d6ace4d92d42fabf11e2d7a55fd",
-  "started_at": "2026-12-14T14:23:26Z",
+  "source_state_sha256": "c7425cc290f9fd1138833a8b33a71013191d47e4bb550b58dabc1fb71a4725e4",
+  "started_at": "2026-12-15T16:18:29Z",
   "state_proposal": {
     "append": [
       {
@@ -1647,7 +1647,7 @@
           {
             "description": "waveform-informed transformer design result (aipe_magnetics_design)",
             "media_type": "application/json",
-            "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
+            "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
             "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
           }
         ],
@@ -1658,9 +1658,9 @@
           "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:23:26Z",
+          "created_at": "2026-12-15T16:18:29Z",
           "inputs": [
             "evidence.specification",
             "evidence.analytic-sps-4e6680"
@@ -2283,7 +2283,7 @@
         }
       }
     },
-    "updated_at": "2026-12-14T14:23:27Z"
+    "updated_at": "2026-12-15T16:18:30Z"
   },
   "status": "completed",
   "task_id": "magnetics-transformer-design",

@@ -30,6 +30,9 @@ runs:
     - uses: actions/checkout@v4
       with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.3.0, path: releases/AIPE-CAD-Agent }
 
+    - uses: actions/checkout@v4
+      with: { repository: AIPE-Labs/AIPE-PCB-Agent, ref: v0.4.0, path: releases/AIPE-PCB-Agent }
+
     - uses: actions/setup-python@v5
       with:
         python-version: '3.11'
@@ -96,6 +99,21 @@ runs:
         python -m pip install -e "./AIPE-Workflows[dev,simulation,plot]"
         python -m pip install -r releases/AIPE-Core/requirements-dev.txt -r releases/AIPE-Registry/requirements-dev.txt
         python -m pip freeze > pip-freeze.txt
+    # KiCad 10 for the PCB tasks, by AIPE-PCB-Agent's own recipe (KiCad PPA; the system interpreter carries pcbnew).
+    # AIPE-PCB-Agent itself goes into an environment of its own: its wheel installs a top-level package `automation`,
+    # and the engine calls only its `aipe-pcb` script.
+    - name: Install KiCad 10 (KiCad PPA) and AIPE-PCB-Agent in its own environment
+      shell: bash
+      run: |
+        echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99-keep-downloads > /dev/null
+        time bash releases/AIPE-PCB-Agent/automation/setup/install_kicad_ubuntu.sh
+        cp -n /var/cache/apt/archives/*.deb apt-archives/ 2>/dev/null || true
+        python -m venv "$RUNNER_TEMP/aipe-pcb-agent"
+        "$RUNNER_TEMP/aipe-pcb-agent/bin/python" -m pip install ./releases/AIPE-PCB-Agent
+        echo "AIPE_PCB_CLI=$RUNNER_TEMP/aipe-pcb-agent/bin/aipe-pcb" >> "$GITHUB_ENV"
+        "$RUNNER_TEMP/aipe-pcb-agent/bin/aipe-pcb" --version
+        "$RUNNER_TEMP/aipe-pcb-agent/bin/aipe-pcb" doctor --require-kicad
+
     - name: Device data are read from the tagged checkout, not from the installed aipe-devices package
       shell: bash
       run: echo "AIPE_SEMICONDUCTOR_DB_DIR=$GITHUB_WORKSPACE/releases/AIPE-Semiconductor-Database" >> "$GITHUB_ENV"

@@ -9,8 +9,8 @@
   "description": "Aluminium base plate with straight fins; two 20 W TO-247 footprints as heat-flux boundaries on the bottom; convective film coefficient on the exposed faces; Elmer HeatSolve on Gmsh tetrahedra with a mesh-refinement study and an energy-conservation check.",
   "status": "executed",
   "status_note": "",
-  "created_at": "2026-12-14T14:24:24+00:00",
-  "finished_at": "2026-12-14T14:24:36+00:00",
+  "created_at": "2026-12-15T16:22:37+00:00",
+  "finished_at": "2026-12-15T16:22:49+00:00",
   "parameters": {
     "base_length_m": 0.08099197532160482,
     "base_width_m": 0.06462391382662835,
@@ -150,9 +150,9 @@
     "Linear, temperature-independent aluminium conductivity; no contact resistances."
   ],
   "timing": {
-    "level0_s": 3.579,
-    "level1_s": 7.967,
-    "total_s": 11.547
+    "level0_s": 3.761,
+    "level1_s": 8.231,
+    "total_s": 11.993
   },
   "tools": {
     "elmersolver": {
@@ -207,7 +207,7 @@
       },
       "platform": {
         "system": "Linux",
-        "release": "7.0.0-1018-aws",
+        "release": "7.0.0-1020-azure",
         "machine": "x86_64"
       }
     }
@@ -226,7 +226,7 @@
         "tools": [],
         "inputs": []
       },
-      "timestamp": "2026-12-14T14:24:24+00:00",
+      "timestamp": "2026-12-15T16:22:37+00:00",
       "artifacts": [],
       "review_status": "unreviewed"
     },
@@ -261,11 +261,11 @@
           "assumption.heatsink_3d.parameters"
         ]
       },
-      "timestamp": "2026-12-14T14:24:24+00:00",
+      "timestamp": "2026-12-15T16:22:37+00:00",
       "artifacts": [
         {
           "uri": "h31.1347_level0/case.json",
-          "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23"
+          "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1"
         }
       ],
       "review_status": "unreviewed"
@@ -301,11 +301,11 @@
           "assumption.heatsink_3d.parameters"
         ]
       },
-      "timestamp": "2026-12-14T14:24:24+00:00",
+      "timestamp": "2026-12-15T16:22:37+00:00",
       "artifacts": [
         {
           "uri": "h31.1347_level1/case.json",
-          "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5"
+          "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686"
         }
       ],
       "review_status": "unreviewed"

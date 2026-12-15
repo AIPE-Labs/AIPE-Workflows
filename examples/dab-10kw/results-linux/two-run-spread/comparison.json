@@ -10,15 +10,15 @@
   },
   "environment_differences": [],
   "summary": {
-    "tasks_compared": 13,
+    "tasks_compared": 15,
     "tasks_only_in_reference": [],
     "tasks_only_in_candidate": [],
-    "values_compared": 3208,
-    "values_identical": 3208,
-    "values_differing": 0,
-    "values_outside_tolerance": 0,
+    "values_compared": 3370,
+    "values_identical": 3358,
+    "values_differing": 12,
+    "values_outside_tolerance": 12,
     "values_not_compared": 0,
-    "max_rel_diff": 0.0
+    "max_rel_diff": 0.05263157894736842
   },
   "tasks": {
     "analytic-sps": {
@@ -369,6 +369,204 @@
         "id": "aipe.magnetics-design.waveform-informed-design",
         "name": "aipe_magnetics_design",
         "version": "0.8.0"
+      }
+    },
+    "pcb-primary-devices": {
+      "compared": 81,
+      "identical": 75,
+      "differing": 6,
+      "outside_tolerance": 6,
+      "max_rel_diff": 0.05263157894736842,
+      "differences": [
+        {
+          "path": "erc.report",
+          "reference": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
+          "candidate": "verification/erc/20261215T161848Z-erc-ea8ac9da/erc.json",
+          "abs_diff": null,
+          "rel_diff": null,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "timestamps.finished_utc",
+          "reference": "2026-12-15T16:20:34.712011+00:00",
+          "candidate": "2026-12-15T16:20:08.536996+00:00",
+          "abs_diff": null,
+          "rel_diff": null,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "timestamps.started_utc",
+          "reference": "2026-12-15T16:19:04.683665+00:00",
+          "candidate": "2026-12-15T16:18:39.510697+00:00",
+          "abs_diff": null,
+          "rel_diff": null,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "wall_time_s.schematic",
+          "reference": 9.5,
+          "candidate": 9.0,
+          "abs_diff": 0.5,
+          "rel_diff": 0.05263157894736842,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "wall_time_s.total",
+          "reference": 90.1,
+          "candidate": 89.0,
+          "abs_diff": 1.0999999999999943,
+          "rel_diff": 0.012208657047724688,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "wall_time_s.floorplan",
+          "reference": 80.6,
+          "candidate": 80.0,
+          "abs_diff": 0.5999999999999943,
+          "rel_diff": 0.007444168734491245,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        }
+      ],
+      "not_compared": [],
+      "provenance_differences": [
+        "erc.report_sha256",
+        "request.sha256"
+      ],
+      "only_in_reference": [],
+      "only_in_candidate": [],
+      "status": "compared",
+      "reference_envelope_status": "completed",
+      "candidate_envelope_status": "completed",
+      "reference_model": {
+        "id": "aipe-pcb-board-build",
+        "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+        "version": "10.0.9"
+      },
+      "candidate_model": {
+        "id": "aipe-pcb-board-build",
+        "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+        "version": "10.0.9"
+      },
+      "reference_tool": {
+        "id": "aipe.pcb-agent",
+        "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+        "version": "0.4.0"
+      },
+      "candidate_tool": {
+        "id": "aipe.pcb-agent",
+        "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+        "version": "0.4.0"
+      }
+    },
+    "pcb-secondary-devices": {
+      "compared": 81,
+      "identical": 75,
+      "differing": 6,
+      "outside_tolerance": 6,
+      "max_rel_diff": 0.0219780219780219,
+      "differences": [
+        {
+          "path": "erc.report",
+          "reference": "verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
+          "candidate": "verification/erc/20261215T162017Z-erc-6aa31139/erc.json",
+          "abs_diff": null,
+          "rel_diff": null,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "timestamps.finished_utc",
+          "reference": "2026-12-15T16:22:09.490973+00:00",
+          "candidate": "2026-12-15T16:21:41.599363+00:00",
+          "abs_diff": null,
+          "rel_diff": null,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "timestamps.started_utc",
+          "reference": "2026-12-15T16:20:35.471376+00:00",
+          "candidate": "2026-12-15T16:20:09.139966+00:00",
+          "abs_diff": null,
+          "rel_diff": null,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "wall_time_s.schematic",
+          "reference": 9.1,
+          "candidate": 8.9,
+          "abs_diff": 0.1999999999999993,
+          "rel_diff": 0.0219780219780219,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "wall_time_s.total",
+          "reference": 94.1,
+          "candidate": 92.4,
+          "abs_diff": 1.6999999999999886,
+          "rel_diff": 0.01806588735387873,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "wall_time_s.floorplan",
+          "reference": 85.0,
+          "candidate": 83.5,
+          "abs_diff": 1.5,
+          "rel_diff": 0.01764705882352941,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        }
+      ],
+      "not_compared": [],
+      "provenance_differences": [
+        "erc.report_sha256",
+        "request.sha256"
+      ],
+      "only_in_reference": [],
+      "only_in_candidate": [],
+      "status": "compared",
+      "reference_envelope_status": "completed",
+      "candidate_envelope_status": "completed",
+      "reference_model": {
+        "id": "aipe-pcb-board-build",
+        "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+        "version": "10.0.9"
+      },
+      "candidate_model": {
+        "id": "aipe-pcb-board-build",
+        "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+        "version": "10.0.9"
+      },
+      "reference_tool": {
+        "id": "aipe.pcb-agent",
+        "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+        "version": "0.4.0"
+      },
+      "candidate_tool": {
+        "id": "aipe.pcb-agent",
+        "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+        "version": "0.4.0"
       }
     },
     "requirements": {

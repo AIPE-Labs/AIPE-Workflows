@@ -138,9 +138,67 @@
         },
         {
           "errors": [],
-          "message": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
+          "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed)",
           "status": "blocked",
-          "task": "pcb-erc-drc",
+          "task": "pcb-control-routed",
+          "verification": {}
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "pcb-primary-devices",
+          "verification": {
+            "clean": false,
+            "drc_errors": null,
+            "drc_executed": false,
+            "drc_warnings": null,
+            "erc_errors": 0,
+            "erc_executed": true,
+            "erc_warnings": 0,
+            "open_connections": null,
+            "outcome": "partial",
+            "routing_counts_depend_on_machine_speed": null,
+            "routing_stopped_by": null,
+            "schematic_parity_errors": null,
+            "selection_applied": true,
+            "task_checks_passed": true
+          }
+        },
+        {
+          "errors": [],
+          "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed)",
+          "status": "blocked",
+          "task": "pcb-primary-routed",
+          "verification": {}
+        },
+        {
+          "errors": [],
+          "message": "",
+          "status": "completed",
+          "task": "pcb-secondary-devices",
+          "verification": {
+            "clean": false,
+            "drc_errors": null,
+            "drc_executed": false,
+            "drc_warnings": null,
+            "erc_errors": 0,
+            "erc_executed": true,
+            "erc_warnings": 0,
+            "open_connections": null,
+            "outcome": "partial",
+            "routing_counts_depend_on_machine_speed": null,
+            "routing_stopped_by": null,
+            "schematic_parity_errors": null,
+            "selection_applied": true,
+            "task_checks_passed": true
+          }
+        },
+        {
+          "errors": [],
+          "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed)",
+          "status": "blocked",
+          "task": "pcb-secondary-routed",
           "verification": {}
         }
       ],

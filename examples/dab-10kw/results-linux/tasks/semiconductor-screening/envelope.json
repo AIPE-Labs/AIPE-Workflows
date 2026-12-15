@@ -27,9 +27,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-14T14:23:58Z",
+  "finished_at": "2026-12-15T16:19:02Z",
   "gate": "analytical",
-  "input_hash": "90b30545cfd696307bc954c6ec2e9d313be195ef4f9cd071de210daf81a6bdae",
+  "input_hash": "0891753ba0e654fe58c18eec43e3667be5e3b600305b02c7c6331d7ef7613c62",
   "inputs": {
     "ambient_K": 313.15,
     "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
@@ -1329,8 +1329,8 @@
     }
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "03de21ee4ef50df95a9c59cd1bf2c7c5de4460590d53efda56ddc5f407004a7e",
-  "started_at": "2026-12-14T14:23:58Z",
+  "source_state_sha256": "13bc9a9db78a4ff33e7fca1c1c31f5fd8bacca89fc1ed95d3fcce76a8610a14a",
+  "started_at": "2026-12-15T16:19:02Z",
   "state_proposal": {
     "append": [
       {
@@ -1439,9 +1439,9 @@
           "activity": "Screen canonical and candidate SiC devices against derating, current margin, ZVS condition and junction headroom; evaluate losses of the selected devices on the sampled waveforms.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:23:58Z",
+          "created_at": "2026-12-15T16:19:02Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -2083,7 +2083,7 @@
         }
       }
     },
-    "updated_at": "2026-12-14T14:23:59Z"
+    "updated_at": "2026-12-15T16:19:04Z"
   },
   "status": "completed",
   "task_id": "semiconductor-screening",

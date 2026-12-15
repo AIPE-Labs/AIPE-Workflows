@@ -144,8 +144,8 @@ def describe() -> dict:
                     "tasks marked long_running in the workflow definition are started only with --with-long [TASK ...] (after SPEC) and are otherwise "
                     "recorded as not executed",
                     {"0": "every task executed", "2": "finished; some tasks were not executed or an optional task failed", "1": "a required task failed"},
-                    writes="the run directory", specialist_packages="one per stage, see specialists", external_tools="ngspice; Gmsh and Elmer; FreeCAD; KiCad",
-                    checkout="AIPE-Core (state validation), AIPE-Registry (index), AIPE-Semiconductor-Database (device data), AIPE-PCB-Agent (boards)"),
+                    writes="the run directory", specialist_packages="one per stage, see specialists", external_tools="ngspice; Gmsh and Elmer; FreeCAD; KiCad 10 with the aipe-pcb script of AIPE-PCB-Agent (own environment, AIPE_PCB_CLI)",
+                    checkout="AIPE-Core (state validation), AIPE-Registry (index), AIPE-Semiconductor-Database (device data)"),
             command("aipe-workflows status RUN", "task statuses of a run: executed, not_executed with reasons, failed, gates", {"0": "always"}),
             command("aipe-workflows verify RUN --core CORE", "rebuild the gate ledger, re-hash every artifact, re-validate the final state",
                     {"0": "no problem found", "1": "an artifact is missing or changed, or the state is invalid"}, writes="RUN/verification.json",

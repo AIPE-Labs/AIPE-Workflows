@@ -1,6 +1,6 @@
 # Simulation-driven dual-active-bridge converter design — engineering review package
 
-Run `dab-10kw-linux-reference` · workflow `aipe.workflow.converter-dab` · status **completed_with_blocked** · created 2026-12-14T14:23:12Z · specification hash `d38c34a8afa2a50c`
+Run `dab-10kw-linux-reference` · workflow `aipe.workflow.converter-dab` · status **completed_with_blocked** · created 2026-12-15T16:18:14Z · specification hash `d38c34a8afa2a50c`
 
 ## 1. Requirements and specification
 
@@ -29,7 +29,7 @@ Run `dab-10kw-linux-reference` · workflow `aipe.workflow.converter-dab` · stat
 
 ## 2. Environment
 
-Platform: Linux 7.0.0-1018-aws (x86_64); Python 3.11.18
+Platform: Linux 7.0.0-1020-azure (x86_64); Python 3.11.18
 
 | Tool | Found | Version | Qualified | Path |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Platform: Linux 7.0.0-1018-aws (x86_64); Python 3.11.18
 | freecad | True | 1.1.3 | True | `/home/runner/micromamba/envs/freecad/bin/freecadcmd` |
 | git | True | 2.56.1 | not tested | `/usr/bin/git` |
 | gmsh | True | 4.15.2 | True | `/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gmsh.py` |
-| kicad-cli | False |  | not tested | `` |
+| kicad-cli | True | 10.0.9 | True | `/usr/bin/kicad-cli` |
 | ltspice | False |  | not tested | `` |
 | ngspice | True | 42 | True | `/usr/bin/ngspice` |
 | node | True | 22.23.5 | not tested | `/usr/local/bin/node` |
@@ -45,7 +45,7 @@ Platform: Linux 7.0.0-1018-aws (x86_64); Python 3.11.18
 | python | True | 3.11.18 | not tested | `/opt/hostedtoolcache/Python/3.11.18/x64/bin/python` |
 | xyce | False |  | not tested | `` |
 
-Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, aipe-electrical 0.6.0, aipe-fieldsim 0.3.0, aipe-magnetics-database 0.5.0, aipe-magnetics-design 0.8.0, aipe-thermal 0.3.2, aipe-workflows 0.4.0
+Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, aipe-electrical 0.6.0, aipe-fieldsim 0.3.0, aipe-magnetics-database 0.5.0, aipe-magnetics-design 0.8.0, aipe-thermal 0.3.2, aipe-workflows 0.5.0
 
 | Repository checkout | Release tag | Commit | Modified |
 | --- | --- | --- | --- |
@@ -55,13 +55,14 @@ Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, ai
 | AIPE-Field-Simulation | v0.3.0 | `692243102100` | no |
 | AIPE-Magnetics-Database | v0.5.0 | `59bd6138d39e` | no |
 | AIPE-Magnetics-Design | v0.8.0 | `ee9d704fedd6` | no |
+| AIPE-PCB-Agent | v0.4.0 | `6abb8f86fa21` | no |
 | AIPE-Registry | v0.3.5 | `7dca1c1155c9` | no |
 | AIPE-Semiconductor-Database | v3.4.1 | `1812ed13b1f5` | no |
 | AIPE-Thermal-Design | v0.3.2 | `8d3d846d7bf9` | no |
 
 ## 3. Task execution
 
-13 of 14 tasks executed in this run. A task shown as **blocked** was not executed and has no result here; its gate is not passed.
+15 of 18 tasks executed in this run. A task shown as **blocked** was not executed and has no result here; its gate is not passed.
 
 | Task | Gate | Status | Tool | Message |
 | --- | --- | --- | --- | --- |
@@ -75,7 +76,11 @@ Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, ai
 | fem-heatsink | field_simulation | **completed** | tool.elmer 26.2 |  |
 | fem-transformer-window | field_simulation | **completed** | tool.elmer 26.2 |  |
 | magnetics-transformer-design | analytical | **completed** | aipe.magnetics-design.waveform-informed-design 0.8.0 |  |
-| pcb-erc-drc | cad_pcb | **blocked** |   | kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it) |
+| pcb-control-routed | cad_pcb | **blocked** |   | long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed) |
+| pcb-primary-devices | cad_pcb | **completed** | aipe.pcb-agent 0.4.0 |  |
+| pcb-primary-routed | cad_pcb | **blocked** |   | long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed) |
+| pcb-secondary-devices | cad_pcb | **completed** | aipe.pcb-agent 0.4.0 |  |
+| pcb-secondary-routed | cad_pcb | **blocked** |   | long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed) |
 | requirements | software | **completed** | aipe.core.validate 0.1.0 |  |
 | semiconductor-screening | analytical | **completed** | aipe.semiconductor-database.dab-screening 3.4.1 |  |
 | thermal-cooling-design | analytical | **completed** | aipe.thermal-design.cooling-screening 0.3.2 |  |
@@ -447,6 +452,70 @@ Verification metrics:
 
 Model: `aipe-magnetics-waveform-informed-transformer` v0.8.0 — validity: analytical: exact harmonics, per-layer Dowell, iGSE on the actual flux, 1-D leakage, lumped/network thermal; no FEA, no insulation design
 
+### pcb-primary-devices
+
+| Output | Value |
+| --- | --- |
+| board | primary-power |
+| expected_bridge_mpn | C4MS047120K |
+| failed_stage | None |
+| outcome | partial |
+| reason | only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings |
+| routing | None |
+| selection_applied | True |
+| what_this_is | partial build: the run's devices are placed and ERC was executed; nothing was routed and no DRC was run; not a board |
+
+Verification metrics:
+
+- clean: False
+- drc_errors: None
+- drc_executed: False
+- drc_warnings: None
+- erc_errors: 0
+- erc_executed: True
+- erc_warnings: 0
+- open_connections: None
+- outcome: partial
+- routing_counts_depend_on_machine_speed: None
+- routing_stopped_by: None
+- schematic_parity_errors: None
+- selection_applied: True
+- task_checks_passed: True
+
+Model: `aipe-pcb-board-build` v10.0.9 — validity: A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.
+
+### pcb-secondary-devices
+
+| Output | Value |
+| --- | --- |
+| board | secondary-power |
+| expected_bridge_mpn | C3M0025065K |
+| failed_stage | None |
+| outcome | partial |
+| reason | only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings |
+| routing | None |
+| selection_applied | True |
+| what_this_is | partial build: the run's devices are placed and ERC was executed; nothing was routed and no DRC was run; not a board |
+
+Verification metrics:
+
+- clean: False
+- drc_errors: None
+- drc_executed: False
+- drc_warnings: None
+- erc_errors: 0
+- erc_executed: True
+- erc_warnings: 0
+- open_connections: None
+- outcome: partial
+- routing_counts_depend_on_machine_speed: None
+- routing_stopped_by: None
+- schematic_parity_errors: None
+- selection_applied: True
+- task_checks_passed: True
+
+Model: `aipe-pcb-board-build` v10.0.9 — validity: A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.
+
 ### requirements
 
 | Output | Value |
@@ -594,7 +663,7 @@ Model: `aipe-thermal-cooling-comparison-and-stage-a` v1.0.0 — validity: analyt
 | software | **pass** | requirements:completed  |
 | circuit_simulation | **pass** | circuit-sim-level1:completed, circuit-sim-level1-convergence:completed, circuit-sim-level2:completed  |
 | field_simulation | **pass** | fem-heatsink:completed, fem-transformer-window:completed  |
-| cad_pcb | **partial** | cad-heatsink:completed, cad-transformer:completed, pcb-erc-drc:blocked  |
+| cad_pcb | **partial** | cad-heatsink:completed, cad-transformer:completed, pcb-control-routed:blocked, pcb-primary-devices:completed, pcb-primary-routed:blocked, pcb-secondary-devices:completed, pcb-secondary-routed:blocked  |
 | engineering_review | **not_run** | — no record: requires human review / laboratory measurement / hardware qualification outside this workflow |
 | experimental | **not_run** | — no record: requires human review / laboratory measurement / hardware qualification outside this workflow |
 | hardware_qualification | **not_run** | — no record: requires human review / laboratory measurement / hardware qualification outside this workflow |
@@ -603,7 +672,9 @@ Passing an earlier gate does not imply a later one has passed. Experimental meas
 
 ## 6. Blocked and failed items
 
-- BLOCKED `pcb-erc-drc`: kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)
+- BLOCKED `pcb-control-routed`: long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed)
+- BLOCKED `pcb-primary-routed`: long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed)
+- BLOCKED `pcb-secondary-routed`: long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed)
 
 ## 7. Engineering State
 

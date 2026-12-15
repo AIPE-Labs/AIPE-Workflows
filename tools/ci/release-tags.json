@@ -1,5 +1,5 @@
 {
-  "comment": "The tagged releases the DAB workflow is executed against in CI. .github/workflows/validate.yml checks out exactly these tags; tools/ci/check_dab_run.py fails the job when a run was made against another tag or another commit.",
+  "comment": "The tagged releases the DAB workflow is executed against in CI. .github/workflows/validate.yml checks out exactly these tags; tools/ci/check_dab_run.py fails the job when a run was made against another tag or another commit. `command_line_tools` are capabilities installed into an environment of their own and called through their command line; their version is read from the envelopes of the tasks that call them.",
   "repositories": {
     "AIPE-Core": {
       "tag": "v0.2.3",
@@ -36,6 +36,10 @@
     "AIPE-CAD-Agent": {
       "tag": "v0.3.0",
       "commit": "fc5f8980e93d13b066be1aadcf3014843e2278fe"
+    },
+    "AIPE-PCB-Agent": {
+      "tag": "v0.4.0",
+      "commit": "6abb8f86fa21be39d0dc9d58d29eceab9b334773"
     }
   },
   "distributions": {
@@ -47,5 +51,8 @@
     "aipe-magnetics-design": "0.8.0",
     "aipe-fieldsim": "0.3.0",
     "aipe-cad": "0.3.0"
+  },
+  "command_line_tools": {
+    "aipe-pcb-agent": "0.4.0"
   }
 }

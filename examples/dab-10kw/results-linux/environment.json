@@ -8,7 +8,7 @@
     "aipe-magnetics-database": "0.5.0",
     "aipe-magnetics-design": "0.8.0",
     "aipe-thermal": "0.3.2",
-    "aipe-workflows": "0.4.0"
+    "aipe-workflows": "0.5.0"
   },
   "checkouts": [
     {
@@ -54,6 +54,13 @@
       "tag": "v0.8.0"
     },
     {
+      "commit": "6abb8f86fa21be39d0dc9d58d29eceab9b334773",
+      "dirty": false,
+      "name": "AIPE-PCB-Agent",
+      "origin": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
+      "tag": "v0.4.0"
+    },
+    {
       "commit": "7dca1c1155c9a2277f59a855c37d52236c154276",
       "dirty": false,
       "name": "AIPE-Registry",
@@ -75,13 +82,13 @@
       "tag": "v0.3.2"
     }
   ],
-  "created_at": "2026-12-14T14:23:11Z",
+  "created_at": "2026-12-15T16:18:14Z",
   "platform": {
     "machine": "x86_64",
-    "node": "ip-10-0-136-0",
-    "release": "7.0.0-1018-aws",
+    "node": "runnervmdxvd2",
+    "release": "7.0.0-1020-azure",
     "system": "Linux",
-    "version": "#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026"
+    "version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026"
   },
   "python": {
     "executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
@@ -108,7 +115,6 @@
     "yaml": "6.0.2"
   },
   "recommendations": [
-    "KiCad command line missing: winget install KiCad.KiCad --scope user (per-user, no admin) or https://www.kicad.org/download/",
     "OpenFOAM missing: Windows: WSL2 + openfoam.com packages or docker; not provided by winget",
     "Xyce missing: https://xyce.sandia.gov/downloads/",
     "LTspice (optional free proprietary) missing: winget install AnalogDevices.LTspice (optional validation route only)"
@@ -131,7 +137,7 @@
         "returncode_solver": 0,
         "test": "2-D slab steady heat conduction, analytic T_max = 305 K"
       },
-      "qualification_dir": "/tmp/aipe-doctor-_q_pev1k/elmer",
+      "qualification_dir": "/tmp/aipe-doctor-w9n3tz15/elmer",
       "qualified": true,
       "release_label": "usr",
       "required_for": [
@@ -139,7 +145,7 @@
       ],
       "source": "PATH",
       "version": "26.2",
-      "version_output": "ELMER SOLVER (v 26.2) STARTED AT: 2026/12/14 14:23:10\nParCommInit: Initialize #PEs: 1\nMAIN: OMP_NUM_THREADS not set. Using only 1 thread per task.\nMAIN: \nMAIN: =============================================================\nMAIN: ElmerSolver finite element software, Welcome!\nMAIN: This program is free"
+      "version_output": "ELMER SOLVER (v 26.2) STARTED AT: 2026/12/15 16:18:13\nParCommInit: Initialize #PEs: 1\nMAIN: OMP_NUM_THREADS not set. Using only 1 thread per task.\nMAIN: \nMAIN: =============================================================\nMAIN: ElmerSolver finite element software, Welcome!\nMAIN: This program is free"
     },
     "freecad": {
       "found": true,
@@ -156,7 +162,7 @@
         "step_written": true,
         "test": "Part box 10x20x30 mm volume and STEP export"
       },
-      "qualification_dir": "/tmp/aipe-doctor-_q_pev1k/freecad",
+      "qualification_dir": "/tmp/aipe-doctor-w9n3tz15/freecad",
       "qualified": true,
       "required_for": [
         "cad_pcb"
@@ -191,7 +197,7 @@
         "test": "gmsh python module unit cube tetrahedral mesh",
         "tetrahedra": 1140
       },
-      "qualification_dir": "/tmp/aipe-doctor-_q_pev1k/gmsh",
+      "qualification_dir": "/tmp/aipe-doctor-w9n3tz15/gmsh",
       "qualified": true,
       "required_for": [
         "field_simulation"
@@ -200,19 +206,26 @@
       "version": "4.15.2"
     },
     "kicad-cli": {
-      "found": false,
+      "found": true,
       "id": "kicad-cli",
       "install_hint": "winget install KiCad.KiCad --scope user (per-user, no admin) or https://www.kicad.org/download/",
       "licence": "GPL-3.0-or-later",
       "name": "KiCad command line",
-      "path": null,
-      "qualification": null,
-      "qualified": null,
+      "path": "/usr/bin/kicad-cli",
+      "qualification": {
+        "output": "10.0.9",
+        "passed": true,
+        "returncode": 0,
+        "test": "kicad-cli version query (no project checks)"
+      },
+      "qualification_dir": "/tmp/aipe-doctor-w9n3tz15/kicad-cli",
+      "qualified": true,
       "required_for": [
         "cad_pcb"
       ],
-      "source": null,
-      "version": null
+      "source": "PATH",
+      "version": "10.0.9",
+      "version_output": "10.0.9"
     },
     "ltspice": {
       "found": false,
@@ -241,7 +254,7 @@
         "returncode": 0,
         "test": "RC step response at one time constant"
       },
-      "qualification_dir": "/tmp/aipe-doctor-_q_pev1k/ngspice",
+      "qualification_dir": "/tmp/aipe-doctor-w9n3tz15/ngspice",
       "qualified": true,
       "required_for": [
         "circuit_simulation"

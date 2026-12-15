@@ -12,28 +12,28 @@
       "description": "dab_transformer fcstd",
       "media_type": "application/octet-stream",
       "role": "cad_fcstd",
-      "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf",
+      "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c",
       "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd"
     },
     {
       "description": "dab_transformer step",
       "media_type": "model/step",
       "role": "cad_step",
-      "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e",
+      "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f",
       "uri": "tasks/cad-transformer/cad/dab_transformer.step"
     },
     {
       "description": "dab_transformer step_keepouts",
       "media_type": "model/step",
       "role": "cad_step",
-      "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3",
+      "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c",
       "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step"
     },
     {
       "description": "dab_transformer metadata",
       "media_type": "application/json",
       "role": "cad_metadata",
-      "sha256": "912b356af695cdeaf4592de0053fc11c3fc7a85dc6ef9c15d9117591f090c551",
+      "sha256": "1639a18ecf618d4a253c3b49a09fe1a1f54d6af2f9baceb9997bc095941d4870",
       "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json"
     },
     {
@@ -55,9 +55,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-14T14:23:27Z",
+  "finished_at": "2026-12-15T16:18:30Z",
   "gate": "cad_pcb",
-  "input_hash": "673ece4b3a81c846741919649933f98e0b052661eebc9e25321c350395e8b514",
+  "input_hash": "1c5d4c59b1a7a5ebf546af867c83fa34d953204466a18f849d45a5caeb3540f6",
   "inputs": {
     "core": "core.tdk-e70-33-32",
     "params_path": "${RUN_DIR}/tasks/cad-transformer/cad/transformer.params.json"
@@ -200,8 +200,8 @@
     ]
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "c095ac8b9a6aead625de9a8f199d709bb0a0341a03454ce00766e338d7756000",
-  "started_at": "2026-12-14T14:23:27Z",
+  "source_state_sha256": "76b684a0f5c9aa56b13331b191f5c1ecbb84bc57179a1f9d00b546abab9b56f9",
+  "started_at": "2026-12-15T16:18:30Z",
   "state_proposal": {
     "append": [
       {
@@ -229,25 +229,25 @@
           {
             "description": "dab_transformer fcstd",
             "media_type": "application/octet-stream",
-            "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf",
+            "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c",
             "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd"
           },
           {
             "description": "dab_transformer step",
             "media_type": "model/step",
-            "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e",
+            "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f",
             "uri": "tasks/cad-transformer/cad/dab_transformer.step"
           },
           {
             "description": "dab_transformer step_keepouts",
             "media_type": "model/step",
-            "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3",
+            "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c",
             "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step"
           },
           {
             "description": "dab_transformer metadata",
             "media_type": "application/json",
-            "sha256": "912b356af695cdeaf4592de0053fc11c3fc7a85dc6ef9c15d9117591f090c551",
+            "sha256": "1639a18ecf618d4a253c3b49a09fe1a1f54d6af2f9baceb9997bc095941d4870",
             "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json"
           },
           {
@@ -270,9 +270,9 @@
           "activity": "Derive CAD parameters from the magnetics candidate and catalogue core record; build FCStd/STEP in FreeCAD console mode; run interference, fit and clearance checks.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:23:27Z",
+          "created_at": "2026-12-15T16:18:30Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -374,7 +374,7 @@
         }
       }
     },
-    "updated_at": "2026-12-14T14:23:52Z"
+    "updated_at": "2026-12-15T16:18:55Z"
   },
   "status": "completed",
   "task_id": "cad-transformer",

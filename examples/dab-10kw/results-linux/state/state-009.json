@@ -6,8 +6,8 @@
     "name": "AIPE 10 kW DAB simulation-driven benchmark",
     "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
     "purpose": "engineering",
-    "created_at": "2026-12-14T14:23:12Z",
-    "updated_at": "2026-12-14T14:23:59Z",
+    "created_at": "2026-12-15T16:18:14Z",
+    "updated_at": "2026-12-15T16:19:04Z",
     "evidence_refs": [
       "evidence.specification"
     ]
@@ -322,13 +322,13 @@
           {
             "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
+            "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+            "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
@@ -339,8 +339,8 @@
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-12-14T14:23:12Z",
-        "completed_at": "2026-12-14T14:23:15Z",
+        "started_at": "2026-12-15T16:18:15Z",
+        "completed_at": "2026-12-15T16:18:16Z",
         "evidence_refs": [
           "evidence.sim-circuit-sim-level1-4e6680"
         ]
@@ -363,13 +363,13 @@
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
+            "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
+            "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
@@ -380,8 +380,8 @@
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-12-14T14:23:15Z",
-        "completed_at": "2026-12-14T14:23:16Z",
+        "started_at": "2026-12-15T16:18:16Z",
+        "completed_at": "2026-12-15T16:18:17Z",
         "evidence_refs": [
           "evidence.sim-circuit-sim-level1-convergence-4e6680"
         ]
@@ -404,13 +404,13 @@
           {
             "uri": "tasks/circuit-sim-level2/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+            "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+            "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
@@ -421,8 +421,8 @@
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-12-14T14:23:16Z",
-        "completed_at": "2026-12-14T14:23:23Z",
+        "started_at": "2026-12-15T16:18:17Z",
+        "completed_at": "2026-12-15T16:18:26Z",
         "evidence_refs": [
           "evidence.sim-circuit-sim-level2-4e6680"
         ]
@@ -438,14 +438,14 @@
         "model": {
           "uri": "tasks/fem-transformer-window/fem/summary.json",
           "media_type": "application/json",
-          "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+          "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
           "description": "transformer window FEM summary (levels, results, checks, limitations)"
         },
         "outputs": [
           {
             "uri": "tasks/fem-transformer-window/fem/summary.json",
             "media_type": "application/json",
-            "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+            "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
             "description": "transformer window FEM summary (levels, results, checks, limitations)"
           },
           {
@@ -475,13 +475,13 @@
           {
             "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log",
             "media_type": "text/plain",
-            "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+            "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
             "description": "leakage_level0/elmersolver.log"
           },
           {
             "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log",
             "media_type": "text/plain",
-            "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+            "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
             "description": "leakage_level1/elmersolver.log"
           },
           {
@@ -499,18 +499,18 @@
           {
             "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json",
             "media_type": "application/json",
-            "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+            "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
             "description": "leakage_level0/case.json"
           },
           {
             "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json",
             "media_type": "application/json",
-            "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+            "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
             "description": "leakage_level1/case.json"
           }
         ],
-        "started_at": "2026-12-14T14:23:52Z",
-        "completed_at": "2026-12-14T14:23:58Z",
+        "started_at": "2026-12-15T16:18:55Z",
+        "completed_at": "2026-12-15T16:19:02Z",
         "evidence_refs": [
           "evidence.fem-transformer-window-4e6680"
         ]
@@ -618,7 +618,7 @@
         "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:14Z",
         "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
         "inputs": []
       },
@@ -635,7 +635,7 @@
         "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:14Z",
         "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
         "inputs": []
       },
@@ -652,7 +652,7 @@
         "locator": "src/aipe_electrical/converters/dab_sps.py"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:15Z",
         "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
         "tool": {
           "id": "aipe.electrical-design.dab-sps",
@@ -661,7 +661,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification"
@@ -693,7 +693,7 @@
         "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:15Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -706,7 +706,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification",
@@ -723,7 +723,7 @@
         {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
+          "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
           "description": "ngspice log"
         },
         {
@@ -735,13 +735,13 @@
         {
           "uri": "tasks/circuit-sim-level1/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "fa55eb88295f2deff06cedc88209b4bea04473ceaf488037fdee66a1843714b0",
+          "sha256": "8eda485efa12043a70691face1281159933cf8d0b98498b342da88eee513094a",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+          "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
@@ -781,7 +781,7 @@
         "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:15Z",
+        "created_at": "2026-12-15T16:18:16Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -794,7 +794,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification",
@@ -811,7 +811,7 @@
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
+          "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
           "description": "ngspice log"
         },
         {
@@ -823,13 +823,13 @@
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "005ed83ac989fcb3bb1451e43a865294ee33783057d5ce1b3b5c6177c10dba23",
+          "sha256": "ea599cd64ec2b578fe15617c36ac04cc30d93addf71fe1f8a1925dd07252f1c9",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
+          "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
@@ -869,7 +869,7 @@
         "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:16Z",
+        "created_at": "2026-12-15T16:18:17Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -882,7 +882,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification",
@@ -899,7 +899,7 @@
         {
           "uri": "tasks/circuit-sim-level2/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+          "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
           "description": "ngspice log"
         },
         {
@@ -911,13 +911,13 @@
         {
           "uri": "tasks/circuit-sim-level2/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "44e866b28f6621458c19121963233a60ff8fee4e9a58de3b2d7ea2ef907832ae",
+          "sha256": "85e90a1d944bb35ff5ac35263eebaa173a31328890ac034a8986c6b359941e61",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+          "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
@@ -957,7 +957,7 @@
         "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:23Z",
+        "created_at": "2026-12-15T16:18:26Z",
         "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
         "tool": {
           "id": "aipe.electrical-design.dab-control",
@@ -965,7 +965,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification",
@@ -976,31 +976,31 @@
         {
           "uri": "tasks/control-baseline/plant-verification.json",
           "media_type": "application/json",
-          "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
+          "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
           "description": "cycle-averaged plant versus executed ngspice Level 1 runs"
         },
         {
           "uri": "tasks/control-baseline/control/summary.json",
           "media_type": "application/json",
-          "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
+          "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
           "description": "control baseline summary (design, controllers, scenarios)"
         },
         {
           "uri": "tasks/control-baseline/control/traces_fault.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
+          "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
           "description": "closed-loop host traces fault"
         },
         {
           "uri": "tasks/control-baseline/control/traces_input_sag.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
+          "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
           "description": "closed-loop host traces input_sag"
         },
         {
           "uri": "tasks/control-baseline/control/traces_nominal.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
+          "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
           "description": "closed-loop host traces nominal"
         },
         {
@@ -1040,7 +1040,7 @@
         "locator": "src/aipe_magnetics_design/design/transformers/waveform_informed.py"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:26Z",
+        "created_at": "2026-12-15T16:18:29Z",
         "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
         "tool": {
           "id": "aipe.magnetics-design.waveform-informed-design",
@@ -1048,7 +1048,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification",
@@ -1059,7 +1059,7 @@
         {
           "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json",
           "media_type": "application/json",
-          "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
+          "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
           "description": "waveform-informed transformer design result (aipe_magnetics_design)"
         }
       ],
@@ -1075,7 +1075,7 @@
         "locator": "src/aipe_cad/freecad/build_transformer.py"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:27Z",
+        "created_at": "2026-12-15T16:18:30Z",
         "activity": "Derive CAD parameters from the magnetics candidate and catalogue core record; build FCStd/STEP in FreeCAD console mode; run interference, fit and clearance checks.",
         "tool": {
           "id": "tool.freecad",
@@ -1084,7 +1084,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification"
@@ -1100,25 +1100,25 @@
         {
           "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd",
           "media_type": "application/octet-stream",
-          "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf",
+          "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c",
           "description": "dab_transformer fcstd"
         },
         {
           "uri": "tasks/cad-transformer/cad/dab_transformer.step",
           "media_type": "model/step",
-          "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e",
+          "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f",
           "description": "dab_transformer step"
         },
         {
           "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step",
           "media_type": "model/step",
-          "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3",
+          "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c",
           "description": "dab_transformer step_keepouts"
         },
         {
           "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json",
           "media_type": "application/json",
-          "sha256": "912b356af695cdeaf4592de0053fc11c3fc7a85dc6ef9c15d9117591f090c551",
+          "sha256": "1639a18ecf618d4a253c3b49a09fe1a1f54d6af2f9baceb9997bc095941d4870",
           "description": "dab_transformer metadata"
         },
         {
@@ -1146,7 +1146,7 @@
         "locator": "src/aipe_fieldsim/models/transformer_window.py"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:52Z",
+        "created_at": "2026-12-15T16:18:55Z",
         "activity": "Mesh the window with Gmsh, solve MgDyn2D with Elmer at two refinement levels, extract energies and inductances, run energy/ampere-turn checks.",
         "tool": {
           "id": "tool.elmer",
@@ -1155,7 +1155,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification"
@@ -1165,7 +1165,7 @@
         {
           "uri": "tasks/fem-transformer-window/fem/summary.json",
           "media_type": "application/json",
-          "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+          "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
           "description": "transformer window FEM summary (levels, results, checks, limitations)"
         },
         {
@@ -1195,13 +1195,13 @@
         {
           "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log",
           "media_type": "text/plain",
-          "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+          "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
           "description": "leakage_level0/elmersolver.log"
         },
         {
           "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log",
           "media_type": "text/plain",
-          "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+          "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
           "description": "leakage_level1/elmersolver.log"
         },
         {
@@ -1219,13 +1219,13 @@
         {
           "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json",
           "media_type": "application/json",
-          "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+          "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
           "description": "leakage_level0/case.json"
         },
         {
           "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json",
           "media_type": "application/json",
-          "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+          "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
           "description": "leakage_level1/case.json"
         },
         {
@@ -1265,7 +1265,7 @@
         "locator": "src/aipe_devices/services/selection/dab.py"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:58Z",
+        "created_at": "2026-12-15T16:19:02Z",
         "activity": "Screen canonical and candidate SiC devices against derating, current margin, ZVS condition and junction headroom; evaluate losses of the selected devices on the sampled waveforms.",
         "tool": {
           "id": "aipe.semiconductor-database.dab-screening",
@@ -1273,7 +1273,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification"
@@ -2680,8 +2680,8 @@
               "primary.s0": 374.6845116361849,
               "secondary.s1": 376.2338521430193,
               "primary.s2": 368.18800785360355,
-              "primary": 374.6845116361849,
-              "secondary": 376.2338521430193
+              "secondary": 376.2338521430193,
+              "primary": 374.6845116361849
             },
             "hotspot_winding_K": 376.2338521430193,
             "hotspot_core_K": 350.54468564851254,
