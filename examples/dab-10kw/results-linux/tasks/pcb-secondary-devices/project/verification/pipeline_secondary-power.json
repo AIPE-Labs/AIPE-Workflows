@@ -1,11 +1,11 @@
 {
   "board": "secondary-power",
-  "started_utc": "2026-12-15T16:20:35.471376+00:00",
+  "started_utc": "2026-12-15T21:49:20.831337+00:00",
   "stages": [
     {
       "stage": "schematic",
       "ok": true,
-      "seconds": 9.1,
+      "seconds": 12.0,
       "result": {
         "board": "secondary-power",
         "project": "dab-secondary",
@@ -78,11 +78,11 @@
         ],
         "erc": {
           "exit_code": 0,
-          "manifest": "verification/erc/20261215T162044Z-erc-8a59e6a6/run.json",
+          "manifest": "verification/erc/20261215T214932Z-erc-0289dbbc/run.json",
           "finding_count": 0,
           "status": "passed",
-          "report_sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c",
-          "report": "verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
+          "report_sha256": "8d09be396b3488aff45fbad7937f6f3919b4caa873cdc2c7c4c980bd939e4aff",
+          "report": "verification/erc/20261215T214932Z-erc-0289dbbc/erc.json",
           "latest": "verification/erc/latest/secondary-power/erc.json",
           "by_severity": {},
           "by_type": {}
@@ -93,7 +93,7 @@
     {
       "stage": "floorplan",
       "ok": true,
-      "seconds": 85.0,
+      "seconds": 101.5,
       "result": {
         "exit_code": 0,
         "tail": "secondary-power: placed 312 parts -> /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pcb\n"
@@ -107,6 +107,6 @@
   ],
   "time_budget_s": 6000.0,
   "resumed": [],
-  "finished_utc": "2026-12-15T16:22:09.490973+00:00",
-  "wall_seconds": 94.0
+  "finished_utc": "2026-12-15T21:51:14.361334+00:00",
+  "wall_seconds": 113.5
 }

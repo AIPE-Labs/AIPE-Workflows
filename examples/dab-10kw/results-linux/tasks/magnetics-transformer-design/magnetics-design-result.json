@@ -520,7 +520,7 @@
           {
             "n": 14,
             "amplitude": 1.0863843421797449e-06,
-            "phase_rad": 1.6576685881408175
+            "phase_rad": 1.6576685881408173
           },
           {
             "n": 15,
@@ -632,7 +632,7 @@
         "kind": "hdf5",
         "path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
         "uri": "file:///home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
-        "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
+        "sha256": "b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18",
         "size_bytes": 2610543,
         "media_type": "application/x-hdf5",
         "time_dataset": "time",
@@ -679,7 +679,7 @@
         "method": "frequency_hint_checked_by_autocorrelation",
         "periodicity": 1.0,
         "hint_frequency_Hz": 100000.0,
-        "hint_mismatch": 5.2315389038994906e-08,
+        "hint_mismatch": 5.231539005762897e-08,
         "periods_in_record": 3.9994661160305602,
         "notes": []
       },
@@ -1006,12 +1006,12 @@
           "ambient_K": 313.15,
           "temperature_rise_K": 63.08385214301933,
           "losses_at_estimated_temperatures": {
-            "core_W": 21.15227314163747,
+            "core_W": 21.152273141637455,
             "windings_W": {
-              "primary": 9.282071268447861,
+              "primary": 9.28207126844786,
               "secondary": 6.619051763240064
             },
-            "total_W": 37.053396173325396
+            "total_W": 37.05339617332538
           },
           "assumptions": [
             "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
@@ -1061,8 +1061,8 @@
         "saturation_flux_density_T": 0.39,
         "saturation_margin": 0.5642551055652933,
         "flux_linkage_peak_to_peak_Vs": 0.004000399577814016,
-        "loss_density_W_per_m3": 250352.17490856457,
-        "core_loss_W": 19.690198556558602,
+        "loss_density_W_per_m3": 250352.1749085646,
+        "core_loss_W": 19.690198556558606,
         "core_loss_notes": [],
         "layout": {
           "fidelity": "parametric_e_core",
@@ -1175,28 +1175,28 @@
           "converged": true,
           "iterations": 4,
           "temperatures_K": {
-            "core": 354.1004172035774,
-            "primary.s0": 376.89787040852804,
-            "secondary.s1": 377.0658586546624,
-            "primary.s2": 368.2965730256993
+            "core": 354.1004172035773,
+            "primary.s0": 376.8978704085279,
+            "secondary.s1": 377.06585865466235,
+            "primary.s2": 368.29657302569916
           },
           "hotspots_K": {
-            "core": 357.3010507763779,
-            "primary.s0": 377.3893238809489,
-            "secondary.s1": 377.7678249816939,
-            "primary.s2": 368.78802649812013,
-            "secondary": 377.7678249816939,
-            "primary": 377.3893238809489
+            "core": 357.3010507763778,
+            "primary.s0": 377.3893238809488,
+            "secondary.s1": 377.7678249816938,
+            "primary.s2": 368.78802649812,
+            "secondary": 377.7678249816938,
+            "primary": 377.3893238809488
           },
-          "hotspot_winding_K": 377.7678249816939,
-          "hotspot_core_K": 357.3010507763779,
+          "hotspot_winding_K": 377.7678249816938,
+          "hotspot_core_K": 357.3010507763778,
           "ambient_K": 313.15,
-          "temperature_rise_K": 64.6178249816939,
+          "temperature_rise_K": 64.61782498169384,
           "losses_at_estimated_temperatures": {
             "core_W": 22.376998666515938,
             "windings_W": {
-              "primary": 9.287441702449074,
-              "secondary": 6.632846958301876
+              "primary": 9.287441702449073,
+              "secondary": 6.632846958301874
             },
             "total_W": 38.297287327266886
           },
@@ -1215,7 +1215,7 @@
             "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC"
           }
         },
-        "temperature_rise_K": 64.6178249816939
+        "temperature_rise_K": 64.61782498169384
       },
       {
         "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
@@ -1545,12 +1545,12 @@
           "ambient_K": 313.15,
           "temperature_rise_K": 65.94243138993579,
           "losses_at_estimated_temperatures": {
-            "core_W": 24.43770765688549,
+            "core_W": 24.43770765688547,
             "windings_W": {
               "primary": 8.791392331771924,
               "secondary": 6.051363728244284
             },
-            "total_W": 39.28046371690169
+            "total_W": 39.28046371690168
           },
           "assumptions": [
             "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC",
@@ -1715,17 +1715,17 @@
           "iterations": 4,
           "temperatures_K": {
             "core": 350.34898060433005,
-            "primary.s0": 375.1204556923877,
+            "primary.s0": 375.12045569238774,
             "secondary.s1": 375.9667912827789,
             "primary.s2": 366.75812459155946
           },
           "hotspots_K": {
             "core": 353.48285369624847,
-            "primary.s0": 375.61223614456,
+            "primary.s0": 375.61223614456003,
             "secondary.s1": 376.6710703729506,
             "primary.s2": 367.24990504373176,
             "secondary": 376.6710703729506,
-            "primary": 375.61223614456
+            "primary": 375.61223614456003
           },
           "hotspot_winding_K": 376.6710703729506,
           "hotspot_core_K": 353.48285369624847,
@@ -1903,21 +1903,21 @@
           "temperatures_K": {
             "core": 353.1412149167549,
             "primary.s0": 377.3292864165782,
-            "secondary.s1": 378.0132205230554,
-            "primary.s2": 369.61467312945217
+            "secondary.s1": 378.01322052305545,
+            "primary.s2": 369.6146731294522
           },
           "hotspots_K": {
             "core": 356.6365061081388,
             "primary.s0": 377.8204803212436,
-            "secondary.s1": 378.71542874617626,
-            "primary.s2": 370.1058670341176,
-            "secondary": 378.71542874617626,
+            "secondary.s1": 378.7154287461763,
+            "primary.s2": 370.10586703411764,
+            "secondary": 378.7154287461763,
             "primary": 377.8204803212436
           },
-          "hotspot_winding_K": 378.71542874617626,
+          "hotspot_winding_K": 378.7154287461763,
           "hotspot_core_K": 356.6365061081388,
           "ambient_K": 313.15,
-          "temperature_rise_K": 65.56542874617628,
+          "temperature_rise_K": 65.56542874617634,
           "losses_at_estimated_temperatures": {
             "core_W": 26.196034679237517,
             "windings_W": {
@@ -1941,7 +1941,7 @@
             "description": "forced convection h = 40 W/m^2/K + radiation (emissivity 0.9), ambient 40.0 degC"
           }
         },
-        "temperature_rise_K": 65.56542874617628
+        "temperature_rise_K": 65.56542874617634
       },
       {
         "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 889 x 0.1 mm|P-S-P",
@@ -2254,17 +2254,17 @@
           "iterations": 4,
           "temperatures_K": {
             "core": 360.2964803685408,
-            "primary.s0": 381.4692360021651,
+            "primary.s0": 381.46923600216513,
             "secondary.s1": 381.2868553445007,
             "primary.s2": 372.1441009168203
           },
           "hotspots_K": {
             "core": 364.6543248742353,
-            "primary.s0": 381.9594778648134,
+            "primary.s0": 381.95947786481344,
             "secondary.s1": 381.9900197264967,
             "primary.s2": 372.6343427794686,
             "secondary": 381.9900197264967,
-            "primary": 381.9594778648134
+            "primary": 381.95947786481344
           },
           "hotspot_winding_K": 381.9900197264967,
           "hotspot_core_K": 364.6543248742353,
@@ -3065,7 +3065,7 @@
           "secondary": 11
         },
         "total_loss_W": 35.622050905582014,
-        "temperature_rise_K": 64.6178249816939
+        "temperature_rise_K": 64.61782498169384
       },
       {
         "core": "core.tdk-pm87-70",
@@ -7312,8 +7312,8 @@
         "id": "project.dab-waveform-informed-design",
         "name": "AIPE Magnetics: waveform-informed DAB transformer design",
         "purpose": "engineering",
-        "created_at": "2026-12-15T16:18:29Z",
-        "updated_at": "2026-12-15T16:18:29Z"
+        "created_at": "2026-12-15T21:46:45Z",
+        "updated_at": "2026-12-15T21:46:45Z"
       },
       "requirements": {
         "evidence_refs": [
@@ -7586,7 +7586,7 @@
             "reference": "waveform-informed design request"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Record the operating point",
             "inputs": [],
             "tool": {
@@ -7607,7 +7607,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption zero_dc_flux (basis: model_assumption)"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7628,7 +7628,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption residual_gap (basis: engineering_judgement)"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7649,7 +7649,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption cooling (basis: default)"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7670,7 +7670,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption isolation_margins (basis: default)"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7691,7 +7691,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption flux_limit_fraction (basis: default)"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7712,7 +7712,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption loss_density_target (basis: user_input)"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7734,7 +7734,7 @@
             "locator": "material_steinmetz_param, material_extra, material_manufacturers, material_applications"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7756,7 +7756,7 @@
             "locator": "src/aipe_magnetics/data/derived/princeton-magnet-steinmetz-fits.json"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7778,7 +7778,7 @@
             "locator": "'SPECIFICATIONS' table, page 2"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7800,7 +7800,7 @@
             "locator": "'SPECIFICATIONS' table, page 2"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7822,7 +7822,7 @@
             "locator": "material table p.1-2; PV typical values table"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7844,7 +7844,7 @@
             "locator": "see fit note"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7866,7 +7866,7 @@
             "locator": "Table I, p. 970; Sec. IX validity"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7888,7 +7888,7 @@
             "locator": "aipe.magnetics.design_transformer_from_waveforms"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "aipe.magnetics.design_transformer_from_waveforms executed by aipe-magnetics 0.8.0",
             "inputs": [
               "evidence.magnetic-dab-waveform-informed-transformer-assumption-zero-dc-flux",
@@ -7918,14 +7918,14 @@
         {
           "id": "evidence.magnetic-dab-waveform-informed-transformer-waveform-source",
           "kind": "source",
-          "description": "Converter waveform record used as the design excitation (hdf5 file /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5, SHA-256 9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75); one steady-state period of the primary / secondary currents and the primary voltage. The record is a circuit simulation or measurement supplied by the caller; this tool did not produce it.",
+          "description": "Converter waveform record used as the design excitation (hdf5 file /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5, SHA-256 b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18); one steady-state period of the primary / secondary currents and the primary voltage. The record is a circuit simulation or measurement supplied by the caller; this tool did not produce it.",
           "source": {
             "type": "document",
             "reference": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
             "locator": "channels primary_current=i_L, secondary_current=i_s, primary_voltage=v_tp, magnetising_current=i_m; window 0.0002..0.00024 s; period 0.00023..0.00024 s"
           },
           "provenance": {
-            "created_at": "2026-12-15T16:18:29Z",
+            "created_at": "2026-12-15T21:46:45Z",
             "activity": "Import the converter waveforms (window, period detection, closure, flux-linkage integration)",
             "inputs": [],
             "tool": {
@@ -7938,7 +7938,7 @@
             {
               "uri": "file:///home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
               "media_type": "application/x-hdf5",
-              "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
+              "sha256": "b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18",
               "description": "converter waveform record (hdf5); SHA-256 of the file bytes"
             }
           ],
@@ -8141,6 +8141,6 @@
     }
   ],
   "errors": [],
-  "produced_at": "2026-12-15T16:18:29Z",
+  "produced_at": "2026-12-15T21:46:45Z",
   "extensions": {}
 }

@@ -3,8 +3,8 @@
   "name": "magnetising",
   "description": "magnetising solve",
   "status": "completed",
-  "created_at": "2026-12-15T16:18:58+00:00",
-  "finished_at": "2026-12-15T16:19:00+00:00",
+  "created_at": "2026-12-15T21:47:24+00:00",
+  "finished_at": "2026-12-15T21:47:27+00:00",
   "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/magnetising",
   "tools": {
     "elmersolver": {
@@ -79,9 +79,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/magnetising",
       "returncode": 0,
-      "duration_s": 0.064,
+      "duration_s": 0.114,
       "log": "elmergrid.log",
-      "started_at": "2026-12-15T16:18:59+00:00"
+      "started_at": "2026-12-15T21:47:25+00:00"
     },
     {
       "argv": [
@@ -90,9 +90,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/magnetising",
       "returncode": 0,
-      "duration_s": 1.167,
+      "duration_s": 1.517,
       "log": "elmersolver.log",
-      "started_at": "2026-12-15T16:19:00+00:00"
+      "started_at": "2026-12-15T21:47:27+00:00"
     }
   ],
   "mesh": {
@@ -185,8 +185,8 @@
     "I2_A": 0.0
   },
   "solver_time": {
-    "cpu_s": 0.84,
-    "real_s": 1.15
+    "cpu_s": 1.15,
+    "real_s": 1.46
   },
   "log_scalars": {
     "electromagnetic_field_energy_J_per_m": 16.5968,
@@ -210,7 +210,7 @@
     },
     {
       "path": "elmersolver.log",
-      "sha256": "4c7a4c9bd4bee7bb8a4c460a6125eec3edd16aaf67fd41304bbb13458ef21d38",
+      "sha256": "35aa0adef31143b61c8fc600a661dda7f55a90524c13256177de4b13153a5993",
       "bytes": 5231
     },
     {
@@ -245,7 +245,7 @@
     },
     {
       "path": "mesh/window_t0001.vtu",
-      "sha256": "c9ac69cc22d59cbccf36d311b9b50452986cc1a863daca654a757db97a5ca74d",
+      "sha256": "9cb51b0e3f6371ac27b65c96fa06b1eeca84fce9995e495c2c297069279ab91b",
       "bytes": 6956840
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       "path": "scalars.dat.names",
-      "sha256": "97584021575ec83504aec8b93506246d844e54191fec93e6544616efb6451615",
+      "sha256": "6ef352d68af9f12c59ca97989a96816af080de807ada6b2adecbf9be6f9a3262",
       "bytes": 295
     }
   ]

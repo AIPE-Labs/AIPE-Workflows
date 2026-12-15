@@ -3,8 +3,8 @@
   "name": "heatsink_3d-h31.1347-level1",
   "description": "Aluminium base plate with straight fins; two 20 W TO-247 footprints as heat-flux boundaries on the bottom; convective film coefficient on the exposed faces; Elmer HeatSolve on Gmsh tetrahedra with a mesh-refinement study and an energy-conservation check.",
   "status": "completed",
-  "created_at": "2026-12-15T16:22:41+00:00",
-  "finished_at": "2026-12-15T16:22:49+00:00",
+  "created_at": "2026-12-15T21:51:58+00:00",
+  "finished_at": "2026-12-15T21:52:07+00:00",
   "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level1",
   "tools": {
     "elmersolver": {
@@ -81,7 +81,7 @@
       "returncode": 0,
       "duration_s": 0.164,
       "log": "elmergrid.log",
-      "started_at": "2026-12-15T16:22:47+00:00"
+      "started_at": "2026-12-15T21:52:05+00:00"
     },
     {
       "argv": [
@@ -90,9 +90,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-heatsink/fem/h31.1347_level1",
       "returncode": 0,
-      "duration_s": 1.367,
+      "duration_s": 1.467,
       "log": "elmersolver.log",
-      "started_at": "2026-12-15T16:22:48+00:00"
+      "started_at": "2026-12-15T21:52:07+00:00"
     }
   ],
   "mesh": {
@@ -271,8 +271,8 @@
     }
   },
   "solver_time": {
-    "cpu_s": 0.99,
-    "real_s": 1.31
+    "cpu_s": 1.12,
+    "real_s": 1.45
   },
   "log_scalars": {},
   "boundary_geometry_id_offset": 100,
@@ -291,7 +291,7 @@
     },
     {
       "path": "elmersolver.log",
-      "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
+      "sha256": "2254641e66429afecf52778fddd81a31c0b0bcb17f9046461ff7f302996fa483",
       "bytes": 10539
     },
     {
@@ -301,7 +301,7 @@
     },
     {
       "path": "mesh/heatsink_t0001.vtu",
-      "sha256": "f7ad167738fffbbda728cb84dc3eee181fe1875af6d2c92c9f4e47944628aee0",
+      "sha256": "91a58f8543b8e70f94db9113ce780a029f7c5f58eab60d6ad294d58b3209ff05",
       "bytes": 4272191
     },
     {
@@ -346,7 +346,7 @@
     },
     {
       "path": "scalars.dat.names",
-      "sha256": "dc29ac242cbd27db3b43eab0b5d4274840b716eb123b6858526701d1c415e822",
+      "sha256": "46177c70174485c39bd8d6e89708584b9075f5660a0766f6be5b3ed68906f9d1",
       "bytes": 572
     }
   ]

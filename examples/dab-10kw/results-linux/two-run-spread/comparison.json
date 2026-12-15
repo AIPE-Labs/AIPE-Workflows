@@ -13,12 +13,12 @@
     "tasks_compared": 15,
     "tasks_only_in_reference": [],
     "tasks_only_in_candidate": [],
-    "values_compared": 3370,
-    "values_identical": 3358,
-    "values_differing": 12,
-    "values_outside_tolerance": 12,
+    "values_compared": 3374,
+    "values_identical": 3359,
+    "values_differing": 15,
+    "values_outside_tolerance": 15,
     "values_not_compared": 0,
-    "max_rel_diff": 0.05263157894736842
+    "max_rel_diff": 0.35294117647058826
   },
   "tasks": {
     "analytic-sps": {
@@ -233,11 +233,42 @@
     },
     "control-baseline": {
       "compared": 212,
-      "identical": 212,
-      "differing": 0,
-      "outside_tolerance": 0,
-      "max_rel_diff": 0.0,
-      "differences": [],
+      "identical": 209,
+      "differing": 3,
+      "outside_tolerance": 3,
+      "max_rel_diff": 1.9675062604356754e-11,
+      "differences": [
+        {
+          "path": "loop_margins.voltage_loop_no_load.gain_crossover_hz",
+          "reference": 300.72456411783156,
+          "candidate": 300.72456412374834,
+          "abs_diff": 5.9167746258026455e-09,
+          "rel_diff": 1.9675062604356754e-11,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "loop_margins.voltage_loop_no_load.phase_margin_deg",
+          "reference": 55.360861706966205,
+          "candidate": 55.36086170734188,
+          "abs_diff": 3.7567815525108017e-10,
+          "rel_diff": 6.785988217399048e-12,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        },
+        {
+          "path": "worst_phase_margin_deg",
+          "reference": 55.360861706966205,
+          "candidate": 55.36086170734188,
+          "abs_diff": 3.7567815525108017e-10,
+          "rel_diff": 6.785988217399048e-12,
+          "within_tolerance": false,
+          "rel_tol": 1e-12,
+          "tolerance_pattern": null
+        }
+      ],
       "not_compared": [],
       "provenance_differences": [],
       "only_in_reference": [],
@@ -372,16 +403,16 @@
       }
     },
     "pcb-primary-devices": {
-      "compared": 81,
-      "identical": 75,
+      "compared": 83,
+      "identical": 77,
       "differing": 6,
       "outside_tolerance": 6,
-      "max_rel_diff": 0.05263157894736842,
+      "max_rel_diff": 0.35294117647058826,
       "differences": [
         {
           "path": "erc.report",
-          "reference": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
-          "candidate": "verification/erc/20261215T161848Z-erc-ea8ac9da/erc.json",
+          "reference": "verification/erc/20261215T214741Z-erc-ec6168d0/erc.json",
+          "candidate": "verification/erc/20261215T214741Z-erc-e866f365/erc.json",
           "abs_diff": null,
           "rel_diff": null,
           "within_tolerance": false,
@@ -390,8 +421,8 @@
         },
         {
           "path": "timestamps.finished_utc",
-          "reference": "2026-12-15T16:20:34.712011+00:00",
-          "candidate": "2026-12-15T16:20:08.536996+00:00",
+          "reference": "2026-12-15T21:49:20.010185+00:00",
+          "candidate": "2026-12-15T21:48:50.621608+00:00",
           "abs_diff": null,
           "rel_diff": null,
           "within_tolerance": false,
@@ -400,8 +431,8 @@
         },
         {
           "path": "timestamps.started_utc",
-          "reference": "2026-12-15T16:19:04.683665+00:00",
-          "candidate": "2026-12-15T16:18:39.510697+00:00",
+          "reference": "2026-12-15T21:47:30.529500+00:00",
+          "candidate": "2026-12-15T21:47:34.010527+00:00",
           "abs_diff": null,
           "rel_diff": null,
           "within_tolerance": false,
@@ -410,30 +441,30 @@
         },
         {
           "path": "wall_time_s.schematic",
-          "reference": 9.5,
-          "candidate": 9.0,
-          "abs_diff": 0.5,
-          "rel_diff": 0.05263157894736842,
+          "reference": 11.9,
+          "candidate": 7.7,
+          "abs_diff": 4.2,
+          "rel_diff": 0.35294117647058826,
           "within_tolerance": false,
           "rel_tol": 1e-12,
           "tolerance_pattern": null
         },
         {
           "path": "wall_time_s.total",
-          "reference": 90.1,
-          "candidate": 89.0,
-          "abs_diff": 1.0999999999999943,
-          "rel_diff": 0.012208657047724688,
+          "reference": 109.5,
+          "candidate": 76.6,
+          "abs_diff": 32.900000000000006,
+          "rel_diff": 0.30045662100456627,
           "within_tolerance": false,
           "rel_tol": 1e-12,
           "tolerance_pattern": null
         },
         {
           "path": "wall_time_s.floorplan",
-          "reference": 80.6,
-          "candidate": 80.0,
-          "abs_diff": 0.5999999999999943,
-          "rel_diff": 0.007444168734491245,
+          "reference": 97.6,
+          "candidate": 68.9,
+          "abs_diff": 28.69999999999999,
+          "rel_diff": 0.2940573770491802,
           "within_tolerance": false,
           "rel_tol": 1e-12,
           "tolerance_pattern": null
@@ -462,25 +493,25 @@
       "reference_tool": {
         "id": "aipe.pcb-agent",
         "name": "aipe-pcb (AIPE-PCB-Agent command line)",
-        "version": "0.4.0"
+        "version": "0.4.1"
       },
       "candidate_tool": {
         "id": "aipe.pcb-agent",
         "name": "aipe-pcb (AIPE-PCB-Agent command line)",
-        "version": "0.4.0"
+        "version": "0.4.1"
       }
     },
     "pcb-secondary-devices": {
-      "compared": 81,
-      "identical": 75,
+      "compared": 83,
+      "identical": 77,
       "differing": 6,
       "outside_tolerance": 6,
-      "max_rel_diff": 0.0219780219780219,
+      "max_rel_diff": 0.3416666666666666,
       "differences": [
         {
           "path": "erc.report",
-          "reference": "verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
-          "candidate": "verification/erc/20261215T162017Z-erc-6aa31139/erc.json",
+          "reference": "verification/erc/20261215T214932Z-erc-0289dbbc/erc.json",
+          "candidate": "verification/erc/20261215T214858Z-erc-b352eda9/erc.json",
           "abs_diff": null,
           "rel_diff": null,
           "within_tolerance": false,
@@ -489,8 +520,8 @@
         },
         {
           "path": "timestamps.finished_utc",
-          "reference": "2026-12-15T16:22:09.490973+00:00",
-          "candidate": "2026-12-15T16:21:41.599363+00:00",
+          "reference": "2026-12-15T21:51:14.361334+00:00",
+          "candidate": "2026-12-15T21:50:10.904172+00:00",
           "abs_diff": null,
           "rel_diff": null,
           "within_tolerance": false,
@@ -499,8 +530,8 @@
         },
         {
           "path": "timestamps.started_utc",
-          "reference": "2026-12-15T16:20:35.471376+00:00",
-          "candidate": "2026-12-15T16:20:09.139966+00:00",
+          "reference": "2026-12-15T21:49:20.831337+00:00",
+          "candidate": "2026-12-15T21:48:51.196825+00:00",
           "abs_diff": null,
           "rel_diff": null,
           "within_tolerance": false,
@@ -509,30 +540,30 @@
         },
         {
           "path": "wall_time_s.schematic",
-          "reference": 9.1,
-          "candidate": 8.9,
-          "abs_diff": 0.1999999999999993,
-          "rel_diff": 0.0219780219780219,
+          "reference": 12.0,
+          "candidate": 7.9,
+          "abs_diff": 4.1,
+          "rel_diff": 0.3416666666666666,
           "within_tolerance": false,
           "rel_tol": 1e-12,
           "tolerance_pattern": null
         },
         {
           "path": "wall_time_s.total",
-          "reference": 94.1,
-          "candidate": 92.4,
-          "abs_diff": 1.6999999999999886,
-          "rel_diff": 0.01806588735387873,
+          "reference": 113.5,
+          "candidate": 79.7,
+          "abs_diff": 33.8,
+          "rel_diff": 0.2977973568281938,
           "within_tolerance": false,
           "rel_tol": 1e-12,
           "tolerance_pattern": null
         },
         {
           "path": "wall_time_s.floorplan",
-          "reference": 85.0,
-          "candidate": 83.5,
-          "abs_diff": 1.5,
-          "rel_diff": 0.01764705882352941,
+          "reference": 101.5,
+          "candidate": 71.8,
+          "abs_diff": 29.700000000000003,
+          "rel_diff": 0.2926108374384237,
           "within_tolerance": false,
           "rel_tol": 1e-12,
           "tolerance_pattern": null
@@ -561,12 +592,12 @@
       "reference_tool": {
         "id": "aipe.pcb-agent",
         "name": "aipe-pcb (AIPE-PCB-Agent command line)",
-        "version": "0.4.0"
+        "version": "0.4.1"
       },
       "candidate_tool": {
         "id": "aipe.pcb-agent",
         "name": "aipe-pcb (AIPE-PCB-Agent command line)",
-        "version": "0.4.0"
+        "version": "0.4.1"
       }
     },
     "requirements": {

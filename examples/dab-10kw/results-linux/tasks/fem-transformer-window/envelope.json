@@ -5,7 +5,7 @@
       "description": "transformer window FEM summary (levels, results, checks, limitations)",
       "media_type": "application/json",
       "role": "fem_summary",
-      "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
+      "sha256": "01c44a1532f96ed88f738dcaf8c90c0b763b2c654c8ed1d7bb18a67b48d96645",
       "uri": "tasks/fem-transformer-window/fem/summary.json"
     },
     {
@@ -40,14 +40,14 @@
       "description": "leakage_level0/elmersolver.log",
       "media_type": "text/plain",
       "role": "fem_case_file",
-      "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
+      "sha256": "38db5a7eec6fda9be01a06626e0b149ceb46d37c4fa99003076c39134ebb9c08",
       "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
     },
     {
       "description": "leakage_level1/elmersolver.log",
       "media_type": "text/plain",
       "role": "fem_case_file",
-      "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
+      "sha256": "c325b337208ae6f1bcb676a958caa14ddaf3dd0c574613542f5018e8602137d2",
       "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
     },
     {
@@ -68,14 +68,14 @@
       "description": "leakage_level0/case.json",
       "media_type": "application/json",
       "role": "fem_case_file",
-      "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
+      "sha256": "2f2722ce0e68d8e1c78a54fa33dcbf1ecc8e1b751d7c1d2edfa772ee38f2c9a7",
       "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
     },
     {
       "description": "leakage_level1/case.json",
       "media_type": "application/json",
       "role": "fem_case_file",
-      "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
+      "sha256": "d6dd6e7f735f8630025e7052853b7273b338657eeb2b7638f55f96c6ec597814",
       "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
     },
     {
@@ -114,9 +114,9 @@
     "gmsh": "4.15.2"
   },
   "evidence_kind": "simulation",
-  "finished_at": "2026-12-15T16:19:01Z",
+  "finished_at": "2026-12-15T21:47:27Z",
   "gate": "field_simulation",
-  "input_hash": "b1df9432418923045fa5c22711b629f1528cc166cb629f95950329a80e8ba948",
+  "input_hash": "f6755c423e89942e88d376225103ae52fec626c3ae3245c093fe69fedeba7702",
   "inputs": {
     "geometry_notes": [
       "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
@@ -250,14 +250,14 @@
     }
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "ebc56c955c644daed6cbc1b4f32f495f6e96410367c3a571a3eaf44583c1b64d",
-  "started_at": "2026-12-15T16:18:55Z",
+  "source_state_sha256": "eaae5473afa274a4a6f277baf0ba29aa3b8c6f8b6d801d8626ea9d73fd656848",
+  "started_at": "2026-12-15T21:47:20Z",
   "state_proposal": {
     "append": [
       {
         "path": "simulation.runs",
         "value": {
-          "completed_at": "2026-12-15T16:19:02Z",
+          "completed_at": "2026-12-15T21:47:27Z",
           "evidence_refs": [
             "evidence.fem-transformer-window-4e6680"
           ],
@@ -265,14 +265,14 @@
           "model": {
             "description": "transformer window FEM summary (levels, results, checks, limitations)",
             "media_type": "application/json",
-            "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
+            "sha256": "01c44a1532f96ed88f738dcaf8c90c0b763b2c654c8ed1d7bb18a67b48d96645",
             "uri": "tasks/fem-transformer-window/fem/summary.json"
           },
           "outputs": [
             {
               "description": "transformer window FEM summary (levels, results, checks, limitations)",
               "media_type": "application/json",
-              "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
+              "sha256": "01c44a1532f96ed88f738dcaf8c90c0b763b2c654c8ed1d7bb18a67b48d96645",
               "uri": "tasks/fem-transformer-window/fem/summary.json"
             },
             {
@@ -302,13 +302,13 @@
             {
               "description": "leakage_level0/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
+              "sha256": "38db5a7eec6fda9be01a06626e0b149ceb46d37c4fa99003076c39134ebb9c08",
               "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
             },
             {
               "description": "leakage_level1/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
+              "sha256": "c325b337208ae6f1bcb676a958caa14ddaf3dd0c574613542f5018e8602137d2",
               "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
             },
             {
@@ -326,17 +326,17 @@
             {
               "description": "leakage_level0/case.json",
               "media_type": "application/json",
-              "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
+              "sha256": "2f2722ce0e68d8e1c78a54fa33dcbf1ecc8e1b751d7c1d2edfa772ee38f2c9a7",
               "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
             },
             {
               "description": "leakage_level1/case.json",
               "media_type": "application/json",
-              "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
+              "sha256": "d6dd6e7f735f8630025e7052853b7273b338657eeb2b7638f55f96c6ec597814",
               "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
             }
           ],
-          "started_at": "2026-12-15T16:18:55Z",
+          "started_at": "2026-12-15T21:47:20Z",
           "status": "completed",
           "tool": {
             "id": "tool.elmer",
@@ -364,7 +364,7 @@
           {
             "description": "transformer window FEM summary (levels, results, checks, limitations)",
             "media_type": "application/json",
-            "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
+            "sha256": "01c44a1532f96ed88f738dcaf8c90c0b763b2c654c8ed1d7bb18a67b48d96645",
             "uri": "tasks/fem-transformer-window/fem/summary.json"
           },
           {
@@ -394,13 +394,13 @@
           {
             "description": "leakage_level0/elmersolver.log",
             "media_type": "text/plain",
-            "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
+            "sha256": "38db5a7eec6fda9be01a06626e0b149ceb46d37c4fa99003076c39134ebb9c08",
             "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
           },
           {
             "description": "leakage_level1/elmersolver.log",
             "media_type": "text/plain",
-            "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
+            "sha256": "c325b337208ae6f1bcb676a958caa14ddaf3dd0c574613542f5018e8602137d2",
             "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
           },
           {
@@ -418,13 +418,13 @@
           {
             "description": "leakage_level0/case.json",
             "media_type": "application/json",
-            "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
+            "sha256": "2f2722ce0e68d8e1c78a54fa33dcbf1ecc8e1b751d7c1d2edfa772ee38f2c9a7",
             "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
           },
           {
             "description": "leakage_level1/case.json",
             "media_type": "application/json",
-            "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
+            "sha256": "d6dd6e7f735f8630025e7052853b7273b338657eeb2b7638f55f96c6ec597814",
             "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
           },
           {
@@ -459,9 +459,9 @@
           "activity": "Mesh the window with Gmsh, solve MgDyn2D with Elmer at two refinement levels, extract energies and inductances, run energy/ampere-turn checks.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.5.0"
+            "version": "0.5.1"
           },
-          "created_at": "2026-12-15T16:18:55Z",
+          "created_at": "2026-12-15T21:47:20Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -537,7 +537,7 @@
         }
       }
     },
-    "updated_at": "2026-12-15T16:19:02Z"
+    "updated_at": "2026-12-15T21:47:27Z"
   },
   "status": "completed",
   "task_id": "fem-transformer-window",

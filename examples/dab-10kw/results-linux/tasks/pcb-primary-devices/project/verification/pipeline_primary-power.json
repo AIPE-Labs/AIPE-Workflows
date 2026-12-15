@@ -1,11 +1,11 @@
 {
   "board": "primary-power",
-  "started_utc": "2026-12-15T16:19:04.683665+00:00",
+  "started_utc": "2026-12-15T21:47:30.529500+00:00",
   "stages": [
     {
       "stage": "schematic",
       "ok": true,
-      "seconds": 9.5,
+      "seconds": 11.9,
       "result": {
         "board": "primary-power",
         "project": "dab-primary",
@@ -78,11 +78,11 @@
         ],
         "erc": {
           "exit_code": 0,
-          "manifest": "verification/erc/20261215T161913Z-erc-bee3e688/run.json",
+          "manifest": "verification/erc/20261215T214741Z-erc-ec6168d0/run.json",
           "finding_count": 0,
           "status": "passed",
-          "report_sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
-          "report": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
+          "report_sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0",
+          "report": "verification/erc/20261215T214741Z-erc-ec6168d0/erc.json",
           "latest": "verification/erc/latest/primary-power/erc.json",
           "by_severity": {},
           "by_type": {}
@@ -93,7 +93,7 @@
     {
       "stage": "floorplan",
       "ok": true,
-      "seconds": 80.6,
+      "seconds": 97.6,
       "result": {
         "exit_code": 0,
         "tail": "primary-power: placed 309 parts -> /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pcb\n"
@@ -107,6 +107,6 @@
   ],
   "time_budget_s": 6000.0,
   "resumed": [],
-  "finished_utc": "2026-12-15T16:20:34.712011+00:00",
-  "wall_seconds": 90.0
+  "finished_utc": "2026-12-15T21:49:20.010185+00:00",
+  "wall_seconds": 109.5
 }

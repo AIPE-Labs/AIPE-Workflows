@@ -9,8 +9,8 @@
   "description": "Planar cross-section of an E-core with parametrised window and winding blocks (N1=21, N2=10 by default, optional P-S-P interleaving). Elmer MgDyn2D magnetostatics for leakage and magnetising inductance from stored energy; MgDyn2DHarmonic at 100 kHz with homogenised winding conductivity for an approximate AC loss factor.",
   "status": "executed",
   "status_note": "harmonic solve skipped (--no-harmonic)",
-  "created_at": "2026-12-15T16:18:55+00:00",
-  "finished_at": "2026-12-15T16:19:01+00:00",
+  "created_at": "2026-12-15T21:47:20+00:00",
+  "finished_at": "2026-12-15T21:47:27+00:00",
   "parameters": {
     "N1": 20,
     "N2": 10,
@@ -125,10 +125,10 @@
     "No measured validation; core modelled as linear, lossless, mu_r constant."
   ],
   "timing": {
-    "leakage_level0_s": 1.061,
-    "leakage_level1_s": 2.289,
-    "magnetising_s": 2.041,
-    "total_s": 5.526
+    "leakage_level0_s": 1.224,
+    "leakage_level1_s": 2.837,
+    "magnetising_s": 2.649,
+    "total_s": 6.903
   },
   "tools": {
     "elmersolver": {
@@ -202,7 +202,7 @@
         "tools": [],
         "inputs": []
       },
-      "timestamp": "2026-12-15T16:18:55+00:00",
+      "timestamp": "2026-12-15T21:47:20+00:00",
       "artifacts": [],
       "review_status": "unreviewed"
     },
@@ -237,11 +237,11 @@
           "assumption.transformer_window_2d.parameters"
         ]
       },
-      "timestamp": "2026-12-15T16:18:55+00:00",
+      "timestamp": "2026-12-15T21:47:20+00:00",
       "artifacts": [
         {
           "uri": "leakage_level0/case.json",
-          "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9"
+          "sha256": "2f2722ce0e68d8e1c78a54fa33dcbf1ecc8e1b751d7c1d2edfa772ee38f2c9a7"
         }
       ],
       "review_status": "unreviewed"
@@ -277,11 +277,11 @@
           "assumption.transformer_window_2d.parameters"
         ]
       },
-      "timestamp": "2026-12-15T16:18:55+00:00",
+      "timestamp": "2026-12-15T21:47:20+00:00",
       "artifacts": [
         {
           "uri": "leakage_level1/case.json",
-          "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220"
+          "sha256": "d6dd6e7f735f8630025e7052853b7273b338657eeb2b7638f55f96c6ec597814"
         }
       ],
       "review_status": "unreviewed"
@@ -317,11 +317,11 @@
           "assumption.transformer_window_2d.parameters"
         ]
       },
-      "timestamp": "2026-12-15T16:18:55+00:00",
+      "timestamp": "2026-12-15T21:47:20+00:00",
       "artifacts": [
         {
           "uri": "magnetising/case.json",
-          "sha256": "57ed374a1a4efa3d07edd148e00fcc8ba6b4f8abc82fa4b0ab286aa3182439ae"
+          "sha256": "f23a0bec066be7c4faa9f288680026783922bbc9f389132586512d6d540a45d1"
         }
       ],
       "review_status": "unreviewed"

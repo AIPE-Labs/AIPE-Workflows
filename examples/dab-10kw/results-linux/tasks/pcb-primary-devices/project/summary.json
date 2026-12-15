@@ -21,12 +21,14 @@
     "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
   },
   "tools": {
-    "aipe_pcb_agent": "0.4.0",
+    "aipe_pcb_agent": "0.4.1",
     "kicad": "10.0.9",
     "python": "3.12.3",
     "pcbnew": "10.0.9",
     "numpy": "1.26.4",
-    "host_python": "3.11.18"
+    "host_python": "3.11.18",
+    "host_numpy": "2.4.6",
+    "host_shapely": "2.2.0"
   },
   "rule_set": {
     "id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I",
@@ -45,7 +47,7 @@
   },
   "request": {
     "path": "requirements/board-request.json",
-    "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81"
+    "sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad"
   },
   "totals": {
     "erc_errors": 0,
@@ -54,6 +56,6 @@
     "drc_warnings": 0,
     "open_connections": 0,
     "schematic_parity_errors": 0,
-    "wall_time_s": 90.1
+    "wall_time_s": 109.5
   }
 }

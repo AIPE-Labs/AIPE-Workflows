@@ -3,8 +3,8 @@
   "name": "leakage_level1",
   "description": "leakage solve",
   "status": "completed",
-  "created_at": "2026-12-15T16:18:56+00:00",
-  "finished_at": "2026-12-15T16:18:58+00:00",
+  "created_at": "2026-12-15T21:47:22+00:00",
+  "finished_at": "2026-12-15T21:47:24+00:00",
   "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/leakage_level1",
   "tools": {
     "elmersolver": {
@@ -79,9 +79,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/leakage_level1",
       "returncode": 0,
-      "duration_s": 0.064,
+      "duration_s": 0.114,
       "log": "elmergrid.log",
-      "started_at": "2026-12-15T16:18:57+00:00"
+      "started_at": "2026-12-15T21:47:22+00:00"
     },
     {
       "argv": [
@@ -90,9 +90,9 @@
       ],
       "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/leakage_level1",
       "returncode": 0,
-      "duration_s": 1.167,
+      "duration_s": 1.416,
       "log": "elmersolver.log",
-      "started_at": "2026-12-15T16:18:58+00:00"
+      "started_at": "2026-12-15T21:47:24+00:00"
     }
   ],
   "mesh": {
@@ -185,8 +185,8 @@
     "I2_A": -28.630242112354374
   },
   "solver_time": {
-    "cpu_s": 0.83,
-    "real_s": 1.15
+    "cpu_s": 1.03,
+    "real_s": 1.35
   },
   "log_scalars": {
     "electromagnetic_field_energy_J_per_m": 0.002068898,
@@ -210,7 +210,7 @@
     },
     {
       "path": "elmersolver.log",
-      "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
+      "sha256": "c325b337208ae6f1bcb676a958caa14ddaf3dd0c574613542f5018e8602137d2",
       "bytes": 5231
     },
     {
@@ -245,7 +245,7 @@
     },
     {
       "path": "mesh/window_t0001.vtu",
-      "sha256": "443f577b0c9ba8e1076bb5bcef92ac8a31ddf96722442462d7182fa929660407",
+      "sha256": "b4d58460a750801d410449ee59e4f680f0bf89a1b4ed43f02133773c758cfbce",
       "bytes": 6956840
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       "path": "scalars.dat.names",
-      "sha256": "c809c9a45530a1511c29956aca59fd074bce760f4ec8c8af3e65f5630e77a2bc",
+      "sha256": "38e2ce8d035fd8a9cab406bae2fa4df3cbc3f9bdd6ff6f23a4dcba2c9bf15c62",
       "bytes": 295
     }
   ]

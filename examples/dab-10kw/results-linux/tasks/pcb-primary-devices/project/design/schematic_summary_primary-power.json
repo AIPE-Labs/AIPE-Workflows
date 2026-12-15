@@ -70,11 +70,11 @@
   ],
   "erc": {
     "exit_code": 0,
-    "manifest": "verification/erc/20261215T161913Z-erc-bee3e688/run.json",
+    "manifest": "verification/erc/20261215T214741Z-erc-ec6168d0/run.json",
     "finding_count": 0,
     "status": "passed",
-    "report_sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
-    "report": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
+    "report_sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0",
+    "report": "verification/erc/20261215T214741Z-erc-ec6168d0/erc.json",
     "latest": "verification/erc/latest/primary-power/erc.json",
     "by_severity": {},
     "by_type": {}

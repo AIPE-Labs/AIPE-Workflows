@@ -1,6 +1,6 @@
 # Simulation-driven dual-active-bridge converter design — engineering review package
 
-Run `dab-10kw-linux-reference` · workflow `aipe.workflow.converter-dab` · status **completed_with_blocked** · created 2026-12-15T16:18:14Z · specification hash `d38c34a8afa2a50c`
+Run `dab-10kw-linux-reference` · workflow `aipe.workflow.converter-dab` · status **completed_with_blocked** · created 2026-12-15T21:46:25Z · specification hash `d38c34a8afa2a50c`
 
 ## 1. Requirements and specification
 
@@ -45,7 +45,7 @@ Platform: Linux 7.0.0-1020-azure (x86_64); Python 3.11.18
 | python | True | 3.11.18 | not tested | `/opt/hostedtoolcache/Python/3.11.18/x64/bin/python` |
 | xyce | False |  | not tested | `` |
 
-Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, aipe-electrical 0.6.0, aipe-fieldsim 0.3.0, aipe-magnetics-database 0.5.0, aipe-magnetics-design 0.8.0, aipe-thermal 0.3.2, aipe-workflows 0.5.0
+Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, aipe-electrical 0.6.0, aipe-fieldsim 0.3.0, aipe-magnetics-database 0.5.0, aipe-magnetics-design 0.8.0, aipe-thermal 0.3.2, aipe-workflows 0.5.1
 
 | Repository checkout | Release tag | Commit | Modified |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, ai
 | AIPE-Field-Simulation | v0.3.0 | `692243102100` | no |
 | AIPE-Magnetics-Database | v0.5.0 | `59bd6138d39e` | no |
 | AIPE-Magnetics-Design | v0.8.0 | `ee9d704fedd6` | no |
-| AIPE-PCB-Agent | v0.4.0 | `6abb8f86fa21` | no |
+| AIPE-PCB-Agent | v0.4.1 | `b20ae9ebc4bc` | no |
 | AIPE-Registry | v0.3.5 | `7dca1c1155c9` | no |
 | AIPE-Semiconductor-Database | v3.4.1 | `1812ed13b1f5` | no |
 | AIPE-Thermal-Design | v0.3.2 | `8d3d846d7bf9` | no |
@@ -77,9 +77,9 @@ Installed AIPE packages: aipe-cad 0.3.0, aipe-core 0.2.3, aipe-devices 3.4.1, ai
 | fem-transformer-window | field_simulation | **completed** | tool.elmer 26.2 |  |
 | magnetics-transformer-design | analytical | **completed** | aipe.magnetics-design.waveform-informed-design 0.8.0 |  |
 | pcb-control-routed | cad_pcb | **blocked** |   | long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed) |
-| pcb-primary-devices | cad_pcb | **completed** | aipe.pcb-agent 0.4.0 |  |
+| pcb-primary-devices | cad_pcb | **completed** | aipe.pcb-agent 0.4.1 |  |
 | pcb-primary-routed | cad_pcb | **blocked** |   | long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed) |
-| pcb-secondary-devices | cad_pcb | **completed** | aipe.pcb-agent 0.4.0 |  |
+| pcb-secondary-devices | cad_pcb | **completed** | aipe.pcb-agent 0.4.1 |  |
 | pcb-secondary-routed | cad_pcb | **blocked** |   | long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed) |
 | requirements | software | **completed** | aipe.core.validate 0.1.0 |  |
 | semiconductor-screening | analytical | **completed** | aipe.semiconductor-database.dab-screening 3.4.1 |  |
@@ -585,11 +585,11 @@ Model: `aipe-thermal-cooling-comparison-and-stage-a` v1.0.0 — validity: analyt
 
 ![cad-heatsink](figures/cad-heatsink-dab_heatsink.png)
 
-`figures/cad-heatsink-dab_heatsink.png` (sha256 92728c069ea9196c, task cad-heatsink)
+`figures/cad-heatsink-dab_heatsink.png` (sha256 6076ee21b438a43d, task cad-heatsink)
 
 ![cad-transformer](figures/cad-transformer-dab_transformer.png)
 
-`figures/cad-transformer-dab_transformer.png` (sha256 d2813f4486cc4e74, task cad-transformer)
+`figures/cad-transformer-dab_transformer.png` (sha256 9e4705bb0f202178, task cad-transformer)
 
 ![circuit-sim-level1](figures/circuit-sim-level1-figure-overview.png)
 

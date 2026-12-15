@@ -29,12 +29,14 @@
     "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
   },
   "tools": {
-    "aipe_pcb_agent": "0.4.0",
+    "aipe_pcb_agent": "0.4.1",
     "kicad": "10.0.9",
     "python": "3.12.3",
     "pcbnew": "10.0.9",
     "numpy": "1.26.4",
-    "host_python": "3.11.18"
+    "host_python": "3.11.18",
+    "host_numpy": "2.4.6",
+    "host_shapely": "2.2.0"
   },
   "rule_set": {
     "id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I",
@@ -57,7 +59,7 @@
   },
   "request": {
     "path": "requirements/board-request.json",
-    "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+    "sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad",
     "fields_used": [
       "schema",
       "source.dataset_sha256",
@@ -102,9 +104,9 @@
     "warnings": 0,
     "excluded": 0,
     "by_type": {},
-    "report": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
+    "report": "verification/erc/20261215T214741Z-erc-ec6168d0/erc.json",
     "latest": "verification/erc/latest/primary-power/erc.json",
-    "report_sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e"
+    "report_sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0"
   },
   "drc": {
     "executed": false
@@ -124,7 +126,7 @@
     {
       "path": "primary-power/dab-primary.kicad_pcb",
       "bytes": 1088364,
-      "sha256": "2c4c10bd55f0950929410fb725c9262c274fe2e711ea69b920ab263575b7ded3"
+      "sha256": "f0817bba1261994a2005dc9d8a77e4c3edc01d96e071252810c9bbdadb8d62cf"
     },
     {
       "path": "primary-power/dab-primary.kicad_pro",
@@ -137,18 +139,18 @@
       "sha256": "3081896f7f629492c29e3ddb495f8e4a371a9d2f91e0c9ce17a12113a9f34f2a"
     },
     {
-      "path": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
+      "path": "verification/erc/20261215T214741Z-erc-ec6168d0/erc.json",
       "bytes": 2809,
-      "sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e"
+      "sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0"
     }
   ],
   "wall_time_s": {
-    "schematic": 9.5,
-    "floorplan": 80.6,
-    "total": 90.1
+    "schematic": 11.9,
+    "floorplan": 97.6,
+    "total": 109.5
   },
   "timestamps": {
-    "started_utc": "2026-12-15T16:19:04.683665+00:00",
-    "finished_utc": "2026-12-15T16:20:34.712011+00:00"
+    "started_utc": "2026-12-15T21:47:30.529500+00:00",
+    "finished_utc": "2026-12-15T21:49:20.010185+00:00"
   }
 }
