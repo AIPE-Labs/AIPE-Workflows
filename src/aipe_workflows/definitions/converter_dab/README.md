@@ -20,7 +20,7 @@ external tools it depends on and the verification gate its result belongs to.
 | `fem-heatsink` | fem-thermal-conduction (aipe.field-simulation) | `aipe_fieldsim` HeatSinkModel on the Stage A knee candidate, Gmsh + Elmer | field_simulation | executed, two mesh levels | executed on every push |
 | `cad-transformer` | parametric-transformer-cad (aipe.cad-agent) | `aipe-cad build transformer` (FreeCAD console) from the core record and winding layout | cad_pcb | executed | executed on every push |
 | `cad-heatsink` | heat-sink-cad (aipe.cad-agent) | `aipe-cad build heatsink` from the Stage A knee candidate | cad_pcb | executed | executed on every push |
-| `pcb-erc-drc` (optional) | native-erc-drc-verification (aipe.pcb-agent) | `kicad-cli sch erc` / `pcb drc --schematic-parity` on the three AIPE-PCB-Agent DAB boards | cad_pcb | executed; fails with the counts while any board has unconnected items | **not executed** (capability has no tagged release) |
+| `pcb-erc-drc` (optional) | native-erc-drc-verification (aipe.pcb-agent) | `kicad-cli sch erc` / `pcb drc --schematic-parity` on the three AIPE-PCB-Agent DAB boards | cad_pcb | executed; fails with the counts while any board has unconnected items | **not executed** (neither KiCad nor AIPE-PCB-Agent is installed in CI) |
 | measurement, hardware qualification | — | human records | experimental, hardware_qualification | never asserted by software | never asserted by software |
 
 The two status columns are different kinds of evidence: the Windows column is one recorded execution on one machine

@@ -41,7 +41,7 @@ from typing import Any, Callable, Optional
 from ..artifacts.store import ArtifactStore
 from ..engineering_state.state import StateError, apply_proposal, state_sha256, validate_state
 from .envelope import ExecutionEnvelope, envelope_hash, now_iso
-from .graph import TaskGraph, TaskSpec, WorkflowDefinition
+from .graph import WorkflowDefinitionError, TaskGraph, TaskSpec, WorkflowDefinition
 
 TASK_STATUSES = ("pending", "running", "completed", "failed", "blocked", "skipped", "reused")
 EXECUTED_STATUSES = ("completed", "reused")
@@ -409,6 +409,7 @@ class WorkflowRunner:
                     blockers.append(f"tool {tool} failed qualification")
             tasks.append({"id": task.id, "capability": task.capability, "adapter": task.adapter, "adapter_info": adapter_info,
                           "depends_on": task.depends_on, "gate": task.gate, "optional": task.optional, "tools": task.tools,
+                          "long_running": task.long_running,
                           "registry": ({"id": entry["id"], "maturity": entry.get("maturity"), "status": entry.get("status"),
                                         "validation": entry.get("validation", {}).get("status"), "repository": entry.get("repository")}
                                        if entry else None),
@@ -430,7 +431,15 @@ class WorkflowRunner:
                 outputs[task_id] = env.get("outputs", {})
         return outputs
 
-    def run(self, resume: bool = True, force: bool = False, only: Optional[set[str]] = None) -> RunState:
+    def run(self, resume: bool = True, force: bool = False, only: Optional[set[str]] = None,
+            with_long: Optional[set[str]] = None) -> RunState:
+        """``with_long``: the long-running tasks to start. None starts none of them, an empty set all of them, a set of
+        task ids those. A long-running task that is not started keeps a result it already has (same inputs, same
+        versions); otherwise it is recorded as not executed, never as passed, and what depends on it is not executed
+        either."""
+        unknown = sorted((with_long or set()) - {t for t, spec in self.graph.tasks.items() if spec.long_running})
+        if unknown:
+            raise WorkflowDefinitionError(f"--with-long names tasks that are not long-running tasks of this workflow: {', '.join(unknown)}")
         self.state.status = "running"
         # Each invocation rebuilds the Engineering State chain from the initial state by replaying the
         # proposals of reused tasks and applying those of executed tasks; earlier chains stay on disk.
@@ -512,6 +521,13 @@ class WorkflowRunner:
                         continue
                 record.status = "reused"
                 self.log(f"[{task_id}] reused checkpoint (input hash unchanged)")
+                self.state.save()
+                continue
+            if task.long_running and (with_long is None or (with_long and task_id not in with_long)):
+                record.status, record.message = "blocked", (f"long-running task not started: it runs only when asked "
+                                                            f"(run --with-long, or --with-long {task_id})")
+                blocked.add(task_id)
+                self.log(f"[{task_id}] not executed: {record.message}")
                 self.state.save()
                 continue
             task_dir = self.run_dir / "tasks" / task_id

@@ -501,3 +501,78 @@ def test_export_leaves_bulk_solver_data_out_and_names_each_omitted_file(tmp_path
     assert sorted(omitted) == [f"tasks/fem/case/mesh/{n}" for n in ("body.step", "field.vtu", "mesh.boundary", "mesh.elements", "mesh.nodes")]
     assert omitted["tasks/fem/case/mesh/mesh.nodes"]["sha256"] == hashlib.sha256(b"mesh.nodes").hexdigest()
     assert result["files_omitted"] == 5
+
+
+# ----------------------------------------------------------------- long-running tasks
+
+def _long_tasks():
+    return [task("a", inputs={"value": "$spec.converter.turns_ratio_np_ns"}),
+            task("slow", ["a"], inputs={"value": "$task.a.value"}, long_running=True, optional=True),
+            task("after-slow", ["slow"], inputs={"value": "$task.slow.doubled"}, optional=True)]
+
+
+def test_long_running_task_is_not_started_unless_asked_and_is_never_reported_as_passed(tmp_path):
+    environment = {"tools": {}, "platform": {"system": "Linux", "release": "x", "machine": "x86_64"}, "python": {"version": "3.11"}}
+    runner = _runner(tmp_path, _long_tasks(), env=environment)
+    run_dir = tmp_path / "run"
+    plan = {entry["id"]: entry["long_running"] for entry in runner.plan()["tasks"]}
+    assert plan == {"a": False, "slow": True, "after-slow": False}
+    state = runner.run()
+    assert _calls(run_dir) == ["a"]
+    assert state.status == "completed_with_blocked"
+    assert state.tasks["slow"].status == "blocked" and "long-running task not started" in state.tasks["slow"].message
+    assert "--with-long slow" in state.tasks["slow"].message
+    assert state.tasks["after-slow"].status == "blocked" and "slow" in state.tasks["after-slow"].message
+    assert not (run_dir / "tasks" / "slow" / "envelope.json").exists()
+    ledger = build_ledger(run_dir)
+    assert ledger.gates["software"].status == "partial"   # one task of the gate ran, two did not: not a pass
+    # In run.json it is an ordinary not-executed record, so status, report and exit code treat it as one
+    # (test_tasks_that_cannot_run_are_reported_as_not_executed_never_as_passed covers those).
+    record = json.loads((run_dir / "run.json").read_text())["tasks"]["slow"]
+    assert record["status"] == "blocked" and not record.get("envelope_path")
+
+
+def test_long_running_task_runs_when_asked_by_name_or_all_and_its_result_is_kept_afterwards(tmp_path):
+    tasks = _long_tasks() + [task("slow-2", ["a"], inputs={"value": "$task.a.value"}, long_running=True, optional=True)]
+    run_dir = tmp_path / "run"
+    state = _runner(tmp_path, tasks).run(with_long={"slow"})
+    assert _calls(run_dir) == ["a", "slow", "after-slow"]
+    assert state.tasks["slow"].status == "completed" and state.tasks["slow-2"].status == "blocked"
+    assert build_ledger(run_dir).gates["software"].status == "partial"
+    # A later plain run does not start anything long, and keeps the result that exists for unchanged inputs.
+    (run_dir / "calls.log").unlink()
+    again = WorkflowRunner(definition(tasks), SPEC, run_dir, {"tools": {}}, registry={"capabilities": []}).run()
+    assert _calls(run_dir) == []
+    assert again.tasks["slow"].status == "reused" and again.tasks["after-slow"].status == "reused"
+    assert again.tasks["slow-2"].status == "blocked"
+    # Asked for all: the remaining one runs, and only then can the gate pass.
+    everything = WorkflowRunner(definition(tasks), SPEC, run_dir, {"tools": {}}, registry={"capabilities": []}).run(with_long=set())
+    assert _calls(run_dir) == ["slow-2"] and everything.status == "completed"
+    assert build_ledger(run_dir).gates["software"].status == "pass"
+
+
+def test_long_running_result_is_not_reused_after_its_inputs_changed_and_is_not_restarted_unasked(tmp_path):
+    run_dir = tmp_path / "run"
+    _runner(tmp_path, _long_tasks()).run(with_long=set())
+    (run_dir / "calls.log").unlink()
+    runner = WorkflowRunner(definition(_long_tasks()), SPEC, run_dir, {"tools": {}}, registry={"capabilities": []})
+    runner.state.tasks["slow"].input_hash = "changed"   # stands for a changed input or an upgraded tool
+    state = runner.run()
+    assert _calls(run_dir) == []
+    assert state.tasks["slow"].status == "blocked" and state.tasks["after-slow"].status == "blocked"
+    ledger = build_ledger(run_dir)
+    assert ledger.gates["software"].status == "partial"
+    # the envelope left on disk by the earlier execution is not presented as this run's result
+    stale = next(c for c in ledger.gates["software"].checks if c["task"] == "slow")
+    assert stale["status"] == "blocked" and stale["verification"] == {} and stale["errors"] == []
+
+
+def test_with_long_refuses_a_name_that_is_not_a_long_running_task(tmp_path):
+    with pytest.raises(WorkflowDefinitionError, match="not long-running tasks"):
+        _runner(tmp_path, _long_tasks()).run(with_long={"a"})
+
+
+def test_long_running_attribute_does_not_change_the_input_hash_of_other_tasks():
+    plain = definition([task("a")]).tasks[0].to_dict()
+    assert "long_running" not in plain
+    assert definition([task("a", long_running=True)]).tasks[0].to_dict()["long_running"] is True
