@@ -1,8 +1,16 @@
 {
   "blocked_items": [
     {
-      "reason": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
-      "task": "pcb-erc-drc"
+      "reason": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed)",
+      "task": "pcb-control-routed"
+    },
+    {
+      "reason": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed)",
+      "task": "pcb-primary-routed"
+    },
+    {
+      "reason": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed)",
+      "task": "pcb-secondary-routed"
     }
   ],
   "engineering_state": {
@@ -47,7 +55,7 @@
           "kind": "assumption",
           "provenance": {
             "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
-            "created_at": "2026-12-14T14:23:12Z",
+            "created_at": "2026-12-15T16:18:14Z",
             "inputs": []
           },
           "review_status": "unreviewed",
@@ -63,7 +71,7 @@
           "kind": "source",
           "provenance": {
             "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
-            "created_at": "2026-12-14T14:23:12Z",
+            "created_at": "2026-12-15T16:18:14Z",
             "inputs": []
           },
           "review_status": "unreviewed",
@@ -95,9 +103,9 @@
             "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:12Z",
+            "created_at": "2026-12-15T16:18:15Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -125,7 +133,7 @@
             {
               "description": "ngspice log",
               "media_type": "text/plain",
-              "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
+              "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
               "uri": "tasks/circuit-sim-level1/ngspice/circuit.log"
             },
             {
@@ -137,13 +145,13 @@
             {
               "description": "execution record",
               "media_type": "application/json",
-              "sha256": "fa55eb88295f2deff06cedc88209b4bea04473ceaf488037fdee66a1843714b0",
+              "sha256": "8eda485efa12043a70691face1281159933cf8d0b98498b342da88eee513094a",
               "uri": "tasks/circuit-sim-level1/ngspice/run.json"
             },
             {
               "description": "HDF5 waveform dataset with units and provenance",
               "media_type": "application/x-hdf5",
-              "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+              "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
               "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5"
             },
             {
@@ -178,9 +186,9 @@
             "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:12Z",
+            "created_at": "2026-12-15T16:18:15Z",
             "inputs": [
               "evidence.specification",
               "evidence.analytic-sps-4e6680"
@@ -213,7 +221,7 @@
             {
               "description": "ngspice log",
               "media_type": "text/plain",
-              "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
+              "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
               "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log"
             },
             {
@@ -225,13 +233,13 @@
             {
               "description": "execution record",
               "media_type": "application/json",
-              "sha256": "005ed83ac989fcb3bb1451e43a865294ee33783057d5ce1b3b5c6177c10dba23",
+              "sha256": "ea599cd64ec2b578fe15617c36ac04cc30d93addf71fe1f8a1925dd07252f1c9",
               "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json"
             },
             {
               "description": "HDF5 waveform dataset with units and provenance",
               "media_type": "application/x-hdf5",
-              "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
+              "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
               "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5"
             },
             {
@@ -266,9 +274,9 @@
             "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:15Z",
+            "created_at": "2026-12-15T16:18:16Z",
             "inputs": [
               "evidence.specification",
               "evidence.analytic-sps-4e6680"
@@ -301,7 +309,7 @@
             {
               "description": "ngspice log",
               "media_type": "text/plain",
-              "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+              "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
               "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
             },
             {
@@ -313,13 +321,13 @@
             {
               "description": "execution record",
               "media_type": "application/json",
-              "sha256": "44e866b28f6621458c19121963233a60ff8fee4e9a58de3b2d7ea2ef907832ae",
+              "sha256": "85e90a1d944bb35ff5ac35263eebaa173a31328890ac034a8986c6b359941e61",
               "uri": "tasks/circuit-sim-level2/ngspice/run.json"
             },
             {
               "description": "HDF5 waveform dataset with units and provenance",
               "media_type": "application/x-hdf5",
-              "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+              "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
               "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
             },
             {
@@ -354,9 +362,9 @@
             "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:16Z",
+            "created_at": "2026-12-15T16:18:17Z",
             "inputs": [
               "evidence.specification",
               "evidence.analytic-sps-4e6680"
@@ -383,31 +391,31 @@
             {
               "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
               "media_type": "application/json",
-              "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
+              "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
               "uri": "tasks/control-baseline/plant-verification.json"
             },
             {
               "description": "control baseline summary (design, controllers, scenarios)",
               "media_type": "application/json",
-              "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
+              "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
               "uri": "tasks/control-baseline/control/summary.json"
             },
             {
               "description": "closed-loop host traces fault",
               "media_type": "application/x-hdf5",
-              "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
+              "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
               "uri": "tasks/control-baseline/control/traces_fault.h5"
             },
             {
               "description": "closed-loop host traces input_sag",
               "media_type": "application/x-hdf5",
-              "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
+              "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
               "uri": "tasks/control-baseline/control/traces_input_sag.h5"
             },
             {
               "description": "closed-loop host traces nominal",
               "media_type": "application/x-hdf5",
-              "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
+              "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
               "uri": "tasks/control-baseline/control/traces_nominal.h5"
             },
             {
@@ -442,9 +450,9 @@
             "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:23Z",
+            "created_at": "2026-12-15T16:18:26Z",
             "inputs": [
               "evidence.specification",
               "evidence.analytic-sps-4e6680"
@@ -466,7 +474,7 @@
             {
               "description": "waveform-informed transformer design result (aipe_magnetics_design)",
               "media_type": "application/json",
-              "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
+              "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
               "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
             }
           ],
@@ -477,9 +485,9 @@
             "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "inputs": [
               "evidence.specification",
               "evidence.analytic-sps-4e6680"
@@ -507,25 +515,25 @@
             {
               "description": "dab_transformer fcstd",
               "media_type": "application/octet-stream",
-              "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf",
+              "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c",
               "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd"
             },
             {
               "description": "dab_transformer step",
               "media_type": "model/step",
-              "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e",
+              "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f",
               "uri": "tasks/cad-transformer/cad/dab_transformer.step"
             },
             {
               "description": "dab_transformer step_keepouts",
               "media_type": "model/step",
-              "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3",
+              "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c",
               "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step"
             },
             {
               "description": "dab_transformer metadata",
               "media_type": "application/json",
-              "sha256": "912b356af695cdeaf4592de0053fc11c3fc7a85dc6ef9c15d9117591f090c551",
+              "sha256": "1639a18ecf618d4a253c3b49a09fe1a1f54d6af2f9baceb9997bc095941d4870",
               "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json"
             },
             {
@@ -548,9 +556,9 @@
             "activity": "Derive CAD parameters from the magnetics candidate and catalogue core record; build FCStd/STEP in FreeCAD console mode; run interference, fit and clearance checks.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:27Z",
+            "created_at": "2026-12-15T16:18:30Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -572,7 +580,7 @@
             {
               "description": "transformer window FEM summary (levels, results, checks, limitations)",
               "media_type": "application/json",
-              "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+              "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
               "uri": "tasks/fem-transformer-window/fem/summary.json"
             },
             {
@@ -602,13 +610,13 @@
             {
               "description": "leakage_level0/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+              "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
               "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
             },
             {
               "description": "leakage_level1/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+              "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
               "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
             },
             {
@@ -626,13 +634,13 @@
             {
               "description": "leakage_level0/case.json",
               "media_type": "application/json",
-              "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+              "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
               "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
             },
             {
               "description": "leakage_level1/case.json",
               "media_type": "application/json",
-              "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+              "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
               "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
             },
             {
@@ -667,9 +675,9 @@
             "activity": "Mesh the window with Gmsh, solve MgDyn2D with Elmer at two refinement levels, extract energies and inductances, run energy/ampere-turn checks.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:52Z",
+            "created_at": "2026-12-15T16:18:55Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -714,9 +722,9 @@
             "activity": "Screen canonical and candidate SiC devices against derating, current margin, ZVS condition and junction headroom; evaluate losses of the selected devices on the sampled waveforms.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:58Z",
+            "created_at": "2026-12-15T16:19:02Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -760,9 +768,9 @@
             "activity": "Shared-sink network with correlation-based sink models for three cooling options per bridge; seeded Pareto screening of plate-fin geometries under extrusion bounds.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:23:59Z",
+            "created_at": "2026-12-15T16:22:09Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -789,25 +797,25 @@
             {
               "description": "dab_heatsink fcstd",
               "media_type": "application/octet-stream",
-              "sha256": "808a52838757cf8422434bb4d23899c1aa8fe81416142385039261f163fd4547",
+              "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
               "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
             },
             {
               "description": "dab_heatsink step",
               "media_type": "model/step",
-              "sha256": "5e27243224d23eb18007c98f136ed7a71a087ebd83952c0c85be73ddae478fec",
+              "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
               "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
             },
             {
               "description": "dab_heatsink step_keepouts",
               "media_type": "model/step",
-              "sha256": "b3c0728f0f766c0e27358a2429bcc4fb0b115209b0cfa515c4501bd89516a959",
+              "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
               "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
             },
             {
               "description": "dab_heatsink metadata",
               "media_type": "application/json",
-              "sha256": "3fd293645f9151fff66966d5612575da32039f0851a7c992a05bc70429a9788b",
+              "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
               "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
             },
             {
@@ -830,9 +838,9 @@
             "activity": "Derive CAD parameters from the Stage A candidate; build FCStd/STEP in FreeCAD console mode; run interference and clearance checks.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:24:21Z",
+            "created_at": "2026-12-15T16:22:34Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -854,7 +862,7 @@
             {
               "description": "heat sink FEM summary (levels, results, checks, limitations)",
               "media_type": "application/json",
-              "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+              "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
               "uri": "tasks/fem-heatsink/fem/summary.json"
             },
             {
@@ -872,13 +880,13 @@
             {
               "description": "h31.1347_level0/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+              "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
             },
             {
               "description": "h31.1347_level1/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+              "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
             },
             {
@@ -896,13 +904,13 @@
             {
               "description": "h31.1347_level0/case.json",
               "media_type": "application/json",
-              "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+              "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
             },
             {
               "description": "h31.1347_level1/case.json",
               "media_type": "application/json",
-              "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+              "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
             },
             {
@@ -925,9 +933,9 @@
             "activity": "Mesh the finned sink with Gmsh, solve steady conduction with convective boundaries in Elmer at two refinement levels, check the energy balance, compare with the Stage A correlation.",
             "agent": {
               "id": "aipe.workflows",
-              "version": "0.4.0"
+              "version": "0.5.0"
             },
-            "created_at": "2026-12-14T14:24:24Z",
+            "created_at": "2026-12-15T16:22:37Z",
             "inputs": [
               "evidence.specification"
             ],
@@ -3459,7 +3467,7 @@
       ],
       "passives": [],
       "project": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:14Z",
         "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
         "evidence_refs": [
           "evidence.specification"
@@ -3467,7 +3475,7 @@
         "id": "project.dab-10kw-benchmark",
         "name": "AIPE 10 kW DAB simulation-driven benchmark",
         "purpose": "engineering",
-        "updated_at": "2026-12-14T14:24:36Z"
+        "updated_at": "2026-12-15T16:22:49Z"
       },
       "requirements": {
         "constraints": [
@@ -3657,7 +3665,7 @@
         "evidence_refs": [],
         "runs": [
           {
-            "completed_at": "2026-12-14T14:23:15Z",
+            "completed_at": "2026-12-15T16:18:16Z",
             "evidence_refs": [
               "evidence.sim-circuit-sim-level1-4e6680"
             ],
@@ -3673,13 +3681,13 @@
               {
                 "description": "ngspice log",
                 "media_type": "text/plain",
-                "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
+                "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
                 "uri": "tasks/circuit-sim-level1/ngspice/circuit.log"
               },
               {
                 "description": "HDF5 waveform dataset with units and provenance",
                 "media_type": "application/x-hdf5",
-                "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+                "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
                 "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5"
               },
               {
@@ -3689,7 +3697,7 @@
                 "uri": "tasks/circuit-sim-level1/ngspice/summary.json"
               }
             ],
-            "started_at": "2026-12-14T14:23:12Z",
+            "started_at": "2026-12-15T16:18:15Z",
             "status": "completed",
             "tool": {
               "id": "tool.ngspice",
@@ -3698,7 +3706,7 @@
             }
           },
           {
-            "completed_at": "2026-12-14T14:23:16Z",
+            "completed_at": "2026-12-15T16:18:17Z",
             "evidence_refs": [
               "evidence.sim-circuit-sim-level1-convergence-4e6680"
             ],
@@ -3714,13 +3722,13 @@
               {
                 "description": "ngspice log",
                 "media_type": "text/plain",
-                "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
+                "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
                 "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log"
               },
               {
                 "description": "HDF5 waveform dataset with units and provenance",
                 "media_type": "application/x-hdf5",
-                "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
+                "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
                 "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5"
               },
               {
@@ -3730,7 +3738,7 @@
                 "uri": "tasks/circuit-sim-level1-convergence/ngspice/summary.json"
               }
             ],
-            "started_at": "2026-12-14T14:23:15Z",
+            "started_at": "2026-12-15T16:18:16Z",
             "status": "completed",
             "tool": {
               "id": "tool.ngspice",
@@ -3739,7 +3747,7 @@
             }
           },
           {
-            "completed_at": "2026-12-14T14:23:23Z",
+            "completed_at": "2026-12-15T16:18:26Z",
             "evidence_refs": [
               "evidence.sim-circuit-sim-level2-4e6680"
             ],
@@ -3755,13 +3763,13 @@
               {
                 "description": "ngspice log",
                 "media_type": "text/plain",
-                "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+                "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
                 "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
               },
               {
                 "description": "HDF5 waveform dataset with units and provenance",
                 "media_type": "application/x-hdf5",
-                "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+                "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
                 "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
               },
               {
@@ -3771,7 +3779,7 @@
                 "uri": "tasks/circuit-sim-level2/ngspice/summary.json"
               }
             ],
-            "started_at": "2026-12-14T14:23:16Z",
+            "started_at": "2026-12-15T16:18:17Z",
             "status": "completed",
             "tool": {
               "id": "tool.ngspice",
@@ -3780,7 +3788,7 @@
             }
           },
           {
-            "completed_at": "2026-12-14T14:23:58Z",
+            "completed_at": "2026-12-15T16:19:02Z",
             "evidence_refs": [
               "evidence.fem-transformer-window-4e6680"
             ],
@@ -3788,14 +3796,14 @@
             "model": {
               "description": "transformer window FEM summary (levels, results, checks, limitations)",
               "media_type": "application/json",
-              "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+              "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
               "uri": "tasks/fem-transformer-window/fem/summary.json"
             },
             "outputs": [
               {
                 "description": "transformer window FEM summary (levels, results, checks, limitations)",
                 "media_type": "application/json",
-                "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+                "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
                 "uri": "tasks/fem-transformer-window/fem/summary.json"
               },
               {
@@ -3825,13 +3833,13 @@
               {
                 "description": "leakage_level0/elmersolver.log",
                 "media_type": "text/plain",
-                "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+                "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
                 "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
               },
               {
                 "description": "leakage_level1/elmersolver.log",
                 "media_type": "text/plain",
-                "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+                "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
                 "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
               },
               {
@@ -3849,17 +3857,17 @@
               {
                 "description": "leakage_level0/case.json",
                 "media_type": "application/json",
-                "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+                "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
                 "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
               },
               {
                 "description": "leakage_level1/case.json",
                 "media_type": "application/json",
-                "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+                "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
                 "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
               }
             ],
-            "started_at": "2026-12-14T14:23:52Z",
+            "started_at": "2026-12-15T16:18:55Z",
             "status": "completed",
             "tool": {
               "id": "tool.elmer",
@@ -3868,7 +3876,7 @@
             }
           },
           {
-            "completed_at": "2026-12-14T14:24:36Z",
+            "completed_at": "2026-12-15T16:22:49Z",
             "evidence_refs": [
               "evidence.fem-heatsink-4e6680"
             ],
@@ -3876,14 +3884,14 @@
             "model": {
               "description": "heat sink FEM summary (levels, results, checks, limitations)",
               "media_type": "application/json",
-              "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+              "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
               "uri": "tasks/fem-heatsink/fem/summary.json"
             },
             "outputs": [
               {
                 "description": "heat sink FEM summary (levels, results, checks, limitations)",
                 "media_type": "application/json",
-                "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+                "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
                 "uri": "tasks/fem-heatsink/fem/summary.json"
               },
               {
@@ -3901,13 +3909,13 @@
               {
                 "description": "h31.1347_level0/elmersolver.log",
                 "media_type": "text/plain",
-                "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+                "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
                 "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
               },
               {
                 "description": "h31.1347_level1/elmersolver.log",
                 "media_type": "text/plain",
-                "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+                "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
                 "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
               },
               {
@@ -3925,17 +3933,17 @@
               {
                 "description": "h31.1347_level0/case.json",
                 "media_type": "application/json",
-                "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+                "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
                 "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
               },
               {
                 "description": "h31.1347_level1/case.json",
                 "media_type": "application/json",
-                "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+                "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
                 "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
               }
             ],
-            "started_at": "2026-12-14T14:24:24Z",
+            "started_at": "2026-12-15T16:22:37Z",
             "status": "completed",
             "tool": {
               "id": "tool.elmer",
@@ -4091,93 +4099,93 @@
     },
     "versions": [
       {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:14Z",
         "path": "state/state-000.json",
-        "sha256": "52777caeec076c00c40b2d6ce542c9f0206e80ac1a5161627e4aa75d005fa4af",
+        "sha256": "c5f7a901d2e655e3687a725076dcdfc3d83416e538da040eaccc5d5be47d1ed2",
         "task_id": "initial",
         "version": 0
       },
       {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:15Z",
         "path": "state/state-001.json",
-        "sha256": "394f938a0c51c7e1a1e17561b10657c94299a9b2998d2c3d923fd2a23017372a",
+        "sha256": "32fb143d79d4d04e712a8374be0570c59fef8cdf3f891e1a68e588e9fc9d8fa7",
         "task_id": "analytic-sps",
         "version": 1
       },
       {
-        "created_at": "2026-12-14T14:23:15Z",
+        "created_at": "2026-12-15T16:18:16Z",
         "path": "state/state-002.json",
-        "sha256": "4abd01beadfb008fc5f36606419086f416c0ca77b8a5b65da5082bf86f20fe58",
+        "sha256": "2f6c440c24af4b866552439f3f779c9739a86aa60e9160bd97f6da890b9edfa6",
         "task_id": "circuit-sim-level1",
         "version": 2
       },
       {
-        "created_at": "2026-12-14T14:23:16Z",
+        "created_at": "2026-12-15T16:18:17Z",
         "path": "state/state-003.json",
-        "sha256": "bd19070e9fb8a6431f072dd19fef96c71ada0e9cab6a5849cd66e673110893c8",
+        "sha256": "1b9142affb12b9763eff94bcb4f7143e3d64a8f93aad7c33b2298e2eb4df29f2",
         "task_id": "circuit-sim-level1-convergence",
         "version": 3
       },
       {
-        "created_at": "2026-12-14T14:23:23Z",
+        "created_at": "2026-12-15T16:18:26Z",
         "path": "state/state-004.json",
-        "sha256": "9b28cff561ff358b65837d118b90f03028d1ef432eaf5715e2bc4940de0ae2aa",
+        "sha256": "82a171b89038ad73d7617bda0bffb81e9ca9187d5c6d15f2c81fe0ea6d39e088",
         "task_id": "circuit-sim-level2",
         "version": 4
       },
       {
-        "created_at": "2026-12-14T14:23:26Z",
+        "created_at": "2026-12-15T16:18:29Z",
         "path": "state/state-005.json",
-        "sha256": "e68022bb166007df06ac2918a7d8059646cd4d6ace4d92d42fabf11e2d7a55fd",
+        "sha256": "c7425cc290f9fd1138833a8b33a71013191d47e4bb550b58dabc1fb71a4725e4",
         "task_id": "control-baseline",
         "version": 5
       },
       {
-        "created_at": "2026-12-14T14:23:27Z",
+        "created_at": "2026-12-15T16:18:30Z",
         "path": "state/state-006.json",
-        "sha256": "c095ac8b9a6aead625de9a8f199d709bb0a0341a03454ce00766e338d7756000",
+        "sha256": "76b684a0f5c9aa56b13331b191f5c1ecbb84bc57179a1f9d00b546abab9b56f9",
         "task_id": "magnetics-transformer-design",
         "version": 6
       },
       {
-        "created_at": "2026-12-14T14:23:52Z",
+        "created_at": "2026-12-15T16:18:55Z",
         "path": "state/state-007.json",
-        "sha256": "6a78e75a15e836d2b219dfa1b3fda2629854dd9b98bf932cd1b3889ba46e3446",
+        "sha256": "ebc56c955c644daed6cbc1b4f32f495f6e96410367c3a571a3eaf44583c1b64d",
         "task_id": "cad-transformer",
         "version": 7
       },
       {
-        "created_at": "2026-12-14T14:23:58Z",
+        "created_at": "2026-12-15T16:19:02Z",
         "path": "state/state-008.json",
-        "sha256": "03de21ee4ef50df95a9c59cd1bf2c7c5de4460590d53efda56ddc5f407004a7e",
+        "sha256": "13bc9a9db78a4ff33e7fca1c1c31f5fd8bacca89fc1ed95d3fcce76a8610a14a",
         "task_id": "fem-transformer-window",
         "version": 8
       },
       {
-        "created_at": "2026-12-14T14:23:59Z",
+        "created_at": "2026-12-15T16:19:04Z",
         "path": "state/state-009.json",
-        "sha256": "51c8b1622acf35f38ddac14768026f02b44f0f7c23babb7e2c62bd4a0d4d3f68",
+        "sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
         "task_id": "semiconductor-screening",
         "version": 9
       },
       {
-        "created_at": "2026-12-14T14:24:21Z",
+        "created_at": "2026-12-15T16:22:34Z",
         "path": "state/state-010.json",
-        "sha256": "19e64e9220739fe45f70ef6775d9805a192199b730cb0c71d97242206bdd940b",
+        "sha256": "f166c72d3016b7e63669a5e492cfbfaa0ba1ace1edd0f2e281100dfb041b92c0",
         "task_id": "thermal-cooling-design",
         "version": 10
       },
       {
-        "created_at": "2026-12-14T14:24:24Z",
+        "created_at": "2026-12-15T16:22:37Z",
         "path": "state/state-011.json",
-        "sha256": "f10cd0521628900ea334fa0d48757158d72385b696b36347ab735d35c33e21e6",
+        "sha256": "0dcdfebce6352db18b917a052f97be699bbe68fbfd5f7cda2a9ce77672850030",
         "task_id": "cad-heatsink",
         "version": 11
       },
       {
-        "created_at": "2026-12-14T14:24:36Z",
+        "created_at": "2026-12-15T16:22:49Z",
         "path": "state/state-012.json",
-        "sha256": "64b78301a7a51b88f1d36dea9d29e0509d339598af4510f02eb6a8aea32cf859",
+        "sha256": "cf779b05b65fea782181a71c1a73a9e160d64902fe00352aa6cbfbda6de1c9ed",
         "task_id": "fem-heatsink",
         "version": 12
       }
@@ -4193,7 +4201,7 @@
       "aipe-magnetics-database": "0.5.0",
       "aipe-magnetics-design": "0.8.0",
       "aipe-thermal": "0.3.2",
-      "aipe-workflows": "0.4.0"
+      "aipe-workflows": "0.5.0"
     },
     "checkouts": [
       {
@@ -4239,6 +4247,13 @@
         "tag": "v0.8.0"
       },
       {
+        "commit": "6abb8f86fa21be39d0dc9d58d29eceab9b334773",
+        "dirty": false,
+        "name": "AIPE-PCB-Agent",
+        "origin": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
+        "tag": "v0.4.0"
+      },
+      {
         "commit": "7dca1c1155c9a2277f59a855c37d52236c154276",
         "dirty": false,
         "name": "AIPE-Registry",
@@ -4262,10 +4277,10 @@
     ],
     "platform": {
       "machine": "x86_64",
-      "node": "ip-10-0-136-0",
-      "release": "7.0.0-1018-aws",
+      "node": "runnervmdxvd2",
+      "release": "7.0.0-1020-azure",
       "system": "Linux",
-      "version": "#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026"
+      "version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026"
     },
     "python": {
       "executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
@@ -4298,10 +4313,10 @@
         "version": "4.15.2"
       },
       "kicad-cli": {
-        "found": false,
-        "path": null,
-        "qualified": null,
-        "version": null
+        "found": true,
+        "path": "/usr/bin/kicad-cli",
+        "qualified": true,
+        "version": "10.0.9"
       },
       "ltspice": {
         "found": false,
@@ -4435,11 +4450,11 @@
     }
   ],
   "run": {
-    "created_at": "2026-12-14T14:23:12Z",
+    "created_at": "2026-12-15T16:18:14Z",
     "run_id": "dab-10kw-linux-reference",
     "spec_sha256": "d38c34a8afa2a50c88aa55099101504ef078729bcb6bf5c87fd04e0bfefa2e68",
     "status": "completed_with_blocked",
-    "updated_at": "2026-12-14T14:24:36Z",
+    "updated_at": "2026-12-15T16:22:49Z",
     "workflow_id": "aipe.workflow.converter-dab"
   },
   "schema": "aipe-workflows-report/0.1",
@@ -4731,28 +4746,28 @@
           "description": "dab_heatsink fcstd",
           "media_type": "application/octet-stream",
           "role": "cad_fcstd",
-          "sha256": "808a52838757cf8422434bb4d23899c1aa8fe81416142385039261f163fd4547",
+          "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
           "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
         },
         {
           "description": "dab_heatsink step",
           "media_type": "model/step",
           "role": "cad_step",
-          "sha256": "5e27243224d23eb18007c98f136ed7a71a087ebd83952c0c85be73ddae478fec",
+          "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
           "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
         },
         {
           "description": "dab_heatsink step_keepouts",
           "media_type": "model/step",
           "role": "cad_step",
-          "sha256": "b3c0728f0f766c0e27358a2429bcc4fb0b115209b0cfa515c4501bd89516a959",
+          "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
           "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
         },
         {
           "description": "dab_heatsink metadata",
           "media_type": "application/json",
           "role": "cad_metadata",
-          "sha256": "3fd293645f9151fff66966d5612575da32039f0851a7c992a05bc70429a9788b",
+          "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
           "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
         },
         {
@@ -4939,28 +4954,28 @@
           "description": "dab_transformer fcstd",
           "media_type": "application/octet-stream",
           "role": "cad_fcstd",
-          "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf",
+          "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c",
           "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd"
         },
         {
           "description": "dab_transformer step",
           "media_type": "model/step",
           "role": "cad_step",
-          "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e",
+          "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f",
           "uri": "tasks/cad-transformer/cad/dab_transformer.step"
         },
         {
           "description": "dab_transformer step_keepouts",
           "media_type": "model/step",
           "role": "cad_step",
-          "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3",
+          "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c",
           "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step"
         },
         {
           "description": "dab_transformer metadata",
           "media_type": "application/json",
           "role": "cad_metadata",
-          "sha256": "912b356af695cdeaf4592de0053fc11c3fc7a85dc6ef9c15d9117591f090c551",
+          "sha256": "1639a18ecf618d4a253c3b49a09fe1a1f54d6af2f9baceb9997bc095941d4870",
           "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json"
         },
         {
@@ -5149,7 +5164,7 @@
           "description": "ngspice log",
           "media_type": "text/plain",
           "role": "solver_log",
-          "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
+          "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.log"
         },
         {
@@ -5163,14 +5178,14 @@
           "description": "execution record",
           "media_type": "application/json",
           "role": "run_record",
-          "sha256": "fa55eb88295f2deff06cedc88209b4bea04473ceaf488037fdee66a1843714b0",
+          "sha256": "8eda485efa12043a70691face1281159933cf8d0b98498b342da88eee513094a",
           "uri": "tasks/circuit-sim-level1/ngspice/run.json"
         },
         {
           "description": "HDF5 waveform dataset with units and provenance",
           "media_type": "application/x-hdf5",
           "role": "waveform_dataset",
-          "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+          "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
           "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5"
         },
         {
@@ -5406,7 +5421,7 @@
           "description": "ngspice log",
           "media_type": "text/plain",
           "role": "solver_log",
-          "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
+          "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log"
         },
         {
@@ -5420,14 +5435,14 @@
           "description": "execution record",
           "media_type": "application/json",
           "role": "run_record",
-          "sha256": "005ed83ac989fcb3bb1451e43a865294ee33783057d5ce1b3b5c6177c10dba23",
+          "sha256": "ea599cd64ec2b578fe15617c36ac04cc30d93addf71fe1f8a1925dd07252f1c9",
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json"
         },
         {
           "description": "HDF5 waveform dataset with units and provenance",
           "media_type": "application/x-hdf5",
           "role": "waveform_dataset",
-          "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
+          "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5"
         },
         {
@@ -5663,7 +5678,7 @@
           "description": "ngspice log",
           "media_type": "text/plain",
           "role": "solver_log",
-          "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+          "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
           "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
         },
         {
@@ -5677,14 +5692,14 @@
           "description": "execution record",
           "media_type": "application/json",
           "role": "run_record",
-          "sha256": "44e866b28f6621458c19121963233a60ff8fee4e9a58de3b2d7ea2ef907832ae",
+          "sha256": "85e90a1d944bb35ff5ac35263eebaa173a31328890ac034a8986c6b359941e61",
           "uri": "tasks/circuit-sim-level2/ngspice/run.json"
         },
         {
           "description": "HDF5 waveform dataset with units and provenance",
           "media_type": "application/x-hdf5",
           "role": "waveform_dataset",
-          "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+          "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
           "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
         },
         {
@@ -5913,35 +5928,35 @@
           "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
           "media_type": "application/json",
           "role": "comparison",
-          "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
+          "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
           "uri": "tasks/control-baseline/plant-verification.json"
         },
         {
           "description": "control baseline summary (design, controllers, scenarios)",
           "media_type": "application/json",
           "role": "analysis_summary",
-          "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
+          "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
           "uri": "tasks/control-baseline/control/summary.json"
         },
         {
           "description": "closed-loop host traces fault",
           "media_type": "application/x-hdf5",
           "role": "waveform_dataset",
-          "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
+          "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
           "uri": "tasks/control-baseline/control/traces_fault.h5"
         },
         {
           "description": "closed-loop host traces input_sag",
           "media_type": "application/x-hdf5",
           "role": "waveform_dataset",
-          "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
+          "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
           "uri": "tasks/control-baseline/control/traces_input_sag.h5"
         },
         {
           "description": "closed-loop host traces nominal",
           "media_type": "application/x-hdf5",
           "role": "waveform_dataset",
-          "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
+          "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
           "uri": "tasks/control-baseline/control/traces_nominal.h5"
         },
         {
@@ -6323,7 +6338,7 @@
           "description": "heat sink FEM summary (levels, results, checks, limitations)",
           "media_type": "application/json",
           "role": "fem_summary",
-          "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+          "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
           "uri": "tasks/fem-heatsink/fem/summary.json"
         },
         {
@@ -6344,14 +6359,14 @@
           "description": "h31.1347_level0/elmersolver.log",
           "media_type": "text/plain",
           "role": "fem_case_file",
-          "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+          "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
           "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
         },
         {
           "description": "h31.1347_level1/elmersolver.log",
           "media_type": "text/plain",
           "role": "fem_case_file",
-          "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+          "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
           "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
         },
         {
@@ -6372,14 +6387,14 @@
           "description": "h31.1347_level0/case.json",
           "media_type": "application/json",
           "role": "fem_case_file",
-          "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+          "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
           "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
         },
         {
           "description": "h31.1347_level1/case.json",
           "media_type": "application/json",
           "role": "fem_case_file",
-          "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+          "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
           "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
         },
         {
@@ -6549,7 +6564,7 @@
           "description": "transformer window FEM summary (levels, results, checks, limitations)",
           "media_type": "application/json",
           "role": "fem_summary",
-          "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+          "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
           "uri": "tasks/fem-transformer-window/fem/summary.json"
         },
         {
@@ -6584,14 +6599,14 @@
           "description": "leakage_level0/elmersolver.log",
           "media_type": "text/plain",
           "role": "fem_case_file",
-          "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+          "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
           "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
         },
         {
           "description": "leakage_level1/elmersolver.log",
           "media_type": "text/plain",
           "role": "fem_case_file",
-          "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+          "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
           "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
         },
         {
@@ -6612,14 +6627,14 @@
           "description": "leakage_level0/case.json",
           "media_type": "application/json",
           "role": "fem_case_file",
-          "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+          "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
           "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
         },
         {
           "description": "leakage_level1/case.json",
           "media_type": "application/json",
           "role": "fem_case_file",
-          "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+          "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
           "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
         },
         {
@@ -6778,7 +6793,7 @@
           "description": "waveform-informed transformer design result (aipe_magnetics_design)",
           "media_type": "application/json",
           "role": "analysis_summary",
-          "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
+          "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
           "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
         }
       ],
@@ -8318,10 +8333,472 @@
         "feasible_candidates": 12
       }
     },
-    "pcb-erc-drc": {
+    "pcb-control-routed": {
       "artifacts": [],
       "diagnostics": [],
-      "message": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
+      "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed)",
+      "model": null,
+      "outputs": {},
+      "status": "blocked",
+      "tool": null,
+      "verification": {}
+    },
+    "pcb-primary-devices": {
+      "artifacts": [
+        {
+          "description": "board request handed to aipe-pcb",
+          "media_type": "application/json",
+          "role": "pcb_board_request",
+          "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+          "uri": "tasks/pcb-primary-devices/board-request.json"
+        },
+        {
+          "description": "primary-power: primary-power/dab-primary.kicad_sch (as listed in the board summary)",
+          "media_type": "application/x-kicad-schematic",
+          "role": "pcb_file",
+          "sha256": "7f6c4a203ad77ab7af543b24fa7104f08d59d85598685712854f833e87344a8b",
+          "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_sch"
+        },
+        {
+          "description": "primary-power: primary-power/dab-primary.kicad_pcb (as listed in the board summary)",
+          "media_type": "application/x-kicad-pcb",
+          "role": "pcb_file",
+          "sha256": "2c4c10bd55f0950929410fb725c9262c274fe2e711ea69b920ab263575b7ded3",
+          "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pcb"
+        },
+        {
+          "description": "primary-power: primary-power/dab-primary.kicad_pro (as listed in the board summary)",
+          "media_type": "application/octet-stream",
+          "role": "pcb_file",
+          "sha256": "c7909f1954aab43d13bf3bde5b0335c820519de4aef884c59683bc6425dda70b",
+          "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pro"
+        },
+        {
+          "description": "primary-power: primary-power/dab-primary.kicad_dru (as listed in the board summary)",
+          "media_type": "application/octet-stream",
+          "role": "pcb_file",
+          "sha256": "3081896f7f629492c29e3ddb495f8e4a371a9d2f91e0c9ce17a12113a9f34f2a",
+          "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_dru"
+        },
+        {
+          "description": "primary-power: verification/erc/20261215T161913Z-erc-bee3e688/erc.json (as listed in the board summary)",
+          "media_type": "application/json",
+          "role": "pcb_file",
+          "sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
+          "uri": "tasks/pcb-primary-devices/project/verification/erc/20261215T161913Z-erc-bee3e688/erc.json"
+        },
+        {
+          "description": "primary-power: board summary written by aipe-pcb",
+          "media_type": "application/json",
+          "role": "pcb_board_summary",
+          "sha256": "a844ab76f2786a1998f9dbd68f72f7b765a84feebd8426e02156c2618d547afd",
+          "uri": "tasks/pcb-primary-devices/project/summary_primary-power.json"
+        }
+      ],
+      "diagnostics": [],
+      "message": "",
+      "model": {
+        "id": "aipe-pcb-board-build",
+        "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+        "version": "10.0.9"
+      },
+      "outputs": {
+        "board": "primary-power",
+        "bridge_devices": {
+          "dc_bus_V": 800,
+          "derating_margin_checked": false,
+          "from": "board request",
+          "maker": "Wolfspeed",
+          "mpn": "C4MS047120K",
+          "replaced": "C3M0075120K",
+          "requirement_bus_V": 800,
+          "vds_rating_V": 1200.0
+        },
+        "calls": {
+          "build": {
+            "exit_code": 5,
+            "problem": null
+          },
+          "new-project": {
+            "exit_code": 0,
+            "problem": null
+          }
+        },
+        "drc": {
+          "executed": false
+        },
+        "erc": {
+          "by_type": {},
+          "errors": 0,
+          "excluded": 0,
+          "executed": true,
+          "latest": "verification/erc/latest/primary-power/erc.json",
+          "report": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
+          "report_sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
+          "warnings": 0
+        },
+        "expected_bridge_mpn": "C4MS047120K",
+        "exports": {
+          "executed": false
+        },
+        "failed_stage": null,
+        "netlist_equality": {
+          "executed": false
+        },
+        "not_clean_reasons": [],
+        "not_driven_by_the_run": [
+          "track and pour widths and via counts",
+          "gate resistors, gate voltages and the desaturation threshold",
+          "clearance and creepage classes (IEC 60664-1 reference table of the requirement file, to be reviewed)",
+          "the heat sink and mounting",
+          "transformer and inductor",
+          "board outline, stack-up, part count, controller, sensing and connectors"
+        ],
+        "outcome": "partial",
+        "reason": "only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings",
+        "request": {
+          "fields_ignored": [
+            "informative.currents",
+            "informative.simulated_dc_bus_V",
+            "switches.secondary.dc_bus_V",
+            "switches.secondary.device_id",
+            "switches.secondary.id_rating_A",
+            "switches.secondary.integration",
+            "switches.secondary.maker",
+            "switches.secondary.mpn",
+            "switches.secondary.package",
+            "switches.secondary.vds_rating_V"
+          ],
+          "fields_used": [
+            "schema",
+            "source.dataset_sha256",
+            "source.kind",
+            "source.run_id",
+            "source.state_id",
+            "source.state_sha256",
+            "source.task_id",
+            "switches.primary.dc_bus_V",
+            "switches.primary.device_id",
+            "switches.primary.id_rating_A",
+            "switches.primary.integration",
+            "switches.primary.maker",
+            "switches.primary.mpn",
+            "switches.primary.package",
+            "switches.primary.vds_rating_V"
+          ],
+          "path": "requirements/board-request.json",
+          "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81"
+        },
+        "routing": null,
+        "rule_set": {
+          "design_rules": {
+            "path": "primary-power/dab-primary.kicad_dru",
+            "sha256": "3081896f7f629492c29e3ddb495f8e4a371a9d2f91e0c9ce17a12113a9f34f2a"
+          },
+          "id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I",
+          "requirement_sha256": {
+            "components": "09e3b7c367510e004c531f245473ffe497e479d677a281c69fdc9f275075d211",
+            "design_constraints": "02fad76601e7568eb924f390fecfc978710153930b470829f3cd72b4cb4ba1e0",
+            "floorplan_control": "374076faabd01fec63ef29d8ad18a8b88ed815e2cfb94ef51fa9a14738634171",
+            "floorplan_primary-power": "86b9d5f2f3c3829aa5c8e3a7a074dbfa9121452c6a00ebb22da19c0afb635b17",
+            "floorplan_secondary-power": "8cf36f38cd3660066dead4f9596678b8017bb29a814c71a4c12fce7a4f70d465",
+            "interfaces": "e69ec168ca3b2fc59f1582fb347855a802a2d3a94f7861517c8763eb91c7431d",
+            "routing_control": "ad88c049e3ab6aa813d0aa1d4e66de1ed7dbf4b5eb3b6eb685697dec76db689b",
+            "routing_primary-power": "7a56a936fcfb4a80c7d11f645e0c670cd21cda94c852658207ab52f9d196619d",
+            "routing_secondary-power": "f198243b23a84a3ef958ea2754810953133a969ea00ecadf972142cdcc9c2a0f",
+            "specification": "09db3cc104f2c6fec04c69f2734ae6bcd1291f52cd5d72e1d0b8d95cd065b6c5"
+          }
+        },
+        "selection_applied": true,
+        "stages_completed": [
+          "schematic",
+          "floorplan"
+        ],
+        "stages_requested": [
+          "schematic",
+          "floorplan"
+        ],
+        "statement": {
+          "is": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes.",
+          "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
+        },
+        "timestamps": {
+          "finished_utc": "2026-12-15T16:20:34.712011+00:00",
+          "started_utc": "2026-12-15T16:19:04.683665+00:00"
+        },
+        "tools": {
+          "aipe_pcb_agent": "0.4.0",
+          "host_python": "3.11.18",
+          "kicad": "10.0.9",
+          "numpy": "1.26.4",
+          "pcbnew": "10.0.9",
+          "python": "3.12.3"
+        },
+        "wall_time_s": {
+          "floorplan": 80.6,
+          "schematic": 9.5,
+          "total": 90.1
+        },
+        "what_this_is": "partial build: the run's devices are placed and ERC was executed; nothing was routed and no DRC was run; not a board"
+      },
+      "status": "completed",
+      "tool": {
+        "id": "aipe.pcb-agent",
+        "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+        "version": "0.4.0"
+      },
+      "verification": {
+        "clean": false,
+        "drc_errors": null,
+        "drc_executed": false,
+        "drc_warnings": null,
+        "erc_errors": 0,
+        "erc_executed": true,
+        "erc_warnings": 0,
+        "open_connections": null,
+        "outcome": "partial",
+        "routing_counts_depend_on_machine_speed": null,
+        "routing_stopped_by": null,
+        "schematic_parity_errors": null,
+        "selection_applied": true,
+        "task_checks_passed": true
+      }
+    },
+    "pcb-primary-routed": {
+      "artifacts": [],
+      "diagnostics": [],
+      "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed)",
+      "model": null,
+      "outputs": {},
+      "status": "blocked",
+      "tool": null,
+      "verification": {}
+    },
+    "pcb-secondary-devices": {
+      "artifacts": [
+        {
+          "description": "board request handed to aipe-pcb",
+          "media_type": "application/json",
+          "role": "pcb_board_request",
+          "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+          "uri": "tasks/pcb-secondary-devices/board-request.json"
+        },
+        {
+          "description": "secondary-power: secondary-power/dab-secondary.kicad_sch (as listed in the board summary)",
+          "media_type": "application/x-kicad-schematic",
+          "role": "pcb_file",
+          "sha256": "b6692eeedbbd874838cb7ea0a148369bcb55076b67917be5437b080268a2be04",
+          "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_sch"
+        },
+        {
+          "description": "secondary-power: secondary-power/dab-secondary.kicad_pcb (as listed in the board summary)",
+          "media_type": "application/x-kicad-pcb",
+          "role": "pcb_file",
+          "sha256": "dc82cce4a5dea709e4972bb263c8bc69c399836d4c0469689244088135b3db3a",
+          "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pcb"
+        },
+        {
+          "description": "secondary-power: secondary-power/dab-secondary.kicad_pro (as listed in the board summary)",
+          "media_type": "application/octet-stream",
+          "role": "pcb_file",
+          "sha256": "b4237aaca4b67e4c636944e23c586001f4543c32000863adb4119df93180cb5c",
+          "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pro"
+        },
+        {
+          "description": "secondary-power: secondary-power/dab-secondary.kicad_dru (as listed in the board summary)",
+          "media_type": "application/octet-stream",
+          "role": "pcb_file",
+          "sha256": "5651b78eb3476aa5d2dfab86c4b3c491b7677879cc074a92b7f109fcb1580bfb",
+          "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_dru"
+        },
+        {
+          "description": "secondary-power: verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json (as listed in the board summary)",
+          "media_type": "application/json",
+          "role": "pcb_file",
+          "sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c",
+          "uri": "tasks/pcb-secondary-devices/project/verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json"
+        },
+        {
+          "description": "secondary-power: board summary written by aipe-pcb",
+          "media_type": "application/json",
+          "role": "pcb_board_summary",
+          "sha256": "e6a040a917fdcb7c7bc853db37138c0a96a53845579b6121a0dc2ff3f1ee6679",
+          "uri": "tasks/pcb-secondary-devices/project/summary_secondary-power.json"
+        }
+      ],
+      "diagnostics": [],
+      "message": "",
+      "model": {
+        "id": "aipe-pcb-board-build",
+        "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+        "version": "10.0.9"
+      },
+      "outputs": {
+        "board": "secondary-power",
+        "bridge_devices": {
+          "dc_bus_V": 400,
+          "derating_margin_checked": false,
+          "from": "board request",
+          "maker": "Wolfspeed",
+          "mpn": "C3M0025065K",
+          "replaced": "C3M0030090K",
+          "requirement_bus_V": 400,
+          "vds_rating_V": 650.0
+        },
+        "calls": {
+          "build": {
+            "exit_code": 5,
+            "problem": null
+          },
+          "new-project": {
+            "exit_code": 0,
+            "problem": null
+          }
+        },
+        "drc": {
+          "executed": false
+        },
+        "erc": {
+          "by_type": {},
+          "errors": 0,
+          "excluded": 0,
+          "executed": true,
+          "latest": "verification/erc/latest/secondary-power/erc.json",
+          "report": "verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
+          "report_sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c",
+          "warnings": 0
+        },
+        "expected_bridge_mpn": "C3M0025065K",
+        "exports": {
+          "executed": false
+        },
+        "failed_stage": null,
+        "netlist_equality": {
+          "executed": false
+        },
+        "not_clean_reasons": [],
+        "not_driven_by_the_run": [
+          "track and pour widths and via counts",
+          "gate resistors, gate voltages and the desaturation threshold",
+          "clearance and creepage classes (IEC 60664-1 reference table of the requirement file, to be reviewed)",
+          "the heat sink and mounting",
+          "transformer and inductor",
+          "board outline, stack-up, part count, controller, sensing and connectors"
+        ],
+        "outcome": "partial",
+        "reason": "only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings",
+        "request": {
+          "fields_ignored": [
+            "informative.currents",
+            "informative.simulated_dc_bus_V",
+            "switches.primary.dc_bus_V",
+            "switches.primary.device_id",
+            "switches.primary.id_rating_A",
+            "switches.primary.integration",
+            "switches.primary.maker",
+            "switches.primary.mpn",
+            "switches.primary.package",
+            "switches.primary.vds_rating_V"
+          ],
+          "fields_used": [
+            "schema",
+            "source.dataset_sha256",
+            "source.kind",
+            "source.run_id",
+            "source.state_id",
+            "source.state_sha256",
+            "source.task_id",
+            "switches.secondary.dc_bus_V",
+            "switches.secondary.device_id",
+            "switches.secondary.id_rating_A",
+            "switches.secondary.integration",
+            "switches.secondary.maker",
+            "switches.secondary.mpn",
+            "switches.secondary.package",
+            "switches.secondary.vds_rating_V"
+          ],
+          "path": "requirements/board-request.json",
+          "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81"
+        },
+        "routing": null,
+        "rule_set": {
+          "design_rules": {
+            "path": "secondary-power/dab-secondary.kicad_dru",
+            "sha256": "5651b78eb3476aa5d2dfab86c4b3c491b7677879cc074a92b7f109fcb1580bfb"
+          },
+          "id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I",
+          "requirement_sha256": {
+            "components": "09e3b7c367510e004c531f245473ffe497e479d677a281c69fdc9f275075d211",
+            "design_constraints": "02fad76601e7568eb924f390fecfc978710153930b470829f3cd72b4cb4ba1e0",
+            "floorplan_control": "374076faabd01fec63ef29d8ad18a8b88ed815e2cfb94ef51fa9a14738634171",
+            "floorplan_primary-power": "86b9d5f2f3c3829aa5c8e3a7a074dbfa9121452c6a00ebb22da19c0afb635b17",
+            "floorplan_secondary-power": "8cf36f38cd3660066dead4f9596678b8017bb29a814c71a4c12fce7a4f70d465",
+            "interfaces": "e69ec168ca3b2fc59f1582fb347855a802a2d3a94f7861517c8763eb91c7431d",
+            "routing_control": "ad88c049e3ab6aa813d0aa1d4e66de1ed7dbf4b5eb3b6eb685697dec76db689b",
+            "routing_primary-power": "7a56a936fcfb4a80c7d11f645e0c670cd21cda94c852658207ab52f9d196619d",
+            "routing_secondary-power": "f198243b23a84a3ef958ea2754810953133a969ea00ecadf972142cdcc9c2a0f",
+            "specification": "09db3cc104f2c6fec04c69f2734ae6bcd1291f52cd5d72e1d0b8d95cd065b6c5"
+          }
+        },
+        "selection_applied": true,
+        "stages_completed": [
+          "schematic",
+          "floorplan"
+        ],
+        "stages_requested": [
+          "schematic",
+          "floorplan"
+        ],
+        "statement": {
+          "is": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes.",
+          "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
+        },
+        "timestamps": {
+          "finished_utc": "2026-12-15T16:22:09.490973+00:00",
+          "started_utc": "2026-12-15T16:20:35.471376+00:00"
+        },
+        "tools": {
+          "aipe_pcb_agent": "0.4.0",
+          "host_python": "3.11.18",
+          "kicad": "10.0.9",
+          "numpy": "1.26.4",
+          "pcbnew": "10.0.9",
+          "python": "3.12.3"
+        },
+        "wall_time_s": {
+          "floorplan": 85.0,
+          "schematic": 9.1,
+          "total": 94.1
+        },
+        "what_this_is": "partial build: the run's devices are placed and ERC was executed; nothing was routed and no DRC was run; not a board"
+      },
+      "status": "completed",
+      "tool": {
+        "id": "aipe.pcb-agent",
+        "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+        "version": "0.4.0"
+      },
+      "verification": {
+        "clean": false,
+        "drc_errors": null,
+        "drc_executed": false,
+        "drc_warnings": null,
+        "erc_errors": 0,
+        "erc_executed": true,
+        "erc_warnings": 0,
+        "open_connections": null,
+        "outcome": "partial",
+        "routing_counts_depend_on_machine_speed": null,
+        "routing_stopped_by": null,
+        "schematic_parity_errors": null,
+        "selection_applied": true,
+        "task_checks_passed": true
+      }
+    },
+    "pcb-secondary-routed": {
+      "artifacts": [],
+      "diagnostics": [],
+      "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed)",
       "model": null,
       "outputs": {},
       "status": "blocked",
@@ -8334,7 +8811,7 @@
           "description": "Initial Engineering State built from the specification",
           "media_type": "application/json",
           "role": "engineering_state",
-          "sha256": "0b57cb69827e7d0faa89feb1614adf771cae00e315f842f5580d45ac515f1ba6",
+          "sha256": "febf461663ac3982ab813b3e745517174740f71d07a678928cbec59bc59d770f",
           "uri": "tasks/requirements/initial-state.json"
         }
       ],
@@ -10380,9 +10857,67 @@
           },
           {
             "errors": [],
-            "message": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
+            "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed)",
             "status": "blocked",
-            "task": "pcb-erc-drc",
+            "task": "pcb-control-routed",
+            "verification": {}
+          },
+          {
+            "errors": [],
+            "message": "",
+            "status": "completed",
+            "task": "pcb-primary-devices",
+            "verification": {
+              "clean": false,
+              "drc_errors": null,
+              "drc_executed": false,
+              "drc_warnings": null,
+              "erc_errors": 0,
+              "erc_executed": true,
+              "erc_warnings": 0,
+              "open_connections": null,
+              "outcome": "partial",
+              "routing_counts_depend_on_machine_speed": null,
+              "routing_stopped_by": null,
+              "schematic_parity_errors": null,
+              "selection_applied": true,
+              "task_checks_passed": true
+            }
+          },
+          {
+            "errors": [],
+            "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed)",
+            "status": "blocked",
+            "task": "pcb-primary-routed",
+            "verification": {}
+          },
+          {
+            "errors": [],
+            "message": "",
+            "status": "completed",
+            "task": "pcb-secondary-devices",
+            "verification": {
+              "clean": false,
+              "drc_errors": null,
+              "drc_executed": false,
+              "drc_warnings": null,
+              "erc_errors": 0,
+              "erc_executed": true,
+              "erc_warnings": 0,
+              "open_connections": null,
+              "outcome": "partial",
+              "routing_counts_depend_on_machine_speed": null,
+              "routing_stopped_by": null,
+              "schematic_parity_errors": null,
+              "selection_applied": true,
+              "task_checks_passed": true
+            }
+          },
+          {
+            "errors": [],
+            "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed)",
+            "status": "blocked",
+            "task": "pcb-secondary-routed",
             "verification": {}
           }
         ],

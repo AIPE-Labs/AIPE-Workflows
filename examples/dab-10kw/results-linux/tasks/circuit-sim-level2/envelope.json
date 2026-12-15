@@ -12,7 +12,7 @@
       "description": "ngspice log",
       "media_type": "text/plain",
       "role": "solver_log",
-      "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+      "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
       "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
     },
     {
@@ -26,14 +26,14 @@
       "description": "execution record",
       "media_type": "application/json",
       "role": "run_record",
-      "sha256": "44e866b28f6621458c19121963233a60ff8fee4e9a58de3b2d7ea2ef907832ae",
+      "sha256": "85e90a1d944bb35ff5ac35263eebaa173a31328890ac034a8986c6b359941e61",
       "uri": "tasks/circuit-sim-level2/ngspice/run.json"
     },
     {
       "description": "HDF5 waveform dataset with units and provenance",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+      "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
       "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
     },
     {
@@ -76,12 +76,12 @@
   "environment": {
     "aipe_electrical": "0.6.0",
     "ngspice_path": "/usr/bin/ngspice",
-    "platform": "Linux 7.0.0-1018-aws x86_64"
+    "platform": "Linux 7.0.0-1020-azure x86_64"
   },
   "evidence_kind": "simulation",
-  "finished_at": "2026-12-14T14:23:22Z",
+  "finished_at": "2026-12-15T16:18:25Z",
   "gate": "circuit_simulation",
-  "input_hash": "1217f5d5f50cbd0d334cf6cbaef492ea6deff898b20ed2adddae7b5b389962c0",
+  "input_hash": "f0348a1cf14e5d0c7802913fe3623450f54affd82b36373d45fb504731a97e9a",
   "inputs": {
     "circuit_spec": {
       "dc_link1": {
@@ -351,14 +351,14 @@
     }
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "bd19070e9fb8a6431f072dd19fef96c71ada0e9cab6a5849cd66e673110893c8",
-  "started_at": "2026-12-14T14:23:16Z",
+  "source_state_sha256": "1b9142affb12b9763eff94bcb4f7143e3d64a8f93aad7c33b2298e2eb4df29f2",
+  "started_at": "2026-12-15T16:18:17Z",
   "state_proposal": {
     "append": [
       {
         "path": "simulation.runs",
         "value": {
-          "completed_at": "2026-12-14T14:23:23Z",
+          "completed_at": "2026-12-15T16:18:26Z",
           "evidence_refs": [
             "evidence.sim-circuit-sim-level2-4e6680"
           ],
@@ -374,13 +374,13 @@
             {
               "description": "ngspice log",
               "media_type": "text/plain",
-              "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+              "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
               "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
             },
             {
               "description": "HDF5 waveform dataset with units and provenance",
               "media_type": "application/x-hdf5",
-              "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+              "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
               "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
             },
             {
@@ -390,7 +390,7 @@
               "uri": "tasks/circuit-sim-level2/ngspice/summary.json"
             }
           ],
-          "started_at": "2026-12-14T14:23:16Z",
+          "started_at": "2026-12-15T16:18:17Z",
           "status": "completed",
           "tool": {
             "id": "tool.ngspice",
@@ -424,7 +424,7 @@
           {
             "description": "ngspice log",
             "media_type": "text/plain",
-            "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
+            "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
             "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
           },
           {
@@ -436,13 +436,13 @@
           {
             "description": "execution record",
             "media_type": "application/json",
-            "sha256": "44e866b28f6621458c19121963233a60ff8fee4e9a58de3b2d7ea2ef907832ae",
+            "sha256": "85e90a1d944bb35ff5ac35263eebaa173a31328890ac034a8986c6b359941e61",
             "uri": "tasks/circuit-sim-level2/ngspice/run.json"
           },
           {
             "description": "HDF5 waveform dataset with units and provenance",
             "media_type": "application/x-hdf5",
-            "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
+            "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
             "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
           },
           {
@@ -477,9 +477,9 @@
           "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:23:16Z",
+          "created_at": "2026-12-15T16:18:17Z",
           "inputs": [
             "evidence.specification",
             "evidence.analytic-sps-4e6680"
@@ -668,7 +668,7 @@
       "simulation": "completed",
       "validation": "simulated"
     },
-    "updated_at": "2026-12-14T14:23:23Z"
+    "updated_at": "2026-12-15T16:18:26Z"
   },
   "status": "completed",
   "task_id": "circuit-sim-level2",

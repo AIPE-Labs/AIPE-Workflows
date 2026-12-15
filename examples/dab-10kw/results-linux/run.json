@@ -1,98 +1,98 @@
 {
-  "created_at": "2026-12-14T14:23:12Z",
+  "created_at": "2026-12-15T16:18:14Z",
   "messages": [],
   "run_dir": ".",
   "run_id": "dab-10kw-linux-reference",
   "spec_sha256": "d38c34a8afa2a50c88aa55099101504ef078729bcb6bf5c87fd04e0bfefa2e68",
   "state_versions": [
     {
-      "created_at": "2026-12-14T14:23:12Z",
+      "created_at": "2026-12-15T16:18:14Z",
       "path": "state/state-000.json",
-      "sha256": "52777caeec076c00c40b2d6ce542c9f0206e80ac1a5161627e4aa75d005fa4af",
+      "sha256": "c5f7a901d2e655e3687a725076dcdfc3d83416e538da040eaccc5d5be47d1ed2",
       "task_id": "initial",
       "version": 0
     },
     {
-      "created_at": "2026-12-14T14:23:12Z",
+      "created_at": "2026-12-15T16:18:15Z",
       "path": "state/state-001.json",
-      "sha256": "394f938a0c51c7e1a1e17561b10657c94299a9b2998d2c3d923fd2a23017372a",
+      "sha256": "32fb143d79d4d04e712a8374be0570c59fef8cdf3f891e1a68e588e9fc9d8fa7",
       "task_id": "analytic-sps",
       "version": 1
     },
     {
-      "created_at": "2026-12-14T14:23:15Z",
+      "created_at": "2026-12-15T16:18:16Z",
       "path": "state/state-002.json",
-      "sha256": "4abd01beadfb008fc5f36606419086f416c0ca77b8a5b65da5082bf86f20fe58",
+      "sha256": "2f6c440c24af4b866552439f3f779c9739a86aa60e9160bd97f6da890b9edfa6",
       "task_id": "circuit-sim-level1",
       "version": 2
     },
     {
-      "created_at": "2026-12-14T14:23:16Z",
+      "created_at": "2026-12-15T16:18:17Z",
       "path": "state/state-003.json",
-      "sha256": "bd19070e9fb8a6431f072dd19fef96c71ada0e9cab6a5849cd66e673110893c8",
+      "sha256": "1b9142affb12b9763eff94bcb4f7143e3d64a8f93aad7c33b2298e2eb4df29f2",
       "task_id": "circuit-sim-level1-convergence",
       "version": 3
     },
     {
-      "created_at": "2026-12-14T14:23:23Z",
+      "created_at": "2026-12-15T16:18:26Z",
       "path": "state/state-004.json",
-      "sha256": "9b28cff561ff358b65837d118b90f03028d1ef432eaf5715e2bc4940de0ae2aa",
+      "sha256": "82a171b89038ad73d7617bda0bffb81e9ca9187d5c6d15f2c81fe0ea6d39e088",
       "task_id": "circuit-sim-level2",
       "version": 4
     },
     {
-      "created_at": "2026-12-14T14:23:26Z",
+      "created_at": "2026-12-15T16:18:29Z",
       "path": "state/state-005.json",
-      "sha256": "e68022bb166007df06ac2918a7d8059646cd4d6ace4d92d42fabf11e2d7a55fd",
+      "sha256": "c7425cc290f9fd1138833a8b33a71013191d47e4bb550b58dabc1fb71a4725e4",
       "task_id": "control-baseline",
       "version": 5
     },
     {
-      "created_at": "2026-12-14T14:23:27Z",
+      "created_at": "2026-12-15T16:18:30Z",
       "path": "state/state-006.json",
-      "sha256": "c095ac8b9a6aead625de9a8f199d709bb0a0341a03454ce00766e338d7756000",
+      "sha256": "76b684a0f5c9aa56b13331b191f5c1ecbb84bc57179a1f9d00b546abab9b56f9",
       "task_id": "magnetics-transformer-design",
       "version": 6
     },
     {
-      "created_at": "2026-12-14T14:23:52Z",
+      "created_at": "2026-12-15T16:18:55Z",
       "path": "state/state-007.json",
-      "sha256": "6a78e75a15e836d2b219dfa1b3fda2629854dd9b98bf932cd1b3889ba46e3446",
+      "sha256": "ebc56c955c644daed6cbc1b4f32f495f6e96410367c3a571a3eaf44583c1b64d",
       "task_id": "cad-transformer",
       "version": 7
     },
     {
-      "created_at": "2026-12-14T14:23:58Z",
+      "created_at": "2026-12-15T16:19:02Z",
       "path": "state/state-008.json",
-      "sha256": "03de21ee4ef50df95a9c59cd1bf2c7c5de4460590d53efda56ddc5f407004a7e",
+      "sha256": "13bc9a9db78a4ff33e7fca1c1c31f5fd8bacca89fc1ed95d3fcce76a8610a14a",
       "task_id": "fem-transformer-window",
       "version": 8
     },
     {
-      "created_at": "2026-12-14T14:23:59Z",
+      "created_at": "2026-12-15T16:19:04Z",
       "path": "state/state-009.json",
-      "sha256": "51c8b1622acf35f38ddac14768026f02b44f0f7c23babb7e2c62bd4a0d4d3f68",
+      "sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
       "task_id": "semiconductor-screening",
       "version": 9
     },
     {
-      "created_at": "2026-12-14T14:24:21Z",
+      "created_at": "2026-12-15T16:22:34Z",
       "path": "state/state-010.json",
-      "sha256": "19e64e9220739fe45f70ef6775d9805a192199b730cb0c71d97242206bdd940b",
+      "sha256": "f166c72d3016b7e63669a5e492cfbfaa0ba1ace1edd0f2e281100dfb041b92c0",
       "task_id": "thermal-cooling-design",
       "version": 10
     },
     {
-      "created_at": "2026-12-14T14:24:24Z",
+      "created_at": "2026-12-15T16:22:37Z",
       "path": "state/state-011.json",
-      "sha256": "f10cd0521628900ea334fa0d48757158d72385b696b36347ab735d35c33e21e6",
+      "sha256": "0dcdfebce6352db18b917a052f97be699bbe68fbfd5f7cda2a9ce77672850030",
       "task_id": "cad-heatsink",
       "version": 11
     },
     {
-      "created_at": "2026-12-14T14:24:36Z",
+      "created_at": "2026-12-15T16:22:49Z",
       "path": "state/state-012.json",
-      "sha256": "64b78301a7a51b88f1d36dea9d29e0509d339598af4510f02eb6a8aea32cf859",
+      "sha256": "cf779b05b65fea782181a71c1a73a9e160d64902fe00352aa6cbfbda6de1c9ed",
       "task_id": "fem-heatsink",
       "version": 12
     }
@@ -103,13 +103,13 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-electrical": "0.6.0",
-        "aipe-workflows": "0.4.0"
+        "aipe-workflows": "0.5.0"
       },
       "envelope_path": "tasks/analytic-sps/envelope.json",
-      "finished_at": "2026-12-14T14:23:12Z",
-      "input_hash": "aef630c3e0445ae61c42027fb124276cf07aa75ab49d543841fea86e5780d5f6",
+      "finished_at": "2026-12-15T16:18:15Z",
+      "input_hash": "dc5461bc71e03cb5d7ea7caf491ed9ac26ef457788780913e1b964c75ad48ec2",
       "message": "",
-      "started_at": "2026-12-14T14:23:12Z",
+      "started_at": "2026-12-15T16:18:15Z",
       "state_version_after": 1,
       "status": "completed",
       "task_id": "analytic-sps"
@@ -118,14 +118,14 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-cad": "0.3.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "tool:freecad": "1.1.3"
       },
       "envelope_path": "tasks/cad-heatsink/envelope.json",
-      "finished_at": "2026-12-14T14:24:24Z",
-      "input_hash": "d5cd277cde1dc548b1186cfe8cc6c4468878c4dc4dcfa940612a2d19beaa9c27",
+      "finished_at": "2026-12-15T16:22:37Z",
+      "input_hash": "b1cd6f23be137278eb0643ae26a93a8bd03fc5a0da83620bfaf1b2deadc2bb63",
       "message": "",
-      "started_at": "2026-12-14T14:24:21Z",
+      "started_at": "2026-12-15T16:22:34Z",
       "state_version_after": 11,
       "status": "completed",
       "task_id": "cad-heatsink"
@@ -135,14 +135,14 @@
       "dependency_versions": {
         "aipe-cad": "0.3.0",
         "aipe-magnetics-database": "0.5.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "tool:freecad": "1.1.3"
       },
       "envelope_path": "tasks/cad-transformer/envelope.json",
-      "finished_at": "2026-12-14T14:23:52Z",
-      "input_hash": "673ece4b3a81c846741919649933f98e0b052661eebc9e25321c350395e8b514",
+      "finished_at": "2026-12-15T16:18:55Z",
+      "input_hash": "1c5d4c59b1a7a5ebf546af867c83fa34d953204466a18f849d45a5caeb3540f6",
       "message": "",
-      "started_at": "2026-12-14T14:23:27Z",
+      "started_at": "2026-12-15T16:18:30Z",
       "state_version_after": 7,
       "status": "completed",
       "task_id": "cad-transformer"
@@ -151,14 +151,14 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-electrical": "0.6.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "tool:ngspice": "42"
       },
       "envelope_path": "tasks/circuit-sim-level1/envelope.json",
-      "finished_at": "2026-12-14T14:23:15Z",
-      "input_hash": "6c5bc45d1d47f7a276d06cabd331ce8c8eba37dff931810326ee4e060a2fe4d4",
+      "finished_at": "2026-12-15T16:18:16Z",
+      "input_hash": "0ac1cebe2789c43e9191b450fb7e63d27e44a42846d903dc845a8aab264485a1",
       "message": "",
-      "started_at": "2026-12-14T14:23:12Z",
+      "started_at": "2026-12-15T16:18:15Z",
       "state_version_after": 2,
       "status": "completed",
       "task_id": "circuit-sim-level1"
@@ -167,14 +167,14 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-electrical": "0.6.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "tool:ngspice": "42"
       },
       "envelope_path": "tasks/circuit-sim-level1-convergence/envelope.json",
-      "finished_at": "2026-12-14T14:23:16Z",
-      "input_hash": "37f1fa9207412dc9566d21762d7bb5967110485e71f950ff2e27440c72ba90e5",
+      "finished_at": "2026-12-15T16:18:17Z",
+      "input_hash": "f4c705ba334744fcd990cadfb35d082d2c668129bf298e82b04a0819eeb98067",
       "message": "",
-      "started_at": "2026-12-14T14:23:15Z",
+      "started_at": "2026-12-15T16:18:16Z",
       "state_version_after": 3,
       "status": "completed",
       "task_id": "circuit-sim-level1-convergence"
@@ -183,14 +183,14 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-electrical": "0.6.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "tool:ngspice": "42"
       },
       "envelope_path": "tasks/circuit-sim-level2/envelope.json",
-      "finished_at": "2026-12-14T14:23:23Z",
-      "input_hash": "1217f5d5f50cbd0d334cf6cbaef492ea6deff898b20ed2adddae7b5b389962c0",
+      "finished_at": "2026-12-15T16:18:26Z",
+      "input_hash": "f0348a1cf14e5d0c7802913fe3623450f54affd82b36373d45fb504731a97e9a",
       "message": "",
-      "started_at": "2026-12-14T14:23:16Z",
+      "started_at": "2026-12-15T16:18:17Z",
       "state_version_after": 4,
       "status": "completed",
       "task_id": "circuit-sim-level2"
@@ -199,14 +199,14 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-electrical": "0.6.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "tool:ngspice": "42"
       },
       "envelope_path": "tasks/control-baseline/envelope.json",
-      "finished_at": "2026-12-14T14:23:26Z",
-      "input_hash": "5f105f7454deaa33c2b4ed06316b72c1995dd063dc4d81390a7209e44ed2f651",
+      "finished_at": "2026-12-15T16:18:29Z",
+      "input_hash": "aa66ae3cdb414099e4919037093abe81023efb8a8ce9134156f5aa2986af9651",
       "message": "",
-      "started_at": "2026-12-14T14:23:23Z",
+      "started_at": "2026-12-15T16:18:26Z",
       "state_version_after": 5,
       "status": "completed",
       "task_id": "control-baseline"
@@ -215,16 +215,16 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-fieldsim": "0.3.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "gmsh": "4.15.2",
         "tool:elmer": "26.2",
         "tool:gmsh": "4.15.2"
       },
       "envelope_path": "tasks/fem-heatsink/envelope.json",
-      "finished_at": "2026-12-14T14:24:36Z",
-      "input_hash": "50523953acc4908666fbffb2da0fa6ddcf31336602edd6df224724240d753842",
+      "finished_at": "2026-12-15T16:22:49Z",
+      "input_hash": "a12e8616e6c8c484c1a8382b895c28c6d44df57496d3fdcae7ec563dc15fe0e3",
       "message": "",
-      "started_at": "2026-12-14T14:24:24Z",
+      "started_at": "2026-12-15T16:22:37Z",
       "state_version_after": 12,
       "status": "completed",
       "task_id": "fem-heatsink"
@@ -234,16 +234,16 @@
       "dependency_versions": {
         "aipe-fieldsim": "0.3.0",
         "aipe-magnetics-database": "0.5.0",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "gmsh": "4.15.2",
         "tool:elmer": "26.2",
         "tool:gmsh": "4.15.2"
       },
       "envelope_path": "tasks/fem-transformer-window/envelope.json",
-      "finished_at": "2026-12-14T14:23:58Z",
-      "input_hash": "a2d2e077afba65497c1b59319d212337213fae2ca35da93f8746c92fbbc8a466",
+      "finished_at": "2026-12-15T16:19:02Z",
+      "input_hash": "b1df9432418923045fa5c22711b629f1528cc166cb629f95950329a80e8ba948",
       "message": "",
-      "started_at": "2026-12-14T14:23:52Z",
+      "started_at": "2026-12-15T16:18:55Z",
       "state_version_after": 8,
       "status": "completed",
       "task_id": "fem-transformer-window"
@@ -253,39 +253,101 @@
       "dependency_versions": {
         "aipe-magnetics-database": "0.5.0",
         "aipe-magnetics-design": "0.8.0",
-        "aipe-workflows": "0.4.0"
+        "aipe-workflows": "0.5.0"
       },
       "envelope_path": "tasks/magnetics-transformer-design/envelope.json",
-      "finished_at": "2026-12-14T14:23:27Z",
-      "input_hash": "b505b2506618ae18fca766ae2113312de9f6c828ac5bd1117338f2a4e00d1bac",
+      "finished_at": "2026-12-15T16:18:30Z",
+      "input_hash": "5b52abc93f448c959160709dacc957efbef628e1a46a71ecb5e5e850bdeb834b",
       "message": "",
-      "started_at": "2026-12-14T14:23:26Z",
+      "started_at": "2026-12-15T16:18:29Z",
       "state_version_after": 6,
       "status": "completed",
       "task_id": "magnetics-transformer-design"
     },
-    "pcb-erc-drc": {
+    "pcb-control-routed": {
       "attempts": 0,
       "dependency_versions": {},
       "envelope_path": null,
       "finished_at": null,
       "input_hash": "",
-      "message": "kicad-cli not found; AIPE-PCB-Agent checkout not found (the generated boards are read from it)",
+      "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-control-routed)",
       "started_at": null,
       "state_version_after": null,
       "status": "blocked",
-      "task_id": "pcb-erc-drc"
+      "task_id": "pcb-control-routed"
+    },
+    "pcb-primary-devices": {
+      "attempts": 1,
+      "dependency_versions": {
+        "aipe-pcb:aipe_pcb_agent": "0.4.0",
+        "aipe-pcb:kicad": "10.0.9",
+        "aipe-pcb:numpy": "1.26.4",
+        "aipe-pcb:pcbnew": "10.0.9",
+        "aipe-pcb:python": "3.12.3",
+        "aipe-workflows": "0.5.0"
+      },
+      "envelope_path": "tasks/pcb-primary-devices/envelope.json",
+      "finished_at": "2026-12-15T16:20:34Z",
+      "input_hash": "0d3054ac3603c6ae0c7cc561d29b91b42ce5b1ebe71c31a861fe7f6007460d3d",
+      "message": "",
+      "started_at": "2026-12-15T16:19:04Z",
+      "state_version_after": null,
+      "status": "completed",
+      "task_id": "pcb-primary-devices"
+    },
+    "pcb-primary-routed": {
+      "attempts": 0,
+      "dependency_versions": {},
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-primary-routed)",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "pcb-primary-routed"
+    },
+    "pcb-secondary-devices": {
+      "attempts": 1,
+      "dependency_versions": {
+        "aipe-pcb:aipe_pcb_agent": "0.4.0",
+        "aipe-pcb:kicad": "10.0.9",
+        "aipe-pcb:numpy": "1.26.4",
+        "aipe-pcb:pcbnew": "10.0.9",
+        "aipe-pcb:python": "3.12.3",
+        "aipe-workflows": "0.5.0"
+      },
+      "envelope_path": "tasks/pcb-secondary-devices/envelope.json",
+      "finished_at": "2026-12-15T16:22:09Z",
+      "input_hash": "744cac75cacc4573fc5f888e33ae579a9af324ae57b7fc1fa03d9cb379540d63",
+      "message": "",
+      "started_at": "2026-12-15T16:20:34Z",
+      "state_version_after": null,
+      "status": "completed",
+      "task_id": "pcb-secondary-devices"
+    },
+    "pcb-secondary-routed": {
+      "attempts": 0,
+      "dependency_versions": {},
+      "envelope_path": null,
+      "finished_at": null,
+      "input_hash": "",
+      "message": "long-running task not started: it runs only when asked (run --with-long, or --with-long pcb-secondary-routed)",
+      "started_at": null,
+      "state_version_after": null,
+      "status": "blocked",
+      "task_id": "pcb-secondary-routed"
     },
     "requirements": {
       "attempts": 1,
       "dependency_versions": {
-        "aipe-workflows": "0.4.0"
+        "aipe-workflows": "0.5.0"
       },
       "envelope_path": "tasks/requirements/envelope.json",
-      "finished_at": "2026-12-14T14:23:12Z",
-      "input_hash": "90b072e97824ede6b3f93828c1729d1a144dfa1cba2f3ed901f4af525f1723b4",
+      "finished_at": "2026-12-15T16:18:15Z",
+      "input_hash": "c5fda1e6a528c8251f5f6210e75482a14b76eb7ff0d6aeea9a963cccb5ed31c3",
       "message": "",
-      "started_at": "2026-12-14T14:23:12Z",
+      "started_at": "2026-12-15T16:18:15Z",
       "state_version_after": null,
       "status": "completed",
       "task_id": "requirements"
@@ -294,14 +356,14 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-devices": "3.4.1",
-        "aipe-workflows": "0.4.0",
+        "aipe-workflows": "0.5.0",
         "checkout:AIPE-Semiconductor-Database": "1812ed13b1f50b11b4b3377e80daed84989d22c5"
       },
       "envelope_path": "tasks/semiconductor-screening/envelope.json",
-      "finished_at": "2026-12-14T14:23:59Z",
-      "input_hash": "90b30545cfd696307bc954c6ec2e9d313be195ef4f9cd071de210daf81a6bdae",
+      "finished_at": "2026-12-15T16:19:04Z",
+      "input_hash": "0891753ba0e654fe58c18eec43e3667be5e3b600305b02c7c6331d7ef7613c62",
       "message": "",
-      "started_at": "2026-12-14T14:23:58Z",
+      "started_at": "2026-12-15T16:19:02Z",
       "state_version_after": 9,
       "status": "completed",
       "task_id": "semiconductor-screening"
@@ -310,19 +372,19 @@
       "attempts": 1,
       "dependency_versions": {
         "aipe-thermal": "0.3.2",
-        "aipe-workflows": "0.4.0"
+        "aipe-workflows": "0.5.0"
       },
       "envelope_path": "tasks/thermal-cooling-design/envelope.json",
-      "finished_at": "2026-12-14T14:24:21Z",
-      "input_hash": "c93d08df72ec00dffc7615fb009e56638086e4b7c6eae3d96f97eafeb787e717",
+      "finished_at": "2026-12-15T16:22:34Z",
+      "input_hash": "01b8ed59b445668926a599a7b0152cd24a423b05d89aa9fb7d459ac7c7a42968",
       "message": "",
-      "started_at": "2026-12-14T14:23:59Z",
+      "started_at": "2026-12-15T16:22:09Z",
       "state_version_after": 10,
       "status": "completed",
       "task_id": "thermal-cooling-design"
     }
   },
-  "updated_at": "2026-12-14T14:24:36Z",
+  "updated_at": "2026-12-15T16:22:49Z",
   "workflow_id": "aipe.workflow.converter-dab",
   "workflow_source": "workflow.yaml"
 }

@@ -4,113 +4,113 @@
   "omitted": [
     {
       "path": "tasks/cad-heatsink/cad/dab_heatsink.FCStd",
-      "size_bytes": 38618,
-      "sha256": "808a52838757cf8422434bb4d23899c1aa8fe81416142385039261f163fd4547"
+      "size_bytes": 38611,
+      "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d"
     },
     {
       "path": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step",
       "size_bytes": 7896,
-      "sha256": "b3c0728f0f766c0e27358a2429bcc4fb0b115209b0cfa515c4501bd89516a959"
+      "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55"
     },
     {
       "path": "tasks/cad-heatsink/cad/dab_heatsink.step",
       "size_bytes": 281128,
-      "sha256": "5e27243224d23eb18007c98f136ed7a71a087ebd83952c0c85be73ddae478fec"
+      "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce"
     },
     {
       "path": "tasks/cad-transformer/cad/dab_transformer.FCStd",
       "size_bytes": 41628,
-      "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf"
+      "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c"
     },
     {
       "path": "tasks/cad-transformer/cad/dab_transformer.keepouts.step",
       "size_bytes": 7005,
-      "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3"
+      "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c"
     },
     {
       "path": "tasks/cad-transformer/cad/dab_transformer.step",
       "size_bytes": 308017,
-      "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e"
+      "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f"
     },
     {
       "path": "tasks/circuit-sim-level1/ngspice/circuit.raw",
       "size_bytes": 2897894,
-      "sha256": "41113475f925893364640c09207355bc635522576482a067f9cdfcd4d5f44ddf"
+      "sha256": "9768efff5b3d7b781d8ebda6434e224e45a18cedd1dd01546d1a19946ad203e6"
     },
     {
       "path": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
       "size_bytes": 2610543,
-      "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679"
+      "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75"
     },
     {
       "path": "tasks/circuit-sim-level1-convergence/ngspice/circuit.raw",
       "size_bytes": 6653866,
-      "sha256": "7e102c38226d2a0bde507cc568fac9d91f9cdbf320d48d299b399752461dcb51"
+      "sha256": "24e21621c277dd4ad42e55ee7957de01bfefd631ab73bf55f9b50d4e132292fe"
     },
     {
       "path": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
       "size_bytes": 5673300,
-      "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1"
+      "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181"
     },
     {
       "path": "tasks/circuit-sim-level2/ngspice/circuit.raw",
       "size_bytes": 34750766,
-      "sha256": "ca919b782414b7c6ddf11d10c33ed1c402ac65a814cfc7991a8c6aad441ee0f8"
+      "sha256": "c73f07ac487c72088fa55c38b9e00abe51a577d05151ea4289fb289712252fe1"
     },
     {
       "path": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
       "size_bytes": 37888746,
-      "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997"
+      "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e"
     },
     {
       "path": "tasks/control-baseline/control/traces_fault.h5",
       "size_bytes": 218108,
-      "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3"
+      "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa"
     },
     {
       "path": "tasks/control-baseline/control/traces_input_sag.h5",
       "size_bytes": 216874,
-      "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686"
+      "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527"
     },
     {
       "path": "tasks/control-baseline/control/traces_nominal.h5",
       "size_bytes": 728454,
-      "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4"
+      "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_10/circuit.raw",
       "size_bytes": 882415,
-      "sha256": "3ce59a2bf4073995fe2811c918b95612b62b292f216c70a26b845725f4e4ce82"
+      "sha256": "c2f646892c832d7609e236f1feea29ea1ef2f5ebfe39d403ca856bb320bf158e"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_10/waveforms.h5",
       "size_bytes": 899006,
-      "sha256": "9cb831305dd5a3bdac3bb667f8d09f76488f962bfbec5841fbce29bb1e50a152"
+      "sha256": "b1475763e8948f772011b7a46dc6311e9eb71739fbbe7a3306a9dbfad7ee5018"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_22p5/circuit.raw",
       "size_bytes": 884153,
-      "sha256": "d1a7e2982e59c548a4e2f2d8a96c8b6aa84b5fdd1e209303026683e270d82d44"
+      "sha256": "5536d6137ffc30819564c86ec8df66f1deabeeabf9d76356b04b2d269cfe8aaa"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_22p5/waveforms.h5",
       "size_bytes": 916132,
-      "sha256": "f40a0f38244f9a387a661b67da43d1b6aa1136fe3ce9d7d4dffb125a999bc6fa"
+      "sha256": "9564642c6ca7a95da58ecfa2adabc0918726a72e8f108bf73b3ce2328dac7031"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_35/circuit.raw",
       "size_bytes": 879439,
-      "sha256": "73f39bc8806b5c03cc0ac322042c64975c07875ec316d96bb131eacb7d04f581"
+      "sha256": "06dfbaa6cd577cfe6d142e56f6205f16df47e4bd0809fe955f60bfbe27c4a9f0"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
       "size_bytes": 921079,
-      "sha256": "a733fe0350e811b15f190b0b40ff1bcad4583345cbb16b2c72b1c34d64bf3abf"
+      "sha256": "c1a8d5cd67a63aae6b03e1d1476a183206a5454fe0f0bf7d93480dfbebae6d75"
     },
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/heatsink_t0001.vtu",
       "size_bytes": 1949304,
-      "sha256": "162966c65deb1b9ffebf5e42d62df48d11ec16304db8fbe4c122bf656fed7afc"
+      "sha256": "0820c9db7dcf6b79088c1acd161d3235d64535b30f76f187003768cdba0abc9d"
     },
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/mesh.boundary",
@@ -135,7 +135,7 @@
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/heatsink_t0001.vtu",
       "size_bytes": 4272191,
-      "sha256": "5c97347529ff7a6ae342ffbf988d1091055f3af3e7b29d3a974e02497cc9ef6a"
+      "sha256": "f7ad167738fffbbda728cb84dc3eee181fe1875af6d2c92c9f4e47944628aee0"
     },
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/mesh.boundary",
@@ -175,7 +175,7 @@
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh/window_t0001.vtu",
       "size_bytes": 1941387,
-      "sha256": "b9dd9d0f8840276ba8ac361cf24ce531e160947bf55048d8944d05f6febb80c3"
+      "sha256": "0bca64833b9359bca174b3192954940d2f6df4992084ee9a37d69656ad82234d"
     },
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh",
@@ -200,7 +200,7 @@
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh/window_t0001.vtu",
       "size_bytes": 6956840,
-      "sha256": "624dec3ac3e0b7efb7a9352387ccd09673205fe89c6c759ec081abb1a3e1b8d0"
+      "sha256": "443f577b0c9ba8e1076bb5bcef92ac8a31ddf96722442462d7182fa929660407"
     },
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh",
@@ -225,12 +225,437 @@
     {
       "path": "tasks/fem-transformer-window/fem/magnetising/mesh/window_t0001.vtu",
       "size_bytes": 6956840,
-      "sha256": "a7daf8c2ee94b51b06971b78702e1f3418c4527fc907ce614a46054ddf14cf1a"
+      "sha256": "c9ac69cc22d59cbccf36d311b9b50452986cc1a863daca654a757db97a5ca74d"
     },
     {
       "path": "tasks/fem-transformer-window/fem/magnetising/mesh.msh",
       "size_bytes": 2584576,
       "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/01_bridge.kicad_sch",
+      "size_bytes": 171876,
+      "sha256": "458da1528e8456a5db1f3690255c8f0bf14a6bab125d469ed2c8990ebd1a3bf3"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/02_drive_ah.kicad_sch",
+      "size_bytes": 251604,
+      "sha256": "8fbe4b72c7a654f0cab137420468087c6e3a358c2b4ebb488c9a92effe780da6"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/03_drive_al.kicad_sch",
+      "size_bytes": 250195,
+      "sha256": "a56a22d22d6d62ac3ff00e15a97875ba427b3ce6ec00e92b9ac4f2938ea40be3"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/04_drive_bl.kicad_sch",
+      "size_bytes": 250197,
+      "sha256": "82b6a6afe985f980484dc1c7f2e9f3d1642d7f4de0cd1fe2779c7901597204ac"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/05_drive_bh.kicad_sch",
+      "size_bytes": 251779,
+      "sha256": "aef0273f288600a9e5050d1acb48ce32b872a3dfb0b720416b087e691324e371"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/06_sense.kicad_sch",
+      "size_bytes": 209582,
+      "sha256": "653883399ef36a2b275224310c043ad680af7fbbf8e2783bc8a05b2cc9d2d87e"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/07_interface.kicad_sch",
+      "size_bytes": 158957,
+      "sha256": "40077d391faeaf74896049fedd97f7c9417a1ef3f3968bc50a520fb38b60be54"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pcb",
+      "size_bytes": 1088364,
+      "sha256": "2c4c10bd55f0950929410fb725c9262c274fe2e711ea69b920ab263575b7ded3"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_sch",
+      "size_bytes": 40710,
+      "sha256": "7f6c4a203ad77ab7af543b24fa7104f08d59d85598685712854f833e87344a8b"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_AMC1311_DWV.step",
+      "size_bytes": 2369,
+      "sha256": "e9bdbbd55fed2e782e8e616fd2a8ae1dac844eb08f631c09cfc92cbe64968091"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_CBLK_FILM.step",
+      "size_bytes": 2373,
+      "sha256": "c861f6b22166931343307dcf73a3db80cfa69c34f1da5e10cb2d8d4dbca92f08"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_FILM_PRIMARY.step",
+      "size_bytes": 2393,
+      "sha256": "4bbf1e05adb52e31d8ab571536e5cf140a014698c7f965e67b5845f962459d3b"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_HEATSINK_ENVELOPE.step",
+      "size_bytes": 2405,
+      "sha256": "634219745ca1c6cee20c2bb616c00f8297b405e7da1763facd27905ed40d1293"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_TMCS1133_DVG.step",
+      "size_bytes": 2373,
+      "sha256": "5cc934e649a45ed15da3abc17ad2bb287a06ce5c3dba55f577c44e338682f25f"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_UCC14141_DWN.step",
+      "size_bytes": 2373,
+      "sha256": "a08fedb7526b68e08e008a5440e6fd220d72e1e809bcc912fe0d615fcc367e2b"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.3dshapes/DAB_UCC21710_DW_HV.step",
+      "size_bytes": 2381,
+      "sha256": "1ad321d0b9f568fcb90445aa8728fde8a7826feac2e586ed03cad382a0feb21a"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.kicad_sym",
+      "size_bytes": 693400,
+      "sha256": "cb5f4393e56fc8ba82bb28da80058568f55052d3c751c6b730017f2b12f4ee93"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_AMC1311_DWV.kicad_mod",
+      "size_bytes": 2078,
+      "sha256": "e7b802027c8fbfcc1d933133d703188838b318715f9db92d88e794b97aa8f52d"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_CBLK_FILM.kicad_mod",
+      "size_bytes": 1314,
+      "sha256": "53dfb640f72aed298ded3b19cf0b3ca3541a64911a9500986377230f0fa0036a"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_FILM_PRIMARY.kicad_mod",
+      "size_bytes": 1600,
+      "sha256": "2e77101de789181f99de05fb920de0b123b929360e8d4de8e90cbf87b0dcb52a"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_HEATSINK_ENVELOPE.kicad_mod",
+      "size_bytes": 1979,
+      "sha256": "5b7ee5aa0af65943f051fd78844c5c67e541fac3ddfe1defb4c272d9349158eb"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_TMCS1133_DVG.kicad_mod",
+      "size_bytes": 2266,
+      "sha256": "48c0d8576a212503a60465f83eebd1ae414ed235b6976b3a2e342d38efc0d62f"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_UCC14141_DWN.kicad_mod",
+      "size_bytes": 5596,
+      "sha256": "217befc18c979b72b856de46950a616a4f859b5b395806dd0b4377bb3da80afa"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/AIPE.pretty/DAB_UCC21710_DW_HV.kicad_mod",
+      "size_bytes": 3079,
+      "sha256": "78153e6e8cf577f9f24b2ac40064de438e305abed7bab080a5f1e179041422f8"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "size_bytes": 1928,
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "size_bytes": 2030,
+      "sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Capacitor_SMD.pretty/C_1210_3225Metric.kicad_mod",
+      "size_bytes": 1936,
+      "sha256": "e1dae516e079b70c4736d001fb81bfb4ef5f9c2a37c8175223a44f83a04ff75f"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Capacitor_SMD.pretty/C_2220_5750Metric.kicad_mod",
+      "size_bytes": 1866,
+      "sha256": "0466de80eb739c89f592a071e2c051fd2a29254f1b55f4d6c27bf8c42d424ec3"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Connector_IDC.pretty/IDC-Header_2x20_P2.54mm_Vertical.kicad_mod",
+      "size_bytes": 9735,
+      "sha256": "547b0e374a40cdf6e63ae56c65dfb6c794ec26e19a377b1a1b7f67ac643df332"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Connector_JST.pretty/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.kicad_mod",
+      "size_bytes": 4473,
+      "sha256": "dd59286748b9a6fa9174237072608f811cf3169dddf00eab54a5c196fcb6f7e8"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+      "size_bytes": 4584,
+      "sha256": "fd16785935b01254e1076f490e12f0f096da73cf087adefce51225585c62557a"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+      "size_bytes": 3295,
+      "sha256": "f7a156e9b80a77d5d232d68b3f1b1e81b7bf99703017f9124da667d1d31af41e"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Inductor_SMD.pretty/L_CommonMode_Wuerth_WE-SL2.kicad_mod",
+      "size_bytes": 5898,
+      "sha256": "095bd6775a381375fb7f7836f6f22d23de60b7c906fa6d269267267245ea7c8d"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/MountingHole.pretty/MountingHole_3.2mm_M3.kicad_mod",
+      "size_bytes": 1287,
+      "sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/NetTie.pretty/NetTie-2_SMD_Pad0.5mm.kicad_mod",
+      "size_bytes": 1622,
+      "sha256": "6fa0592afb0af821b98f26636b74e8c3eb93c1852bf6bd3872edbbe20f67d3e0"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Package_TO_SOT_THT.pretty/TO-247-4_Vertical.kicad_mod",
+      "size_bytes": 3255,
+      "sha256": "a8f506e31836f5d931c3289b07d7d140f482e6a5755aedc2380e78f9fbf17979"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "size_bytes": 1943,
+      "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "size_bytes": 1945,
+      "sha256": "f050b6a50cc7e6f86291fb7aa8f87b0d02255e21cfbddf291cdccc87e5889794"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Resistor_SMD.pretty/R_1206_3216Metric.kicad_mod",
+      "size_bytes": 1943,
+      "sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/Resistor_SMD.pretty/R_1210_3225Metric.kicad_mod",
+      "size_bytes": 1951,
+      "sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/TerminalBlock_Wuerth.pretty/Wuerth_REDCUBE-THR_WP-THRSH_74651195_THR.kicad_mod",
+      "size_bytes": 6949,
+      "sha256": "ecc4005423a67f832599ed6b3f2a06059b895c91c4536fa3f568d6fc8d801428"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/TestPoint.pretty/TestPoint_2Pads_Pitch2.54mm_Drill0.8mm.kicad_mod",
+      "size_bytes": 4324,
+      "sha256": "a361dec184925ee5aa56d98203393ad3fdb3c1dcac65fc19b0977501eafa3ea5"
+    },
+    {
+      "path": "tasks/pcb-primary-devices/project/primary-power/libraries/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod",
+      "size_bytes": 1748,
+      "sha256": "6d602c576b4ab0de29fa4cc096f419a62e828ba45ceee30c1263d86b420b2b12"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/01_bridge.kicad_sch",
+      "size_bytes": 156309,
+      "sha256": "f34e8625c0c1856e63b2df49bd1ea013faf758434484cbddcc873a3b1e20a849"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/02_drive_ah.kicad_sch",
+      "size_bytes": 251766,
+      "sha256": "3a1f269b7686f33ed587eaca6b884b22ff53e17975fcf22f167ff4849b548b37"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/03_drive_al.kicad_sch",
+      "size_bytes": 250379,
+      "sha256": "7c02edc3358acb9298651d412f64fdbbf43684e08bf9d649ae113acc4712d529"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/04_drive_bl.kicad_sch",
+      "size_bytes": 250381,
+      "sha256": "f93b716cba764543166fe724ce7c72182422cc95d884208d4e20a3ebabcc99f6"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/05_drive_bh.kicad_sch",
+      "size_bytes": 251947,
+      "sha256": "8b54d47b791841773c795b207c8db6216b03f1948207bedce076e4ed53acd9cf"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/06_sense.kicad_sch",
+      "size_bytes": 251071,
+      "sha256": "cf8db08c510f8563953c3fc08ba793759afabd8f397076f0cfc0bf5903518289"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/07_interface.kicad_sch",
+      "size_bytes": 155251,
+      "sha256": "328a9c3190f65b98d0e2d2dd877538b46ab5910f90be838f24c34d1726ec7c66"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pcb",
+      "size_bytes": 1101628,
+      "sha256": "dc82cce4a5dea709e4972bb263c8bc69c399836d4c0469689244088135b3db3a"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_sch",
+      "size_bytes": 42614,
+      "sha256": "b6692eeedbbd874838cb7ea0a148369bcb55076b67917be5437b080268a2be04"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_AMC1311_DWV.step",
+      "size_bytes": 2369,
+      "sha256": "e9bdbbd55fed2e782e8e616fd2a8ae1dac844eb08f631c09cfc92cbe64968091"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_AMC1336_DWV.step",
+      "size_bytes": 2369,
+      "sha256": "3d1e9728e59ca45884a9dfe7df18ead788a95f46cebd8977087fcd824903e5b6"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_FILM_SECONDARY.step",
+      "size_bytes": 2401,
+      "sha256": "78a86e8a4989e1245801fb8efbeaa9c5d7aa0fa4d67d13990371a547a703046c"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_HEATSINK_ENVELOPE.step",
+      "size_bytes": 2405,
+      "sha256": "634219745ca1c6cee20c2bb616c00f8297b405e7da1763facd27905ed40d1293"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_TMCS1133_DVG.step",
+      "size_bytes": 2373,
+      "sha256": "5cc934e649a45ed15da3abc17ad2bb287a06ce5c3dba55f577c44e338682f25f"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_UCC14141_DWN.step",
+      "size_bytes": 2373,
+      "sha256": "a08fedb7526b68e08e008a5440e6fd220d72e1e809bcc912fe0d615fcc367e2b"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.3dshapes/DAB_UCC21710_DW_HV.step",
+      "size_bytes": 2381,
+      "sha256": "1ad321d0b9f568fcb90445aa8728fde8a7826feac2e586ed03cad382a0feb21a"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.kicad_sym",
+      "size_bytes": 702628,
+      "sha256": "86cc6ce732521350af6ff858dd85deadc17cee53af096a1370f19fdcfcc34a58"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_AMC1311_DWV.kicad_mod",
+      "size_bytes": 2078,
+      "sha256": "e7b802027c8fbfcc1d933133d703188838b318715f9db92d88e794b97aa8f52d"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_AMC1336_DWV.kicad_mod",
+      "size_bytes": 2078,
+      "sha256": "eac72b9b4082ce9573350aa8b68a22c1a1cac45ed8fa59bd5636d094c410c663"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_FILM_SECONDARY.kicad_mod",
+      "size_bytes": 1606,
+      "sha256": "b4427388c14f683bc24df9ab8c47bdd31f33935f9c7fe3ba47ffe81e481b8687"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_HEATSINK_ENVELOPE.kicad_mod",
+      "size_bytes": 1979,
+      "sha256": "5b7ee5aa0af65943f051fd78844c5c67e541fac3ddfe1defb4c272d9349158eb"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_TMCS1133_DVG.kicad_mod",
+      "size_bytes": 2266,
+      "sha256": "48c0d8576a212503a60465f83eebd1ae414ed235b6976b3a2e342d38efc0d62f"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_UCC14141_DWN.kicad_mod",
+      "size_bytes": 5596,
+      "sha256": "217befc18c979b72b856de46950a616a4f859b5b395806dd0b4377bb3da80afa"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/AIPE.pretty/DAB_UCC21710_DW_HV.kicad_mod",
+      "size_bytes": 3079,
+      "sha256": "78153e6e8cf577f9f24b2ac40064de438e305abed7bab080a5f1e179041422f8"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "size_bytes": 1928,
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "size_bytes": 2030,
+      "sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Capacitor_SMD.pretty/C_1210_3225Metric.kicad_mod",
+      "size_bytes": 1936,
+      "sha256": "e1dae516e079b70c4736d001fb81bfb4ef5f9c2a37c8175223a44f83a04ff75f"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Capacitor_SMD.pretty/C_2220_5750Metric.kicad_mod",
+      "size_bytes": 1866,
+      "sha256": "0466de80eb739c89f592a071e2c051fd2a29254f1b55f4d6c27bf8c42d424ec3"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Connector_IDC.pretty/IDC-Header_2x20_P2.54mm_Vertical.kicad_mod",
+      "size_bytes": 9735,
+      "sha256": "547b0e374a40cdf6e63ae56c65dfb6c794ec26e19a377b1a1b7f67ac643df332"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Connector_JST.pretty/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.kicad_mod",
+      "size_bytes": 4473,
+      "sha256": "dd59286748b9a6fa9174237072608f811cf3169dddf00eab54a5c196fcb6f7e8"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+      "size_bytes": 4584,
+      "sha256": "fd16785935b01254e1076f490e12f0f096da73cf087adefce51225585c62557a"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+      "size_bytes": 3295,
+      "sha256": "f7a156e9b80a77d5d232d68b3f1b1e81b7bf99703017f9124da667d1d31af41e"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Inductor_SMD.pretty/L_CommonMode_Wuerth_WE-SL2.kicad_mod",
+      "size_bytes": 5898,
+      "sha256": "095bd6775a381375fb7f7836f6f22d23de60b7c906fa6d269267267245ea7c8d"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/MountingHole.pretty/MountingHole_3.2mm_M3.kicad_mod",
+      "size_bytes": 1287,
+      "sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/NetTie.pretty/NetTie-2_SMD_Pad0.5mm.kicad_mod",
+      "size_bytes": 1622,
+      "sha256": "6fa0592afb0af821b98f26636b74e8c3eb93c1852bf6bd3872edbbe20f67d3e0"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Package_TO_SOT_THT.pretty/TO-247-4_Vertical.kicad_mod",
+      "size_bytes": 3255,
+      "sha256": "a8f506e31836f5d931c3289b07d7d140f482e6a5755aedc2380e78f9fbf17979"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "size_bytes": 1943,
+      "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "size_bytes": 1945,
+      "sha256": "f050b6a50cc7e6f86291fb7aa8f87b0d02255e21cfbddf291cdccc87e5889794"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Resistor_SMD.pretty/R_1206_3216Metric.kicad_mod",
+      "size_bytes": 1943,
+      "sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/Resistor_SMD.pretty/R_1210_3225Metric.kicad_mod",
+      "size_bytes": 1951,
+      "sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/TerminalBlock_Wuerth.pretty/Wuerth_REDCUBE-THR_WP-THRSH_74651195_THR.kicad_mod",
+      "size_bytes": 6949,
+      "sha256": "ecc4005423a67f832599ed6b3f2a06059b895c91c4536fa3f568d6fc8d801428"
+    },
+    {
+      "path": "tasks/pcb-secondary-devices/project/secondary-power/libraries/TestPoint.pretty/TestPoint_2Pads_Pitch2.54mm_Drill0.8mm.kicad_mod",
+      "size_bytes": 4324,
+      "sha256": "a361dec184925ee5aa56d98203393ad3fdb3c1dcac65fc19b0977501eafa3ea5"
     }
   ]
 }

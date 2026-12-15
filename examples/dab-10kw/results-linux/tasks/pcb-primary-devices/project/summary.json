@@ -1,0 +1,59 @@
+{
+  "schema": "aipe.pcb-agent/set-summary/1",
+  "outcome": "partial",
+  "outcome_exit_code": 5,
+  "reason": "primary-power: partial",
+  "boards": {
+    "primary-power": {
+      "outcome": "partial",
+      "not_clean_reasons": [],
+      "reason": "only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings",
+      "selection_applied": true,
+      "summary": "summary_primary-power.json"
+    }
+  },
+  "boards_without_summary": [
+    "secondary-power",
+    "control"
+  ],
+  "statement": {
+    "is": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes.",
+    "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
+  },
+  "tools": {
+    "aipe_pcb_agent": "0.4.0",
+    "kicad": "10.0.9",
+    "python": "3.12.3",
+    "pcbnew": "10.0.9",
+    "numpy": "1.26.4",
+    "host_python": "3.11.18"
+  },
+  "rule_set": {
+    "id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I",
+    "requirement_sha256": {
+      "components": "09e3b7c367510e004c531f245473ffe497e479d677a281c69fdc9f275075d211",
+      "design_constraints": "02fad76601e7568eb924f390fecfc978710153930b470829f3cd72b4cb4ba1e0",
+      "floorplan_control": "374076faabd01fec63ef29d8ad18a8b88ed815e2cfb94ef51fa9a14738634171",
+      "floorplan_primary-power": "86b9d5f2f3c3829aa5c8e3a7a074dbfa9121452c6a00ebb22da19c0afb635b17",
+      "floorplan_secondary-power": "8cf36f38cd3660066dead4f9596678b8017bb29a814c71a4c12fce7a4f70d465",
+      "interfaces": "e69ec168ca3b2fc59f1582fb347855a802a2d3a94f7861517c8763eb91c7431d",
+      "routing_control": "ad88c049e3ab6aa813d0aa1d4e66de1ed7dbf4b5eb3b6eb685697dec76db689b",
+      "routing_primary-power": "7a56a936fcfb4a80c7d11f645e0c670cd21cda94c852658207ab52f9d196619d",
+      "routing_secondary-power": "f198243b23a84a3ef958ea2754810953133a969ea00ecadf972142cdcc9c2a0f",
+      "specification": "09db3cc104f2c6fec04c69f2734ae6bcd1291f52cd5d72e1d0b8d95cd065b6c5"
+    }
+  },
+  "request": {
+    "path": "requirements/board-request.json",
+    "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81"
+  },
+  "totals": {
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "open_connections": 0,
+    "schematic_parity_errors": 0,
+    "wall_time_s": 90.1
+  }
+}

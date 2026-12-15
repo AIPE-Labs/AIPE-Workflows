@@ -1,0 +1,55 @@
+{
+  "informative": {
+    "currents": {
+      "primary": {
+        "current_avg": 6.080720398082742,
+        "current_peak_forward": 14.344179249734225,
+        "current_peak_reverse": -14.930833007178535,
+        "current_rms": 9.41454222155318,
+        "switch_id": "S3"
+      },
+      "secondary": {
+        "current_avg": -12.211606100079594,
+        "current_peak_forward": 30.64659283303199,
+        "current_peak_reverse": -33.797527028117344,
+        "current_rms": 19.18487685779397,
+        "switch_id": "S8"
+      }
+    },
+    "simulated_dc_bus_V": {
+      "primary": 799.394,
+      "secondary": 392.08
+    }
+  },
+  "schema": "aipe.pcb-agent/board-request/1",
+  "source": {
+    "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
+    "kind": "aipe-workflows",
+    "run_id": "dab-10kw-linux-reference",
+    "state_id": "aipe.workflow.dab-10kw-benchmark",
+    "state_sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
+    "task_id": "semiconductor-screening"
+  },
+  "switches": {
+    "primary": {
+      "dc_bus_V": 800,
+      "device_id": "wolfspeed_c4ms047120k",
+      "id_rating_A": 37.0,
+      "integration": "discrete",
+      "maker": "Wolfspeed",
+      "mpn": "C4MS047120K",
+      "package": "TO-247-4",
+      "vds_rating_V": 1200.0
+    },
+    "secondary": {
+      "dc_bus_V": 400,
+      "device_id": "wolfspeed_c3m0025065k",
+      "id_rating_A": 70.0,
+      "integration": "discrete",
+      "maker": "Wolfspeed",
+      "mpn": "C3M0025065K",
+      "package": "TO-247-4",
+      "vds_rating_V": 650.0
+    }
+  }
+}

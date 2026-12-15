@@ -1,0 +1,243 @@
+{
+  "approval_required": [],
+  "artifacts": [
+    {
+      "description": "board request handed to aipe-pcb",
+      "media_type": "application/json",
+      "role": "pcb_board_request",
+      "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+      "uri": "tasks/pcb-secondary-devices/board-request.json"
+    },
+    {
+      "description": "secondary-power: secondary-power/dab-secondary.kicad_sch (as listed in the board summary)",
+      "media_type": "application/x-kicad-schematic",
+      "role": "pcb_file",
+      "sha256": "b6692eeedbbd874838cb7ea0a148369bcb55076b67917be5437b080268a2be04",
+      "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_sch"
+    },
+    {
+      "description": "secondary-power: secondary-power/dab-secondary.kicad_pcb (as listed in the board summary)",
+      "media_type": "application/x-kicad-pcb",
+      "role": "pcb_file",
+      "sha256": "dc82cce4a5dea709e4972bb263c8bc69c399836d4c0469689244088135b3db3a",
+      "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pcb"
+    },
+    {
+      "description": "secondary-power: secondary-power/dab-secondary.kicad_pro (as listed in the board summary)",
+      "media_type": "application/octet-stream",
+      "role": "pcb_file",
+      "sha256": "b4237aaca4b67e4c636944e23c586001f4543c32000863adb4119df93180cb5c",
+      "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pro"
+    },
+    {
+      "description": "secondary-power: secondary-power/dab-secondary.kicad_dru (as listed in the board summary)",
+      "media_type": "application/octet-stream",
+      "role": "pcb_file",
+      "sha256": "5651b78eb3476aa5d2dfab86c4b3c491b7677879cc074a92b7f109fcb1580bfb",
+      "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_dru"
+    },
+    {
+      "description": "secondary-power: verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json (as listed in the board summary)",
+      "media_type": "application/json",
+      "role": "pcb_file",
+      "sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c",
+      "uri": "tasks/pcb-secondary-devices/project/verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json"
+    },
+    {
+      "description": "secondary-power: board summary written by aipe-pcb",
+      "media_type": "application/json",
+      "role": "pcb_board_summary",
+      "sha256": "e6a040a917fdcb7c7bc853db37138c0a96a53845579b6121a0dc2ff3f1ee6679",
+      "uri": "tasks/pcb-secondary-devices/project/summary_secondary-power.json"
+    }
+  ],
+  "capability_id": "aipe.pcb-agent",
+  "diagnostics": [],
+  "environment": {},
+  "evidence_kind": "analytical",
+  "finished_at": "2026-12-15T16:22:09Z",
+  "gate": "cad_pcb",
+  "input_hash": "744cac75cacc4573fc5f888e33ae579a9af324ae57b7fc1fa03d9cb379540d63",
+  "inputs": {
+    "board": "secondary-power",
+    "board_request_sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+    "contract": "AIPE-PCB-Agent docs/workflows-interface.md, agreed at c09fe8d, additions read at 2b9efa4",
+    "stages": [
+      "schematic",
+      "floorplan"
+    ],
+    "time_budget_s": null
+  },
+  "model": {
+    "id": "aipe-pcb-board-build",
+    "validity_range": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes. Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured.",
+    "version": "10.0.9"
+  },
+  "outputs": {
+    "board": "secondary-power",
+    "bridge_devices": {
+      "dc_bus_V": 400,
+      "derating_margin_checked": false,
+      "from": "board request",
+      "maker": "Wolfspeed",
+      "mpn": "C3M0025065K",
+      "replaced": "C3M0030090K",
+      "requirement_bus_V": 400,
+      "vds_rating_V": 650.0
+    },
+    "calls": {
+      "build": {
+        "exit_code": 5,
+        "problem": null
+      },
+      "new-project": {
+        "exit_code": 0,
+        "problem": null
+      }
+    },
+    "drc": {
+      "executed": false
+    },
+    "erc": {
+      "by_type": {},
+      "errors": 0,
+      "excluded": 0,
+      "executed": true,
+      "latest": "verification/erc/latest/secondary-power/erc.json",
+      "report": "verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
+      "report_sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c",
+      "warnings": 0
+    },
+    "expected_bridge_mpn": "C3M0025065K",
+    "exports": {
+      "executed": false
+    },
+    "failed_stage": null,
+    "netlist_equality": {
+      "executed": false
+    },
+    "not_clean_reasons": [],
+    "not_driven_by_the_run": [
+      "track and pour widths and via counts",
+      "gate resistors, gate voltages and the desaturation threshold",
+      "clearance and creepage classes (IEC 60664-1 reference table of the requirement file, to be reviewed)",
+      "the heat sink and mounting",
+      "transformer and inductor",
+      "board outline, stack-up, part count, controller, sensing and connectors"
+    ],
+    "outcome": "partial",
+    "reason": "only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings",
+    "request": {
+      "fields_ignored": [
+        "informative.currents",
+        "informative.simulated_dc_bus_V",
+        "switches.primary.dc_bus_V",
+        "switches.primary.device_id",
+        "switches.primary.id_rating_A",
+        "switches.primary.integration",
+        "switches.primary.maker",
+        "switches.primary.mpn",
+        "switches.primary.package",
+        "switches.primary.vds_rating_V"
+      ],
+      "fields_used": [
+        "schema",
+        "source.dataset_sha256",
+        "source.kind",
+        "source.run_id",
+        "source.state_id",
+        "source.state_sha256",
+        "source.task_id",
+        "switches.secondary.dc_bus_V",
+        "switches.secondary.device_id",
+        "switches.secondary.id_rating_A",
+        "switches.secondary.integration",
+        "switches.secondary.maker",
+        "switches.secondary.mpn",
+        "switches.secondary.package",
+        "switches.secondary.vds_rating_V"
+      ],
+      "path": "requirements/board-request.json",
+      "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81"
+    },
+    "routing": null,
+    "rule_set": {
+      "design_rules": {
+        "path": "secondary-power/dab-secondary.kicad_dru",
+        "sha256": "5651b78eb3476aa5d2dfab86c4b3c491b7677879cc074a92b7f109fcb1580bfb"
+      },
+      "id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I",
+      "requirement_sha256": {
+        "components": "09e3b7c367510e004c531f245473ffe497e479d677a281c69fdc9f275075d211",
+        "design_constraints": "02fad76601e7568eb924f390fecfc978710153930b470829f3cd72b4cb4ba1e0",
+        "floorplan_control": "374076faabd01fec63ef29d8ad18a8b88ed815e2cfb94ef51fa9a14738634171",
+        "floorplan_primary-power": "86b9d5f2f3c3829aa5c8e3a7a074dbfa9121452c6a00ebb22da19c0afb635b17",
+        "floorplan_secondary-power": "8cf36f38cd3660066dead4f9596678b8017bb29a814c71a4c12fce7a4f70d465",
+        "interfaces": "e69ec168ca3b2fc59f1582fb347855a802a2d3a94f7861517c8763eb91c7431d",
+        "routing_control": "ad88c049e3ab6aa813d0aa1d4e66de1ed7dbf4b5eb3b6eb685697dec76db689b",
+        "routing_primary-power": "7a56a936fcfb4a80c7d11f645e0c670cd21cda94c852658207ab52f9d196619d",
+        "routing_secondary-power": "f198243b23a84a3ef958ea2754810953133a969ea00ecadf972142cdcc9c2a0f",
+        "specification": "09db3cc104f2c6fec04c69f2734ae6bcd1291f52cd5d72e1d0b8d95cd065b6c5"
+      }
+    },
+    "selection_applied": true,
+    "stages_completed": [
+      "schematic",
+      "floorplan"
+    ],
+    "stages_requested": [
+      "schematic",
+      "floorplan"
+    ],
+    "statement": {
+      "is": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes.",
+      "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
+    },
+    "timestamps": {
+      "finished_utc": "2026-12-15T16:22:09.490973+00:00",
+      "started_utc": "2026-12-15T16:20:35.471376+00:00"
+    },
+    "tools": {
+      "aipe_pcb_agent": "0.4.0",
+      "host_python": "3.11.18",
+      "kicad": "10.0.9",
+      "numpy": "1.26.4",
+      "pcbnew": "10.0.9",
+      "python": "3.12.3"
+    },
+    "wall_time_s": {
+      "floorplan": 85.0,
+      "schematic": 9.1,
+      "total": 94.1
+    },
+    "what_this_is": "partial build: the run's devices are placed and ERC was executed; nothing was routed and no DRC was run; not a board"
+  },
+  "source_state_id": "aipe.workflow.dab-10kw-benchmark",
+  "source_state_sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
+  "started_at": "2026-12-15T16:20:34Z",
+  "state_proposal": {},
+  "status": "completed",
+  "task_id": "pcb-secondary-devices",
+  "task_version": "0.1.0",
+  "tool": {
+    "id": "aipe.pcb-agent",
+    "name": "aipe-pcb (AIPE-PCB-Agent command line)",
+    "version": "0.4.0"
+  },
+  "verification": {
+    "clean": false,
+    "drc_errors": null,
+    "drc_executed": false,
+    "drc_warnings": null,
+    "erc_errors": 0,
+    "erc_executed": true,
+    "erc_warnings": 0,
+    "open_connections": null,
+    "outcome": "partial",
+    "routing_counts_depend_on_machine_speed": null,
+    "routing_stopped_by": null,
+    "schematic_parity_errors": null,
+    "selection_applied": true,
+    "task_checks_passed": true
+  }
+}

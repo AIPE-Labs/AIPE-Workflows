@@ -6,8 +6,8 @@
     "name": "AIPE 10 kW DAB simulation-driven benchmark",
     "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
     "purpose": "engineering",
-    "created_at": "2026-12-14T14:23:12Z",
-    "updated_at": "2026-12-14T14:23:12Z",
+    "created_at": "2026-12-15T16:18:14Z",
+    "updated_at": "2026-12-15T16:18:15Z",
     "evidence_refs": [
       "evidence.specification"
     ]
@@ -240,7 +240,7 @@
         "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:14Z",
         "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
         "inputs": []
       },
@@ -257,7 +257,7 @@
         "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:14Z",
         "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
         "inputs": []
       },
@@ -274,7 +274,7 @@
         "locator": "src/aipe_electrical/converters/dab_sps.py"
       },
       "provenance": {
-        "created_at": "2026-12-14T14:23:12Z",
+        "created_at": "2026-12-15T16:18:15Z",
         "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
         "tool": {
           "id": "aipe.electrical-design.dab-sps",
@@ -283,7 +283,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.4.0"
+          "version": "0.5.0"
         },
         "inputs": [
           "evidence.specification"

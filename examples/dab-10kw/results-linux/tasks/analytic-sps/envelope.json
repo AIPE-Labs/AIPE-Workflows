@@ -22,9 +22,9 @@
     "aipe_electrical_version": "0.6.0"
   },
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-14T14:23:12Z",
+  "finished_at": "2026-12-15T16:18:15Z",
   "gate": "analytical",
-  "input_hash": "aef630c3e0445ae61c42027fb124276cf07aa75ab49d543841fea86e5780d5f6",
+  "input_hash": "dc5461bc71e03cb5d7ea7caf491ed9ac26ef457788780913e1b964c75ad48ec2",
   "inputs": {
     "f_sw_Hz": 100000.0,
     "l_external_H": 3.5e-05,
@@ -190,8 +190,8 @@
     }
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "52777caeec076c00c40b2d6ce542c9f0206e80ac1a5161627e4aa75d005fa4af",
-  "started_at": "2026-12-14T14:23:12Z",
+  "source_state_sha256": "c5f7a901d2e655e3687a725076dcdfc3d83416e538da040eaccc5d5be47d1ed2",
+  "started_at": "2026-12-15T16:18:15Z",
   "state_proposal": {
     "append": [
       {
@@ -262,9 +262,9 @@
           "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:23:12Z",
+          "created_at": "2026-12-15T16:18:15Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -441,7 +441,7 @@
       "converter_design_status": "candidate",
       "validation": "analytically_checked"
     },
-    "updated_at": "2026-12-14T14:23:12Z"
+    "updated_at": "2026-12-15T16:18:15Z"
   },
   "status": "completed",
   "task_id": "analytic-sps",

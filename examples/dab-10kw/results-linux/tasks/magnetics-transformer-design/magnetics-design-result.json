@@ -632,7 +632,7 @@
         "kind": "hdf5",
         "path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
         "uri": "file:///home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
-        "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+        "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
         "size_bytes": 2610543,
         "media_type": "application/x-hdf5",
         "time_dataset": "time",
@@ -998,8 +998,8 @@
             "primary.s0": 374.6845116361849,
             "secondary.s1": 376.2338521430193,
             "primary.s2": 368.18800785360355,
-            "primary": 374.6845116361849,
-            "secondary": 376.2338521430193
+            "secondary": 376.2338521430193,
+            "primary": 374.6845116361849
           },
           "hotspot_winding_K": 376.2338521430193,
           "hotspot_core_K": 350.54468564851254,
@@ -1185,8 +1185,8 @@
             "primary.s0": 377.3893238809489,
             "secondary.s1": 377.7678249816939,
             "primary.s2": 368.78802649812013,
-            "primary": 377.3893238809489,
-            "secondary": 377.7678249816939
+            "secondary": 377.7678249816939,
+            "primary": 377.3893238809489
           },
           "hotspot_winding_K": 377.7678249816939,
           "hotspot_core_K": 357.3010507763779,
@@ -1537,8 +1537,8 @@
             "primary.s0": 379.03267318041986,
             "secondary.s1": 379.09243138993577,
             "primary.s2": 369.7979148789978,
-            "primary": 379.03267318041986,
-            "secondary": 379.09243138993577
+            "secondary": 379.09243138993577,
+            "primary": 379.03267318041986
           },
           "hotspot_winding_K": 379.09243138993577,
           "hotspot_core_K": 360.38779543230066,
@@ -1724,8 +1724,8 @@
             "primary.s0": 375.61223614456,
             "secondary.s1": 376.6710703729506,
             "primary.s2": 367.24990504373176,
-            "primary": 375.61223614456,
-            "secondary": 376.6710703729506
+            "secondary": 376.6710703729506,
+            "primary": 375.61223614456
           },
           "hotspot_winding_K": 376.6710703729506,
           "hotspot_core_K": 353.48285369624847,
@@ -1911,8 +1911,8 @@
             "primary.s0": 377.8204803212436,
             "secondary.s1": 378.71542874617626,
             "primary.s2": 370.1058670341176,
-            "primary": 377.8204803212436,
-            "secondary": 378.71542874617626
+            "secondary": 378.71542874617626,
+            "primary": 377.8204803212436
           },
           "hotspot_winding_K": 378.71542874617626,
           "hotspot_core_K": 356.6365061081388,
@@ -2263,8 +2263,8 @@
             "primary.s0": 381.9594778648134,
             "secondary.s1": 381.9900197264967,
             "primary.s2": 372.6343427794686,
-            "primary": 381.9594778648134,
-            "secondary": 381.9900197264967
+            "secondary": 381.9900197264967,
+            "primary": 381.9594778648134
           },
           "hotspot_winding_K": 381.9900197264967,
           "hotspot_core_K": 364.6543248742353,
@@ -7312,8 +7312,8 @@
         "id": "project.dab-waveform-informed-design",
         "name": "AIPE Magnetics: waveform-informed DAB transformer design",
         "purpose": "engineering",
-        "created_at": "2026-12-14T14:23:26Z",
-        "updated_at": "2026-12-14T14:23:26Z"
+        "created_at": "2026-12-15T16:18:29Z",
+        "updated_at": "2026-12-15T16:18:29Z"
       },
       "requirements": {
         "evidence_refs": [
@@ -7586,7 +7586,7 @@
             "reference": "waveform-informed design request"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Record the operating point",
             "inputs": [],
             "tool": {
@@ -7607,7 +7607,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption zero_dc_flux (basis: model_assumption)"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7628,7 +7628,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption residual_gap (basis: engineering_judgement)"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7649,7 +7649,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption cooling (basis: default)"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7670,7 +7670,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption isolation_margins (basis: default)"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7691,7 +7691,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption flux_limit_fraction (basis: default)"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7712,7 +7712,7 @@
             "reference": "aipe-magnetics aipe.magnetics.design_transformer_from_waveforms assumption loss_density_target (basis: user_input)"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Design assumption recorded by aipe.magnetics.design_transformer_from_waveforms",
             "inputs": [],
             "tool": {
@@ -7734,7 +7734,7 @@
             "locator": "material_steinmetz_param, material_extra, material_manufacturers, material_applications"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7756,7 +7756,7 @@
             "locator": "src/aipe_magnetics/data/derived/princeton-magnet-steinmetz-fits.json"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7778,7 +7778,7 @@
             "locator": "'SPECIFICATIONS' table, page 2"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7800,7 +7800,7 @@
             "locator": "'SPECIFICATIONS' table, page 2"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7822,7 +7822,7 @@
             "locator": "material table p.1-2; PV typical values table"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7844,7 +7844,7 @@
             "locator": "see fit note"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7866,7 +7866,7 @@
             "locator": "Table I, p. 970; Sec. IX validity"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Source cited by the design calculation",
             "inputs": [],
             "tool": {
@@ -7888,7 +7888,7 @@
             "locator": "aipe.magnetics.design_transformer_from_waveforms"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "aipe.magnetics.design_transformer_from_waveforms executed by aipe-magnetics 0.8.0",
             "inputs": [
               "evidence.magnetic-dab-waveform-informed-transformer-assumption-zero-dc-flux",
@@ -7918,14 +7918,14 @@
         {
           "id": "evidence.magnetic-dab-waveform-informed-transformer-waveform-source",
           "kind": "source",
-          "description": "Converter waveform record used as the design excitation (hdf5 file /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5, SHA-256 6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679); one steady-state period of the primary / secondary currents and the primary voltage. The record is a circuit simulation or measurement supplied by the caller; this tool did not produce it.",
+          "description": "Converter waveform record used as the design excitation (hdf5 file /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5, SHA-256 9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75); one steady-state period of the primary / secondary currents and the primary voltage. The record is a circuit simulation or measurement supplied by the caller; this tool did not produce it.",
           "source": {
             "type": "document",
             "reference": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
             "locator": "channels primary_current=i_L, secondary_current=i_s, primary_voltage=v_tp, magnetising_current=i_m; window 0.0002..0.00024 s; period 0.00023..0.00024 s"
           },
           "provenance": {
-            "created_at": "2026-12-14T14:23:26Z",
+            "created_at": "2026-12-15T16:18:29Z",
             "activity": "Import the converter waveforms (window, period detection, closure, flux-linkage integration)",
             "inputs": [],
             "tool": {
@@ -7938,7 +7938,7 @@
             {
               "uri": "file:///home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1/ngspice/waveforms.h5",
               "media_type": "application/x-hdf5",
-              "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
+              "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
               "description": "converter waveform record (hdf5); SHA-256 of the file bytes"
             }
           ],
@@ -8141,6 +8141,6 @@
     }
   ],
   "errors": [],
-  "produced_at": "2026-12-14T14:23:26Z",
+  "produced_at": "2026-12-15T16:18:29Z",
   "extensions": {}
 }

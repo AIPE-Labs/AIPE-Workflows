@@ -1,13 +1,13 @@
 {
   "all_valid": true,
-  "created_at": "2026-12-14T14:23:26Z",
+  "created_at": "2026-12-15T16:18:29Z",
   "level1_model_note": "ngspice Level 1: ideal switches with Ron = 1 mOhm, antiparallel diodes, r_series_p = 20 mOhm, L_m = 1 mH, stiff voltage-source ports; the control plant is lossless",
   "max_abs_rel_err_i_l_rms": 0.00039045873592480216,
   "max_abs_rel_err_p1": 0.00039741977422593454,
   "max_abs_rel_err_p2": 0.00046754487409634746,
   "ngspice": {
     "path": "/usr/bin/ngspice",
-    "platform": "Linux 7.0.0-1018-aws x86_64",
+    "platform": "Linux 7.0.0-1020-azure x86_64",
     "version": "42"
   },
   "plant_parameters": {

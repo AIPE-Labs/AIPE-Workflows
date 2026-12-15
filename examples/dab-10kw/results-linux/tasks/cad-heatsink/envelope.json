@@ -12,28 +12,28 @@
       "description": "dab_heatsink fcstd",
       "media_type": "application/octet-stream",
       "role": "cad_fcstd",
-      "sha256": "808a52838757cf8422434bb4d23899c1aa8fe81416142385039261f163fd4547",
+      "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
     },
     {
       "description": "dab_heatsink step",
       "media_type": "model/step",
       "role": "cad_step",
-      "sha256": "5e27243224d23eb18007c98f136ed7a71a087ebd83952c0c85be73ddae478fec",
+      "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
     },
     {
       "description": "dab_heatsink step_keepouts",
       "media_type": "model/step",
       "role": "cad_step",
-      "sha256": "b3c0728f0f766c0e27358a2429bcc4fb0b115209b0cfa515c4501bd89516a959",
+      "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
     },
     {
       "description": "dab_heatsink metadata",
       "media_type": "application/json",
       "role": "cad_metadata",
-      "sha256": "3fd293645f9151fff66966d5612575da32039f0851a7c992a05bc70429a9788b",
+      "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
     },
     {
@@ -86,9 +86,9 @@
   ],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-14T14:24:21Z",
+  "finished_at": "2026-12-15T16:22:34Z",
   "gate": "cad_pcb",
-  "input_hash": "d5cd277cde1dc548b1186cfe8cc6c4468878c4dc4dcfa940612a2d19beaa9c27",
+  "input_hash": "b1cd6f23be137278eb0643ae26a93a8bd03fc5a0da83620bfaf1b2deadc2bb63",
   "inputs": {
     "bridge": "secondary",
     "candidate": "A-001",
@@ -205,8 +205,8 @@
     ]
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "19e64e9220739fe45f70ef6775d9805a192199b730cb0c71d97242206bdd940b",
-  "started_at": "2026-12-14T14:24:21Z",
+  "source_state_sha256": "f166c72d3016b7e63669a5e492cfbfaa0ba1ace1edd0f2e281100dfb041b92c0",
+  "started_at": "2026-12-15T16:22:34Z",
   "state_proposal": {
     "append": [
       {
@@ -234,25 +234,25 @@
           {
             "description": "dab_heatsink fcstd",
             "media_type": "application/octet-stream",
-            "sha256": "808a52838757cf8422434bb4d23899c1aa8fe81416142385039261f163fd4547",
+            "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
           },
           {
             "description": "dab_heatsink step",
             "media_type": "model/step",
-            "sha256": "5e27243224d23eb18007c98f136ed7a71a087ebd83952c0c85be73ddae478fec",
+            "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
           },
           {
             "description": "dab_heatsink step_keepouts",
             "media_type": "model/step",
-            "sha256": "b3c0728f0f766c0e27358a2429bcc4fb0b115209b0cfa515c4501bd89516a959",
+            "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
           },
           {
             "description": "dab_heatsink metadata",
             "media_type": "application/json",
-            "sha256": "3fd293645f9151fff66966d5612575da32039f0851a7c992a05bc70429a9788b",
+            "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
           },
           {
@@ -275,9 +275,9 @@
           "activity": "Derive CAD parameters from the Stage A candidate; build FCStd/STEP in FreeCAD console mode; run interference and clearance checks.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:24:21Z",
+          "created_at": "2026-12-15T16:22:34Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -368,7 +368,7 @@
         }
       }
     },
-    "updated_at": "2026-12-14T14:24:24Z"
+    "updated_at": "2026-12-15T16:22:37Z"
   },
   "status": "completed",
   "task_id": "cad-heatsink",

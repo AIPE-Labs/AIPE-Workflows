@@ -5,7 +5,7 @@
       "description": "heat sink FEM summary (levels, results, checks, limitations)",
       "media_type": "application/json",
       "role": "fem_summary",
-      "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+      "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
       "uri": "tasks/fem-heatsink/fem/summary.json"
     },
     {
@@ -26,14 +26,14 @@
       "description": "h31.1347_level0/elmersolver.log",
       "media_type": "text/plain",
       "role": "fem_case_file",
-      "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+      "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
       "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
     },
     {
       "description": "h31.1347_level1/elmersolver.log",
       "media_type": "text/plain",
       "role": "fem_case_file",
-      "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+      "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
       "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
     },
     {
@@ -54,14 +54,14 @@
       "description": "h31.1347_level0/case.json",
       "media_type": "application/json",
       "role": "fem_case_file",
-      "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+      "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
       "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
     },
     {
       "description": "h31.1347_level1/case.json",
       "media_type": "application/json",
       "role": "fem_case_file",
-      "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+      "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
       "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
     },
     {
@@ -86,9 +86,9 @@
     "gmsh": "4.15.2"
   },
   "evidence_kind": "simulation",
-  "finished_at": "2026-12-14T14:24:36Z",
+  "finished_at": "2026-12-15T16:22:49Z",
   "gate": "field_simulation",
-  "input_hash": "50523953acc4908666fbffb2da0fa6ddcf31336602edd6df224724240d753842",
+  "input_hash": "a12e8616e6c8c484c1a8382b895c28c6d44df57496d3fdcae7ec563dc15fe0e3",
   "inputs": {
     "geometry_source": "Stage A knee candidate A-001 (Al-6063-T5, forced cooling)",
     "params": {
@@ -232,14 +232,14 @@
     "summary_path": "${RUN_DIR}/tasks/fem-heatsink/fem/summary.json"
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "f10cd0521628900ea334fa0d48757158d72385b696b36347ab735d35c33e21e6",
-  "started_at": "2026-12-14T14:24:24Z",
+  "source_state_sha256": "0dcdfebce6352db18b917a052f97be699bbe68fbfd5f7cda2a9ce77672850030",
+  "started_at": "2026-12-15T16:22:37Z",
   "state_proposal": {
     "append": [
       {
         "path": "simulation.runs",
         "value": {
-          "completed_at": "2026-12-14T14:24:36Z",
+          "completed_at": "2026-12-15T16:22:49Z",
           "evidence_refs": [
             "evidence.fem-heatsink-4e6680"
           ],
@@ -247,14 +247,14 @@
           "model": {
             "description": "heat sink FEM summary (levels, results, checks, limitations)",
             "media_type": "application/json",
-            "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+            "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
             "uri": "tasks/fem-heatsink/fem/summary.json"
           },
           "outputs": [
             {
               "description": "heat sink FEM summary (levels, results, checks, limitations)",
               "media_type": "application/json",
-              "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+              "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
               "uri": "tasks/fem-heatsink/fem/summary.json"
             },
             {
@@ -272,13 +272,13 @@
             {
               "description": "h31.1347_level0/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+              "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
             },
             {
               "description": "h31.1347_level1/elmersolver.log",
               "media_type": "text/plain",
-              "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+              "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
             },
             {
@@ -296,17 +296,17 @@
             {
               "description": "h31.1347_level0/case.json",
               "media_type": "application/json",
-              "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+              "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
             },
             {
               "description": "h31.1347_level1/case.json",
               "media_type": "application/json",
-              "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+              "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
               "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
             }
           ],
-          "started_at": "2026-12-14T14:24:24Z",
+          "started_at": "2026-12-15T16:22:37Z",
           "status": "completed",
           "tool": {
             "id": "tool.elmer",
@@ -334,7 +334,7 @@
           {
             "description": "heat sink FEM summary (levels, results, checks, limitations)",
             "media_type": "application/json",
-            "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+            "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
             "uri": "tasks/fem-heatsink/fem/summary.json"
           },
           {
@@ -352,13 +352,13 @@
           {
             "description": "h31.1347_level0/elmersolver.log",
             "media_type": "text/plain",
-            "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+            "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
             "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
           },
           {
             "description": "h31.1347_level1/elmersolver.log",
             "media_type": "text/plain",
-            "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+            "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
             "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
           },
           {
@@ -376,13 +376,13 @@
           {
             "description": "h31.1347_level0/case.json",
             "media_type": "application/json",
-            "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+            "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
             "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
           },
           {
             "description": "h31.1347_level1/case.json",
             "media_type": "application/json",
-            "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+            "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
             "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
           },
           {
@@ -405,9 +405,9 @@
           "activity": "Mesh the finned sink with Gmsh, solve steady conduction with convective boundaries in Elmer at two refinement levels, check the energy balance, compare with the Stage A correlation.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.4.0"
+            "version": "0.5.0"
           },
-          "created_at": "2026-12-14T14:24:24Z",
+          "created_at": "2026-12-15T16:22:37Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -502,7 +502,7 @@
         }
       }
     ],
-    "updated_at": "2026-12-14T14:24:36Z"
+    "updated_at": "2026-12-15T16:22:49Z"
   },
   "status": "completed",
   "task_id": "fem-heatsink",
