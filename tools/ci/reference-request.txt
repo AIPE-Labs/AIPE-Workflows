@@ -7,3 +7,4 @@
 2026-12-14  first reference with all thirteen tasks that CI executes (was nine: the FEM and CAD tasks were missing)
 2026-12-14  again without the Elmer mesh tables (13 MB): `export` now leaves them out and lists them with their SHA-256
 2026-12-15  fifteen tasks: the PCB check of pre-generated boards is replaced by two partial PCB builds for the run's devices (AIPE-PCB-Agent v0.4.0, KiCad 10)
+2026-12-15  again without the KiCad project files (10 MB, different in every run): `export` now leaves them out and lists them with their SHA-256

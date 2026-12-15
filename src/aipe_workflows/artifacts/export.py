@@ -16,7 +16,10 @@ from .store import sha256_file
 
 # The last three are the node, element and boundary tables of an Elmer mesh directory (written by ElmerGrid from the
 # Gmsh mesh): megabytes per case, and reproducible from the case files that stay in the export.
-BULK_SUFFIXES = (".h5", ".hdf5", ".raw", ".msh", ".vtu", ".step", ".stp", ".fcstd", ".ep", ".result", ".nodes", ".elements", ".boundary")
+# The KiCad files of a generated board (schematic sheets, board, symbol and footprint libraries) are megabytes per board
+# and differ in every run: KiCad gives each item a fresh identifier. The summaries and reports about them stay.
+BULK_SUFFIXES = (".h5", ".hdf5", ".raw", ".msh", ".vtu", ".step", ".stp", ".fcstd", ".ep", ".result", ".nodes", ".elements", ".boundary",
+                 ".kicad_sch", ".kicad_pcb", ".kicad_sym", ".kicad_mod")
 BULK_SIZE_BYTES = 5 * 1024 * 1024
 
 

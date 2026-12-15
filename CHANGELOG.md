@@ -93,7 +93,8 @@ release (the thirteen-task Linux reference produced in CI, per-quantity toleranc
 - CI compares every run with the thirteen-task reference at 1e-6; until now the four FEM and CAD tasks were checked
   only through headline quantities against the Windows record. That check stays.
 - `aipe-workflows export` also leaves out the node, element and boundary tables of Elmer meshes (13 MB in the DAB
-  run); like all omitted files they are listed in `OMITTED.json` with size and SHA-256.
+  run) and the KiCad files of generated boards (schematic sheets, board, libraries; 10 MB, different in every run);
+  like all omitted files they are listed in `OMITTED.json` with size and SHA-256.
 - The CI setup (release checkouts, tools, installed packages) is one composite action,
   `.github/actions/dab-environment`, used by `validate.yml` and `reference.yml`.
 - The nine-task Linux run of 2026-11-28 is replaced in the tree by the new reference; it remains in the history
