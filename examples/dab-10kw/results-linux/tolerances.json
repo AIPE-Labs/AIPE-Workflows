@@ -1,20 +1,20 @@
 {
   "schema_version": "0.1.0",
-  "comment": "Tolerances of `aipe-workflows compare examples/dab-10kw/results-linux RUN`. Every value is compared at default_rel_tol unless a quantity is listed here with the spread observed between two runs and the reason. No computed quantity is listed: the two CI runs behind this reference (two-run-spread/) agree in every value of the fifteen tasks except the run records of the two partial PCB builds named below, which are times and a time-stamped path, not results. See README.md.",
+  "comment": "Tolerances of `aipe-workflows compare examples/dab-10kw/results-linux RUN`. Every value is compared at default_rel_tol unless a quantity is listed here with the spread observed between two runs and the reason. No computed quantity is listed: between the two CI runs behind this reference (two-run-spread/) the largest difference of a computed value is 2e-11 (three control-loop values), far inside default_rel_tol. The entries below are run records of the two partial PCB builds: times and a time-stamped path, not results. See README.md.",
   "default_rel_tol": 1e-06,
   "quantities": [
     {
       "task": "pcb-primary-devices",
       "path": "timestamps.*",
       "not_compared": true,
-      "observed_spread": "started_utc and finished_utc differ in every run (25 to 40 s apart between the two runs of 2026-12-15)",
+      "observed_spread": "started_utc and finished_utc differ in every run (seconds to a minute apart between the two runs of a pair, 2026-12-15)",
       "reason": "times of day of the build, reported by AIPE-PCB-Agent; its contract names `timestamps` as a field that differs between two runs on the same inputs"
     },
     {
       "task": "pcb-primary-devices",
       "path": "wall_time_s.*",
       "not_compared": true,
-      "observed_spread": "stage and total durations differ by 0.7 % to 5.3 % between the two runs (for example 90.1 s and 89.0 s in total)",
+      "observed_spread": "stage and total durations differ by 0.7 % to 35 % between two runs on separate runners (three pairs of runs on 2026-12-15; for example 109.5 s and 76.6 s in total)",
       "reason": "elapsed time of the build stages on the runner; a duration is not a result (the contract names `wall_time_s` as run-dependent)"
     },
     {
@@ -28,14 +28,14 @@
       "task": "pcb-secondary-devices",
       "path": "timestamps.*",
       "not_compared": true,
-      "observed_spread": "started_utc and finished_utc differ in every run (25 to 40 s apart between the two runs of 2026-12-15)",
+      "observed_spread": "started_utc and finished_utc differ in every run (seconds to a minute apart between the two runs of a pair, 2026-12-15)",
       "reason": "times of day of the build, reported by AIPE-PCB-Agent; its contract names `timestamps` as a field that differs between two runs on the same inputs"
     },
     {
       "task": "pcb-secondary-devices",
       "path": "wall_time_s.*",
       "not_compared": true,
-      "observed_spread": "stage and total durations differ by 0.7 % to 5.3 % between the two runs (for example 90.1 s and 89.0 s in total)",
+      "observed_spread": "stage and total durations differ by 0.7 % to 35 % between two runs on separate runners (three pairs of runs on 2026-12-15; for example 109.5 s and 76.6 s in total)",
       "reason": "elapsed time of the build stages on the runner; a duration is not a result (the contract names `wall_time_s` as run-dependent)"
     },
     {
