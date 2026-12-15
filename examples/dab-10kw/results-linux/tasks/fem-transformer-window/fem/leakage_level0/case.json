@@ -1,0 +1,272 @@
+{
+  "schema": "aipe.field-simulation/case-record/0.1",
+  "name": "leakage_level0",
+  "description": "leakage solve",
+  "status": "completed",
+  "created_at": "2026-12-14T14:23:53+00:00",
+  "finished_at": "2026-12-14T14:23:53+00:00",
+  "case_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/leakage_level0",
+  "tools": {
+    "elmersolver": {
+      "id": "elmersolver",
+      "name": "Elmer FEM ElmerSolver",
+      "found": true,
+      "path": "/usr/bin/ElmerSolver",
+      "version": "26.2",
+      "revision": null,
+      "compiled": null,
+      "source": "env:AIPE_ELMERSOLVER",
+      "licence": "GPL-2.0-or-later (ElmerSolver), LGPL-2.1 (elmersolver library parts)",
+      "home": "/usr",
+      "notes": [
+        "version from start banner; revision and compile date not reported"
+      ]
+    },
+    "elmergrid": {
+      "id": "elmergrid",
+      "name": "Elmer FEM ElmerGrid",
+      "found": true,
+      "path": "/usr/bin/ElmerGrid",
+      "version": "26.2",
+      "revision": "NA",
+      "compiled": "NA",
+      "source": "PATH",
+      "licence": "GPL-2.0-or-later",
+      "home": "/usr",
+      "notes": []
+    },
+    "gmsh": {
+      "id": "gmsh",
+      "name": "Gmsh (python SDK)",
+      "found": true,
+      "path": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gmsh.py",
+      "version": "4.15.2",
+      "revision": null,
+      "compiled": null,
+      "source": "python-module",
+      "licence": "GPL-2.0-or-later",
+      "home": null,
+      "notes": []
+    },
+    "python": {
+      "executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+      "version": "3.11.18",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2",
+        "gmsh": "4.15.2"
+      },
+      "platform": {
+        "system": "Linux",
+        "release": "7.0.0-1018-aws",
+        "machine": "x86_64"
+      }
+    }
+  },
+  "environment": {
+    "ELMER_HOME": "/usr"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/ElmerGrid",
+        "14",
+        "2",
+        "mesh.msh",
+        "-out",
+        "mesh"
+      ],
+      "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/leakage_level0",
+      "returncode": 0,
+      "duration_s": 0.032,
+      "log": "elmergrid.log",
+      "started_at": "2026-12-14T14:23:53+00:00"
+    },
+    {
+      "argv": [
+        "/usr/bin/ElmerSolver",
+        "case.sif"
+      ],
+      "cwd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/fem-transformer-window/fem/leakage_level0",
+      "returncode": 0,
+      "duration_s": 0.565,
+      "log": "elmersolver.log",
+      "started_at": "2026-12-14T14:23:53+00:00"
+    }
+  ],
+  "mesh": {
+    "nodes": 6556,
+    "bulk_elements": 12892,
+    "boundary_elements": 218,
+    "element_types": {
+      "202": 218,
+      "303": 12892
+    },
+    "dimension": 2,
+    "bodies": {
+      "1": 5436,
+      "2": 4336,
+      "3": 448,
+      "4": 448,
+      "5": 664,
+      "6": 664,
+      "7": 448,
+      "8": 448
+    },
+    "boundaries": {
+      "1": {
+        "elements": 218,
+        "nodes": 218,
+        "bbox_min": [
+          -0.04125,
+          -0.0392,
+          0.0
+        ],
+        "bbox_max": [
+          0.04125,
+          0.0392,
+          0.0
+        ]
+      }
+    },
+    "names": {
+      "bodies": {
+        "core": 1,
+        "air": 2,
+        "pri0_r": 3,
+        "pri0_l": 4,
+        "sec0_r": 5,
+        "sec0_l": 6,
+        "pri1_r": 7,
+        "pri1_l": 8
+      },
+      "boundaries": {
+        "outer": 1
+      }
+    },
+    "bbox_min": [
+      -0.04125,
+      -0.0392,
+      0.0
+    ],
+    "bbox_max": [
+      0.04125,
+      0.0392,
+      0.0
+    ],
+    "source": "mesh.msh"
+  },
+  "sif": "case.sif",
+  "inputs": {
+    "N1": 20,
+    "N2": 10,
+    "I1_A": 14.315121056177189,
+    "frequency_Hz": 100000.0,
+    "centre_leg_width_m": 0.022,
+    "outer_leg_width_m": 0.011250000000000003,
+    "yoke_thickness_m": 0.011300000000000001,
+    "window_width_m": 0.013000000000000001,
+    "window_height_m": 0.0438,
+    "core_depth_m": 0.032,
+    "air_margin_m": 0.006,
+    "winding_margin_m": 0.0016949999999999986,
+    "clearance_centre_m": 0.0015999999999999999,
+    "insulation_gap_m": 0.00019999999999999966,
+    "primary_width_m": 0.005220153254455275,
+    "secondary_width_m": 0.0037270128789688934,
+    "interleaved": true,
+    "mu_r_core": 2000.0,
+    "fill_factor": 0.3825382663900647,
+    "sigma_cu_S_per_m": 58000000.0,
+    "strand_diameter_m": 0.0001,
+    "h0_core_m": 0.0014908051515875574,
+    "h0_window_m": 0.0007454025757937787,
+    "I2_A": -28.630242112354374
+  },
+  "solver_time": {
+    "cpu_s": 0.25,
+    "real_s": 0.56
+  },
+  "log_scalars": {
+    "electromagnetic_field_energy_J_per_m": 0.002040092,
+    "eddy_current_power_W_per_m": 0.0
+  },
+  "boundary_geometry_id_offset": 100,
+  "warnings": [
+    "WARNING:: GetPermittivity: Permittivity not defined in material, defaulting to that of vacuum"
+  ],
+  "results_file": "results.json",
+  "artifacts": [
+    {
+      "path": "case.sif",
+      "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+      "bytes": 3195
+    },
+    {
+      "path": "elmergrid.log",
+      "sha256": "142944f98b4ea2d2577f104d7ae659b0940532a495a00ef825de26fef07754a9",
+      "bytes": 1803
+    },
+    {
+      "path": "elmersolver.log",
+      "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+      "bytes": 5229
+    },
+    {
+      "path": "mesh/entities.sif",
+      "sha256": "bd0081d126407157272efd4532e704c35a863a1186ae36602f4f9f61b62602ee",
+      "bytes": 344
+    },
+    {
+      "path": "mesh/mesh.boundary",
+      "sha256": "3db879999b012c314df7f961dc513981a9ab24845ce67da5a287108a5c80343b",
+      "bytes": 5208
+    },
+    {
+      "path": "mesh/mesh.elements",
+      "sha256": "9b7c6eadfc5297eb1343655fe576202c346a1c9d54f362dd1ccdd1b9ecbeea25",
+      "bytes": 331140
+    },
+    {
+      "path": "mesh/mesh.header",
+      "sha256": "f1724da9f1cba7fb3df80dc30bb46162b7b83125cac9d4156a07606f2d4a8818",
+      "bytes": 56
+    },
+    {
+      "path": "mesh/mesh.names",
+      "sha256": "c8a5a5695d522b4ea2e713814cc119c93c8f7b12a8b4e2b3630a2dfc4c358cf7",
+      "bytes": 177
+    },
+    {
+      "path": "mesh/mesh.nodes",
+      "sha256": "f3b929f939a4559e374a9e69b25cf04fcec9d7987a6eeaa3eef277bd2e1965af",
+      "bytes": 273438
+    },
+    {
+      "path": "mesh/window_t0001.vtu",
+      "sha256": "b9dd9d0f8840276ba8ac361cf24ce531e160947bf55048d8944d05f6febb80c3",
+      "bytes": 1941387
+    },
+    {
+      "path": "mesh.msh",
+      "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
+      "bytes": 675700
+    },
+    {
+      "path": "results.json",
+      "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
+      "bytes": 1893
+    },
+    {
+      "path": "scalars.dat",
+      "sha256": "882a6b51b8129361a380567d16fecfe3be902b01a30240a2f2197d01b0ca4eb2",
+      "bytes": 67
+    },
+    {
+      "path": "scalars.dat.names",
+      "sha256": "778e609a6d41f426f27c0d20aff8f51a35de5afefdd71eba5ab14729a7d1c168",
+      "bytes": 295
+    }
+  ]
+}

@@ -14,7 +14,9 @@ from pathlib import Path
 
 from .store import sha256_file
 
-BULK_SUFFIXES = (".h5", ".hdf5", ".raw", ".msh", ".vtu", ".step", ".stp", ".fcstd", ".ep", ".result")
+# The last three are the node, element and boundary tables of an Elmer mesh directory (written by ElmerGrid from the
+# Gmsh mesh): megabytes per case, and reproducible from the case files that stay in the export.
+BULK_SUFFIXES = (".h5", ".hdf5", ".raw", ".msh", ".vtu", ".step", ".stp", ".fcstd", ".ep", ".result", ".nodes", ".elements", ".boundary")
 BULK_SIZE_BYTES = 5 * 1024 * 1024
 
 

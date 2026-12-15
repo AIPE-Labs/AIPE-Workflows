@@ -1,6 +1,6 @@
 {
   "model": "sps-lossless-ideal-transformer",
-  "model_version": "0.2.0",
+  "model_version": "0.6.0",
   "inputs": {
     "v1": {
       "value": 800.0,

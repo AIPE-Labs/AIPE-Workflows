@@ -1,0 +1,45 @@
+==================================================================
+ElmerGrid mesh conversion and manipulation utility, Welcome!
+Version: 26.2 (Rev: NA, Compiled: NA)
+This program is free software licensed under GPL
+==================================================================
+Elmergrid reading in-line arguments
+Output will be saved to file mesh.
+
+Elmergrid loading data:
+-----------------------
+Format chosen using the first line: $MeshFormat
+Gmsh input file format is type   2.2 in ASCII.
+Loading mesh in Gmsh format 2 from file mesh.msh
+Allocating for 12048 knots and 59014 elements.
+Moving bulk elements to boundary elements
+Leading bulk elementtype is 504
+Trailing bulk elementtype is 303
+There are 22436 (out of 59014) lower dimensional elements.
+Node 1041 belongs to maximum of 34 elements
+Found correctly 22436 side elements.
+Parent elements were reordered up to index 36578.
+Moved 36578 elements (out of 59014) to new positions
+Successfully read the mesh from the Gmsh input file.
+Using physical numbering of entities
+
+Elmergrid creating and manipulating meshes:
+-------------------------------------------
+Bounding box of all nodes in mesh:
+X:[0,0.080992] Y:[0,0.0646239] Z:[0,0.0492894]
+Calculate Mesh Pieces in mesh:
+There is a single piece in the mesh, so the mesh is conforming.
+
+Elmergrid saving data with method 2:
+-------------------------------------
+Saving mesh in ElmerSolver format to directory mesh.
+Saving 12048 coordinates to mesh.nodes.
+Saving 36578 element topologies to mesh.elements.
+Saving boundary elements to mesh.boundary.
+Saving header info to mesh.header.
+Saving names info to mesh.names.
+Saving entities info to entities.sif.
+
+Thank you for using ElmerGrid!
+Repository: https://github.com/ElmerCSC/elmerfem
+Contact: elmeradm@csc.fi

@@ -202,7 +202,7 @@
       "structure": "2P2Z (DF22) on the port-2 voltage error, output = current reference clamped to +-i_ref_limit"
     }
   },
-  "created_at": "2026-11-28T20:35:37Z",
+  "created_at": "2026-12-14T14:23:24Z",
   "design": {
     "computation_delay_samples": 1,
     "dead_time_s": 2e-07,
@@ -244,7 +244,7 @@
     "v_ref_slew_V_per_s": 20000.0
   },
   "design_sha256": "93b5629562950a14f6772664b0dec300642b76a5a22c589a881cf10131d83321",
-  "gate_pattern_figure": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/gate_pattern.png",
+  "gate_pattern_figure": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/gate_pattern.png",
   "limitations": [
     "Cycle-averaged lossless plant: no switching waveforms, no losses, no magnetising current, no sensor/ADC model.",
     "Protection acts with up to one period of latency on quasi-static analytic currents; hardware trips act within the period.",
@@ -281,14 +281,14 @@
     "update_divider": 1
   },
   "producer": {
-    "id": "aipe.simulation-skills.control",
-    "version": "0.2.1"
+    "id": "aipe.electrical-design.dab.control",
+    "version": "0.6.0"
   },
   "scenarios": {
     "fault": {
       "design_sha256": "93b5629562950a14f6772664b0dec300642b76a5a22c589a881cf10131d83321",
       "duration_s": 0.04000000000000001,
-      "figure": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/closed_loop_fault.png",
+      "figure": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/closed_loop_fault.png",
       "final_mode": "IDLE",
       "log": [
         {
@@ -703,7 +703,7 @@
           }
         ],
         "dataset_sha256": "fb753204c179e7655807fde42de2d025c06a2fce470a63319bf1f244c3d2a788",
-        "path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/traces_fault.h5"
+        "path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/traces_fault.h5"
       },
       "trips": [
         {
@@ -719,7 +719,7 @@
     "input_sag": {
       "design_sha256": "93b5629562950a14f6772664b0dec300642b76a5a22c589a881cf10131d83321",
       "duration_s": 0.04000000000000001,
-      "figure": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/closed_loop_input_sag.png",
+      "figure": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/closed_loop_input_sag.png",
       "final_mode": "FAULT",
       "log": [
         {
@@ -1040,7 +1040,7 @@
           }
         ],
         "dataset_sha256": "b916e4e6089d9ff8501102ac71093e09466d1676b75e172f2ba8d7fcc340c109",
-        "path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/traces_input_sag.h5"
+        "path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/traces_input_sag.h5"
       },
       "trips": [
         {
@@ -1056,7 +1056,7 @@
     "nominal": {
       "design_sha256": "93b5629562950a14f6772664b0dec300642b76a5a22c589a881cf10131d83321",
       "duration_s": 0.14,
-      "figure": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/closed_loop_nominal.png",
+      "figure": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/closed_loop_nominal.png",
       "final_mode": "OFF",
       "log": [
         {
@@ -1634,7 +1634,7 @@
           }
         ],
         "dataset_sha256": "78bca82baa0b45840d5e9f46cd402c99df6ce0a26759e6645e20706c8d451e97",
-        "path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/control/traces_nominal.h5"
+        "path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/control/traces_nominal.h5"
       },
       "trips": []
     }

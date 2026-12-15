@@ -143,7 +143,7 @@
     "switch_current": "positive = drain-to-source conduction",
     "time_origin": "centre of primary positive half-cycle (S1, S4 on)"
   },
-  "dataset_sha256": "3947130e6161632787ab541c13b295397050baf59c8abc5aafe361c57a5fba44",
+  "dataset_sha256": "40508660abc0d803dac8f1640a555d62b0668b799107e9821bce0bb688afcf4f",
   "energy_balance": {
     "note": "p_switches_from_waveforms is the measured average of v_ds*i per switch pair (channel, diode and Coss branch); p_switch_on_resistance_estimate is i_rms^2*Ron for comparison; remaining unaccounted power is ESR/damping/source resistance",
     "p_capacitor_energy_change": {},
@@ -287,11 +287,11 @@
     "power_flow_direction": "port1_to_port2"
   },
   "run": {
-    "dataset": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_22p5/waveforms.h5",
-    "dataset_sha256": "3947130e6161632787ab541c13b295397050baf59c8abc5aafe361c57a5fba44",
+    "dataset": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_22p5/waveforms.h5",
+    "dataset_sha256": "40508660abc0d803dac8f1640a555d62b0668b799107e9821bce0bb688afcf4f",
     "n_warnings": 1,
-    "netlist_sha256": "d37e71ff039cf0ebf4c645c40ee06edfa0df64bf677bb0b970534652f36fe7d5",
-    "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/control-baseline/plant-verification/phi_22p5",
+    "netlist_sha256": "743b3c688f13665bc80215a677eb49611e2b4e639de6df5ee41447c1b1e399a3",
+    "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/control-baseline/plant-verification/phi_22p5",
     "solver": "42",
     "warnings": [
       "Comments and warnings go to log-file: circuit.log"

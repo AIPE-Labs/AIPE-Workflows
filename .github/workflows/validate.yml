@@ -25,97 +25,14 @@ jobs:
     name: engine tests and the 10 kW DAB workflow against tagged releases
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    env:
-      # The semiconductor data are not bundled in the installed aipe-devices package; they are read from the tagged checkout.
-      AIPE_SEMICONDUCTOR_DB_DIR: ${{ github.workspace }}/releases/AIPE-Semiconductor-Database
     steps:
       - uses: actions/checkout@v4
         with:
           path: AIPE-Workflows
 
-      # Every capability the workflow calls, at its tagged release (tools/ci/release-tags.json names the same tags and
-      # their commits; tools/ci/check_dab_run.py fails the job if the run was made against anything else).
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Core, ref: v0.2.3, path: releases/AIPE-Core }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Registry, ref: v0.3.5, path: releases/AIPE-Registry }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Electrical-Design, ref: v0.6.0, path: releases/AIPE-Electrical-Design }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Thermal-Design, ref: v0.3.2, path: releases/AIPE-Thermal-Design }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Semiconductor-Database, ref: v3.4.1, path: releases/AIPE-Semiconductor-Database }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Magnetics-Database, ref: v0.5.0, path: releases/AIPE-Magnetics-Database }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Magnetics-Design, ref: v0.8.0, path: releases/AIPE-Magnetics-Design }
-
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-Field-Simulation, ref: v0.3.0, path: releases/AIPE-Field-Simulation }
-      - uses: actions/checkout@v4
-        with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.3.0, path: releases/AIPE-CAD-Agent }
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      # The Ubuntu mirrors the runner uses were unreachable or returned 503 for some packages in two of five runs on
-      # 2026-11-30 (Elmer pulls about 100 MB of dependencies from universe and multiverse). Downloaded packages are
-      # kept between runs; apt verifies each cached file against the signed index and only downloads what is missing.
-      - uses: actions/cache@v4
-        with:
-          path: apt-archives
-          key: apt-archives-noble-${{ github.run_id }}
-          restore-keys: apt-archives-noble-
-      - name: Reuse previously downloaded apt packages
-        run: |
-          mkdir -p apt-archives
-          sudo cp -n apt-archives/*.deb /var/cache/apt/archives/ 2>/dev/null || true
-          ls apt-archives | wc -l
-
-      - name: Install ngspice from apt
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true ngspice
-          ngspice --version | sed -n '1,3p'   # sed reads to the end: no broken pipe under pipefail
-
-      # Elmer FEM is not in the Ubuntu archive. The ElmerCSC PPA is a rolling nightly build that cannot be pinned, so
-      # the exact package version is recorded with every run (the recipe is AIPE-Field-Simulation's own CI recipe).
-      - name: Install Elmer FEM (ElmerCSC PPA) and the system libraries of the Gmsh wheel
-        run: |
-          sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true --no-install-recommends software-properties-common \
-            libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
-          sudo add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa
-          sudo apt-get update
-          sudo apt-get install -y -o Acquire::Retries=5 -o APT::Keep-Downloaded-Packages=true elmerfem-csc
-          which ElmerSolver ElmerGrid
-          dpkg-query -W -f='elmerfem-csc ${Version}\n' elmerfem-csc | tee elmer-package-version.txt
-          cp -n /var/cache/apt/archives/*.deb apt-archives/ 2>/dev/null || true
-
-      # FreeCAD cannot come from apt on ubuntu-24.04; conda-forge has a pinned build (AIPE-CAD-Agent's own CI recipe).
-      # Only freecadcmd is taken from this environment; the workflow itself runs in the setup-python interpreter.
-      - uses: mamba-org/setup-micromamba@v2
-        with:
-          environment-name: freecad
-          create-args: python=3.11 freecad=1.1.3
-          cache-environment: true
-          init-shell: none
-      - name: Point the doctor and aipe-cad at freecadcmd
-        run: |
-          exe="$MAMBA_ROOT_PREFIX/envs/freecad/bin/freecadcmd"
-          test -x "$exe"
-          echo "AIPE_FREECADCMD=$exe" >> "$GITHUB_ENV"
-          "$exe" --version
-
-      - name: Install the tagged capabilities (not editable) and this engine
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install ./releases/AIPE-Core "./releases/AIPE-Electrical-Design[sim]" ./releases/AIPE-Thermal-Design \
-            ./releases/AIPE-Semiconductor-Database ./releases/AIPE-Magnetics-Database ./releases/AIPE-Magnetics-Design \
-            "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent
-          python -m pip install -e "./AIPE-Workflows[dev,simulation,plot]"
-          python -m pip install -r releases/AIPE-Core/requirements-dev.txt -r releases/AIPE-Registry/requirements-dev.txt
-          python -m pip freeze > pip-freeze.txt
+      # The specialist repositories at their release tags, Python, ngspice, Elmer, FreeCAD and the installed packages:
+      # one set of steps shared with reference.yml (.github/actions/dab-environment/action.yml).
+      - uses: ./AIPE-Workflows/.github/actions/dab-environment
 
       - name: Engine unit tests (deprecation warnings from AIPE packages are errors)
         working-directory: AIPE-Workflows
@@ -182,9 +99,19 @@ jobs:
           set -o pipefail   # the exit status of check_dab_run.py, not of tee, decides this step
           python tools/ci/check_dab_run.py ../run | tee ../acceptance.md
 
-      - name: "Regression: this run against the committed Linux reference (every output value, relative tolerance 1e-6)"
+      - name: Record the package builds and the runner image of this run
+        if: always()
         working-directory: AIPE-Workflows
-        run: aipe-workflows compare examples/dab-10kw/results-linux ../run --rel-tol 1e-6 --out ../comparison-linux-reference
+        run: test ! -f ../run/run.json || python tools/ci/record_ci_environment.py ../run
+
+      # Every output value at 1e-6, except the quantities listed with their own tolerance and reason in
+      # examples/dab-10kw/results-linux/tolerances.json. Differing tool or package versions are printed first.
+      - name: "Regression: this run against the committed Linux reference"
+        working-directory: AIPE-Workflows
+        run: |
+          aipe-workflows compare examples/dab-10kw/results-linux ../run --out ../comparison-linux-reference > ../comparison-linux-reference.json || code=$?
+          sed -n '1,60p' ../comparison-linux-reference/comparison.md
+          exit ${code:-0}
 
       - name: "Report only: every output value against the run recorded on Windows with ngspice 47"
         working-directory: AIPE-Workflows

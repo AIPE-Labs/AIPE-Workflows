@@ -5,7 +5,7 @@
       "description": "waveform-informed transformer design result (aipe_magnetics_design)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "15f8de088046b8fc1450c9ba2508caa9c24f5a1012d9dad7630e9e6517d66a7b",
+      "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
       "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
     }
   ],
@@ -13,11 +13,11 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-11-28T20:35:42Z",
+  "finished_at": "2026-12-14T14:23:27Z",
   "gate": "analytical",
-  "input_hash": "85e4b349173a116c9aff195bbcf184922bc03185019255f90c33b1bc59b722ba",
+  "input_hash": "b505b2506618ae18fca766ae2113312de9f6c828ac5bd1117338f2a4e00d1bac",
   "inputs": {
-    "dataset_sha256": "c9518f367fc06488b2d5fbf2264e12f0ff47e2ec3be6ee5e9f680d7c32c14f0b",
+    "dataset_sha256": "87c8daae2a7485ccd770046cf87a73f82a4eb58ab0fb7b79ec18bcdfcdb8d9de",
     "request": {
       "frequency": {
         "unit": "Hz",
@@ -64,7 +64,7 @@
   "model": {
     "id": "aipe-magnetics-waveform-informed-transformer",
     "validity_range": "analytical: exact harmonics, per-layer Dowell, iGSE on the actual flux, 1-D leakage, lumped/network thermal; no FEA, no insulation design",
-    "version": "0.3.0"
+    "version": "0.8.0"
   },
   "outputs": {
     "candidate_counts": {
@@ -1583,8 +1583,8 @@
     "turns_secondary": 10
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "25c4ab4609ee4783d740695dbfaddd67732e788bf223e3cf20a2b7b91da49b60",
-  "started_at": "2026-11-28T20:35:40Z",
+  "source_state_sha256": "e68022bb166007df06ac2918a7d8059646cd4d6ace4d92d42fabf11e2d7a55fd",
+  "started_at": "2026-12-14T14:23:26Z",
   "state_proposal": {
     "append": [
       {
@@ -1593,7 +1593,7 @@
           "database_ref": "aipe-magnetics:core.tdk-e70-33-32",
           "design_status": "candidate",
           "evidence_refs": [
-            "evidence.magnetics-design-1c932b"
+            "evidence.magnetics-design-4e6680"
           ],
           "id": "magnetics.transformer-design",
           "inductance": {
@@ -1617,7 +1617,7 @@
         "value": {
           "design_status": "candidate",
           "evidence_refs": [
-            "evidence.magnetics-design-1c932b"
+            "evidence.magnetics-design-4e6680"
           ],
           "id": "magnetics.external-series-inductor",
           "inductance": {
@@ -1633,9 +1633,9 @@
         "value": {
           "description": "Waveform-informed transformer candidates found with saturation, fill and thermal constraints satisfied; L_total - L_leak split recorded.",
           "evidence_refs": [
-            "evidence.magnetics-design-1c932b"
+            "evidence.magnetics-design-4e6680"
           ],
-          "id": "check.magnetics-design-1c932b",
+          "id": "check.magnetics-design-4e6680",
           "kind": "analytical",
           "status": "pass"
         }
@@ -1647,27 +1647,27 @@
           {
             "description": "waveform-informed transformer design result (aipe_magnetics_design)",
             "media_type": "application/json",
-            "sha256": "15f8de088046b8fc1450c9ba2508caa9c24f5a1012d9dad7630e9e6517d66a7b",
+            "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
             "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
           }
         ],
         "description": "Waveform-informed transformer design from the executed Level 1 dataset: selected core.tdk-e70-33-32 20:10 turns, L_leak = 1.55 uH, external inductance required 33.45 uH, total loss 35.04564941449877 W at the design temperature; analytical models only (1-D Dowell, iGSE, 1-D leakage).",
-        "id": "evidence.magnetics-design-1c932b",
+        "id": "evidence.magnetics-design-4e6680",
         "kind": "analytical",
         "provenance": {
           "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.2.0"
+            "version": "0.4.0"
           },
-          "created_at": "2026-11-28T20:35:40Z",
+          "created_at": "2026-12-14T14:23:26Z",
           "inputs": [
             "evidence.specification",
-            "evidence.analytic-sps-1c932b"
+            "evidence.analytic-sps-4e6680"
           ],
           "tool": {
             "id": "aipe.magnetics-design.waveform-informed-design",
-            "version": "0.3.0"
+            "version": "0.8.0"
           }
         },
         "review_status": "unreviewed",
@@ -2283,7 +2283,7 @@
         }
       }
     },
-    "updated_at": "2026-11-28T20:35:42Z"
+    "updated_at": "2026-12-14T14:23:27Z"
   },
   "status": "completed",
   "task_id": "magnetics-transformer-design",
@@ -2291,7 +2291,7 @@
   "tool": {
     "id": "aipe.magnetics-design.waveform-informed-design",
     "name": "aipe_magnetics_design",
-    "version": "0.3.0"
+    "version": "0.8.0"
   },
   "verification": {
     "core_state_export_valid": true,

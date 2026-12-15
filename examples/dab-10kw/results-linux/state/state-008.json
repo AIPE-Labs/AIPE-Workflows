@@ -6,8 +6,8 @@
     "name": "AIPE 10 kW DAB simulation-driven benchmark",
     "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
     "purpose": "engineering",
-    "created_at": "2026-11-28T20:35:22Z",
-    "updated_at": "2026-11-28T20:36:13Z",
+    "created_at": "2026-12-14T14:23:12Z",
+    "updated_at": "2026-12-14T14:23:58Z",
     "evidence_refs": [
       "evidence.specification"
     ]
@@ -152,66 +152,7 @@
       "evidence.specification"
     ]
   },
-  "semiconductors": [
-    {
-      "id": "semiconductor.primary-bridge-switch",
-      "role": "primary-bridge-switch",
-      "selection_status": "candidate",
-      "technology": "SiC",
-      "manufacturer": "Wolfspeed",
-      "part_number": "C4MS047120K",
-      "database_ref": "urn:aipe:semiconductor:wolfspeed_c4ms047120k",
-      "evidence_refs": [
-        "evidence.semiconductor-screening-1c932b"
-      ],
-      "ratings": {
-        "voltage": {
-          "value": 1200.0,
-          "unit": "V"
-        },
-        "current": {
-          "value": 37.0,
-          "unit": "A"
-        }
-      },
-      "extensions": {
-        "aipe.workflows.dab": {
-          "estimated_loss_W_at_tj": 9.04455329644879,
-          "evaluation_tj_K": 398.15,
-          "rth_junction_to_case_K_per_W": 0.634779
-        }
-      }
-    },
-    {
-      "id": "semiconductor.secondary-bridge-switch",
-      "role": "secondary-bridge-switch",
-      "selection_status": "candidate",
-      "technology": "SiC",
-      "manufacturer": "Wolfspeed",
-      "part_number": "C3M0025065K",
-      "database_ref": "urn:aipe:semiconductor:wolfspeed_c3m0025065k",
-      "evidence_refs": [
-        "evidence.semiconductor-screening-1c932b"
-      ],
-      "ratings": {
-        "voltage": {
-          "value": 650.0,
-          "unit": "V"
-        },
-        "current": {
-          "value": 70.0,
-          "unit": "A"
-        }
-      },
-      "extensions": {
-        "aipe.workflows.dab": {
-          "estimated_loss_W_at_tj": 17.449297412431477,
-          "evaluation_tj_K": 398.15,
-          "rth_junction_to_case_K_per_W": 0.45758000000000004
-        }
-      }
-    }
-  ],
+  "semiconductors": [],
   "magnetics": [
     {
       "id": "magnetics.series-inductance",
@@ -223,7 +164,7 @@
         "unit": "H"
       },
       "evidence_refs": [
-        "evidence.analytic-sps-1c932b"
+        "evidence.analytic-sps-4e6680"
       ]
     },
     {
@@ -236,7 +177,7 @@
         "unit": "1"
       },
       "evidence_refs": [
-        "evidence.analytic-sps-1c932b"
+        "evidence.analytic-sps-4e6680"
       ]
     },
     {
@@ -253,7 +194,7 @@
         "unit": "H"
       },
       "evidence_refs": [
-        "evidence.magnetics-design-1c932b"
+        "evidence.magnetics-design-4e6680"
       ],
       "inductance": {
         "value": 0.003913415232210388,
@@ -271,7 +212,7 @@
         "unit": "H"
       },
       "evidence_refs": [
-        "evidence.magnetics-design-1c932b"
+        "evidence.magnetics-design-4e6680"
       ]
     }
   ],
@@ -288,7 +229,7 @@
       "unit": "rad"
     },
     "evidence_refs": [
-      "evidence.analytic-sps-1c932b"
+      "evidence.analytic-sps-4e6680"
     ]
   },
   "thermal": {
@@ -296,30 +237,16 @@
       "value": 313.15,
       "unit": "K"
     },
-    "junction_temperature": {
-      "value": 336.19346703351647,
-      "unit": "K"
-    },
-    "thermal_resistance": {
-      "value": 0.11911780150485785,
-      "unit": "K/W"
-    },
-    "total_loss": {
-      "value": 105.97540283552107,
-      "unit": "W"
-    },
-    "description": "Analytical shared-sink estimate: hottest junction of the secondary bridge on 'liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm' with 4 devices per sink; total_loss = all semiconductor losses at the evaluation Tj; thermal_resistance = hottest device junction-to-fluid path. Not a CFD/FEM/measured value.",
     "evidence_refs": [
-      "evidence.reference-designs",
       "evidence.specification",
-      "evidence.thermal-cooling-1c932b"
+      "evidence.reference-designs"
     ]
   },
   "simulation": {
     "status": "completed",
     "runs": [
       {
-        "id": "run.ngspice-circuit-sim-level1-1c932b",
+        "id": "run.ngspice-circuit-sim-level1-4e6680",
         "status": "completed",
         "tool": {
           "id": "tool.ngspice",
@@ -329,38 +256,38 @@
         "model": {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+          "sha256": "852824bc301720d66ecf829e80718750e38d0b7d4eba1f408213a209b2568985",
           "description": "ngspice netlist"
         },
         "outputs": [
           {
             "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+            "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+            "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
             "uri": "tasks/circuit-sim-level1/ngspice/summary.json",
             "media_type": "application/json",
-            "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+            "sha256": "ce42dc70715cd39b7cadde380c38b52c7aa79ef43617bc5536adea5604a3e582",
             "description": "waveform-derived engineering summary"
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-11-28T20:35:22Z",
-        "completed_at": "2026-11-28T20:35:24Z",
+        "started_at": "2026-12-14T14:23:12Z",
+        "completed_at": "2026-12-14T14:23:15Z",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level1-1c932b"
+          "evidence.sim-circuit-sim-level1-4e6680"
         ]
       },
       {
-        "id": "run.ngspice-circuit-sim-level1-convergence-1c932b",
+        "id": "run.ngspice-circuit-sim-level1-convergence-4e6680",
         "status": "completed",
         "tool": {
           "id": "tool.ngspice",
@@ -370,38 +297,38 @@
         "model": {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
+          "sha256": "7089405f8b5b3442c35febf02c896ba2c7d51b8f2f048ab712aeffeeb6fbba5f",
           "description": "ngspice netlist"
         },
         "outputs": [
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "817ace2cc0024d4ba1da07be7e5069eed85110a201c610397112ca8f348c78e7",
+            "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8",
+            "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/summary.json",
             "media_type": "application/json",
-            "sha256": "d926b641d3ca1d0f3b7558eec2ed19a6314dcff73e5748fc756194deaf4c5d38",
+            "sha256": "9de5b873e7ffc73ac5e29d1896e403b32fe11d9e1c475312b22056884502027d",
             "description": "waveform-derived engineering summary"
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-11-28T20:35:24Z",
-        "completed_at": "2026-11-28T20:35:25Z",
+        "started_at": "2026-12-14T14:23:15Z",
+        "completed_at": "2026-12-14T14:23:16Z",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level1-convergence-1c932b"
+          "evidence.sim-circuit-sim-level1-convergence-4e6680"
         ]
       },
       {
-        "id": "run.ngspice-circuit-sim-level2-1c932b",
+        "id": "run.ngspice-circuit-sim-level2-4e6680",
         "status": "completed",
         "tool": {
           "id": "tool.ngspice",
@@ -411,34 +338,122 @@
         "model": {
           "uri": "tasks/circuit-sim-level2/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "da56a34b15b5106978c78c98ef73369007935953d266986edea85468f4228dd5",
+          "sha256": "d8913cdbd7ac985197f1d0457220e0c742f077c31d191c6a8a4d381dde7f690c",
           "description": "ngspice netlist"
         },
         "outputs": [
           {
             "uri": "tasks/circuit-sim-level2/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "78fe981f3e89b018b34ec7cebb8a8a8890d7e4bae91f833eb8bf7ef9cefa8d5b",
+            "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5",
+            "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
             "uri": "tasks/circuit-sim-level2/ngspice/summary.json",
             "media_type": "application/json",
-            "sha256": "7ca5e510ed7ec63fb1d63dc5638389b3874ae77950b209cc8a84e3a811b8b2df",
+            "sha256": "28bd353a2afa2784abaec06cfb4bb284c879391169566c764cc9cdfc47d9eaba",
             "description": "waveform-derived engineering summary"
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-11-28T20:35:25Z",
-        "completed_at": "2026-11-28T20:35:36Z",
+        "started_at": "2026-12-14T14:23:16Z",
+        "completed_at": "2026-12-14T14:23:23Z",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level2-1c932b"
+          "evidence.sim-circuit-sim-level2-4e6680"
+        ]
+      },
+      {
+        "id": "run.fem-transformer-window-4e6680",
+        "status": "completed",
+        "tool": {
+          "id": "tool.elmer",
+          "version": "26.2",
+          "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing"
+        },
+        "model": {
+          "uri": "tasks/fem-transformer-window/fem/summary.json",
+          "media_type": "application/json",
+          "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+          "description": "transformer window FEM summary (levels, results, checks, limitations)"
+        },
+        "outputs": [
+          {
+            "uri": "tasks/fem-transformer-window/fem/summary.json",
+            "media_type": "application/json",
+            "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+            "description": "transformer window FEM summary (levels, results, checks, limitations)"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.sif",
+            "media_type": "text/plain",
+            "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+            "description": "leakage_level0/case.sif"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.sif",
+            "media_type": "text/plain",
+            "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+            "description": "leakage_level1/case.sif"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh",
+            "media_type": "model/gmsh",
+            "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
+            "description": "leakage_level0/mesh.msh"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh",
+            "media_type": "model/gmsh",
+            "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a",
+            "description": "leakage_level1/mesh.msh"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log",
+            "media_type": "text/plain",
+            "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+            "description": "leakage_level0/elmersolver.log"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log",
+            "media_type": "text/plain",
+            "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+            "description": "leakage_level1/elmersolver.log"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/results.json",
+            "media_type": "application/json",
+            "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
+            "description": "leakage_level0/results.json"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/results.json",
+            "media_type": "application/json",
+            "sha256": "fc5848b76de04542e96f2572a941f8626bfe737a4af66dccd941118e06ace426",
+            "description": "leakage_level1/results.json"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json",
+            "media_type": "application/json",
+            "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+            "description": "leakage_level0/case.json"
+          },
+          {
+            "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json",
+            "media_type": "application/json",
+            "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+            "description": "leakage_level1/case.json"
+          }
+        ],
+        "started_at": "2026-12-14T14:23:52Z",
+        "completed_at": "2026-12-14T14:23:58Z",
+        "evidence_refs": [
+          "evidence.fem-transformer-window-4e6680"
         ]
       }
     ],
@@ -448,75 +463,75 @@
     "status": "simulated",
     "checks": [
       {
-        "id": "check.analytic-sps-power-1c932b",
+        "id": "check.analytic-sps-power-4e6680",
         "kind": "analytical",
         "status": "pass",
         "description": "Closed-form SPS power equals the piecewise waveform integral; deviation from requested power 0.000 W.",
         "evidence_refs": [
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       {
-        "id": "check.sim-circuit-sim-level1-1c932b",
+        "id": "check.sim-circuit-sim-level1-4e6680",
         "kind": "simulation",
         "status": "pass",
         "description": "Executed level 1 DAB simulation reached periodic steady state and matches the analytical SPS reference within 1%.",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level1-1c932b"
+          "evidence.sim-circuit-sim-level1-4e6680"
         ]
       },
       {
-        "id": "check.sim-circuit-sim-level1-convergence-1c932b",
+        "id": "check.sim-circuit-sim-level1-convergence-4e6680",
         "kind": "simulation",
         "status": "pass",
         "description": "Executed level 1 DAB simulation reached periodic steady state and matches the analytical SPS reference within 1%.",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level1-convergence-1c932b"
+          "evidence.sim-circuit-sim-level1-convergence-4e6680"
         ]
       },
       {
-        "id": "check.sim-circuit-sim-level2-1c932b",
+        "id": "check.sim-circuit-sim-level2-4e6680",
         "kind": "simulation",
         "status": "pass",
         "description": "Executed level 2 DAB simulation reached periodic steady state and matches the analytical SPS reference within 10%.",
         "evidence_refs": [
-          "evidence.sim-circuit-sim-level2-1c932b"
+          "evidence.sim-circuit-sim-level2-4e6680"
         ]
       },
       {
-        "id": "check.control-baseline-1c932b",
+        "id": "check.control-baseline-4e6680",
         "kind": "analytical",
         "status": "pass",
         "description": "Controller design valid with phase margins above the minimum; cycle-averaged plant matches executed ngspice Level 1 power within tolerance; host scenarios end in the expected modes.",
         "evidence_refs": [
-          "evidence.control-baseline-1c932b"
+          "evidence.control-baseline-4e6680"
         ]
       },
       {
-        "id": "check.magnetics-design-1c932b",
+        "id": "check.magnetics-design-4e6680",
         "kind": "analytical",
         "status": "pass",
         "description": "Waveform-informed transformer candidates found with saturation, fill and thermal constraints satisfied; L_total - L_leak split recorded.",
         "evidence_refs": [
-          "evidence.magnetics-design-1c932b"
+          "evidence.magnetics-design-4e6680"
         ]
       },
       {
-        "id": "check.semiconductor-screening-1c932b",
+        "id": "check.cad-transformer-4e6680",
         "kind": "analytical",
         "status": "pass",
-        "description": "Devices found for both bridges within derating, current margin and junction-temperature headroom; losses evaluated from manufacturer data on the executed waveforms.",
+        "description": "Transformer CAD built from the Engineering State; no interference or fit failure; clearance pairs {'pass': 2, 'fail': 0, 'review': 1, 'no_bodies': 0} (review items need an insulation-system design).",
         "evidence_refs": [
-          "evidence.semiconductor-screening-1c932b"
+          "evidence.cad-transformer-4e6680"
         ]
       },
       {
-        "id": "check.thermal-cooling-1c932b",
-        "kind": "analytical",
+        "id": "check.fem-transformer-window-4e6680",
+        "kind": "simulation",
         "status": "pass",
-        "description": "Best cooling option keeps every junction below the 125 degC design limit with database losses and Rth(j-c); Stage A knee candidate feasible.",
+        "description": "2-D window FEM executed at two mesh levels with energy and ampere-turn consistency checks; leakage compared with the analytical magnetics design.",
         "evidence_refs": [
-          "evidence.thermal-cooling-1c932b"
+          "evidence.fem-transformer-window-4e6680"
         ]
       }
     ],
@@ -535,7 +550,7 @@
         "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
         "inputs": []
       },
@@ -552,7 +567,7 @@
         "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
         "inputs": []
       },
@@ -560,25 +575,25 @@
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.analytic-sps-1c932b",
+      "id": "evidence.analytic-sps-4e6680",
       "kind": "analytical",
-      "description": "Lossless SPS analysis (aipe_electrical 0.2.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
+      "description": "Lossless SPS analysis (aipe_electrical 0.6.0): P = 10000.0 W at phi = 22.500 deg, I_L rms = 13.678 A, I_L peak = 14.286 A; ideal switches, stiff ports, magnetising current neglected; ZVS reported as the current-direction necessary condition only.",
       "source": {
         "type": "repository",
         "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
         "locator": "src/aipe_electrical/converters/dab_sps.py"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
         "tool": {
           "id": "aipe.electrical-design.dab-sps",
-          "version": "0.2.0",
+          "version": "0.6.0",
           "name": "aipe_electrical.converters.dab_sps"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification"
@@ -588,7 +603,7 @@
         {
           "uri": "tasks/analytic-sps/analytic-sps.json",
           "media_type": "application/json",
-          "sha256": "4fe5438809d560b075ebcdb673b1d2f24030b22535d0a4f0a9cb12f6fdbe7351",
+          "sha256": "8dbde98bca4bc14920e2a5b1e77fc3866b8a21f6dc3ecf10dd3ecef686db85fb",
           "description": "Analytical SPS operating point"
         },
         {
@@ -601,16 +616,16 @@
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.sim-circuit-sim-level1-1c932b",
+      "id": "evidence.sim-circuit-sim-level1-4e6680",
       "kind": "simulation",
       "description": "Executed ngspice 42 DAB level 1 transient: P_out = 9997.0 W, I_L rms = 13.678 A, periodic steady state over 4 cycles (periodicity error 1.70e-06).",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "locator": "src/aipe_simulation/dab"
+        "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:22Z",
+        "created_at": "2026-12-14T14:23:12Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -618,53 +633,53 @@
           "name": "ngspice"
         },
         "skill": {
-          "id": "aipe.simulation-skills.dab",
-          "version": "0.2.1"
+          "id": "aipe.electrical-design.dab-sim",
+          "version": "0.6.0"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification",
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       "artifacts": [
         {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "716e95a4dc27b5dead70d96846fac4fad9e443135e91891870d754757a47a86c",
+          "sha256": "852824bc301720d66ecf829e80718750e38d0b7d4eba1f408213a209b2568985",
           "description": "ngspice netlist"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "c0b0c15fe532872ec637313e7dca23663f73c731c4cf5a98c151fa23b780f37b",
+          "sha256": "f0a70a37deb711af4e0729b84dbd9ba59b753209f4ce1bcc593f610f8dbefeef",
           "description": "ngspice log"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/metadata.json",
           "media_type": "application/json",
-          "sha256": "645674e5b748c8b4c28ef04605993224fce0eab7f571e58bc02995adca872385",
+          "sha256": "6e6c76a77f0b10fe42358729cca3e9fc0c3f457a7aa79e3954d8ecb9a2b32762",
           "description": "gate timing, switch table, saved vectors"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "82849a29508cc91afdb748c83d3e6339261d106ea31e88bb9c9abeff3395c4a9",
+          "sha256": "fa55eb88295f2deff06cedc88209b4bea04473ceaf488037fdee66a1843714b0",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "75c5dc66735ac33136cd105d6c9cd862188abfc8c6ca3ad0c4b190244fdd13d1",
+          "sha256": "6bfbd134ac4f66fd11082b6d2cc76cab4d8c4250fb9ca86892fb390455fc0679",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/summary.json",
           "media_type": "application/json",
-          "sha256": "7ac83f20354fb903b8ced5de8721887b0e9883da0824c2cbb09fd991881fa10f",
+          "sha256": "ce42dc70715cd39b7cadde380c38b52c7aa79ef43617bc5536adea5604a3e582",
           "description": "waveform-derived engineering summary"
         },
         {
@@ -676,29 +691,29 @@
         {
           "uri": "tasks/circuit-sim-level1/figure-overview.png",
           "media_type": "image/png",
-          "sha256": "48400fcc455ef7873ceb5b5bd42001132feefa97f825ddb4e15b8aebf2344936",
+          "sha256": "5fb0537e149d9d768f652b85860ac9b7cf1b927bfac39ab6e9e5e8261c933c31",
           "description": "waveform figure (PNG)"
         },
         {
           "uri": "tasks/circuit-sim-level1/figure-switches.png",
           "media_type": "image/png",
-          "sha256": "13e41aa06da90231f350736ed465e3f6a1ead5b8cb2fcc72cd3825dda6d8ff8c",
+          "sha256": "50ae983d13237951a0063735adeabdd6799105700e7413247121886973852486",
           "description": "waveform figure (PNG)"
         }
       ],
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.sim-circuit-sim-level1-convergence-1c932b",
+      "id": "evidence.sim-circuit-sim-level1-convergence-4e6680",
       "kind": "simulation",
       "description": "Executed ngspice 42 DAB level 1 transient: P_out = 9997.0 W, I_L rms = 13.677 A, periodic steady state over 4 cycles (periodicity error 1.88e-06).",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "locator": "src/aipe_simulation/dab"
+        "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:24Z",
+        "created_at": "2026-12-14T14:23:15Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -706,53 +721,53 @@
           "name": "ngspice"
         },
         "skill": {
-          "id": "aipe.simulation-skills.dab",
-          "version": "0.2.1"
+          "id": "aipe.electrical-design.dab-sim",
+          "version": "0.6.0"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification",
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       "artifacts": [
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
+          "sha256": "7089405f8b5b3442c35febf02c896ba2c7d51b8f2f048ab712aeffeeb6fbba5f",
           "description": "ngspice netlist"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "817ace2cc0024d4ba1da07be7e5069eed85110a201c610397112ca8f348c78e7",
+          "sha256": "342a86e561920908d2d8542ac6c552110da3781616e18ff619b733449cf4fc7d",
           "description": "ngspice log"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/metadata.json",
           "media_type": "application/json",
-          "sha256": "75203dbd5a47825422650f7488cd152d0775f74c9833ef5911f56b5f70ca4e56",
+          "sha256": "4ceb2db4d8b9871cacc1081aff917436f6f9d119c892b8b3f5009aee38f3b0ed",
           "description": "gate timing, switch table, saved vectors"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "bc49842161f06336b9983057a4351c894fd704e072c6004c45bad98ceb160b9d",
+          "sha256": "005ed83ac989fcb3bb1451e43a865294ee33783057d5ce1b3b5c6177c10dba23",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8",
+          "sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/summary.json",
           "media_type": "application/json",
-          "sha256": "d926b641d3ca1d0f3b7558eec2ed19a6314dcff73e5748fc756194deaf4c5d38",
+          "sha256": "9de5b873e7ffc73ac5e29d1896e403b32fe11d9e1c475312b22056884502027d",
           "description": "waveform-derived engineering summary"
         },
         {
@@ -764,29 +779,29 @@
         {
           "uri": "tasks/circuit-sim-level1-convergence/figure-overview.png",
           "media_type": "image/png",
-          "sha256": "2031624f3a7b219fe8bfec6bbf29e5b7978ae26d997ee0ffc570b52697aa9da5",
+          "sha256": "d7a52f3c642ca3e26897c07946b57181e910c1838ef8105ea6d2f75a6029bc7a",
           "description": "waveform figure (PNG)"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/figure-switches.png",
           "media_type": "image/png",
-          "sha256": "d7daa1f176f9754b6922994e261cd3c0f84ecf9a020437a2a47866c64089c654",
+          "sha256": "637929742061200287ed51264c08666326ce82977cc1c54ab94e8b580df5c8c2",
           "description": "waveform figure (PNG)"
         }
       ],
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.sim-circuit-sim-level2-1c932b",
+      "id": "evidence.sim-circuit-sim-level2-4e6680",
       "kind": "simulation",
       "description": "Executed ngspice 42 DAB level 2 transient: P_out = 9608.0 W, I_L rms = 13.300 A, periodic steady state over 4 cycles (periodicity error 1.72e-04).",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "locator": "src/aipe_simulation/dab"
+        "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:25Z",
+        "created_at": "2026-12-14T14:23:16Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -794,53 +809,53 @@
           "name": "ngspice"
         },
         "skill": {
-          "id": "aipe.simulation-skills.dab",
-          "version": "0.2.1"
+          "id": "aipe.electrical-design.dab-sim",
+          "version": "0.6.0"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification",
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       "artifacts": [
         {
           "uri": "tasks/circuit-sim-level2/ngspice/circuit.cir",
           "media_type": "text/x-spice",
-          "sha256": "da56a34b15b5106978c78c98ef73369007935953d266986edea85468f4228dd5",
+          "sha256": "d8913cdbd7ac985197f1d0457220e0c742f077c31d191c6a8a4d381dde7f690c",
           "description": "ngspice netlist"
         },
         {
           "uri": "tasks/circuit-sim-level2/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "78fe981f3e89b018b34ec7cebb8a8a8890d7e4bae91f833eb8bf7ef9cefa8d5b",
+          "sha256": "84200ea5bfeca83cb94348e87474ada8e3e9bce70231c4350dffae5ec9c2418b",
           "description": "ngspice log"
         },
         {
           "uri": "tasks/circuit-sim-level2/ngspice/metadata.json",
           "media_type": "application/json",
-          "sha256": "ce770c6be36c50f720fa299642ac645c247746b90cfd9dfa1160658588431b72",
+          "sha256": "4a0200d384e1b2551f999888eabf188c554dfca644ea2c6dd7b95214cce00867",
           "description": "gate timing, switch table, saved vectors"
         },
         {
           "uri": "tasks/circuit-sim-level2/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "dbaf5cf813a07f0911b633a238abc6b6b039eea78ea1d8684d5ade293a339a10",
+          "sha256": "44e866b28f6621458c19121963233a60ff8fee4e9a58de3b2d7ea2ef907832ae",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "f3926255312368c91bf3848ff147c0010bd32fe89b0290714a05460b70b923a5",
+          "sha256": "87c95855eaa06302eca7575e89993cdd0b80a384d2a3b9bf2a1d57fa052e3997",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
           "uri": "tasks/circuit-sim-level2/ngspice/summary.json",
           "media_type": "application/json",
-          "sha256": "7ca5e510ed7ec63fb1d63dc5638389b3874ae77950b209cc8a84e3a811b8b2df",
+          "sha256": "28bd353a2afa2784abaec06cfb4bb284c879391169566c764cc9cdfc47d9eaba",
           "description": "waveform-derived engineering summary"
         },
         {
@@ -852,103 +867,103 @@
         {
           "uri": "tasks/circuit-sim-level2/figure-overview.png",
           "media_type": "image/png",
-          "sha256": "5427607c3c81528b98fd17d3a363e51acf95c512c936694dc0487dcdb4f5d5c5",
+          "sha256": "25a3d855258215fcf68f73697382b83a61182aabca4cc7fd44f9a1c6f1927c5f",
           "description": "waveform figure (PNG)"
         },
         {
           "uri": "tasks/circuit-sim-level2/figure-switches.png",
           "media_type": "image/png",
-          "sha256": "9a058f45c02cfea2cf0054ed17cc1943d4bb5e45a0266da85a21fa2f6aa4be83",
+          "sha256": "82529baf2bd99a4088cbe13c5e70400bf9008c165754426698dc589d17e3f8ec",
           "description": "waveform figure (PNG)"
         }
       ],
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.control-baseline-1c932b",
+      "id": "evidence.control-baseline-4e6680",
       "kind": "analytical",
       "description": "SPS digital control baseline: discrete PI current loop (f_c target 2000.0 Hz, PM 93.6483220589073 deg) and 2P2Z voltage loop (f_c target 300.0 Hz, PM 60.000013744688886 deg) on the cycle-averaged lossless plant; host scenarios ['nominal', 'fault', 'input_sag']; plant law versus executed ngspice Level 1 at [10.0, 22.5, 35.0] deg: max |dP2/P2| = 0.00046754487409634746.",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-        "locator": "src/aipe_simulation/control"
+        "reference": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+        "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:36Z",
+        "created_at": "2026-12-14T14:23:23Z",
         "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
         "tool": {
-          "id": "aipe.simulation-skills.control",
-          "version": "0.2.1"
+          "id": "aipe.electrical-design.dab-control",
+          "version": "0.6.0"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification",
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       "artifacts": [
         {
           "uri": "tasks/control-baseline/plant-verification.json",
           "media_type": "application/json",
-          "sha256": "cbefdc951a3c423884c22c796d0d6ba083bb7bb6bc728ae6a82c28561b81b31e",
+          "sha256": "0ea59e14c7f37478c60adacaf644d5ae1443a6deabc00c59b3649a693145b6f3",
           "description": "cycle-averaged plant versus executed ngspice Level 1 runs"
         },
         {
           "uri": "tasks/control-baseline/control/summary.json",
           "media_type": "application/json",
-          "sha256": "cd22dff5b61882909779815c81a82e8151c69eb0d9685417677e46ab40f2cf83",
+          "sha256": "8db459af8689866cbe0153c212d5b02a210293bf1ea42dac43441828f7bc4d5c",
           "description": "control baseline summary (design, controllers, scenarios)"
         },
         {
           "uri": "tasks/control-baseline/control/traces_fault.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "9b6afb7f240945b95b9f5f602ade815be557baa8c1a419f97e7c50a1c93cf569",
+          "sha256": "baa3ded9acb21fccb78f1d1b1f247f0870833288787b4f0864eb81dc912533e3",
           "description": "closed-loop host traces fault"
         },
         {
           "uri": "tasks/control-baseline/control/traces_input_sag.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "b7acd413901784ade45a0ad553e29bafed1139993d264de4b0ad8af82cf69819",
+          "sha256": "f1a137684bda71590ccb53f6593bee0b383e6a96ecfbd6a70e55559d4a497686",
           "description": "closed-loop host traces input_sag"
         },
         {
           "uri": "tasks/control-baseline/control/traces_nominal.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "58da430cd10d862fbe7f8e21cdc542311a8c1292cdfb42e12ff3f0609ee1ea9e",
+          "sha256": "1745018fec76185ff5bf235ddaf1cc11d2deee6fea088a82b67b0b95927f57e4",
           "description": "closed-loop host traces nominal"
         },
         {
           "uri": "tasks/control-baseline/control/closed_loop_fault.png",
           "media_type": "image/png",
-          "sha256": "77af4ef39fb44a23e0c0eed6b80abbb807175c05f5dc6f3d49ab827547af18b3",
+          "sha256": "9020c08001e4a430e14081aff7147cc3354474e59fc3b10bc530bd1552f3b56c",
           "description": "control baseline figure closed_loop_fault"
         },
         {
           "uri": "tasks/control-baseline/control/closed_loop_input_sag.png",
           "media_type": "image/png",
-          "sha256": "5c75d85b4660fb242c7d8061fb37c8f64078ecb6f1bb04cda4c0c4aed904102f",
+          "sha256": "8a00988c3fa764b97d41993f50a2454d02c324a39c06af5c4db2bdc0a4cc22ca",
           "description": "control baseline figure closed_loop_input_sag"
         },
         {
           "uri": "tasks/control-baseline/control/closed_loop_nominal.png",
           "media_type": "image/png",
-          "sha256": "e5174b2cb9b1c95246193546ef412b4fafbc7405d24c6b732209456849b41c48",
+          "sha256": "c9d088233f3f6aa3ba456cb78926f0216d3ed92ddb77515cec32223519a23569",
           "description": "control baseline figure closed_loop_nominal"
         },
         {
           "uri": "tasks/control-baseline/control/gate_pattern.png",
           "media_type": "image/png",
-          "sha256": "47667efbe15fd1a18a6702e17faada0e3aa9518fb3ebd70be2dfc9c6e2f8a3fb",
+          "sha256": "6f266c82a768a68b8ebaf67ebfbf8150ca6bf4003a1ad3ccd74570cba053dcd8",
           "description": "control baseline figure gate_pattern"
         }
       ],
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.magnetics-design-1c932b",
+      "id": "evidence.magnetics-design-4e6680",
       "kind": "analytical",
       "description": "Waveform-informed transformer design from the executed Level 1 dataset: selected core.tdk-e70-33-32 20:10 turns, L_leak = 1.55 uH, external inductance required 33.45 uH, total loss 35.04564941449877 W at the design temperature; analytical models only (1-D Dowell, iGSE, 1-D leakage).",
       "source": {
@@ -957,50 +972,51 @@
         "locator": "src/aipe_magnetics_design/design/transformers/waveform_informed.py"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:40Z",
+        "created_at": "2026-12-14T14:23:26Z",
         "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
         "tool": {
           "id": "aipe.magnetics-design.waveform-informed-design",
-          "version": "0.3.0"
+          "version": "0.8.0"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification",
-          "evidence.analytic-sps-1c932b"
+          "evidence.analytic-sps-4e6680"
         ]
       },
       "artifacts": [
         {
           "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json",
           "media_type": "application/json",
-          "sha256": "15f8de088046b8fc1450c9ba2508caa9c24f5a1012d9dad7630e9e6517d66a7b",
+          "sha256": "950e0192d2a193c2e0f74b9be0ba38a6a1c187eca92a18b3a18a2f27d490ffc6",
           "description": "waveform-informed transformer design result (aipe_magnetics_design)"
         }
       ],
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.semiconductor-screening-1c932b",
+      "id": "evidence.cad-transformer-4e6680",
       "kind": "analytical",
-      "description": "Device screening on the executed Level 2 waveform stresses (dataset sha256 0ba7710b928c...): primary C4MS047120K (9.04 W per device at Tj = 398 K); secondary C3M0025065K (17.45 W per device at Tj = 398 K). Ranking by confidence tier then estimated loss; package preference 'discrete'. Manufacturer PLECS/datasheet data only; no laboratory measurement.",
+      "description": "Parametric FreeCAD transformer of the selected magnetics candidate (E 70/33/32, {'primary': 20, 'secondary': 10} turns, P-S-P): 16 bodies, 0.8636961486694265 kg (magnetics estimate 0.6961366466619286 kg), geometric checks 'review' (interference 0, clearance pairs {'pass': 2, 'fail': 0, 'review': 1, 'no_bodies': 0}); illustrative geometry, clearance requirements are caller inputs.",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
-        "locator": "src/aipe_devices/services/selection/dab.py"
+        "reference": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
+        "locator": "src/aipe_cad/freecad/build_transformer.py"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:42Z",
-        "activity": "Screen canonical and candidate SiC devices against derating, current margin, ZVS condition and junction headroom; evaluate losses of the selected devices on the sampled waveforms.",
+        "created_at": "2026-12-14T14:23:27Z",
+        "activity": "Derive CAD parameters from the magnetics candidate and catalogue core record; build FCStd/STEP in FreeCAD console mode; run interference, fit and clearance checks.",
         "tool": {
-          "id": "aipe.semiconductor-database.dab-screening",
-          "version": "3.2.0"
+          "id": "tool.freecad",
+          "version": "1.1.3",
+          "name": "FreeCAD (console) via aipe-cad"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification"
@@ -1008,45 +1024,70 @@
       },
       "artifacts": [
         {
-          "uri": "tasks/semiconductor-screening/screening.json",
+          "uri": "tasks/cad-transformer/cad/transformer.params.json",
           "media_type": "application/json",
-          "sha256": "d1d53c5c62451e0cb31a6ee95cab98b7f81b24ba09deba1486e718b1ed917456",
-          "description": "device screening report (aipe_devices dab-screen)"
+          "sha256": "56e0e85de415e6d13f49061585db5ca03f9fd6fedb8c7dd7a2828d3d4202fa40",
+          "description": "transformer CAD parameters derived from the Engineering State"
         },
         {
-          "uri": "tasks/semiconductor-screening/losses-primary-S3.json",
-          "media_type": "application/json",
-          "sha256": "028eb01510d71ce7c92f4d7a42cd3a2111b0709d3a3f85e34fc78c11e2de4bc3",
-          "description": "primary device loss evaluation (wolfspeed_c4ms047120k, S3)"
+          "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd",
+          "media_type": "application/octet-stream",
+          "sha256": "f61ce1fa930be82b049dd9a384909408c50325e5ac07b30d9fae8fb3a1920adf",
+          "description": "dab_transformer fcstd"
         },
         {
-          "uri": "tasks/semiconductor-screening/losses-secondary-S8.json",
+          "uri": "tasks/cad-transformer/cad/dab_transformer.step",
+          "media_type": "model/step",
+          "sha256": "6082d75b012689a74f447ecb6cf74f27de9da896670b8123ce2c8b0b3834ab6e",
+          "description": "dab_transformer step"
+        },
+        {
+          "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step",
+          "media_type": "model/step",
+          "sha256": "f114eb528382737a6eb66404db3251d285496a8be91a81cdfcd807f34fff4db3",
+          "description": "dab_transformer step_keepouts"
+        },
+        {
+          "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json",
           "media_type": "application/json",
-          "sha256": "afa832e4c8f2c00cff56a7a6e60a1456a3b81fcee635b149cc1d60f819c7a113",
-          "description": "secondary device loss evaluation (wolfspeed_c3m0025065k, S8)"
+          "sha256": "912b356af695cdeaf4592de0053fc11c3fc7a85dc6ef9c15d9117591f090c551",
+          "description": "dab_transformer metadata"
+        },
+        {
+          "uri": "tasks/cad-transformer/cad/dab_transformer.checks.json",
+          "media_type": "application/json",
+          "sha256": "b71782fb824be1b36d542633dbc33b31b433c22086b87bae0a1682e10fded6d1",
+          "description": "dab_transformer checks"
+        },
+        {
+          "uri": "tasks/cad-transformer/cad/renders/dab_transformer.png",
+          "media_type": "image/png",
+          "sha256": "d2813f4486cc4e748834f586551c91f432c6ec6266e79a3dacfa789b283e001c",
+          "description": "dab_transformer render"
         }
       ],
       "review_status": "unreviewed"
     },
     {
-      "id": "evidence.thermal-cooling-1c932b",
-      "kind": "analytical",
-      "description": "Cooling comparison (aipe_thermal 0.2.0) for 4 devices per bridge at 40 degC ambient with database losses/Rth: worst bridge secondary (17.45 W per device); best option 'liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm' Tj,max = 63.0 degC (natural/forced/liquid: liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm 63.0, forced-air-Al-100x100x46-2-fans 64.3, natural-convection-Al-200x200x88 79.2 degC). Stage A forced Pareto screening: 6/8 feasible, knee A-001 flagged for FEM verification. Analytical correlations only.",
+      "id": "evidence.fem-transformer-window-4e6680",
+      "kind": "simulation",
+      "description": "Executed Elmer 2-D window magnetostatics for 20:10 turns (interleaved) at I1 = 14.32 A: L_leak = 1.4883319352167618e-06 H (1-D estimate on the same layout 1.550583995728815e-06 H; magnetics-database 1-D design value 1.5505839886183287e-06 H), L_m = 0.005183395284066601 H; 2 mesh levels; geometry: core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm.",
       "source": {
         "type": "repository",
-        "reference": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
-        "locator": "src/aipe_thermal"
+        "reference": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
+        "locator": "src/aipe_fieldsim/models/transformer_window.py"
       },
       "provenance": {
-        "created_at": "2026-11-28T20:35:45Z",
-        "activity": "Shared-sink network with correlation-based sink models for three cooling options per bridge; seeded Pareto screening of plate-fin geometries under extrusion bounds.",
+        "created_at": "2026-12-14T14:23:52Z",
+        "activity": "Mesh the window with Gmsh, solve MgDyn2D with Elmer at two refinement levels, extract energies and inductances, run energy/ampere-turn checks.",
         "tool": {
-          "id": "aipe.thermal-design.cooling-screening",
-          "version": "0.2.0"
+          "id": "tool.elmer",
+          "version": "26.2",
+          "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing"
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.2.0"
+          "version": "0.4.0"
         },
         "inputs": [
           "evidence.specification"
@@ -1054,22 +1095,94 @@
       },
       "artifacts": [
         {
-          "uri": "tasks/thermal-cooling-design/cooling-comparison-primary.json",
+          "uri": "tasks/fem-transformer-window/fem/summary.json",
           "media_type": "application/json",
-          "sha256": "1b568caac8ee502dabbb830da28f6a6eae6c93089122e3c78d26e72dd65b52d3",
-          "description": "cooling comparison, primary bridge (4 x 9.04 W)"
+          "sha256": "f3c2bbd9ce85ef9a8186cf00a6b7b1df8528ef849f70be16b608172210ab8a7c",
+          "description": "transformer window FEM summary (levels, results, checks, limitations)"
         },
         {
-          "uri": "tasks/thermal-cooling-design/cooling-comparison-secondary.json",
-          "media_type": "application/json",
-          "sha256": "1011e6ec06bfcad8dc8d73bd8e8cf91a97ac9d5458f5ad6691b20a7a2ce1d36c",
-          "description": "cooling comparison, secondary bridge (4 x 17.45 W)"
+          "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.sif",
+          "media_type": "text/plain",
+          "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+          "description": "leakage_level0/case.sif"
         },
         {
-          "uri": "tasks/thermal-cooling-design/stage-a-heatsink-screening.json",
+          "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.sif",
+          "media_type": "text/plain",
+          "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
+          "description": "leakage_level1/case.sif"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh",
+          "media_type": "model/gmsh",
+          "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
+          "description": "leakage_level0/mesh.msh"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh",
+          "media_type": "model/gmsh",
+          "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a",
+          "description": "leakage_level1/mesh.msh"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log",
+          "media_type": "text/plain",
+          "sha256": "c179c911d012cec145759d8660d145e6aed586cbec1d543d4e1487abce64e191",
+          "description": "leakage_level0/elmersolver.log"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log",
+          "media_type": "text/plain",
+          "sha256": "b6e6f6084a6423fa0b242a9243c6c4c9fcd0ac4ad46b6c27833e23e9dc9474cb",
+          "description": "leakage_level1/elmersolver.log"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level0/results.json",
           "media_type": "application/json",
-          "sha256": "a7caeff5bcf1fa7028fe239d4918dcea01b8f793c2b6033f83fb83e12760acc0",
-          "description": "Stage A heat-sink Pareto screening, secondary bridge"
+          "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
+          "description": "leakage_level0/results.json"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level1/results.json",
+          "media_type": "application/json",
+          "sha256": "fc5848b76de04542e96f2572a941f8626bfe737a4af66dccd941118e06ace426",
+          "description": "leakage_level1/results.json"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json",
+          "media_type": "application/json",
+          "sha256": "11ec725f15699efc17bb377f823056c180b28d21bd617ae326ae8e14db71f5f9",
+          "description": "leakage_level0/case.json"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json",
+          "media_type": "application/json",
+          "sha256": "b250eb6f2da69bc04de1ff3a44d8f062f3dcffc9debf7cea07d753a5f2193bd7",
+          "description": "leakage_level1/case.json"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/convergence_L_leakage.png",
+          "media_type": "image/png",
+          "sha256": "a413cc9975a21a10f7197ba6f6170260375189b5d548d282b867044d7481585e",
+          "description": "FEM plot convergence_L_leakage"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level0/B_leakage.png",
+          "media_type": "image/png",
+          "sha256": "26d8d9f74ec43b2f3bb7fb8016b4cb5aa4c0f3cda836f4814ee2725f886f0980",
+          "description": "FEM plot B_leakage"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/leakage_level1/B_leakage.png",
+          "media_type": "image/png",
+          "sha256": "88ff792c6e10549370b5103ecc3ac589c521b169028d7feac05d0b18bea27adc",
+          "description": "FEM plot B_leakage"
+        },
+        {
+          "uri": "tasks/fem-transformer-window/fem/magnetising/B_magnetising.png",
+          "media_type": "image/png",
+          "sha256": "37d4db08b77c2f1131be0028311a068718afd4c9684721cc10eb5ce5209fb425",
+          "description": "FEM plot B_magnetising"
         }
       ],
       "review_status": "unreviewed"
@@ -1079,7 +1192,7 @@
     "aipe.workflows.dab": {
       "analytic_sps": {
         "model": "sps-lossless-ideal-transformer",
-        "model_version": "0.2.0",
+        "model_version": "0.6.0",
         "inputs": {
           "v1": {
             "value": 800.0,
@@ -1210,7 +1323,7 @@
       "simulation_circuit_sim_level1": {
         "run_dir": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice",
         "dataset": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/waveforms.h5",
-        "dataset_sha256": "c9518f367fc06488b2d5fbf2264e12f0ff47e2ec3be6ee5e9f680d7c32c14f0b",
+        "dataset_sha256": "87c8daae2a7485ccd770046cf87a73f82a4eb58ab0fb7b79ec18bcdfcdb8d9de",
         "summary_path": "${RUN_DIR}/tasks/circuit-sim-level1/ngspice/summary.json",
         "valid": true,
         "level": 1,
@@ -1363,12 +1476,12 @@
             }
           }
         },
-        "circuit_spec_sha256": "a939a137d45efe4b0269654fcb4b5c31a1377238dd606d73ec7e72a4776beaa2"
+        "circuit_spec_sha256": "c991ac25a9b35e3cde604a3f65f587ad7d84afb8df99f6ef8ba52769ccb27274"
       },
       "simulation_circuit_sim_level1_convergence": {
         "run_dir": "${RUN_DIR}/tasks/circuit-sim-level1-convergence/ngspice",
         "dataset": "${RUN_DIR}/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
-        "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+        "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
         "summary_path": "${RUN_DIR}/tasks/circuit-sim-level1-convergence/ngspice/summary.json",
         "valid": true,
         "level": 1,
@@ -1521,12 +1634,12 @@
             }
           }
         },
-        "circuit_spec_sha256": "0d86a47688f492e8fcfe69c9b127e7651556fe6d1a99cdb8f5276bcab9eec696"
+        "circuit_spec_sha256": "c0eee15f542eb26cc689f19270fab3ad7f18ec125ecfe719c698cfd17407423a"
       },
       "simulation_circuit_sim_level2": {
         "run_dir": "${RUN_DIR}/tasks/circuit-sim-level2/ngspice",
         "dataset": "${RUN_DIR}/tasks/circuit-sim-level2/ngspice/waveforms.h5",
-        "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+        "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
         "summary_path": "${RUN_DIR}/tasks/circuit-sim-level2/ngspice/summary.json",
         "valid": true,
         "level": 2,
@@ -1679,7 +1792,7 @@
             }
           }
         },
-        "circuit_spec_sha256": "fd02137d93835982b512fab509f1b68572bebdeafa92a3b37359af47ce9f0d4a"
+        "circuit_spec_sha256": "bee393a8362fc00f63fa031af179711a071263b871a50deffd6a236e2434fc75"
       },
       "control_baseline": {
         "design_sha256": "93b5629562950a14f6772664b0dec300642b76a5a22c589a881cf10131d83321",
@@ -2486,794 +2599,139 @@
           "temperature_rise_K": 63.08385214301933
         }
       },
-      "semiconductor_screening": {
-        "screening_path": "${RUN_DIR}/tasks/semiconductor-screening/screening.json",
-        "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
-        "settings": {
-          "junction_temperature": 398.15,
-          "gate_resistance_on": 2.5,
-          "gate_resistance_off": 2.5,
-          "gate_voltage_on": 15.0,
-          "gate_voltage_off": -4.0,
-          "derating_limit": 0.7,
-          "rth_case_to_sink": 0.1,
-          "rth_sink_to_ambient": 0.5,
-          "ambient_temperature": 313.15,
-          "design_tj_limit": 398.15,
-          "allow_extrapolation": false
-        },
-        "preferred_integration": "discrete",
-        "primary_worst_case_switch": "S3",
-        "primary_stress": {
-          "switch_id": "S3",
-          "current_rms": 9.41454222155318,
-          "current_avg": 6.080720398082742,
-          "current_peak_forward": 14.344179249734225,
-          "current_peak_reverse": -14.930833007178535,
-          "conduction_fraction": 0.502766948109455
-        },
-        "primary_excluded_count": 8,
-        "primary_selected": {
-          "candidate_id": "candidate_wolfspeed_c4ms047120k",
-          "canonical_id": "wolfspeed_c4ms047120k",
-          "manufacturer": "Wolfspeed",
-          "part_number": "C4MS047120K",
-          "package": "TO-247-4",
-          "integration": "discrete",
-          "vds_rating_V": 1200.0,
-          "id_rating_A": 37.0,
-          "loss_evidence": "canonical_tensor",
-          "loss_total_W_at_tj": 8.301449461533934,
-          "loss_conduction_W": 6.186625645850245,
-          "loss_turn_off_W": 2.114823815683689,
-          "loss_complete": true,
-          "loss_flags": [
-            "guard_rows_dropped:junction_temperature",
-            "method:rms_equivalent_resistance",
-            "interpolated:gate_resistance_off",
-            "interpolated:dc_bus_voltage",
-            "interpolated:current",
-            "zvs_turn_on_assumed_lossless"
-          ],
-          "rth_junction_to_case_K_per_W": 0.634779,
-          "tj_max_rating_K": 448.15,
-          "tj_at_fixed_loss_K": 323.40045546466337,
-          "fixed_point": {
-            "converged": true,
-            "junction_temperature": 320.24128738501344,
-            "loss": 5.742960792994895
+      "cad_transformer": {
+        "core": "core.tdk-e70-33-32",
+        "core_name": "E 70/33/32",
+        "windings": [
+          {
+            "name": "primary-0",
+            "turns": 10,
+            "net": "primary",
+            "outer_diameter_m": 0.002610076627227638
+          },
+          {
+            "name": "secondary-1",
+            "turns": 10,
+            "net": "secondary",
+            "outer_diameter_m": 0.0037270128789688934
+          },
+          {
+            "name": "primary-2",
+            "turns": 10,
+            "net": "primary",
+            "outer_diameter_m": 0.0026100766272276373
           }
+        ],
+        "barrier_m": 0.00019999999999999966,
+        "margin_m": 0.0,
+        "bbox_m": [
+          -0.04725,
+          -0.0345,
+          -0.036,
+          0.04725,
+          0.0345,
+          0.034
+        ],
+        "size_m": [
+          0.0945,
+          0.069,
+          0.07
+        ],
+        "volume_m3": 0.00019459435548931496,
+        "mass_kg": 0.8636961486694265,
+        "mass_by_material_kg": {
+          "ferrite_n87": 0.5497804799999999,
+          "bobbin_pet_gf": 0.02150455824297392,
+          "copper": 0.2338614031483964,
+          "kapton": 0.006386644920727292,
+          "brass": 0.0007209955139988577,
+          "stainless_steel": 0.035456000000000015,
+          "aluminium_6063": 0.015986066843329955
         },
-        "primary_device_id": "wolfspeed_c4ms047120k",
-        "primary_part_number": "C4MS047120K",
-        "primary_loss_W": 9.04455329644879,
-        "primary_rth_jc_K_per_W": 0.634779,
-        "primary_tj_max_rating_K": 448.15,
-        "primary_loss_evaluation": {
-          "device_id": "wolfspeed_c4ms047120k",
-          "switch": "S3",
-          "dc_bus_voltage_V": 799.394,
-          "path": "${RUN_DIR}/tasks/semiconductor-screening/losses-primary-S3.json",
-          "total_loss_W_at_tj": 9.04455329644879,
-          "complete": true,
-          "components": [
-            {
-              "name": "conduction_loss_forward",
-              "kind": null,
-              "value": 6.0451203384362575,
-              "unit": "W",
-              "method": "waveform_integral: mean(v(Tj, i(t)) * i(t)); reverse policy gate_aware",
-              "evidence": [
-                "wolfspeed_c4ms047120k:voltage_drop:2"
-              ]
-            },
-            {
-              "name": "conduction_loss_reverse",
-              "kind": null,
-              "value": 0.884931128686372,
-              "unit": "W",
-              "method": "waveform_integral: mean(v(Tj, i(t)) * i(t)); reverse policy gate_aware",
-              "evidence": [
-                "wolfspeed_c4ms047120k:voltage_drop:2",
-                "wolfspeed_c4ms047120k:voltage_drop:3"
-              ]
-            },
-            {
-              "name": "conduction_loss",
-              "kind": null,
-              "value": 6.930051467122629,
-              "unit": "W",
-              "method": "waveform_integral: mean(v(Tj, i(t)) * i(t)); reverse policy gate_aware",
-              "evidence": [
-                "wolfspeed_c4ms047120k:voltage_drop:2",
-                "wolfspeed_c4ms047120k:voltage_drop:3"
-              ]
-            },
-            {
-              "name": "turn_off_loss",
-              "kind": null,
-              "value": 2.114501829326161,
-              "unit": "W",
-              "method": "f_sw * sum(Eoff(Tj, Vdc, I_off) * k_rg) / periods; Rg: tensor_axis",
-              "evidence": [
-                "wolfspeed_c4ms047120k:Eoff:gate_resistance"
-              ]
-            },
-            {
-              "name": "turn_on_loss",
-              "kind": null,
-              "value": 0.0,
-              "unit": "W",
-              "method": "ZVS on every event (waveform current condition): 0 W",
-              "evidence": []
-            },
-            {
-              "name": "switching_loss",
-              "kind": null,
-              "value": 2.114501829326161,
-              "unit": "W",
-              "method": "turn_off_loss + turn_on_loss",
-              "evidence": [
-                "wolfspeed_c4ms047120k:Eoff:gate_resistance"
-              ]
-            },
-            {
-              "name": "total_loss",
-              "kind": null,
-              "value": 9.04455329644879,
-              "unit": "W",
-              "method": "conduction_loss + turn_off_loss + turn_on_loss",
-              "evidence": [
-                "wolfspeed_c4ms047120k:Eoff:gate_resistance",
-                "wolfspeed_c4ms047120k:voltage_drop:2",
-                "wolfspeed_c4ms047120k:voltage_drop:3"
-              ]
-            }
-          ],
-          "stress_source": "sampled_waveform",
-          "warnings": [
-            "Switching instants taken from gate threshold crossings"
-          ],
-          "coverage_gaps": [
-            {
-              "quantity": "conduction_voltage_drop_at_tj",
-              "status": "exact",
-              "detail": "All coordinates coincide with source points",
-              "affects": [
-                "conduction_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "gate_resistance_off 2.5 Ohm between source points 2 and 6; dc_bus_voltage 799.394 V between source points 600 and 800; current 14.2066 A between source points 5 and 25",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "gate_resistance_off 2.5 Ohm between source points 2 and 6; dc_bus_voltage 799.394 V between source points 600 and 800; current 14.2084 A between source points 5 and 25",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "gate_resistance_off 2.5 Ohm between source points 2 and 6; dc_bus_voltage 799.394 V between source points 600 and 800; current 14.2102 A between source points 5 and 25",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "gate_resistance_off 2.5 Ohm between source points 2 and 6; dc_bus_voltage 799.394 V between source points 600 and 800; current 14.2119 A between source points 5 and 25",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "turn_on_loss_under_zvs",
-              "status": "approximated",
-              "detail": "All turn-on events satisfy the ZVS condition (waveform current condition); turn-on loss set to zero. Residual loss from incomplete Coss charge transfer needs Coss/Eoss/Qoss, which are unavailable",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "coss",
-              "status": "unavailable",
-              "detail": "Not in the record; charge-based ZVS verification and Coss-related turn-on residuals cannot be evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "Eoss",
-              "status": "unavailable",
-              "detail": "Not in the record; charge-based ZVS verification and Coss-related turn-on residuals cannot be evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "qoss",
-              "status": "unavailable",
-              "detail": "Not in the record; charge-based ZVS verification and Coss-related turn-on residuals cannot be evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "vds_max",
-              "status": "unavailable",
-              "detail": "No rating record; voltage/current derating and junction limit checks need a datasheet or candidate record",
-              "affects": [
-                "suitability"
-              ]
-            },
-            {
-              "quantity": "id_max",
-              "status": "unavailable",
-              "detail": "No rating record; voltage/current derating and junction limit checks need a datasheet or candidate record",
-              "affects": [
-                "suitability"
-              ]
-            },
-            {
-              "quantity": "tj_max",
-              "status": "unavailable",
-              "detail": "No rating record; voltage/current derating and junction limit checks need a datasheet or candidate record",
-              "affects": [
-                "suitability"
-              ]
-            },
-            {
-              "quantity": "rds_on_vs_tj",
-              "status": "approximated",
-              "detail": "No Rds(on) scalar records; on-resistance follows the voltage_drop tensor at the evaluated temperature",
-              "affects": [
-                "conduction_loss"
-              ]
-            },
-            {
-              "quantity": "reverse_recovery",
-              "status": "unavailable",
-              "detail": "No Qrr/Err evidence; diode recovery energy during hard commutation is not evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "measured_evidence",
-              "status": "unavailable",
-              "detail": "All tensors originate from manufacturer_model; no laboratory measurement backs the evaluated losses",
-              "affects": [
-                "conduction_loss",
-                "turn_off_loss",
-                "turn_on_loss"
-              ]
-            }
-          ],
-          "rth_junction_to_case_K_per_W": 0.634779,
-          "fixed_point_converged": true,
-          "fixed_point_tj_K": 321.3114086433379,
-          "fixed_point_loss_W": 6.609610823748989,
-          "evidence_origins": {
-            "wolfspeed_c4ms047120k:voltage_drop:2": "manufacturer_model",
-            "wolfspeed_c4ms047120k:voltage_drop:3": "manufacturer_model",
-            "wolfspeed_c4ms047120k:Eoff:gate_resistance": "manufacturer_model"
-          }
-        },
-        "primary_top_ranked_overall": {
-          "candidate_id": "candidate_wolfspeed_cbb021m12fm3",
-          "canonical_id": "wolfspeed_cbb021m12fm3",
-          "manufacturer": "Wolfspeed",
-          "part_number": "CBB021M12FM3",
-          "package": "WolfPACK FM (62.8 x 33.8 mm, press-fit, NTC, optional pre-applied TIM)",
-          "integration": "module",
-          "vds_rating_V": 1200.0,
-          "id_rating_A": 50.0,
-          "loss_evidence": "canonical_tensor",
-          "loss_total_W_at_tj": 6.880697919878919,
-          "loss_conduction_W": 2.48174094675941,
-          "loss_turn_off_W": 4.3989569731195095,
-          "loss_complete": true,
-          "loss_flags": [
-            "guard_rows_dropped:junction_temperature",
-            "method:rms_equivalent_resistance",
-            "rg_dependence_unavailable",
-            "interpolated:dc_bus_voltage",
-            "interpolated:current",
-            "zvs_turn_on_assumed_lossless"
-          ],
-          "rth_junction_to_case_K_per_W": 1.175448,
-          "tj_max_rating_K": 423.15,
-          "tj_at_fixed_loss_K": 325.3663213604532,
-          "fixed_point": {
-            "converged": true,
-            "junction_temperature": 320.4349821953407,
-            "loss": 4.103179701878463
-          }
-        },
-        "secondary_worst_case_switch": "S8",
-        "secondary_stress": {
-          "switch_id": "S8",
-          "current_rms": 19.18487685779397,
-          "current_avg": -12.211606100079594,
-          "current_peak_forward": 30.64659283303199,
-          "current_peak_reverse": -33.797527028117344,
-          "conduction_fraction": 0.5007752028288494
-        },
-        "secondary_excluded_count": 2,
-        "secondary_selected": {
-          "candidate_id": "candidate_wolfspeed_c3m0025065k",
-          "canonical_id": "wolfspeed_c3m0025065k",
-          "manufacturer": "Wolfspeed",
-          "part_number": "C3M0025065K",
-          "package": "TO-247-4",
-          "integration": "discrete",
-          "vds_rating_V": 650.0,
-          "id_rating_A": 70.0,
-          "loss_evidence": "canonical_tensor",
-          "loss_total_W_at_tj": 14.97610734126009,
-          "loss_conduction_W": 10.70570029617583,
-          "loss_turn_off_W": 4.2704070450842595,
-          "loss_complete": true,
-          "loss_flags": [
-            "guard_rows_dropped:junction_temperature",
-            "method:rms_equivalent_resistance",
-            "rg_scaling:plecs_formula",
-            "interpolated:dc_bus_voltage",
-            "interpolated:current",
-            "zvs_turn_on_assumed_lossless"
-          ],
-          "rth_junction_to_case_K_per_W": 0.45758000000000004,
-          "tj_max_rating_K": 448.15,
-          "tj_at_fixed_loss_K": 328.9884316019698,
-          "fixed_point": {
-            "converged": true,
-            "junction_temperature": 327.3151755131395,
-            "loss": 13.393951770210762
-          }
-        },
-        "secondary_device_id": "wolfspeed_c3m0025065k",
-        "secondary_part_number": "C3M0025065K",
-        "secondary_loss_W": 17.449297412431477,
-        "secondary_rth_jc_K_per_W": 0.45758000000000004,
-        "secondary_tj_max_rating_K": 448.15,
-        "secondary_loss_evaluation": {
-          "device_id": "wolfspeed_c3m0025065k",
-          "switch": "S8",
-          "dc_bus_voltage_V": 392.08,
-          "path": "${RUN_DIR}/tasks/semiconductor-screening/losses-secondary-S8.json",
-          "total_loss_W_at_tj": 17.449297412431477,
-          "complete": true,
-          "components": [
-            {
-              "name": "conduction_loss_forward",
-              "kind": null,
-              "value": 0.3180522516362146,
-              "unit": "W",
-              "method": "waveform_integral: mean(v(Tj, i(t)) * i(t)); reverse policy gate_aware",
-              "evidence": [
-                "wolfspeed_c3m0025065k:voltage_drop:2"
-              ]
-            },
-            {
-              "name": "conduction_loss_reverse",
-              "kind": null,
-              "value": 12.859612730344628,
-              "unit": "W",
-              "method": "waveform_integral: mean(v(Tj, i(t)) * i(t)); reverse policy gate_aware",
-              "evidence": [
-                "wolfspeed_c3m0025065k:voltage_drop:2",
-                "wolfspeed_c3m0025065k:voltage_drop:3"
-              ]
-            },
-            {
-              "name": "conduction_loss",
-              "kind": null,
-              "value": 13.177664981980842,
-              "unit": "W",
-              "method": "waveform_integral: mean(v(Tj, i(t)) * i(t)); reverse policy gate_aware",
-              "evidence": [
-                "wolfspeed_c3m0025065k:voltage_drop:2",
-                "wolfspeed_c3m0025065k:voltage_drop:3"
-              ]
-            },
-            {
-              "name": "turn_off_loss",
-              "kind": null,
-              "value": 4.271632430450634,
-              "unit": "W",
-              "method": "f_sw * sum(Eoff(Tj, Vdc, I_off) * k_rg) / periods; Rg: plecs_formula",
-              "evidence": [
-                "wolfspeed_c3m0025065k:Eoff:1"
-              ]
-            },
-            {
-              "name": "turn_on_loss",
-              "kind": null,
-              "value": 0.0,
-              "unit": "W",
-              "method": "ZVS on every event (waveform current condition): 0 W",
-              "evidence": []
-            },
-            {
-              "name": "switching_loss",
-              "kind": null,
-              "value": 4.271632430450634,
-              "unit": "W",
-              "method": "turn_off_loss + turn_on_loss",
-              "evidence": [
-                "wolfspeed_c3m0025065k:Eoff:1"
-              ]
-            },
-            {
-              "name": "total_loss",
-              "kind": null,
-              "value": 17.449297412431477,
-              "unit": "W",
-              "method": "conduction_loss + turn_off_loss + turn_on_loss",
-              "evidence": [
-                "wolfspeed_c3m0025065k:Eoff:1",
-                "wolfspeed_c3m0025065k:voltage_drop:2",
-                "wolfspeed_c3m0025065k:voltage_drop:3"
-              ]
-            }
-          ],
-          "stress_source": "sampled_waveform",
-          "warnings": [
-            "Switching instants taken from gate threshold crossings",
-            "Waveform v_ds_max 412.26 V exceeds the bus by >5 %"
-          ],
-          "coverage_gaps": [
-            {
-              "quantity": "conduction_voltage_drop_at_tj",
-              "status": "interpolated",
-              "detail": "junction_temperature 398.15 K between source points 298.15 and 448.15",
-              "affects": [
-                "conduction_loss"
-              ]
-            },
-            {
-              "quantity": "rg_dependence_Eoff",
-              "status": "approximated",
-              "detail": "Manufacturer PLECS formula 'E/(0.0148*2.5+0.0192)*(0.0148*Rgoff+0.0192)' scales the table by 1.0000 at 2.5 Ohm",
-              "affects": [
-                "Eoff"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "dc_bus_voltage 392.08 V between source points 0 and 400; current 30.5287 A between source points 25.7 and 33.77",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "dc_bus_voltage 392.08 V between source points 0 and 400; current 30.5239 A between source points 25.7 and 33.77",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "dc_bus_voltage 392.08 V between source points 0 and 400; current 30.5191 A between source points 25.7 and 33.77",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "Eoff_at_operating_point",
-              "status": "interpolated",
-              "detail": "dc_bus_voltage 392.08 V between source points 0 and 400; current 30.5144 A between source points 25.7 and 33.77",
-              "affects": [
-                "turn_off_loss"
-              ]
-            },
-            {
-              "quantity": "turn_on_loss_under_zvs",
-              "status": "approximated",
-              "detail": "All turn-on events satisfy the ZVS condition (waveform current condition); turn-on loss set to zero. Residual loss from incomplete Coss charge transfer needs Coss/Eoss/Qoss, which are unavailable",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "coss",
-              "status": "unavailable",
-              "detail": "Not in the record; charge-based ZVS verification and Coss-related turn-on residuals cannot be evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "Eoss",
-              "status": "unavailable",
-              "detail": "Not in the record; charge-based ZVS verification and Coss-related turn-on residuals cannot be evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "qoss",
-              "status": "unavailable",
-              "detail": "Not in the record; charge-based ZVS verification and Coss-related turn-on residuals cannot be evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "vds_max",
-              "status": "unavailable",
-              "detail": "No rating record; voltage/current derating and junction limit checks need a datasheet or candidate record",
-              "affects": [
-                "suitability"
-              ]
-            },
-            {
-              "quantity": "id_max",
-              "status": "unavailable",
-              "detail": "No rating record; voltage/current derating and junction limit checks need a datasheet or candidate record",
-              "affects": [
-                "suitability"
-              ]
-            },
-            {
-              "quantity": "tj_max",
-              "status": "unavailable",
-              "detail": "No rating record; voltage/current derating and junction limit checks need a datasheet or candidate record",
-              "affects": [
-                "suitability"
-              ]
-            },
-            {
-              "quantity": "rds_on_vs_tj",
-              "status": "approximated",
-              "detail": "No Rds(on) scalar records; on-resistance follows the voltage_drop tensor at the evaluated temperature",
-              "affects": [
-                "conduction_loss"
-              ]
-            },
-            {
-              "quantity": "reverse_recovery",
-              "status": "unavailable",
-              "detail": "No Qrr/Err evidence; diode recovery energy during hard commutation is not evaluated",
-              "affects": [
-                "turn_on_loss"
-              ]
-            },
-            {
-              "quantity": "measured_evidence",
-              "status": "unavailable",
-              "detail": "All tensors originate from manufacturer_model; no laboratory measurement backs the evaluated losses",
-              "affects": [
-                "conduction_loss",
-                "turn_off_loss",
-                "turn_on_loss"
-              ]
-            }
-          ],
-          "rth_junction_to_case_K_per_W": 0.45758000000000004,
-          "fixed_point_converged": true,
-          "fixed_point_tj_K": 330.18447179811074,
-          "fixed_point_loss_W": 16.107029064572636,
-          "evidence_origins": {
-            "wolfspeed_c3m0025065k:voltage_drop:2": "manufacturer_model",
-            "wolfspeed_c3m0025065k:voltage_drop:3": "manufacturer_model",
-            "wolfspeed_c3m0025065k:Eoff:1": "manufacturer_model"
-          }
-        },
-        "secondary_top_ranked_overall": {
-          "candidate_id": "candidate_wolfspeed_cbb021m12fm3",
-          "canonical_id": "wolfspeed_cbb021m12fm3",
-          "manufacturer": "Wolfspeed",
-          "part_number": "CBB021M12FM3",
-          "package": "WolfPACK FM (62.8 x 33.8 mm, press-fit, NTC, optional pre-applied TIM)",
-          "integration": "module",
-          "vds_rating_V": 1200.0,
-          "id_rating_A": 50.0,
-          "loss_evidence": "canonical_tensor",
-          "loss_total_W_at_tj": 14.604760874149353,
-          "loss_conduction_W": 10.358529220805355,
-          "loss_turn_off_W": 4.2462316533439965,
-          "loss_complete": true,
-          "loss_flags": [
-            "guard_rows_dropped:junction_temperature",
-            "method:rms_equivalent_resistance",
-            "rg_dependence_unavailable",
-            "interpolated:dc_bus_voltage",
-            "interpolated:current",
-            "zvs_turn_on_assumed_lossless"
-          ],
-          "rth_junction_to_case_K_per_W": 1.175448,
-          "tj_max_rating_K": 423.15,
-          "tj_at_fixed_loss_K": 339.0799934844867,
-          "fixed_point": {
-            "converged": true,
-            "junction_temperature": 333.1083042990465,
-            "loss": 11.241277862852932
-          }
-        },
-        "semiconductor_loss_total_W_at_tj": 105.97540283552107,
-        "junction_temperature_K": 398.15
-      },
-      "thermal_design": {
-        "worst_bridge": "secondary",
-        "t_ambient_C": 40.0,
-        "devices_per_sink": 4,
-        "device_powers_W": {
-          "primary": 9.04455329644879,
-          "secondary": 17.449297412431477
-        },
-        "best_option": "liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm",
-        "tj_max_best_option_C": 63.04346703351651,
-        "tj_max_by_option_C": {
-          "primary": {
-            "forced-air-Al-100x100x46-2-fans": 54.20164141252421,
-            "liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm": 55.95590141888192,
-            "natural-convection-Al-200x200x88": 65.45787935024303
+        "body_count": 16,
+        "magnetics_mass_kg": 0.6961366466619286,
+        "magnetics_copper_mass_kg": 0.18213664666192864,
+        "check_status": "review",
+        "check_summary": {
+          "status": "review",
+          "interference_count": 0,
+          "allowed_overlap_count": 0,
+          "contact_count": 22,
+          "keepout_violation_count": 0,
+          "envelope_intrusion_count": 0,
+          "fit_failures": 0,
+          "clearance_pairs": {
+            "pass": 2,
+            "fail": 0,
+            "review": 1,
+            "no_bodies": 0
           },
-          "secondary": {
-            "liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm": 63.04346703351651,
-            "forced-air-Al-100x100x46-2-fans": 64.29524390567349,
-            "natural-convection-Al-200x200x88": 79.23492759467264
-          }
+          "unassigned_conductor_count": 0,
+          "bodies_checked": 16,
+          "note": "required clearance/creepage values are caller inputs; no standard compliance is asserted"
         },
-        "stage_a_summary": {
-          "label": "stage-A-secondary-bridge-forced",
-          "method": "analytical screening: aipe_thermal.heatsink Pareto (seeded DE, weight sweep + epsilon-constraint) per material, merged non-dominated set, shared-sink network check",
-          "objectives": [
-            "r_th",
-            "mass",
-            "fan_power_W"
-          ],
-          "n_candidates": 8,
-          "n_feasible": 6,
-          "utopia": {
-            "r_th": 0.16961533265040113,
-            "mass": 0.0874456161947565,
-            "fan_power_W": 0.0032306184376084753
-          },
-          "nadir": {
-            "r_th": 1.2025554875288984,
-            "mass": 1.327960409184956,
-            "fan_power_W": 1.211327458298139
-          },
-          "next_stage": "B: FEM/CFD verification of the flagged candidates (not performed; no FEM or CFD result is claimed here)",
-          "disclaimer": "Analytical correlations with the validity notes recorded in each heat-sink evaluation; device powers are the fixed values of the task (no electrothermal closure in the screening).",
-          "materials": [
-            "Al-6063-T5"
-          ],
-          "bounds": {
-            "length": [
-              0.08,
-              0.16
-            ],
-            "width": [
-              0.06,
-              0.12
-            ],
-            "fin_height": [
-              0.015,
-              0.05
-            ],
-            "fin_thickness": [
-              0.002,
-              0.004
-            ],
-            "fin_gap": [
-              0.004,
-              0.012
-            ],
-            "base_thickness": [
-              0.004,
-              0.01
-            ]
-          },
-          "flow_bounds": [
-            0.003,
-            0.015
-          ],
-          "settings": {
-            "seed": 1,
-            "n_weights": 5,
-            "n_epsilon": 3,
-            "maxiter": 25,
-            "popsize": 10
-          }
-        },
-        "stage_a_knee_candidate": {
-          "candidate_id": "A-001",
-          "material": "Al-6063-T5",
-          "variables": {
-            "length": 0.08099197532160482,
-            "width": 0.06462391382662835,
-            "fin_height": 0.04517684721720107,
-            "fin_thickness": 0.002025704984332154,
-            "fin_gap": 0.004084806218350192,
-            "base_thickness": 0.004112578190442571,
-            "volumetric_flow": 0.006398004819063193
-          },
-          "objectives": {
-            "r_th": 0.4405342816449764,
-            "mass": 0.2782540764293634,
-            "fan_power_W": 0.2939241805895039
-          },
-          "junction_check": {
-            "tj_max_C": 80.47743405440373,
-            "t_sink_C": 68.59285867096219,
-            "hottest_device": "secondary-1",
-            "feasible": true,
-            "limit_C": 125.0,
-            "margin_K": 44.52256594559627
-          },
-          "distance_to_utopia": 0.3877469858342147,
-          "fem_verification_recommended": true,
-          "flag_reason": "knee point (closest to utopia among feasible designs)",
-          "performance_summary": {
-            "delta_T_base_K": 30.74805506310479,
-            "h": 31.13473816096437,
-            "fin_efficiency": 0.9086619799378132,
-            "regime": "forced-laminar",
-            "pressure_drop_Pa": 11.484993716859252,
-            "fan_electrical_power_W": 0.2939241805895039,
-            "r_convective": 0.4096563029894782,
-            "r_spreading_max": 0.108473826500192,
-            "mass_kg": 0.2782540764293634,
-            "envelope_volume_m3": 0.0002579817611765843,
-            "volumetric_flow": 0.006398004819063193
-          },
-          "warnings": []
-        },
-        "fem_candidate_geometry": {
-          "candidate_id": "A-001",
-          "material": "Al-6063-T5",
-          "cooling": "forced",
-          "base_length_m": 0.08099197532160482,
-          "base_width_m": 0.06462391382662835,
-          "base_thickness_m": 0.004112578190442571,
-          "fin_count": 11,
-          "fin_thickness_m": 0.002025704984332154,
-          "fin_height_m": 0.04517684721720107,
-          "fin_gap_effective_m": 0.004234115899897466,
-          "k_W_per_m_K": 209.0,
-          "density_kg_per_m3": 2700.0,
-          "h_W_per_m2_K": 31.13473816096437,
-          "volumetric_flow_m3_per_s": 0.006398004819063193,
-          "r_convective_K_per_W": 0.4096563029894782,
-          "r_spreading_max_K_per_W": 0.108473826500192,
-          "r_th_analytical_hotspot_K_per_W": 0.5181301294896702,
-          "objectives": {
-            "r_th": 0.4405342816449764,
-            "mass": 0.2782540764293634,
-            "fan_power_W": 0.2939241805895039
-          },
-          "junction_check": {
-            "tj_max_C": 80.47743405440373,
-            "t_sink_C": 68.59285867096219,
-            "hottest_device": "secondary-1",
-            "feasible": true,
-            "limit_C": 125.0,
-            "margin_K": 44.52256594559627
-          },
-          "regime": "forced-laminar",
-          "fin_efficiency": 0.9086619799378132
-        },
-        "result_paths": {
-          "cooling_comparison_primary": "${RUN_DIR}/tasks/thermal-cooling-design/cooling-comparison-primary.json",
-          "cooling_comparison_secondary": "${RUN_DIR}/tasks/thermal-cooling-design/cooling-comparison-secondary.json",
-          "stage_a": "${RUN_DIR}/tasks/thermal-cooling-design/stage-a-heatsink-screening.json"
+        "step_reimport": {
+          "path": "dab_transformer.step",
+          "solids": 16,
+          "volume_m3": 0.00019459435548930905,
+          "expected_volume_m3": 0.00019459435548931496,
+          "relative_error": 3.0360991550144686e-14,
+          "valid": true
         }
+      },
+      "fem_transformer_window": {
+        "L_leakage_primary_H_fem": 1.4883319352167618e-06,
+        "L_leakage_primary_H_1d_estimate": 1.550583995728815e-06,
+        "L_magnetising_primary_H_fem": 0.005183395284066601,
+        "L_magnetising_primary_H_reluctance_estimate": 0.004176677444678127,
+        "L_leakage_primary_H_magnetics_design": 1.5505839886183287e-06,
+        "leakage_fem_vs_magnetics_relative": -0.040147488854852406,
+        "leakage_fem_vs_1d_relative": -0.04014749325643149,
+        "max_B_window_T": 0.004469123584252578,
+        "F_R_litz_proximity_estimate": 1.2914482813977246,
+        "turns": [
+          20,
+          10
+        ],
+        "interleaved": true,
+        "I1_A": 14.315121056177189,
+        "convergence": [
+          {
+            "level": 0,
+            "h_m": 0.0007454025757937787,
+            "elements": 12892,
+            "nodes": 6556,
+            "value": 1.4676094827215364e-06
+          },
+          {
+            "level": 1,
+            "h_m": 0.00037270128789688935,
+            "elements": 46570,
+            "nodes": 23503,
+            "value": 1.4883319352167618e-06,
+            "rel_change_vs_previous": 0.014119868220528046
+          }
+        ],
+        "summary_path": "${RUN_DIR}/tasks/fem-transformer-window/fem/summary.json",
+        "geometry_source": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+        "geometry_notes": [
+          "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm",
+          "winding blocks from the magnetics parametric layout: primary build 5.22 mm in 2 section(s), secondary build 3.73 mm, section gap 0.20 mm, bobbin/clearance 1.60 mm, axial margin 1.69 mm, copper fill 0.38"
+        ],
+        "window_geometry": {
+          "centre_leg_width_m": 0.022,
+          "window_width_m": 0.013000000000000001,
+          "window_height_m": 0.0438,
+          "core_depth_m": 0.032,
+          "primary_width_m": 0.005220153254455275,
+          "secondary_width_m": 0.0037270128789688934,
+          "insulation_gap_m": 0.00019999999999999966,
+          "clearance_centre_m": 0.0015999999999999999,
+          "winding_margin_m": 0.0016949999999999986,
+          "fill_factor": 0.3825382663900647,
+          "strand_diameter_m": 0.0001
+        },
+        "geometry_note": "core window from catalogue record core.tdk-e70-33-32 (E 70/33/32): centre leg 22.0 mm, window 13.0 x 43.8 mm, depth 32.0 mm; homogenised rectangular winding blocks (no individual turns); 2-D planar approximation of the E-core window"
       }
     }
   }

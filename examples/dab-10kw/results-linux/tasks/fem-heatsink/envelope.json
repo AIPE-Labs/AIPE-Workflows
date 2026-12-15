@@ -1,0 +1,538 @@
+{
+  "approval_required": [],
+  "artifacts": [
+    {
+      "description": "heat sink FEM summary (levels, results, checks, limitations)",
+      "media_type": "application/json",
+      "role": "fem_summary",
+      "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+      "uri": "tasks/fem-heatsink/fem/summary.json"
+    },
+    {
+      "description": "h31.1347_level0/case.sif",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.sif"
+    },
+    {
+      "description": "h31.1347_level1/case.sif",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.sif"
+    },
+    {
+      "description": "h31.1347_level0/elmersolver.log",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
+    },
+    {
+      "description": "h31.1347_level1/elmersolver.log",
+      "media_type": "text/plain",
+      "role": "fem_case_file",
+      "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
+    },
+    {
+      "description": "h31.1347_level0/results.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "c534f278963bf6a7ce6f8248e569b5f41492f6afd3bee8f011ab0c23e11038bd",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level0/results.json"
+    },
+    {
+      "description": "h31.1347_level1/results.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "e6bad64b434015b4a61bbbfe4acf33a89bc70a0b98d319a20a1d0f0987a10fad",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level1/results.json"
+    },
+    {
+      "description": "h31.1347_level0/case.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
+    },
+    {
+      "description": "h31.1347_level1/case.json",
+      "media_type": "application/json",
+      "role": "fem_case_file",
+      "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
+    },
+    {
+      "description": "FEM plot base_bottom_temperature",
+      "media_type": "image/png",
+      "role": "figure",
+      "sha256": "d05026d6e4435315a735f2464c111a6ba7c3574c9e54695ea3e14d465af3ecdb",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level0/base_bottom_temperature.png"
+    },
+    {
+      "description": "FEM plot base_bottom_temperature",
+      "media_type": "image/png",
+      "role": "figure",
+      "sha256": "dc2ba258f5a1a2e75d37e5a2cb47a6f8bd6c2a601a186824ab76ac32c61cd61e",
+      "uri": "tasks/fem-heatsink/fem/h31.1347_level1/base_bottom_temperature.png"
+    }
+  ],
+  "capability_id": "aipe.field-simulation",
+  "diagnostics": [],
+  "environment": {
+    "elmer": "26.2",
+    "gmsh": "4.15.2"
+  },
+  "evidence_kind": "simulation",
+  "finished_at": "2026-12-14T14:24:36Z",
+  "gate": "field_simulation",
+  "input_hash": "50523953acc4908666fbffb2da0fa6ddcf31336602edd6df224724240d753842",
+  "inputs": {
+    "geometry_source": "Stage A knee candidate A-001 (Al-6063-T5, forced cooling)",
+    "params": {
+      "T_ambient_K": 313.15,
+      "base_length_m": 0.08099197532160482,
+      "base_thickness_m": 0.004112578190442571,
+      "base_width_m": 0.06462391382662835,
+      "bottom_convective": false,
+      "density_kg_per_m3": 2700.0,
+      "device_count": 2,
+      "device_power_W": 17.449297412431477,
+      "device_powers_W": null,
+      "fin_count": 11,
+      "fin_height_m": 0.04517684721720107,
+      "fin_thickness_m": 0.002025704984332154,
+      "footprint_length_m": 0.016,
+      "footprint_offset_m": 0.02,
+      "footprint_width_m": 0.021,
+      "h_W_per_m2_K": 31.13473816096437,
+      "h_levels_m": [
+        0.003038557476,
+        0.002025704984,
+        0.001417993489
+      ],
+      "heat_capacity_J_per_kg_K": 900.0,
+      "k_W_per_m_K": 209.0
+    }
+  },
+  "model": {
+    "id": "fieldsim-heatsink-3d-conduction",
+    "validity_range": "3-D steady conduction in a plate-fin sink with a uniform convective film coefficient supplied as input (from the Stage A correlation); no CFD, no TIM, no package spreading; two footprints only",
+    "version": "0.3.0"
+  },
+  "outputs": {
+    "Q_convective_W": 34.89859482507455,
+    "R_th_analytical_candidate_K_per_W": 0.5181301294896702,
+    "R_th_fem_vs_analytical_relative": 0.08518288297192093,
+    "R_th_footprint_mean_K_per_W": 0.543492251300858,
+    "R_th_hotspot_K_per_W": 0.562265947674215,
+    "T_ambient_K": 313.15,
+    "T_max_K": 332.7722914917,
+    "T_rise_hotspot_K": 19.622291491700025,
+    "candidate_id": "A-001",
+    "checks": [
+      {
+        "description": "|h*(int T dA - T_amb A) - 34.8986 W| / 34.8986 W on the finest mesh (Robin integral from SaveScalars)",
+        "name": "energy_conservation",
+        "passed": true,
+        "tolerance": 1e-06,
+        "value": 6.063067076020336e-12
+      },
+      {
+        "description": "independent numpy boundary integral from the VTU vs SaveScalars",
+        "name": "vtu_vs_savescalars_convective_heat",
+        "passed": true,
+        "tolerance": 1e-06,
+        "value": 9.53875860538737e-13
+      },
+      {
+        "description": "imprinted footprint area vs 16 mm x 21 mm",
+        "name": "footprint_area",
+        "passed": true,
+        "tolerance": 1e-09,
+        "value": 1.6133960900081909e-16
+      },
+      {
+        "description": "relative change of the hotspot temperature rise between the two finest meshes",
+        "name": "T_max_mesh_sensitivity",
+        "passed": true,
+        "tolerance": 0.02,
+        "value": 0.0032196094440192567
+      },
+      {
+        "description": "R_th(hotspot) >= 1/(h A): rigorous lower bound (uniform-temperature sink) with the meshed convective area",
+        "name": "hotspot_above_isothermal_limit",
+        "passed": true,
+        "tolerance": 1e-09,
+        "value": 0.0
+      },
+      {
+        "description": "meshed convective area vs the closed-form plate-fin area",
+        "name": "convective_area_vs_closed_form",
+        "passed": true,
+        "tolerance": 1e-09,
+        "value": 1.260711509128022e-12
+      }
+    ],
+    "convective_area_m2": 0.07267416410789,
+    "convergence": [
+      {
+        "elements": 36578,
+        "h_m": 0.003038557476,
+        "level": 0,
+        "nodes": 12048,
+        "value": 332.7091153767
+      },
+      {
+        "elements": 82173,
+        "h_m": 0.002025704984,
+        "level": 1,
+        "nodes": 25964,
+        "rel_change_vs_previous": 0.00018988393187979483,
+        "value": 332.7722914917
+      }
+    ],
+    "device_power_W": 17.449297412431477,
+    "geometry": {
+      "base_length_m": 0.08099197532160482,
+      "base_thickness_m": 0.004112578190442571,
+      "base_width_m": 0.06462391382662835,
+      "fin_count": 11,
+      "fin_height_m": 0.04517684721720107,
+      "fin_thickness_m": 0.002025704984332154,
+      "k_W_per_m_K": 209.0
+    },
+    "geometry_note": "Stage A knee candidate A-001 (Al-6063-T5, forced cooling); two TO-247 footprints at the model's fixed positions; film coefficient is the Stage A correlation value, not a CFD result",
+    "geometry_source": "Stage A knee candidate A-001 (Al-6063-T5, forced cooling)",
+    "h_W_per_m2_K": 31.13473816096437,
+    "limitations": [
+      "The film coefficient h is a supplied uniform value (25 natural / 80 forced air as typical inputs); no CFD or radiation is modelled.",
+      "Heat enters as a uniform flux over each device footprint (no package, TIM or spreading inside the device).",
+      "Uncovered base bottom treated as adiabatic unless bottom_convective is true.",
+      "Linear, temperature-independent aluminium conductivity; no contact resistances."
+    ],
+    "mesh_levels": [
+      {
+        "T_max_K": 332.7091153767,
+        "elements": 36578,
+        "h": 0.003038557476,
+        "level": 0,
+        "nodes": 12048
+      },
+      {
+        "T_max_K": 332.7722914917,
+        "elements": 82173,
+        "h": 0.002025704984,
+        "level": 1,
+        "nodes": 25964
+      }
+    ],
+    "summary_path": "${RUN_DIR}/tasks/fem-heatsink/fem/summary.json"
+  },
+  "source_state_id": "aipe.workflow.dab-10kw-benchmark",
+  "source_state_sha256": "f10cd0521628900ea334fa0d48757158d72385b696b36347ab735d35c33e21e6",
+  "started_at": "2026-12-14T14:24:24Z",
+  "state_proposal": {
+    "append": [
+      {
+        "path": "simulation.runs",
+        "value": {
+          "completed_at": "2026-12-14T14:24:36Z",
+          "evidence_refs": [
+            "evidence.fem-heatsink-4e6680"
+          ],
+          "id": "run.fem-heatsink-4e6680",
+          "model": {
+            "description": "heat sink FEM summary (levels, results, checks, limitations)",
+            "media_type": "application/json",
+            "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+            "uri": "tasks/fem-heatsink/fem/summary.json"
+          },
+          "outputs": [
+            {
+              "description": "heat sink FEM summary (levels, results, checks, limitations)",
+              "media_type": "application/json",
+              "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+              "uri": "tasks/fem-heatsink/fem/summary.json"
+            },
+            {
+              "description": "h31.1347_level0/case.sif",
+              "media_type": "text/plain",
+              "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.sif"
+            },
+            {
+              "description": "h31.1347_level1/case.sif",
+              "media_type": "text/plain",
+              "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.sif"
+            },
+            {
+              "description": "h31.1347_level0/elmersolver.log",
+              "media_type": "text/plain",
+              "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
+            },
+            {
+              "description": "h31.1347_level1/elmersolver.log",
+              "media_type": "text/plain",
+              "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
+            },
+            {
+              "description": "h31.1347_level0/results.json",
+              "media_type": "application/json",
+              "sha256": "c534f278963bf6a7ce6f8248e569b5f41492f6afd3bee8f011ab0c23e11038bd",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level0/results.json"
+            },
+            {
+              "description": "h31.1347_level1/results.json",
+              "media_type": "application/json",
+              "sha256": "e6bad64b434015b4a61bbbfe4acf33a89bc70a0b98d319a20a1d0f0987a10fad",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level1/results.json"
+            },
+            {
+              "description": "h31.1347_level0/case.json",
+              "media_type": "application/json",
+              "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
+            },
+            {
+              "description": "h31.1347_level1/case.json",
+              "media_type": "application/json",
+              "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+              "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
+            }
+          ],
+          "started_at": "2026-12-14T14:24:24Z",
+          "status": "completed",
+          "tool": {
+            "id": "tool.elmer",
+            "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing",
+            "version": "26.2"
+          }
+        }
+      },
+      {
+        "path": "validation.checks",
+        "value": {
+          "description": "3-D heat-sink conduction executed at two mesh levels; convective heat equals the injected device losses; hotspot resistance compared with the Stage A correlation.",
+          "evidence_refs": [
+            "evidence.fem-heatsink-4e6680"
+          ],
+          "id": "check.fem-heatsink-4e6680",
+          "kind": "simulation",
+          "status": "pass"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "artifacts": [
+          {
+            "description": "heat sink FEM summary (levels, results, checks, limitations)",
+            "media_type": "application/json",
+            "sha256": "3d553f8929009243eafeb7b568ae76d9ca31d9c998e37f102e57b84722d97bed",
+            "uri": "tasks/fem-heatsink/fem/summary.json"
+          },
+          {
+            "description": "h31.1347_level0/case.sif",
+            "media_type": "text/plain",
+            "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.sif"
+          },
+          {
+            "description": "h31.1347_level1/case.sif",
+            "media_type": "text/plain",
+            "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.sif"
+          },
+          {
+            "description": "h31.1347_level0/elmersolver.log",
+            "media_type": "text/plain",
+            "sha256": "e2c179955b1ae5326f5dd9d4ba06099d84e851529b8cb2e98111d6dd8282415a",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
+          },
+          {
+            "description": "h31.1347_level1/elmersolver.log",
+            "media_type": "text/plain",
+            "sha256": "a35417728f3f925ca418a2b841a1a7f1537ce045c9c91ddfbf13fb288bef75b2",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
+          },
+          {
+            "description": "h31.1347_level0/results.json",
+            "media_type": "application/json",
+            "sha256": "c534f278963bf6a7ce6f8248e569b5f41492f6afd3bee8f011ab0c23e11038bd",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level0/results.json"
+          },
+          {
+            "description": "h31.1347_level1/results.json",
+            "media_type": "application/json",
+            "sha256": "e6bad64b434015b4a61bbbfe4acf33a89bc70a0b98d319a20a1d0f0987a10fad",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level1/results.json"
+          },
+          {
+            "description": "h31.1347_level0/case.json",
+            "media_type": "application/json",
+            "sha256": "893c91dec9ae05f38632eeea71b49dcf0f8f71317f5b6a9404072bdb3513ec23",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
+          },
+          {
+            "description": "h31.1347_level1/case.json",
+            "media_type": "application/json",
+            "sha256": "5e2bb3dda6ff51abdeb4436a797e8b173558c2cfbc378a3635d322f7e4b3cff5",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
+          },
+          {
+            "description": "FEM plot base_bottom_temperature",
+            "media_type": "image/png",
+            "sha256": "d05026d6e4435315a735f2464c111a6ba7c3574c9e54695ea3e14d465af3ecdb",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level0/base_bottom_temperature.png"
+          },
+          {
+            "description": "FEM plot base_bottom_temperature",
+            "media_type": "image/png",
+            "sha256": "dc2ba258f5a1a2e75d37e5a2cb47a6f8bd6c2a601a186824ab76ac32c61cd61e",
+            "uri": "tasks/fem-heatsink/fem/h31.1347_level1/base_bottom_temperature.png"
+          }
+        ],
+        "description": "Executed Elmer 3-D heat-sink conduction of Stage A knee candidate A-001 (Al-6063-T5, forced cooling) with two 17.45 W TO-247 sources, h = 31.13473816096437 W/m^2/K, ambient 313.1 K: T_max = 332.7722914917 K, R_th(hotspot) = 0.562265947674215 K/W versus analytical candidate 0.5181301294896702 K/W; film coefficient is an input from the correlation, not a CFD result.",
+        "id": "evidence.fem-heatsink-4e6680",
+        "kind": "simulation",
+        "provenance": {
+          "activity": "Mesh the finned sink with Gmsh, solve steady conduction with convective boundaries in Elmer at two refinement levels, check the energy balance, compare with the Stage A correlation.",
+          "agent": {
+            "id": "aipe.workflows",
+            "version": "0.4.0"
+          },
+          "created_at": "2026-12-14T14:24:24Z",
+          "inputs": [
+            "evidence.specification"
+          ],
+          "tool": {
+            "id": "tool.elmer",
+            "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing",
+            "version": "26.2"
+          }
+        },
+        "review_status": "unreviewed",
+        "source": {
+          "locator": "src/aipe_fieldsim/models/heatsink.py",
+          "reference": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
+          "type": "repository"
+        }
+      }
+    ],
+    "extensions": {
+      "aipe.workflows.dab": {
+        "fem_heatsink": {
+          "Q_convective_W": 34.89859482507455,
+          "R_th_analytical_candidate_K_per_W": 0.5181301294896702,
+          "R_th_fem_vs_analytical_relative": 0.08518288297192093,
+          "R_th_footprint_mean_K_per_W": 0.543492251300858,
+          "R_th_hotspot_K_per_W": 0.562265947674215,
+          "T_ambient_K": 313.15,
+          "T_max_K": 332.7722914917,
+          "T_rise_hotspot_K": 19.622291491700025,
+          "candidate_id": "A-001",
+          "convective_area_m2": 0.07267416410789,
+          "convergence": [
+            {
+              "elements": 36578,
+              "h_m": 0.003038557476,
+              "level": 0,
+              "nodes": 12048,
+              "value": 332.7091153767
+            },
+            {
+              "elements": 82173,
+              "h_m": 0.002025704984,
+              "level": 1,
+              "nodes": 25964,
+              "rel_change_vs_previous": 0.00018988393187979483,
+              "value": 332.7722914917
+            }
+          ],
+          "device_power_W": 17.449297412431477,
+          "geometry": {
+            "base_length_m": 0.08099197532160482,
+            "base_thickness_m": 0.004112578190442571,
+            "base_width_m": 0.06462391382662835,
+            "fin_count": 11,
+            "fin_height_m": 0.04517684721720107,
+            "fin_thickness_m": 0.002025704984332154,
+            "k_W_per_m_K": 209.0
+          },
+          "geometry_note": "Stage A knee candidate A-001 (Al-6063-T5, forced cooling); two TO-247 footprints at the model's fixed positions; film coefficient is the Stage A correlation value, not a CFD result",
+          "geometry_source": "Stage A knee candidate A-001 (Al-6063-T5, forced cooling)",
+          "h_W_per_m2_K": 31.13473816096437,
+          "summary_path": "${RUN_DIR}/tasks/fem-heatsink/fem/summary.json"
+        }
+      }
+    },
+    "set": [
+      {
+        "path": "thermal",
+        "value": {
+          "ambient_temperature": {
+            "unit": "K",
+            "value": 313.15
+          },
+          "description": "Analytical shared-sink estimate: hottest junction of the secondary bridge on 'liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm' with 4 devices per sink; total_loss = all semiconductor losses at the evaluation Tj; thermal_resistance = hottest device junction-to-fluid path. Not a CFD/FEM/measured value.",
+          "evidence_refs": [
+            "evidence.fem-heatsink-4e6680",
+            "evidence.reference-designs",
+            "evidence.specification",
+            "evidence.thermal-cooling-4e6680"
+          ],
+          "junction_temperature": {
+            "unit": "K",
+            "value": 336.19346703351647
+          },
+          "thermal_resistance": {
+            "unit": "K/W",
+            "value": 0.11911780150485785
+          },
+          "total_loss": {
+            "unit": "W",
+            "value": 105.97540283552107
+          }
+        }
+      }
+    ],
+    "updated_at": "2026-12-14T14:24:36Z"
+  },
+  "status": "completed",
+  "task_id": "fem-heatsink",
+  "task_version": "0.1.0",
+  "tool": {
+    "id": "tool.elmer",
+    "name": "Elmer FEM (ElmerGrid/ElmerSolver) with Gmsh meshing",
+    "version": "26.2"
+  },
+  "verification": {
+    "R_th_fem_vs_analytical_relative": 0.08518288297192093,
+    "checks_passed": true,
+    "convergence": [
+      {
+        "elements": 36578,
+        "h_m": 0.003038557476,
+        "level": 0,
+        "nodes": 12048,
+        "value": 332.7091153767
+      },
+      {
+        "elements": 82173,
+        "h_m": 0.002025704984,
+        "level": 1,
+        "nodes": 25964,
+        "rel_change_vs_previous": 0.00018988393187979483,
+        "value": 332.7722914917
+      }
+    ],
+    "energy_balance_ok": true,
+    "status": "executed"
+  }
+}

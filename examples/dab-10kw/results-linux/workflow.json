@@ -361,7 +361,7 @@
         "requirements",
         "analytic-sps"
       ],
-      "description": "SPS digital control baseline (AIPE-Simulation-Skills control): discrete PI current loop and 2P2Z voltage loop designed on the cycle-averaged plant of the actual converter parameters, host closed-loop scenarios (soft start, load steps, input sag, protection latch), and a plant-law cross-check against executed ngspice Level 1 runs at three phase shifts.\n",
+      "description": "SPS digital control baseline (AIPE-Electrical-Design): discrete PI current loop and 2P2Z voltage loop designed on the cycle-averaged plant of the actual converter parameters, host closed-loop scenarios (soft start, load steps, input sag, protection latch), and a plant-law cross-check against executed ngspice Level 1 runs at three phase shifts.\n",
       "gate": "analytical",
       "id": "control-baseline",
       "inputs": {

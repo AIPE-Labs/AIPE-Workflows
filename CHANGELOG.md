@@ -3,6 +3,39 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
+## Unreleased
+
+### Added
+
+- **The Linux reference `examples/dab-10kw/results-linux` holds all thirteen tasks that CI executes** (was nine: the
+  FEM and CAD tasks were missing) **and is produced in CI.** New workflow `.github/workflows/reference.yml`: when
+  `tools/ci/reference-request.txt` changes in a push to a branch named `reference/**`, two jobs on separate runners
+  execute the DAB workflow; the first run is exported into the reference folder and committed, together with the
+  value-by-value comparison of the two runs, to that branch only, with the Actions token. The workflow has no other
+  trigger, never writes to main and never forces a push; a test checks these limits. `validate.yml` stays read-only.
+- Observed spread: 3 208 values in 13 tasks, identical in four CI runs on 2026-12-14 (two requests, two runners
+  each), FEM and CAD values included. No quantity has a tolerance above 1e-6. Two builds of the Elmer nightly package
+  (11 and 14 December) gave the same ten headline FEM quantities to ten digits; other images and solver builds were
+  not observed.
+- `aipe-workflows compare`: per-quantity tolerances from `tolerances.json` next to the reference (a tolerance or
+  `not_compared`, each with a reason; an entry that matches no output of the reference is an error, exit 2); the
+  report names the tolerance applied to each differing value. Before any value, the differences in recorded tool
+  versions, installed AIPE distributions and, where both runs have `ci-environment.json`, package builds and runner
+  image are listed. `--rel-tol` now defaults to the file's `default_rel_tol`, or 1e-3 without a file.
+- `tools/ci/record_ci_environment.py`: writes the package builds (ngspice, Elmer, Gmsh, FreeCAD) and the runner image
+  of a CI run into `RUN/ci-environment.json`.
+
+### Changed
+
+- CI compares every run with the thirteen-task reference at 1e-6; until now the four FEM and CAD tasks were checked
+  only through headline quantities against the Windows record. That check stays.
+- `aipe-workflows export` also leaves out the node, element and boundary tables of Elmer meshes (13 MB in the DAB
+  run); like all omitted files they are listed in `OMITTED.json` with size and SHA-256.
+- The CI setup (release checkouts, tools, installed packages) is one composite action,
+  `.github/actions/dab-environment`, used by `validate.yml` and `reference.yml`.
+- The nine-task Linux run of 2026-11-28 is replaced in the tree by the new reference; it remains in the history
+  (last at tag v0.4.0), and `examples/dab-10kw/comparison-windows-vs-linux` still describes that run.
+
 ## 0.4.0 — 2026-12-13
 
 Two things: how to start is declared in the manifest and checked in CI, and the DAB workflow is now executed against

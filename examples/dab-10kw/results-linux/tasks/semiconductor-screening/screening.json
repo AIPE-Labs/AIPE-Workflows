@@ -13,7 +13,7 @@
     "design_tj_limit": 398.15,
     "allow_extrapolation": false
   },
-  "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+  "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
   "switching_frequency": 100000.0,
   "bridges": [
     {
@@ -59,7 +59,7 @@
         ],
         "v_ds_max": 810.4858796121702,
         "waveform": null,
-        "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+        "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
         "summary_valid": true,
         "notes": []
       },
@@ -2350,7 +2350,7 @@
         ],
         "v_ds_max": 412.26036008061607,
         "waveform": null,
-        "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+        "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
         "summary_valid": true,
         "notes": []
       },

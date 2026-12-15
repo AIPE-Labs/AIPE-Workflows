@@ -1,0 +1,7 @@
+! ----- names for bodies -----
+$ heatsink = 1
+! ----- names for boundaries -----
+$ footprint_1 = 1
+$ footprint_2 = 2
+$ convective = 3
+$ bottom = 4

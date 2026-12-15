@@ -185,6 +185,30 @@
         "envelope_volume_m3": 9.509785937750022e-05,
         "volumetric_flow": 0.009408438108903348
       },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 1.2025554875288984,
+        "sink_to_fluid_K_per_W": 1.1723715589299073,
+        "volume_m3": 9.509785937750022e-05,
+        "mass_kg": 0.0874456161947565,
+        "pressure_drop_Pa": 30.303026309047894,
+        "fan_or_pump_power_W": 1.140416590164588,
+        "volumetric_flow_m3_per_s": 0.009408438108903348,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Gnielinski on the channel hydraulic diameter (Re_Dh >= 2300) with the mean-fluid caloric term 1/(2 m_dot c_p) added so the result is referenced to the inlet",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
+      },
       "warnings": []
     },
     {
@@ -228,6 +252,30 @@
         "mass_kg": 0.2782540764293634,
         "envelope_volume_m3": 0.0002579817611765843,
         "volumetric_flow": 0.006398004819063193
+      },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.4405342816449764,
+        "sink_to_fluid_K_per_W": 0.4096563029894782,
+        "volume_m3": 0.0002579817611765843,
+        "mass_kg": 0.2782540764293634,
+        "pressure_drop_Pa": 11.484993716859252,
+        "fan_or_pump_power_W": 0.2939241805895039,
+        "volumetric_flow_m3_per_s": 0.006398004819063193,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
       },
       "warnings": []
     },
@@ -273,6 +321,30 @@
         "envelope_volume_m3": 0.00027071784556039163,
         "volumetric_flow": 0.010360420986987263
       },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.3527960828492226,
+        "sink_to_fluid_K_per_W": 0.3190610184450047,
+        "volume_m3": 0.00027071784556039163,
+        "mass_kg": 0.2976313903980268,
+        "pressure_drop_Pa": 25.306272314474313,
+        "fan_or_pump_power_W": 1.0487345391571776,
+        "volumetric_flow_m3_per_s": 0.010360420986987263,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
+      },
       "warnings": []
     },
     {
@@ -316,6 +388,30 @@
         "mass_kg": 0.36346781450761984,
         "envelope_volume_m3": 0.0005214620798410277,
         "volumetric_flow": 0.003001432856702068
+      },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 1.1175459132015326,
+        "sink_to_fluid_K_per_W": 1.0818711819542846,
+        "volume_m3": 0.0005214620798410277,
+        "mass_kg": 0.36346781450761984,
+        "pressure_drop_Pa": 0.2690896808165012,
+        "fan_or_pump_power_W": 0.0032306184376084753,
+        "volumetric_flow_m3_per_s": 0.003001432856702068,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
       },
       "warnings": []
     },
@@ -361,6 +457,30 @@
         "envelope_volume_m3": 0.0005150210141326854,
         "volumetric_flow": 0.003411236796783672
       },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.4300102207078409,
+        "sink_to_fluid_K_per_W": 0.39312762407258994,
+        "volume_m3": 0.0005150210141326854,
+        "mass_kg": 0.539023752503657,
+        "pressure_drop_Pa": 1.5104925781256913,
+        "fan_or_pump_power_W": 0.02061059145508397,
+        "volumetric_flow_m3_per_s": 0.003411236796783672,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
+      },
       "warnings": []
     },
     {
@@ -404,6 +524,30 @@
         "mass_kg": 0.5669413432263598,
         "envelope_volume_m3": 0.000517679273305244,
         "volumetric_flow": 0.003512608734689231
+      },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.40596038642885673,
+        "sink_to_fluid_K_per_W": 0.3691678863272006,
+        "volume_m3": 0.000517679273305244,
+        "mass_kg": 0.5669413432263598,
+        "pressure_drop_Pa": 1.77579356837292,
+        "fan_or_pump_power_W": 0.024950671997086706,
+        "volumetric_flow_m3_per_s": 0.003512608734689231,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
       },
       "warnings": []
     },
@@ -449,6 +593,30 @@
         "envelope_volume_m3": 0.000794607514652063,
         "volumetric_flow": 0.0061104529200645295
       },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.26756706551673254,
+        "sink_to_fluid_K_per_W": 0.23119918403447728,
+        "volume_m3": 0.000794607514652063,
+        "mass_kg": 0.9009228390224799,
+        "pressure_drop_Pa": 4.674325591071287,
+        "fan_or_pump_power_W": 0.1142489858291756,
+        "volumetric_flow_m3_per_s": 0.0061104529200645295,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
+      },
       "warnings": []
     },
     {
@@ -492,6 +660,30 @@
         "mass_kg": 1.327960409184956,
         "envelope_volume_m3": 0.001091468448528146,
         "volumetric_flow": 0.014741168951120577
+      },
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.16961533265040113,
+        "sink_to_fluid_K_per_W": 0.13443294190116317,
+        "volume_m3": 0.001091468448528146,
+        "mass_kg": 1.327960409184956,
+        "pressure_drop_Pa": 20.54327343907923,
+        "fan_or_pump_power_W": 1.211327458298139,
+        "volumetric_flow_m3_per_s": 0.014741168951120577,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
       },
       "warnings": []
     }

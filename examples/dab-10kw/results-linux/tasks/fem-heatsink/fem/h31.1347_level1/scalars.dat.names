@@ -1,0 +1,17 @@
+Metadata for SaveScalars file: ./scalars.dat
+Elmer version: 26.2
+Elmer compilation date: 2026-12-14
+Solver input file: case.sif
+File started at: 2026/12/14 14:24:35
+ 
+Variables in columns of matrix: 
+   1: max: temperature
+   2: min: temperature
+   3: boundary int: temperature over bc 1
+   4: area: temperature over bc 1
+   5: boundary int: temperature over bc 2
+   6: area: temperature over bc 2
+   7: boundary int: temperature over bc 3
+   8: area: temperature over bc 3
+   9: boundary max: temperature over bc fp1 side
+  10: boundary max: temperature over bc fp2 side

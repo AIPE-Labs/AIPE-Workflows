@@ -4,4 +4,4 @@
 | 22.5 | 10000.0 | 9995.3 | -0.047 | 10000.9 | +0.009 | 13.678 | 13.680 | +0.019 | 22.500 | steady_state |
 | 35 | 14321.0 | 14314.5 | -0.045 | 14326.7 | +0.040 | 20.732 | 20.735 | +0.016 | 34.999 | steady_state |
 
-ngspice 42 on Linux 6.18.44-fc-v880 x86_64; cycles = 12, t_max = T/200; ngspice Level 1: ideal switches with Ron = 1 mOhm, antiparallel diodes, r_series_p = 20 mOhm, L_m = 1 mH, stiff voltage-source ports; the control plant is lossless.
+ngspice 42 on Linux 7.0.0-1018-aws x86_64; cycles = 12, t_max = T/200; ngspice Level 1: ideal switches with Ron = 1 mOhm, antiparallel diodes, r_series_p = 20 mOhm, L_m = 1 mH, stiff voltage-source ports; the control plant is lossless.

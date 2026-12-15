@@ -5,7 +5,7 @@
       "description": "Initial Engineering State built from the specification",
       "media_type": "application/json",
       "role": "engineering_state",
-      "sha256": "9aefaa2140f5f351d6f5826e802c4de1b375605f111b140381ba48b08966fa2d",
+      "sha256": "0b57cb69827e7d0faa89feb1614adf771cae00e315f842f5580d45ac515f1ba6",
       "uri": "tasks/requirements/initial-state.json"
     }
   ],
@@ -13,9 +13,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "assumption",
-  "finished_at": "2026-11-28T20:35:22Z",
+  "finished_at": "2026-12-14T14:23:12Z",
   "gate": "software",
-  "input_hash": "b22cfe871987fb05f118f2a8994ef95e1a5bce69779c0cab11bb2b103dae8620",
+  "input_hash": "90b072e97824ede6b3f93828c1729d1a144dfa1cba2f3ed901f4af525f1723b4",
   "inputs": {
     "specification_sha256": "25d9a4d948063a10f927fd4f507460f3c5e75cc98b778f8f72a67f1216710583"
   },
@@ -102,8 +102,8 @@
     "state_id": "aipe.workflow.dab-10kw-benchmark"
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "472f575da1c7ae7ca3e3675e033b54a18461915144393219f27339c65f90a1fb",
-  "started_at": "2026-11-28T20:35:22Z",
+  "source_state_sha256": "52777caeec076c00c40b2d6ce542c9f0206e80ac1a5161627e4aa75d005fa4af",
+  "started_at": "2026-12-14T14:23:12Z",
   "state_proposal": {},
   "status": "completed",
   "task_id": "requirements",

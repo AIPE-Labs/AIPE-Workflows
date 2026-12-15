@@ -1,0 +1,8 @@
+# A change to this file, pushed to a branch named reference/<something>, asks CI to produce the Linux reference again
+# (.github/workflows/reference.yml): two runs of the DAB workflow on separate runners; the first is exported to
+# examples/dab-10kw/results-linux, the value-by-value comparison of the two goes to
+# examples/dab-10kw/results-linux/two-run-spread/, and both are committed to that branch. Nothing is written to main;
+# the branch reaches main through a pull request like any other change.
+# One line per request: date, reason.
+2026-12-14  first reference with all thirteen tasks that CI executes (was nine: the FEM and CAD tasks were missing)
+2026-12-14  again without the Elmer mesh tables (13 MB): `export` now leaves them out and lists them with their SHA-256

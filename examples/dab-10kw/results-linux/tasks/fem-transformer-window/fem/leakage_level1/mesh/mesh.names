@@ -1,0 +1,11 @@
+! ----- names for bodies -----
+$ core = 1
+$ air = 2
+$ pri0_r = 3
+$ pri0_l = 4
+$ sec0_r = 5
+$ sec0_l = 6
+$ pri1_r = 7
+$ pri1_l = 8
+! ----- names for boundaries -----
+$ outer = 1

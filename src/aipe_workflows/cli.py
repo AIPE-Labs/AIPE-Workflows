@@ -148,8 +148,10 @@ def describe() -> dict:
             command("aipe-workflows verify RUN --core CORE", "rebuild the gate ledger, re-hash every artifact, re-validate the final state",
                     {"0": "no problem found", "1": "an artifact is missing or changed, or the state is invalid"}, writes="RUN/verification.json",
                     checkout="AIPE-Core for the state validation; without it only gates and hashes are checked"),
-            command("aipe-workflows compare REFERENCE CANDIDATE --rel-tol X --out DIR", "every task output of two runs, value by value",
-                    {"0": "all values within the tolerance", "3": "at least one value outside the tolerance"}, writes="DIR/comparison.{json,md} with --out"),
+            command("aipe-workflows compare REFERENCE CANDIDATE --rel-tol X --out DIR", "every task output of two runs, value by value; quantities listed in "
+                    "REFERENCE/tolerances.json have their own tolerance and reason; differing tool versions are reported first",
+                    {"0": "all values within the tolerance", "3": "at least one value outside the tolerance",
+                     "2": "the tolerance file is malformed or lists a quantity the reference does not have"}, writes="DIR/comparison.{json,md} with --out"),
             command("aipe-workflows report RUN", "assemble report.json, report.md and report.html from a run", {"0": "written"}, writes="RUN/report/"),
             command("aipe-workflows export RUN DEST", "copy a run without bulk solver data; omitted files are listed with SHA-256", {"0": "written"}, writes="DEST"),
             command("aipe-workflows iterate RUN --set PATH=VALUE --reason TEXT", "derive a child run with changed inputs and re-execute what the change invalidates",
@@ -365,15 +367,21 @@ def cmd_reconcile(args: argparse.Namespace) -> int:
 
 def cmd_compare(args: argparse.Namespace) -> int:
     """Value-by-value comparison of the task outputs of two runs; exit 3 when a value is outside the tolerance."""
-    from .comparison import compare_runs, render_markdown
+    from .comparison import ToleranceError, compare_runs, render_markdown
 
-    result = compare_runs(args.reference, args.candidate, rel_tol=args.rel_tol)
+    try:
+        result = compare_runs(args.reference, args.candidate, rel_tol=args.rel_tol,
+                              tolerances=False if args.no_tolerances else args.tolerances)
+    except ToleranceError as exc:
+        print(f"tolerance file: {exc}", file=sys.stderr)
+        return 2
     if args.out:
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
         (out / "comparison.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
         (out / "comparison.md").write_text(render_markdown(result, top=args.top), encoding="utf-8")
-    print(json.dumps(result if args.json else {**{k: result[k] for k in ("reference", "candidate", "rel_tol", "summary")},
+    print(json.dumps(result if args.json else {**{k: result[k] for k in ("reference", "candidate", "rel_tol", "environment_differences", "summary")},
+                                               "tolerance_file": result["tolerances"]["file"],
                                                "tasks": {k: {kk: v[kk] for kk in ("compared", "identical", "differing", "outside_tolerance", "max_rel_diff")}
                                                          for k, v in result["tasks"].items() if v["status"] == "compared"}}, indent=2, default=str))
     return 3 if result["summary"]["values_outside_tolerance"] else 0
@@ -472,7 +480,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     p = sub.add_parser("compare", help="compare the task outputs of two runs value by value (reference first); exit 3 when values are outside the tolerance")
     p.add_argument("reference", help="run directory or flat evidence directory (<task>/envelope.json)")
     p.add_argument("candidate", help="run directory or flat evidence directory")
-    p.add_argument("--rel-tol", type=float, default=1e-3, help="relative tolerance per value (default 1e-3)")
+    p.add_argument("--rel-tol", type=float, default=None, help="relative tolerance for every value that the tolerance file does not list "
+                                                               "(default: the file's default_rel_tol, or 1e-3 without a file)")
+    p.add_argument("--tolerances", help="tolerance file with per-quantity tolerances and their reasons (default: REFERENCE/tolerances.json if present)")
+    p.add_argument("--no-tolerances", action="store_true", help="ignore REFERENCE/tolerances.json: one tolerance for every value")
     p.add_argument("--top", type=int, default=15, help="differing values listed per task in comparison.md")
     p.add_argument("--out", help="directory for comparison.json and comparison.md")
     p.add_argument("--json", action="store_true", help="print the full result instead of the summary")

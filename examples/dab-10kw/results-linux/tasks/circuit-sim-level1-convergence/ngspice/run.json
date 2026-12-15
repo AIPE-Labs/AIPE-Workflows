@@ -1,8 +1,8 @@
 {
-  "dataset_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
-  "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+  "dataset_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+  "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
   "messages": [],
-  "netlist_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
+  "netlist_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
   "run": {
     "command": [
       "/usr/bin/ngspice",
@@ -13,36 +13,36 @@
       "circuit.log",
       "circuit.cir"
     ],
-    "dataset_file_sha256": "91a3dbcba39877d177b03d950940c60b776bed73b6c5653d4a973bce31bb33f8",
-    "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
-    "duration_s": 0.2190358309999283,
+    "dataset_file_sha256": "be44bc33232f3fa0e3bdec2f1dc06ffa450323cb119cf2759ebccad092061cd1",
+    "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
+    "duration_s": 0.1669333300000062,
     "errors": [],
-    "finished_at": "2026-11-28T20:35:24Z",
-    "log_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
+    "finished_at": "2026-12-14T14:23:15Z",
+    "log_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
     "n_points": 26827,
-    "netlist_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
-    "netlist_sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
+    "netlist_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.cir",
+    "netlist_sha256": "7089405f8b5b3442c35febf02c896ba2c7d51b8f2f048ab712aeffeeb6fbba5f",
     "ngspice_path": "/usr/bin/ngspice",
     "ngspice_version": "42",
-    "platform": "Linux 6.18.44-fc-v880 x86_64",
+    "platform": "Linux 7.0.0-1018-aws x86_64",
     "producer": {
-      "id": "aipe.simulation-skills.dab",
-      "version": "0.2.1"
+      "id": "aipe.electrical-design.dab",
+      "version": "0.6.0"
     },
-    "raw_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.raw",
-    "raw_sha256": "f8a8cfc269bd98fdbdb05f927144dbdabdad00af1a663416d1308532de7983c6",
+    "raw_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/circuit.raw",
+    "raw_sha256": "7e102c38226d2a0bde507cc568fac9d91f9cdbf320d48d299b399752461dcb51",
     "returncode": 0,
-    "started_at": "2026-11-28T20:35:24Z",
+    "started_at": "2026-12-14T14:23:15Z",
     "stdout_tail": "******\n** ngspice-42 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2023, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n** Creation Date: Sun Mar 31 20:15:14 UTC 2024\n******\n\nBatch mode\n\nSimulation output goes to rawfile: circuit.raw\nComments and warnings go to log-file: circuit.log\n\n",
     "succeeded": true,
     "timed_out": false,
     "warnings": [
       "Comments and warnings go to log-file: circuit.log"
     ],
-    "workdir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice"
+    "workdir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice"
   },
-  "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice",
-  "spec_sha256": "0d86a47688f492e8fcfe69c9b127e7651556fe6d1a99cdb8f5276bcab9eec696",
+  "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice",
+  "spec_sha256": "c0eee15f542eb26cc689f19270fab3ad7f18ec125ecfe719c698cfd17407423a",
   "status": "steady_state",
   "succeeded": true,
   "summary": {
@@ -190,7 +190,7 @@
       "switch_current": "positive = drain-to-source conduction",
       "time_origin": "centre of primary positive half-cycle (S1, S4 on)"
     },
-    "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+    "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
     "energy_balance": {
       "note": "p_switches_from_waveforms is the measured average of v_ds*i per switch pair (channel, diode and Coss branch); p_switch_on_resistance_estimate is i_rms^2*Ron for comparison; remaining unaccounted power is ESR/damping/source resistance",
       "p_capacitor_energy_change": {},
@@ -334,11 +334,11 @@
       "power_flow_direction": "port1_to_port2"
     },
     "run": {
-      "dataset": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
-      "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+      "dataset": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+      "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
       "n_warnings": 1,
-      "netlist_sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
-      "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice",
+      "netlist_sha256": "7089405f8b5b3442c35febf02c896ba2c7d51b8f2f048ab712aeffeeb6fbba5f",
+      "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice",
       "solver": "42",
       "warnings": [
         "Comments and warnings go to log-file: circuit.log"
@@ -419,7 +419,7 @@
         "value": 565.711815179087
       }
     },
-    "spec_sha256": "0d86a47688f492e8fcfe69c9b127e7651556fe6d1a99cdb8f5276bcab9eec696",
+    "spec_sha256": "c0eee15f542eb26cc689f19270fab3ad7f18ec125ecfe719c698cfd17407423a",
     "status": "steady_state",
     "steady_state": {
       "converged_from_cycle": 1,
@@ -1391,6 +1391,6 @@
       "S8": true
     }
   },
-  "summary_path": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/summary.json",
+  "summary_path": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/summary.json",
   "valid": true
 }

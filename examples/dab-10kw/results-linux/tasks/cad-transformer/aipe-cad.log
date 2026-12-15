@@ -1,0 +1,64 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/bin/aipe-cad build transformer /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/transformer.params.json --out-dir /home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad --name dab_transformer --timeout 900.0
+
+{
+  "status": "ok",
+  "kind": "transformer",
+  "name": "dab_transformer",
+  "files": {
+    "fcstd": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/dab_transformer.FCStd",
+    "step": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/dab_transformer.step",
+    "step_keepouts": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/dab_transformer.keepouts.step",
+    "checks": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/dab_transformer.checks.json",
+    "render_png": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/renders/dab_transformer.png",
+    "metadata": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/dab_transformer.metadata.json"
+  },
+  "duration_s": 24.7,
+  "totals": {
+    "bbox_m": [
+      -0.04725,
+      -0.0345,
+      -0.036,
+      0.04725,
+      0.0345,
+      0.034
+    ],
+    "size_m": [
+      0.0945,
+      0.069,
+      0.07
+    ],
+    "volume_m3": 0.00019459435548931496,
+    "mass_kg": 0.8636961486694265,
+    "surface_area_m2": 0.1408207278421053,
+    "body_count": 16,
+    "mass_by_material_kg": {
+      "ferrite_n87": 0.5497804799999999,
+      "bobbin_pet_gf": 0.02150455824297392,
+      "copper": 0.2338614031483964,
+      "kapton": 0.006386644920727292,
+      "brass": 0.0007209955139988577,
+      "stainless_steel": 0.035456000000000015,
+      "aluminium_6063": 0.015986066843329955
+    }
+  },
+  "check_summary": {
+    "status": "review",
+    "interference_count": 0,
+    "allowed_overlap_count": 0,
+    "contact_count": 22,
+    "keepout_violation_count": 0,
+    "envelope_intrusion_count": 0,
+    "fit_failures": 0,
+    "clearance_pairs": {
+      "pass": 2,
+      "fail": 0,
+      "review": 1,
+      "no_bodies": 0
+    },
+    "unassigned_conductor_count": 0,
+    "bodies_checked": 16,
+    "note": "required clearance/creepage values are caller inputs; no standard compliance is asserted"
+  },
+  "warnings": []
+}
+

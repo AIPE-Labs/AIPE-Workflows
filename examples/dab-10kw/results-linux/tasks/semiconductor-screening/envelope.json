@@ -5,21 +5,21 @@
       "description": "device screening report (aipe_devices dab-screen)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "d1d53c5c62451e0cb31a6ee95cab98b7f81b24ba09deba1486e718b1ed917456",
+      "sha256": "010bd3cf34a1f2b5d360735fee01f2eb672d53cd9d6295e42adfc3f564ad7a37",
       "uri": "tasks/semiconductor-screening/screening.json"
     },
     {
       "description": "primary device loss evaluation (wolfspeed_c4ms047120k, S3)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "028eb01510d71ce7c92f4d7a42cd3a2111b0709d3a3f85e34fc78c11e2de4bc3",
+      "sha256": "b109d9f4726d9d145fa6d4cf887374826b47606fb32cfcaad0f83a96c5ea2a2b",
       "uri": "tasks/semiconductor-screening/losses-primary-S3.json"
     },
     {
       "description": "secondary device loss evaluation (wolfspeed_c3m0025065k, S8)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "afa832e4c8f2c00cff56a7a6e60a1456a3b81fcee635b149cc1d60f819c7a113",
+      "sha256": "403c9919d6a356094ddae8110bcd5fe988796cb1b1db9176da643b6f32d0c373",
       "uri": "tasks/semiconductor-screening/losses-secondary-S8.json"
     }
   ],
@@ -27,12 +27,12 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-11-28T20:35:43Z",
+  "finished_at": "2026-12-14T14:23:58Z",
   "gate": "analytical",
-  "input_hash": "e9eb5a08e4209b88b82c668a33384c4188ef40100c3091b18622f2375c5d1539",
+  "input_hash": "90b30545cfd696307bc954c6ec2e9d313be195ef4f9cd071de210daf81a6bdae",
   "inputs": {
     "ambient_K": 313.15,
-    "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+    "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
     "derating": 0.7,
     "gate_resistance_Ohm": [
       2.5,
@@ -47,10 +47,10 @@
   "model": {
     "id": "aipe-devices-dab-screening",
     "validity_range": "manufacturer PLECS loss tensors (tier A) and datasheet points scaled linearly in V and I (tier B); no Coss/Eoss data, ZVS by current condition only; no measured evidence",
-    "version": "3.2.0"
+    "version": "3.4.1"
   },
   "outputs": {
-    "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+    "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
     "junction_temperature_K": 398.15,
     "notes": [
       "Confidence tiers are never interleaved in the ranking; datasheet-point estimates (tier B) are flagged and not comparable with canonical tensor evaluations (tier A).",
@@ -1329,8 +1329,8 @@
     }
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "005237e943ea4082b9c215cbd77ca16c7b2d9c3c53675c46df013afc8e93cd75",
-  "started_at": "2026-11-28T20:35:42Z",
+  "source_state_sha256": "03de21ee4ef50df95a9c59cd1bf2c7c5de4460590d53efda56ddc5f407004a7e",
+  "started_at": "2026-12-14T14:23:58Z",
   "state_proposal": {
     "append": [
       {
@@ -1338,7 +1338,7 @@
         "value": {
           "database_ref": "urn:aipe:semiconductor:wolfspeed_c4ms047120k",
           "evidence_refs": [
-            "evidence.semiconductor-screening-1c932b"
+            "evidence.semiconductor-screening-4e6680"
           ],
           "extensions": {
             "aipe.workflows.dab": {
@@ -1370,7 +1370,7 @@
         "value": {
           "database_ref": "urn:aipe:semiconductor:wolfspeed_c3m0025065k",
           "evidence_refs": [
-            "evidence.semiconductor-screening-1c932b"
+            "evidence.semiconductor-screening-4e6680"
           ],
           "extensions": {
             "aipe.workflows.dab": {
@@ -1402,9 +1402,9 @@
         "value": {
           "description": "Devices found for both bridges within derating, current margin and junction-temperature headroom; losses evaluated from manufacturer data on the executed waveforms.",
           "evidence_refs": [
-            "evidence.semiconductor-screening-1c932b"
+            "evidence.semiconductor-screening-4e6680"
           ],
-          "id": "check.semiconductor-screening-1c932b",
+          "id": "check.semiconductor-screening-4e6680",
           "kind": "analytical",
           "status": "pass"
         }
@@ -1416,38 +1416,38 @@
           {
             "description": "device screening report (aipe_devices dab-screen)",
             "media_type": "application/json",
-            "sha256": "d1d53c5c62451e0cb31a6ee95cab98b7f81b24ba09deba1486e718b1ed917456",
+            "sha256": "010bd3cf34a1f2b5d360735fee01f2eb672d53cd9d6295e42adfc3f564ad7a37",
             "uri": "tasks/semiconductor-screening/screening.json"
           },
           {
             "description": "primary device loss evaluation (wolfspeed_c4ms047120k, S3)",
             "media_type": "application/json",
-            "sha256": "028eb01510d71ce7c92f4d7a42cd3a2111b0709d3a3f85e34fc78c11e2de4bc3",
+            "sha256": "b109d9f4726d9d145fa6d4cf887374826b47606fb32cfcaad0f83a96c5ea2a2b",
             "uri": "tasks/semiconductor-screening/losses-primary-S3.json"
           },
           {
             "description": "secondary device loss evaluation (wolfspeed_c3m0025065k, S8)",
             "media_type": "application/json",
-            "sha256": "afa832e4c8f2c00cff56a7a6e60a1456a3b81fcee635b149cc1d60f819c7a113",
+            "sha256": "403c9919d6a356094ddae8110bcd5fe988796cb1b1db9176da643b6f32d0c373",
             "uri": "tasks/semiconductor-screening/losses-secondary-S8.json"
           }
         ],
-        "description": "Device screening on the executed Level 2 waveform stresses (dataset sha256 0ba7710b928c...): primary C4MS047120K (9.04 W per device at Tj = 398 K); secondary C3M0025065K (17.45 W per device at Tj = 398 K). Ranking by confidence tier then estimated loss; package preference 'discrete'. Manufacturer PLECS/datasheet data only; no laboratory measurement.",
-        "id": "evidence.semiconductor-screening-1c932b",
+        "description": "Device screening on the executed Level 2 waveform stresses (dataset sha256 b52684138392...): primary C4MS047120K (9.04 W per device at Tj = 398 K); secondary C3M0025065K (17.45 W per device at Tj = 398 K). Ranking by confidence tier then estimated loss; package preference 'discrete'. Manufacturer PLECS/datasheet data only; no laboratory measurement.",
+        "id": "evidence.semiconductor-screening-4e6680",
         "kind": "analytical",
         "provenance": {
           "activity": "Screen canonical and candidate SiC devices against derating, current margin, ZVS condition and junction headroom; evaluate losses of the selected devices on the sampled waveforms.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.2.0"
+            "version": "0.4.0"
           },
-          "created_at": "2026-11-28T20:35:42Z",
+          "created_at": "2026-12-14T14:23:58Z",
           "inputs": [
             "evidence.specification"
           ],
           "tool": {
             "id": "aipe.semiconductor-database.dab-screening",
-            "version": "3.2.0"
+            "version": "3.4.1"
           }
         },
         "review_status": "unreviewed",
@@ -1461,7 +1461,7 @@
     "extensions": {
       "aipe.workflows.dab": {
         "semiconductor_screening": {
-          "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+          "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
           "junction_temperature_K": 398.15,
           "preferred_integration": "discrete",
           "primary_device_id": "wolfspeed_c4ms047120k",
@@ -2083,7 +2083,7 @@
         }
       }
     },
-    "updated_at": "2026-11-28T20:35:45Z"
+    "updated_at": "2026-12-14T14:23:59Z"
   },
   "status": "completed",
   "task_id": "semiconductor-screening",
@@ -2091,7 +2091,7 @@
   "tool": {
     "id": "aipe.semiconductor-database.dab-screening",
     "name": "aipe_devices",
-    "version": "3.2.0"
+    "version": "3.4.1"
   },
   "verification": {
     "loss_evaluation_complete": true,

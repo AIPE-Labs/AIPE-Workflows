@@ -143,7 +143,7 @@
     "switch_current": "positive = drain-to-source conduction",
     "time_origin": "centre of primary positive half-cycle (S1, S4 on)"
   },
-  "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+  "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
   "energy_balance": {
     "note": "p_switches_from_waveforms is the measured average of v_ds*i per switch pair (channel, diode and Coss branch); p_switch_on_resistance_estimate is i_rms^2*Ron for comparison; remaining unaccounted power is ESR/damping/source resistance",
     "p_capacitor_energy_change": {
@@ -296,11 +296,11 @@
     "power_flow_direction": "port1_to_port2"
   },
   "run": {
-    "dataset": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level2/ngspice/waveforms.h5",
-    "dataset_sha256": "0ba7710b928cc2e6fb924ad991a5acbd5e7377f68cde89cd1fae6011172a21c0",
+    "dataset": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level2/ngspice/waveforms.h5",
+    "dataset_sha256": "b52684138392e68f0614cc19f784300eeeec552e51fb3c6a16ffdfe698f34b80",
     "n_warnings": 1,
-    "netlist_sha256": "da56a34b15b5106978c78c98ef73369007935953d266986edea85468f4228dd5",
-    "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level2/ngspice",
+    "netlist_sha256": "d8913cdbd7ac985197f1d0457220e0c742f077c31d191c6a8a4d381dde7f690c",
+    "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level2/ngspice",
     "solver": "42",
     "warnings": [
       "Comments and warnings go to log-file: circuit.log"
@@ -381,7 +381,7 @@
       "value": 554.6391935059648
     }
   },
-  "spec_sha256": "fd02137d93835982b512fab509f1b68572bebdeafa92a3b37359af47ce9f0d4a",
+  "spec_sha256": "bee393a8362fc00f63fa031af179711a071263b871a50deffd6a236e2434fc75",
   "status": "steady_state",
   "steady_state": {
     "converged_from_cycle": 2,

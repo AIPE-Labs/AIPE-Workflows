@@ -143,7 +143,7 @@
     "switch_current": "positive = drain-to-source conduction",
     "time_origin": "centre of primary positive half-cycle (S1, S4 on)"
   },
-  "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+  "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
   "energy_balance": {
     "note": "p_switches_from_waveforms is the measured average of v_ds*i per switch pair (channel, diode and Coss branch); p_switch_on_resistance_estimate is i_rms^2*Ron for comparison; remaining unaccounted power is ESR/damping/source resistance",
     "p_capacitor_energy_change": {},
@@ -287,11 +287,11 @@
     "power_flow_direction": "port1_to_port2"
   },
   "run": {
-    "dataset": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
-    "dataset_sha256": "42667e2f27be90bc18a387ce21e3c4bf4695db34e84411f0affb67d4e78422d4",
+    "dataset": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
+    "dataset_sha256": "638e52ad218be530ce92a95599f8f16d284773a2913374fc0aeb04520956c4a7",
     "n_warnings": 1,
-    "netlist_sha256": "6fcd793f147c82b92f1aa68a46ca793143ce1539283b72323c69b954120ecf11",
-    "run_dir": "/tmp/claude-0/-home-user-AIPE-Workflows/fb8a335d-2e19-5c91-a7dd-4a0ff252083f/scratchpad/ws/ci/run/tasks/circuit-sim-level1-convergence/ngspice",
+    "netlist_sha256": "7089405f8b5b3442c35febf02c896ba2c7d51b8f2f048ab712aeffeeb6fbba5f",
+    "run_dir": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/circuit-sim-level1-convergence/ngspice",
     "solver": "42",
     "warnings": [
       "Comments and warnings go to log-file: circuit.log"
@@ -372,7 +372,7 @@
       "value": 565.711815179087
     }
   },
-  "spec_sha256": "0d86a47688f492e8fcfe69c9b127e7651556fe6d1a99cdb8f5276bcab9eec696",
+  "spec_sha256": "c0eee15f542eb26cc689f19270fab3ad7f18ec125ecfe719c698cfd17407423a",
   "status": "steady_state",
   "steady_state": {
     "converged_from_cycle": 1,

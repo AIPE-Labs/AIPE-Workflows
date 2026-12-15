@@ -295,7 +295,32 @@
         }
       ],
       "all_within_design_limit": true,
-      "all_within_absolute_limit": true
+      "all_within_absolute_limit": true,
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.5199850923267263,
+        "sink_to_fluid_K_per_W": 0.47563136372449244,
+        "volume_m3": 0.0035200000000000006,
+        "mass_kg": 2.5920000000000005,
+        "pressure_drop_Pa": null,
+        "fan_or_pump_power_W": 0.0,
+        "volumetric_flow_m3_per_s": null,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {
+          "pressure_drop_Pa": "not applicable: buoyancy-driven flow"
+        }
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "natural convection: Bar-Cohen & Rohsenow composite for vertical isothermal parallel plates (laminar, b << L, open channel ends); fins vertical, base vertical; air at film temperature",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
+      }
     },
     {
       "option_name": "forced-air-Al-100x100x46-2-fans",
@@ -502,7 +527,31 @@
         }
       ],
       "all_within_design_limit": true,
-      "all_within_absolute_limit": true
+      "all_within_absolute_limit": true,
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.2088520388530292,
+        "sink_to_fluid_K_per_W": 0.1745097029016697,
+        "volume_m3": 0.000568,
+        "mass_kg": 0.5784,
+        "pressure_drop_Pa": 27.973767146592856,
+        "fan_or_pump_power_W": 1.4334310086780602,
+        "volumetric_flow_m3_per_s": 0.01281049314136306,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "forced convection: Teertstra-Yovanovich-Culham composite (developing laminar flow between parallel plates, h referenced to inlet temperature); fully ducted flow, no bypass",
+          "pressure drop: Kays & London contraction/expansion asymptotes plus Muzychka-Yovanovich developing laminar friction (Petukhov when turbulent); fan power = Q dp / eta_fan",
+          "fin efficiency: straight rectangular fin, perimeter 2(L + t), tip 'adiabatic'",
+          "base: 1-D conduction plus Lee-Song-Au-Moran spreading per footprint (power-weighted base cells); uniform base heating when no sources are given"
+        ],
+        "out_of_range": [],
+        "notes": []
+      }
     },
     {
       "option_name": "liquid-cold-plate-Al-100x100-16-minichannels-water-2lpm",
@@ -688,7 +737,32 @@
         }
       ],
       "all_within_design_limit": true,
-      "all_within_absolute_limit": true
+      "all_within_absolute_limit": true,
+      "optimiser_outputs": {
+        "thermal_resistance_K_per_W": 0.11913671828223113,
+        "sink_to_fluid_K_per_W": 0.07738554047863827,
+        "volume_m3": 0.00012000000000000003,
+        "mass_kg": 0.27012969457642444,
+        "pressure_drop_Pa": 43.52125198741441,
+        "fan_or_pump_power_W": 0.004835694665268268,
+        "volumetric_flow_m3_per_s": 3.3333333333333335e-05,
+        "cost": null,
+        "cost_note": "not modelled: aipe_thermal has no cost model; an optimiser must take cost from elsewhere",
+        "notes": {}
+      },
+      "validity_report": {
+        "inside_stated_ranges": true,
+        "assessed": true,
+        "statements": [
+          "cold plate: fully developed laminar Shah-London Nusselt (uniform heat flux), Re_Dh < 2300; entrance enhancement neglected (conservative); Muzychka-Yovanovich developing friction",
+          "cold plate: single-phase coolant, uniform flow split between channels, lid adiabatic, properties at the mean coolant temperature; resistance referenced to the coolant inlet (caloric term 1/(2 m_dot c_p))",
+          "cold plate: 1-D base conduction plus Lee-Song-Au-Moran spreading per footprint cell"
+        ],
+        "out_of_range": [],
+        "notes": [
+          "external loop (pump, radiator, hoses) not included: inlet temperature is an assumption to be met by the loop"
+        ]
+      }
     }
   ],
   "method": "analytical correlations (aipe_thermal.heatsink correlation model + aipe_thermal.cooling cold-plate model) -> shared-sink network",

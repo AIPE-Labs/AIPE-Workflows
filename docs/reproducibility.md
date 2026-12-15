@@ -2,24 +2,32 @@
 
 Three kinds of evidence exist for `examples/dab-10kw/specification.yaml`.
 
-| | Recorded on Windows | Linux reference, nine tasks | CI run, thirteen tasks |
+| | Recorded on Windows | Linux reference, thirteen tasks | CI run, thirteen tasks |
 | --- | --- | --- | --- |
 | Where | `examples/dab-10kw/results` | `examples/dab-10kw/results-linux` | artifact `dab-10kw-ci-evidence` of every CI run |
-| Date, machine | 2026-10-21, owner's Windows 11 workstation | 2026-11-28, clean Ubuntu 24.04 container | every push, GitHub `ubuntu-24.04` runner |
+| Date, machine | 2026-10-21, owner's Windows 11 workstation | 2026-12-14, GitHub `ubuntu-24.04` runner, produced by `reference.yml` | every push, GitHub `ubuntu-24.04` runner |
 | ngspice | 47 | 42 (apt) | 42 (apt) |
-| Gmsh / Elmer / FreeCAD | 4.15.2 / 9.0 / 1.1.4 | not installed | 4.15.2 (wheel) / ElmerCSC PPA nightly, reports 26.2 / 1.1.3 (conda-forge) |
+| Gmsh / Elmer / FreeCAD | 4.15.2 / 9.0 / 1.1.4 | as in CI; package builds in its `ci-environment.json` | 4.15.2 (wheel) / ElmerCSC PPA nightly, reports 26.2 / 1.1.3 (conda-forge) |
 | Specialist code | development checkouts, no tags | tagged releases | tagged releases, listed in `tools/ci/release-tags.json` |
-| Tasks with a result | 14 of 14 | 9 of 14 | 13 of 14 (PCB check not executed) |
+| Tasks with a result | 14 of 14 | 13 of 14 | 13 of 14 (PCB check not executed) |
 
 The first is evidence of what happened on one machine. The third is what anyone can repeat: the CI job in
 `.github/workflows/validate.yml` installs every capability from its tag and the tools from public package sources,
-runs the workflow, requires the nine tasks up to heat-sink screening to reproduce `results-linux` within 1e-6, and
-checks the FEM and CAD tasks against the Windows record (`tools/ci/check_dab_run.py`). The whole workflow takes about
+runs the workflow, requires all thirteen executed tasks to reproduce `results-linux` within 1e-6
+(`examples/dab-10kw/results-linux/tolerances.json` would name any quantity that needs more; it names none), and
+checks headline quantities against the Windows record within stated tolerances (`tools/ci/check_dab_run.py`). The whole workflow takes about
 90 seconds on the runner.
 
-There is no committed Linux reference for the FEM and CAD tasks. Elmer on the runner is a rolling nightly package
-that cannot be pinned, so a bit-for-bit reference would break without any change here; those tasks are judged within
-their own mesh-convergence spread instead, and the exact Elmer package version is recorded with each run.
+Since 2026-12-14 the Linux reference holds the FEM and CAD tasks as well, and it is produced in CI, not on a
+developer's machine: `.github/workflows/reference.yml` runs the workflow on two separate runners, exports the first
+run into `results-linux` and commits it with the comparison of the two (`results-linux/two-run-spread/`) to a
+`reference/...` branch, from where it reaches main through a pull request. The two runs, and the two of an earlier
+request on the same day, agree in all 3 208 output values, FEM and CAD included. Elmer on the runner is a rolling
+nightly package that cannot be pinned: two of its builds (11 and 14 December 2026) gave the same ten headline FEM
+quantities to ten digits, but a later build may not. Each run therefore records the package builds and the runner
+image (`ci-environment.json`), and `aipe-workflows compare` lists what differs there before it lists any value. If
+a solver update moves a value, the reference is produced again or the quantity gets a tolerance with the observed
+spread and its reason; no tolerance is set in advance.
 
 ## Repeating it
 
@@ -42,7 +50,7 @@ aipe-workflows run examples/dab-10kw/specification.yaml --registry ../releases/A
     --checkouts ../releases --core ../releases/AIPE-Core --run-dir ../run      # exit code 2: completed_with_blocked
 aipe-workflows verify ../run --core ../releases/AIPE-Core
 python tools/ci/check_dab_run.py ../run                                         # the acceptance check CI applies
-aipe-workflows compare examples/dab-10kw/results-linux ../run --rel-tol 1e-6    # exit 0 when it reproduces
+aipe-workflows compare examples/dab-10kw/results-linux ../run                   # exit 0 when it reproduces (tolerances.json: 1e-6)
 ```
 
 The run takes about one minute. Two consecutive runs in the same container gave identical values for all 2 911
