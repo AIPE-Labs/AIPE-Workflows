@@ -47,16 +47,16 @@ dependencies:
   - {id: aipe.magnetics-database, version: 0.1.x, optional: true}       # v0.5.0, aipe-magnetics-database 0.5.0 (catalogue data)
   - {id: aipe.field-simulation, version: 0.1.x, optional: true}         # v0.3.0, aipe-fieldsim 0.3.0
   - {id: aipe.cad-agent, version: 0.1.x, optional: true}                # v0.3.0, aipe-cad 0.3.0
-  - {id: aipe.pcb-agent, version: 0.1.x, optional: true}                # called by the pcb-erc-drc task; not executed in CI (see validation.limitations)
+  - {id: aipe.pcb-agent, version: 0.1.x, optional: true}                # v0.4.0, called through its `aipe-pcb` script from an environment of its own
 # Core 0.2 is used (states are validated by AIPE-Core v0.2.3); the states written are still Engineering State 0.1.0.
 compatibility: {core: 0.2.x, engineering_state: 0.1.x, integration: native}
 quickstart:
-  install: 'python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"'
+  install: 'python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.5.0"'
   requires:
     - python>=3.10
     - git (the package is installed from its release tag, not from PyPI)
     - 'only for `run`, not for install, self-test, describe or plan: the specialist packages, each installed from its release tag (docs/usage.md lists them; pip does not bring them with this package)'
-    - 'only for the circuit tasks of `run`: ngspice; for the field tasks: Gmsh (Python wheel) and Elmer FEM; for the CAD tasks: FreeCAD providing freecadcmd; for the PCB task: KiCad providing kicad-cli. A task whose tool is absent is reported as not executed'
+    - 'only for the circuit tasks of `run`: ngspice; for the field tasks: Gmsh (Python wheel) and Elmer FEM; for the CAD tasks: FreeCAD providing freecadcmd; for the PCB tasks: KiCad 10 and AIPE-PCB-Agent 0.4.0 or newer in an environment of its own (its `aipe-pcb` script on PATH or in AIPE_PCB_CLI). A task whose tool is absent is reported as not executed'
     - 'only for validating Engineering States during `run` and `verify`: a checkout of AIPE-Core (--core)'
   # self_test runs a built-in three-task graph through the engine in a temporary directory: no specialist, no tool, no network.
   self_test: aipe-workflows self-test
@@ -64,8 +64,8 @@ quickstart:
   # `aipe-workflows plan --example dab-10kw --json` shows which DAB tasks could run here (exit 2 while some cannot).
   first_command: aipe-workflows describe
   entry_points:
-    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/AGENTS.md'}
-    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/docs/usage.md'}
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.0/AGENTS.md'}
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.5.0/docs/usage.md'}
 tasks:
   - task: See which tasks of the 10 kW dual-active-bridge design workflow could run with what is installed, and why not
     capability: workflow-task-graph
@@ -104,7 +104,7 @@ tools:
     interfaces: [cli]
     platforms: [windows, linux, macos]
     url: https://www.kicad.org/
-    limitations: [Only kicad-cli presence and version are qualified here.]
+    limitations: ['Only kicad-cli presence and version are qualified by the doctor; boards are generated and checked by AIPE-PCB-Agent, which needs KiCad 10 with its Python (pcbnew, numpy).']
   - id: freecad
     name: FreeCAD
     capabilities: [environment-tool-qualification]
@@ -135,9 +135,10 @@ tools:
 connectors: []
 validation:
   status: tested
-  evidence: [tests/test_engine.py, tests/test_selftest.py, tests/test_compare.py, tests/test_adapter_mappings.py, .github/workflows/validate.yml, examples/dab-10kw/README.md, examples/dab-10kw/results-linux/report/report.md, examples/dab-10kw/results/report.md]
+  evidence: [tests/test_engine.py, tests/test_selftest.py, tests/test_pcb_boards.py, tests/test_compare.py, tests/test_adapter_mappings.py, .github/workflows/validate.yml, .github/workflows/pcb-boards.yml, examples/dab-10kw/README.md, examples/dab-10kw/results-linux/report/report.md, examples/dab-10kw/results/report.md]
   limitations:
-    - 'Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task is not executed in CI and is reported there as not executed: neither KiCad nor AIPE-PCB-Agent (released as v0.2.1 and v0.3.0) is installed on the CI runner, and the task checks three boards generated beforehand in an AIPE-PCB-Agent working copy rather than boards derived from this run''s design data, so executing it would not test this run. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), made against a working copy of AIPE-PCB-Agent before its first tag.'
+    - 'Continuous integration executes 15 of the 18 DAB tasks on a clean Linux runner against tagged releases on every push (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry, and two partial PCB builds with AIPE-PCB-Agent v0.4.0 and KiCad 10). A partial PCB build places the devices this run selected and runs ERC; it is not a board: nothing is routed and no DRC is run.'
+    - 'The three routed-board tasks are long-running (40 to 100 minutes per board), are not started by a normal run and are built in a weekly CI workflow. No board is clean yet: each has open connections, so its task fails with the counts and the cad_pcb gate is not passed. Only the bridge MOSFETs of the boards follow the run; track and pour widths, gate drive, spacing classes, heat sink and magnetics on the boards are AIPE-PCB-Agent''s requirement-file values. Routed-board results are not in the Linux reference and are not compared with stored values (the control board''s routing counts depend on machine speed).'
     - '`aipe-workflows self-test` exercises the engine alone on a built-in three-task graph (planning, execution, checkpoints, artifact hashes, gates, not-executed reporting, input change, run comparison). It calls no specialist capability and no circuit, field, CAD or PCB tool, validates no Engineering State against AIPE-Core unless a checkout is present, and shows nothing about any result of the DAB workflow.'
     - Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.
     - CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.

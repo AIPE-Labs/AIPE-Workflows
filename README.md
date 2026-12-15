@@ -2,7 +2,7 @@
 
 AIPE-Workflows is the system-level engineering workflow engine of the AIPE ecosystem. It runs a task graph in which
 every computation is done by a specialist AIPE repository behind a thin adapter (electrical, thermal and magnetics
-design, circuit and field simulation, device and magnetics data, CAD, and — not yet released — PCB), and it
+design, circuit and field simulation, device and magnetics data, CAD and PCB), and it
 records each result with provenance in the AIPE-Core Engineering State. It owns how the work is sequenced, checked
 and recorded, not what a specialist computes. The benchmark is a simulation-driven 10 kW dual active bridge
 (800 V → 400 V, 100 kHz, single phase shift).
@@ -11,13 +11,15 @@ and recorded, not what a specialist computes. The benchmark is a simulation-driv
 
 | | Tasks | Evidence |
 | --- | --- | --- |
-| Reproducible: clean Linux runner, every capability at a tagged release | 13 of 14: requirements, analytical SPS, ngspice Level 1 and Level 2 with a time-step check, control baseline, transformer design, device screening and losses, cooling comparison and heat-sink screening, window and heat-sink FEM (Gmsh + Elmer), transformer and heat-sink CAD (FreeCAD) | CI on every push; [how to repeat it and how it compares with the Windows record](docs/reproducibility.md) |
-| Recorded once, not reproduced | 1 of 14: PCB ERC/DRC (KiCad) on boards generated beforehand by AIPE-PCB-Agent | one run on a Windows workstation on 2026-10-21, `examples/dab-10kw/results` |
+| Reproducible: clean Linux runner, every capability at a tagged release | 15 of 18: requirements, analytical SPS, ngspice Level 1 and Level 2 with a time-step check, control baseline, transformer design, device screening and losses, cooling comparison and heat-sink screening, window and heat-sink FEM (Gmsh + Elmer), transformer and heat-sink CAD (FreeCAD), and two partial PCB builds for the selected devices (AIPE-PCB-Agent with KiCad: devices placed, ERC run; not a board) | CI on every push; [how to repeat it and how it compares with the Windows record](docs/reproducibility.md) |
+| Long-running, not part of a normal run | 3 of 18: one routed board each (primary, secondary, control; 40 to 100 minutes per board), started only with `run --with-long` | a weekly CI workflow builds them and prints each outcome; **no board is clean yet** (open connections), so each task fails and the `cad_pcb` gate is not passed |
 
-The PCB task depends on AIPE-PCB-Agent, which has no tagged release yet. Where a package or tool is missing the engine
-records the task as `blocked` — not executed, with the reason — and its verification gate does not pass. The PCB task
-checks boards that were made separately; it is not driven by this run's device selection or heat-sink geometry, so
-the data-driven flow ends at CAD geometry. No measurement or hardware qualification exists; the engine never asserts
+Where a package or tool is missing the engine records the task as `blocked` — not executed, with the reason — and its
+verification gate does not pass. The PCB boards follow this run only in their bridge MOSFETs (the selected device per
+side, checked against the board's bus voltage); track widths, gate drive, spacing classes, heat sink and magnetics on
+the boards come from AIPE-PCB-Agent's own requirement files, and every board result says so. A partial build is not a
+board, and a routed board counts only when it is generated without open connections and without any ERC or DRC
+finding, which none is today. No measurement or hardware qualification exists; the engine never asserts
 those gates.
 
 ## Features
@@ -39,7 +41,7 @@ those gates.
 The engine alone, from its release tag (no specialist package, no solver, no checkout needed for these three):
 
 ```sh
-python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"
+python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.5.0"
 aipe-workflows self-test                       # is the installation working? says what a pass does not show
 aipe-workflows describe                        # every command, what it needs and its exit codes, as JSON
 aipe-workflows plan --example dab-10kw --json  # which DAB tasks could run on this machine, and why the others cannot
@@ -61,9 +63,9 @@ sequence from an empty directory: [docs/reproducibility.md](docs/reproducibility
 
 ## Project information
 
-- Version: 0.4.0 ([changelog](CHANGELOG.md))
+- Version: 0.5.0 ([changelog](CHANGELOG.md))
 - Status: prototype. Software, analytical, circuit-simulation and field-simulation gates and the CAD tasks are
-  reproduced in CI; the PCB check exists as one recorded run; no measurement or hardware qualification
+  reproduced in CI; PCB boards are generated for the run's devices but none is clean yet; no measurement or hardware qualification
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: MIT ([LICENSE](LICENSE))

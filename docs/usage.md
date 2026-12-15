@@ -5,10 +5,10 @@
 One line installs the engine from its release tag; nothing else is needed for the three commands below.
 
 ```sh
-python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0"
+python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.5.0"
 aipe-workflows self-test                      # 22 checks of the engine on a built-in three-task graph; exit 0 when all hold
 aipe-workflows describe                       # every command, what it needs, what it writes, its exit codes (JSON)
-aipe-workflows plan --example dab-10kw --json # which of the 14 DAB tasks could run here, and why the others cannot
+aipe-workflows plan --example dab-10kw --json # which of the 18 DAB tasks could run here, and why the others cannot
 ```
 
 All three run from any directory, write nothing there and need no network. The self-test says at its end what it does
@@ -44,7 +44,17 @@ python -m pip install ../releases/AIPE-CAD-Agent                        # v0.3.0
 
 AIPE-Core v0.2.3 (schemas and validator) and AIPE-Registry v0.3.5 (capability index) are read from their checkouts
 (`--core`, `--registry`, or the environment variables `AIPE_CORE_DIR` and `AIPE_REGISTRY_DIR`); they are not
-installed. The PCB stage additionally needs AIPE-PCB-Agent, which has no tagged release yet, and KiCad.
+installed.
+
+The PCB tasks need KiCad 10 and AIPE-PCB-Agent v0.4.0 or newer **in an environment of its own** (its wheel installs a
+top-level package named `automation`); the engine calls only its `aipe-pcb` script, found on `PATH` or named in
+`AIPE_PCB_CLI`:
+
+```sh
+python -m venv ../pcb-agent && ../pcb-agent/bin/pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.0"
+export AIPE_PCB_CLI="$PWD/../pcb-agent/bin/aipe-pcb"
+$AIPE_PCB_CLI doctor --require-kicad      # exit 3 and the missing parts when boards cannot be generated here
+```
 
 The workflow definitions ship with the package (`aipe_workflows/definitions/`) and are found by the `workflow` id in
 the specification; `--workflow path/to/workflow.yaml` selects another one.
@@ -75,8 +85,10 @@ Exit codes of `run`: 0 every task executed; 2 the run finished but some tasks we
 optional task failed; 1 a required task failed. A blocked task has no result: `status` lists it under `not_executed`
 with the reason, its gate shows `blocked` (or `partial` when other tasks of the gate ran), and nothing downstream of
 it runs. With the released capabilities and their tools installed the DAB workflow ends with exit code 2:
-thirteen tasks executed, the PCB check not executed. Without Gmsh, Elmer or FreeCAD the FEM and CAD tasks are reported
-as not executed as well.
+fifteen tasks executed (thirteen up to CAD geometry and two partial PCB builds), the three routed-board tasks not
+started because they are long-running. `run ... --with-long` starts them too (40 to 100 minutes per board); a routed
+board that is not clean fails its task, so the run still ends with exit code 2 and the `cad_pcb` gate reads `fail`.
+Without Gmsh, Elmer, FreeCAD, KiCad or AIPE-PCB-Agent the corresponding tasks are reported as not executed.
 
 `run` creates `runs/<run-id>/` with the specification, environment manifest, plan, one execution envelope per task,
 hashed artifacts (netlists, solver logs, HDF5 waveform datasets, FEM case files, CAD metadata, figures), every
@@ -118,7 +130,7 @@ its README's own command, runs `doctor --qualify`, the Core and Registry contrac
 judged in the report, never hidden; any other failure stops the harness. The executed result of 2026-10-21 is under
 `examples/dab-10kw/results/acceptance-2026-10-21/`. The source list was updated to the AIPE-Labs addresses and release
 tags on 2026-11-28; the harness has not been executed on Windows since the recorded result. On Linux the equivalent,
-for the thirteen tasks that need only released capabilities, is the CI job (`docs/reproducibility.md`).
+for the fifteen tasks of a normal run, is the CI job (`docs/reproducibility.md`).
 
 ## Stages of the DAB workflow
 
@@ -133,7 +145,7 @@ for the thirteen tasks that need only released capabilities, is the CI job (`doc
 | Cooling comparison and Stage A heat-sink screening | AIPE-Thermal-Design | analytical |
 | Window magnetostatics and heat-sink conduction FEM | AIPE-Field-Simulation (Gmsh + Elmer) | field_simulation |
 | Transformer and heat-sink geometry with checks | AIPE-CAD-Agent (FreeCAD) | cad_pcb |
-| ERC/DRC of the generated boards | AIPE-PCB-Agent boards, kicad-cli | cad_pcb |
+| Partial PCB builds for the selected devices (placement, ERC); routed boards with ERC, DRC, parity and exports (long-running) | AIPE-PCB-Agent (KiCad 10), through `aipe-pcb` | cad_pcb |
 
 Engineering review, laboratory measurement and hardware qualification are separate gates that no software result
 ever sets. See `docs/architecture.md`, `docs/execution-envelope.md`, `src/aipe_workflows/definitions/converter_dab/README.md` and

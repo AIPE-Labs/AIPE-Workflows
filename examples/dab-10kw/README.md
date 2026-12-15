@@ -11,8 +11,8 @@ component choices only.
 
 | Folder | What it is |
 | --- | --- |
-| [`results-linux/`](results-linux/README.md) | Run produced in CI (`reference.yml`) against tagged releases: the thirteen tasks from requirements to CAD geometry, with ngspice, Gmsh + Elmer and FreeCAD. Continuous integration repeats it on every push and fails on a deviation above 1e-6. |
-| CI run (not a folder) | Every CI run executes the same 13 of 14 tasks, compares them with `results-linux/` and checks headline results against `results/`; the exported run is the CI artifact `dab-10kw-ci-evidence`. Its numbers are in [`docs/reproducibility.md`](../../docs/reproducibility.md). |
+| [`results-linux/`](results-linux/README.md) | Run produced in CI (`reference.yml`) against tagged releases: the fifteen tasks of a normal run, from requirements to CAD geometry and the two partial PCB builds, with ngspice, Gmsh + Elmer, FreeCAD and KiCad. Continuous integration repeats it on every push and fails on a deviation above 1e-6. |
+| CI run (not a folder) | Every CI run executes the same 15 of 18 tasks (the three routed boards are long-running and built weekly), compares them with `results-linux/` and checks headline results against `results/`; the exported run is the CI artifact `dab-10kw-ci-evidence`. Its numbers are in [`docs/reproducibility.md`](../../docs/reproducibility.md). |
 | [`results/`](results/PROVENANCE.md) | Recorded on the owner's Windows workstation on 2026-10-21 with ngspice 47 and development checkouts; all fourteen tasks. Kept as recorded, apart from one path segment replaced on 2026-12-12 (see the linked note). The PCB result has not been reproduced anywhere else. |
 | [`comparison-windows-vs-linux/`](comparison-windows-vs-linux/comparison.md) | Value-by-value comparison of `results/` with the nine-task Linux run of 2026-11-28 that was the reference until 2026-12-14 (kept as recorded; that run is no longer in the repository's tree). Design decisions identical, powers and currents within 1e-4, Level 2 loss within 0.33 %. |
 
@@ -23,14 +23,16 @@ The exact commands (clone the tagged releases, install, run, check) are in
 and ngspice and take about one minute; with Gmsh, Elmer and FreeCAD the FEM and CAD tasks run too, about 90 seconds
 in all on a CI runner.
 
-The PCB task additionally needs a checkout of AIPE-PCB-Agent (no tagged release yet) and KiCad. Without a tool or
-package the corresponding tasks are reported as blocked; nothing is fabricated in their place.
+The PCB tasks additionally need KiCad 10 and AIPE-PCB-Agent v0.4.0 in an environment of its own (`docs/usage.md`).
+Without a tool or package the corresponding tasks are reported as blocked; nothing is fabricated in their place.
 
 ## Recorded results (2026-10-21, Windows 11, Python 3.10.11)
 
-Everything below this heading describes `results/`, the Windows record. Thirteen of its fourteen tasks are now
-re-executed on Linux in CI and agree with it within the tolerances in `docs/reproducibility.md`; the section on the
-PCB checks rests on the Windows record alone.
+Everything below this heading describes `results/`, the Windows record, made with the task graph of that date.
+Thirteen of its fourteen tasks are re-executed on Linux in CI and agree with it within the tolerances in
+`docs/reproducibility.md`. Its fourteenth task, `pcb-erc-drc`, checked boards generated beforehand; it no longer
+exists (since 0.5.0 the boards are generated for the run's devices), and the section on the PCB checks below rests on
+the Windows record alone.
 
 Tools: ngspice 47, Gmsh 4.15.2, Elmer 9.0 (release 26.1), FreeCAD 1.1.4,
 KiCad 10.0.6 (not used by the task graph). The complete review package of the
