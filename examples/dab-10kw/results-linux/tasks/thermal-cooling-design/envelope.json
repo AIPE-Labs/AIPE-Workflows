@@ -30,9 +30,9 @@
     "heatsink_model_version": "1.0.0"
   },
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-15T16:22:09Z",
+  "finished_at": "2026-12-15T21:51:14Z",
   "gate": "analytical",
-  "input_hash": "01b8ed59b445668926a599a7b0152cd24a423b05d89aa9fb7d459ac7c7a42968",
+  "input_hash": "2a86f747b27cb6f664aadc771f6cdd8a0cc801e881311c3ba6e89a05ff8171e7",
   "inputs": {
     "device_powers_W": {
       "primary": 9.04455329644879,
@@ -529,8 +529,8 @@
     "worst_bridge": "secondary"
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
-  "started_at": "2026-12-15T16:22:09Z",
+  "source_state_sha256": "56336b3512f625d2920872945b09048bc32b2fb7783fbfbe2ab0764f90da6442",
+  "started_at": "2026-12-15T21:51:14Z",
   "state_proposal": {
     "append": [
       {
@@ -575,9 +575,9 @@
           "activity": "Shared-sink network with correlation-based sink models for three cooling options per bridge; seeded Pareto screening of plate-fin geometries under extrusion bounds.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.5.0"
+            "version": "0.5.1"
           },
-          "created_at": "2026-12-15T16:22:09Z",
+          "created_at": "2026-12-15T21:51:14Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -795,7 +795,7 @@
         }
       }
     ],
-    "updated_at": "2026-12-15T16:22:34Z"
+    "updated_at": "2026-12-15T21:51:50Z"
   },
   "status": "completed",
   "task_id": "thermal-cooling-design",

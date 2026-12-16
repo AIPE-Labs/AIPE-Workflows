@@ -4,7 +4,7 @@ aipe-pcb: written: requirement set written with the board request applied
 == build (exit 5)
 aipe-pcb: primary-power: router budget 6000 s of routing (wall time, the default of this board); work budget: none
 aipe-pcb: primary-power: schematic ...
-aipe-pcb: primary-power: schematic ok in 9.5 s
+aipe-pcb: primary-power: schematic ok in 11.9 s
 aipe-pcb: primary-power: floorplan ...
-aipe-pcb: primary-power: floorplan ok in 80.6 s
+aipe-pcb: primary-power: floorplan ok in 97.6 s
 aipe-pcb: partial: only the stages schematic, floorplan were asked for; nothing was routed and no DRC was run; ERC: 0 errors, 0 warnings

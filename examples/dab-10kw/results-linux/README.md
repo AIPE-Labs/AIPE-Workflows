@@ -9,9 +9,9 @@ there are run records of the PCB builds that are not compared, see below).
 | | |
 | --- | --- |
 | Produced | 2026-12-15, GitHub `ubuntu-24.04` runner (image 20261129.29.1, x86_64), Python 3.11.18 |
-| Engine | AIPE-Workflows 0.5.0, at the commit named in the commit message that added this folder |
+| Engine | AIPE-Workflows 0.5.1, at the commit named in the commit message that added this folder |
 | Tools | ngspice 42 (apt `42+ds-3build1`), Gmsh 4.15.2 (wheel), Elmer FEM 26.2 (ElmerCSC PPA build `9.0-0ppa0-202612141102`), FreeCAD 1.1.3 (conda-forge `py311h1922e53_0`), KiCad 10.0.9 (KiCad PPA) |
-| Capabilities | AIPE-Core v0.2.3, AIPE-Registry v0.3.5, AIPE-Electrical-Design v0.6.0, AIPE-Thermal-Design v0.3.2, AIPE-Semiconductor-Database v3.4.1, AIPE-Magnetics-Database v0.5.0, AIPE-Magnetics-Design v0.8.0, AIPE-Field-Simulation v0.3.0, AIPE-CAD-Agent v0.3.0, AIPE-PCB-Agent v0.4.0 (in an environment of its own, called through `aipe-pcb`) |
+| Capabilities | AIPE-Core v0.2.3, AIPE-Registry v0.3.5, AIPE-Electrical-Design v0.6.0, AIPE-Thermal-Design v0.3.2, AIPE-Semiconductor-Database v3.4.1, AIPE-Magnetics-Database v0.5.0, AIPE-Magnetics-Design v0.8.0, AIPE-Field-Simulation v0.3.0, AIPE-CAD-Agent v0.3.0, AIPE-PCB-Agent v0.4.1 (in an environment of its own, called through `aipe-pcb`) |
 | Where that is recorded | `environment.json` (tool versions, `checkouts` with tag and commit, `aipe_distributions`) and `ci-environment.json` (package builds, runner image) |
 
 ## What was executed and what was not
@@ -30,7 +30,8 @@ Three tasks were **not executed** and have no result here: `pcb-primary-routed`,
 only with `run --with-long`; `run.json` records each as `blocked` with the reason `long-running task not started`.
 `verification.json` shows the gates `analytical`, `software`, `circuit_simulation` and `field_simulation` as `pass`
 and `cad_pcb` as `partial`: the CAD tasks and the partial builds ran, no routed board exists in this run. Had the
-routed boards been built, the gate would read `fail`: no board of AIPE-PCB-Agent v0.4.0 is free of open connections.
+routed boards been built, the gate would read `fail`: no board of AIPE-PCB-Agent v0.4.1 is free of open connections
+(CHANGELOG.md, 0.5.1, gives the counts of the builds made in CI).
 The three gates that need a person or a laboratory are `not_run`. The run status is `completed_with_blocked`.
 
 Every number is a model result (analytical correlation, manufacturer data or executed simulation). None is a
@@ -38,19 +39,22 @@ measurement.
 
 ## How far it reproduces, as observed
 
-- **Two runs on separate runners, same commit, same day** (`two-run-spread/`): 3 370 values in 15 tasks; 3 358 are
+- **Two runs on separate runners, same commit, same day** (`two-run-spread/`): 3 374 values in 15 tasks; 3 359 are
   identical (a difference below 1e-12 relative counts as identical), including every FEM and CAD value and every
-  result of the PCB builds (devices, ERC counts, stages, tool versions). The 12 that differ are run records of the
-  two PCB builds: start and finish times, stage durations (0.7 % to 5.3 % apart) and the time-stamped directory of the
-  ERC report. The workflow was run twice on 2026-12-15 with the same finding (10 and 12 differing values, all of
-  these kinds).
+  result of the PCB builds (devices, ERC counts, stages, tool versions). Of the 15 that differ, 12 are run records of
+  the two PCB builds: start and finish times, stage durations (about 30 % apart in this pair) and the time-stamped
+  directory of the ERC report. The other 3 are computed values of `control-baseline` (gain crossover frequency and
+  phase margin of the no-load voltage loop), which differ by 2e-11 and 7e-12 relative: rounding in a numerical root
+  search, first seen on 2026-12-15 between runners; the same three values differed by the same amount from the
+  previous reference. In the four earlier pairs of runs (2026-12-14 and 2026-12-15) all computed values were
+  identical.
 - **Two builds of the Elmer nightly package** (`202612111420` on 2026-12-13 and `202612141102` on 2026-12-14): the
   ten FEM quantities that the acceptance check prints with ten significant digits are the same in both. The other
   FEM values were not compared across the two builds.
 - Not observed: another runner image, another ngspice, Gmsh, FreeCAD or KiCad build, another CPU architecture.
 
 So `tolerances.json` gives no computed quantity a tolerance above 1e-6: a tolerance is the observed spread with a
-margin, and the observed spread of every result is zero. It lists, for the two PCB builds, `timestamps.*`,
+margin, and the largest observed spread of a result is 2e-11, five orders of magnitude inside 1e-6. It lists, for the two PCB builds, `timestamps.*`,
 `wall_time_s.*` and `erc.report` as not compared, each with the observed difference and the reason: they say when and
 where the build ran, not what it produced. When a solver or image update moves a value, `aipe-workflows compare`
 prints the changed tool and package versions before the values; the remedy then is a new reference from

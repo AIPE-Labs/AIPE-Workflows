@@ -1,4 +1,4 @@
-"""Stand-in for the `aipe-pcb` command line of AIPE-PCB-Agent 0.4.0, for the adapter tests.
+"""Stand-in for the `aipe-pcb` command line of AIPE-PCB-Agent 0.4.1, for the adapter tests.
 
 It follows the output rule of the contract (stdout: exactly one JSON object; exit codes 0 to 5) and returns the
 outcome named in the environment variable FAKE_AIPE_PCB. It generates no board: the files it writes are a few bytes.
@@ -17,8 +17,8 @@ from pathlib import Path
 import jsonschema
 
 SCHEMAS = Path(__file__).parent / "data" / "pcb-agent"
-TOOLS = {"aipe_pcb_agent": os.environ.get("FAKE_AIPE_PCB_VERSION", "0.4.0"), "kicad": "10.0.8", "python": "3.12.3", "pcbnew": "10.0.8",
-         "numpy": "1.26.4", "host_python": "3.11.9"}
+TOOLS = {"aipe_pcb_agent": os.environ.get("FAKE_AIPE_PCB_VERSION", "0.4.1"), "kicad": "10.0.8", "python": "3.12.3", "pcbnew": "10.0.8",
+         "numpy": "1.26.4", "host_python": "3.11.9", "host_numpy": "2.4.6", "host_shapely": "2.2.0"}
 STATEMENT = {"is": "A CAD statement about the generated files under the recorded rule set: ERC and DRC counts, pad/net equality, export hashes.",
              "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."}
 RULE_SET = {"id": "DAB-V1 / IEC 60664-1 reference table, PD2, material group I", "requirement_sha256": {"components": "c" * 64, "design_constraints": "d" * 64}}
@@ -162,7 +162,7 @@ def main(argv=None) -> int:
             return out({"outcome": "not_executed", "reason": "KiCad 10 was not found", "can_generate_boards": False,
                         "missing_for_board_generation": ["KiCad 10 (kicad-cli)", "pcbnew"], "tools": {**TOOLS, "kicad": None, "pcbnew": None}},
                        3 if args.require_kicad else 0)
-        return out({"outcome": "ok", "reason": "KiCad 10 found", "can_generate_boards": True, "missing_for_board_generation": [], "tools": TOOLS}, 0)
+        return out({"outcome": "ready", "reason": "KiCad 10 found", "can_generate_boards": True, "missing_for_board_generation": [], "tools": TOOLS}, 0)
     if args.command == "new-project":
         return new_project(args, scenario)
     if args.command == "build":

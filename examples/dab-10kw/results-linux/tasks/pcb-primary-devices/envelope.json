@@ -5,7 +5,7 @@
       "description": "board request handed to aipe-pcb",
       "media_type": "application/json",
       "role": "pcb_board_request",
-      "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+      "sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad",
       "uri": "tasks/pcb-primary-devices/board-request.json"
     },
     {
@@ -19,7 +19,7 @@
       "description": "primary-power: primary-power/dab-primary.kicad_pcb (as listed in the board summary)",
       "media_type": "application/x-kicad-pcb",
       "role": "pcb_file",
-      "sha256": "2c4c10bd55f0950929410fb725c9262c274fe2e711ea69b920ab263575b7ded3",
+      "sha256": "f0817bba1261994a2005dc9d8a77e4c3edc01d96e071252810c9bbdadb8d62cf",
       "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pcb"
     },
     {
@@ -37,17 +37,17 @@
       "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_dru"
     },
     {
-      "description": "primary-power: verification/erc/20261215T161913Z-erc-bee3e688/erc.json (as listed in the board summary)",
+      "description": "primary-power: verification/erc/20261215T214741Z-erc-ec6168d0/erc.json (as listed in the board summary)",
       "media_type": "application/json",
       "role": "pcb_file",
-      "sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
-      "uri": "tasks/pcb-primary-devices/project/verification/erc/20261215T161913Z-erc-bee3e688/erc.json"
+      "sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0",
+      "uri": "tasks/pcb-primary-devices/project/verification/erc/20261215T214741Z-erc-ec6168d0/erc.json"
     },
     {
       "description": "primary-power: board summary written by aipe-pcb",
       "media_type": "application/json",
       "role": "pcb_board_summary",
-      "sha256": "a844ab76f2786a1998f9dbd68f72f7b765a84feebd8426e02156c2618d547afd",
+      "sha256": "6a604f39fe1571bbf95736d3406054ccc65ec3f37d579be6ff5f7db399c7dc7c",
       "uri": "tasks/pcb-primary-devices/project/summary_primary-power.json"
     }
   ],
@@ -55,13 +55,13 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-15T16:20:34Z",
+  "finished_at": "2026-12-15T21:49:20Z",
   "gate": "cad_pcb",
-  "input_hash": "0d3054ac3603c6ae0c7cc561d29b91b42ce5b1ebe71c31a861fe7f6007460d3d",
+  "input_hash": "58be8635ff94d36a08d9e3924ab21de91f9b374a1e98fc1030b6b70c81ff225f",
   "inputs": {
     "board": "primary-power",
-    "board_request_sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
-    "contract": "AIPE-PCB-Agent docs/workflows-interface.md, agreed at c09fe8d, additions read at 2b9efa4",
+    "board_request_sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad",
+    "contract": "AIPE-PCB-Agent docs/workflows-interface.md, agreed at c09fe8d, as released in v0.4.1 (b20ae9e)",
     "stages": [
       "schematic",
       "floorplan"
@@ -104,8 +104,8 @@
       "excluded": 0,
       "executed": true,
       "latest": "verification/erc/latest/primary-power/erc.json",
-      "report": "verification/erc/20261215T161913Z-erc-bee3e688/erc.json",
-      "report_sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
+      "report": "verification/erc/20261215T214741Z-erc-ec6168d0/erc.json",
+      "report_sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0",
       "warnings": 0
     },
     "expected_bridge_mpn": "C4MS047120K",
@@ -158,7 +158,7 @@
         "switches.primary.vds_rating_V"
       ],
       "path": "requirements/board-request.json",
-      "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81"
+      "sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad"
     },
     "routing": null,
     "rule_set": {
@@ -194,27 +194,29 @@
       "is_not": "Not a statement that the board is correct, complete or manufacturable. Nothing was fabricated, energised or measured."
     },
     "timestamps": {
-      "finished_utc": "2026-12-15T16:20:34.712011+00:00",
-      "started_utc": "2026-12-15T16:19:04.683665+00:00"
+      "finished_utc": "2026-12-15T21:49:20.010185+00:00",
+      "started_utc": "2026-12-15T21:47:30.529500+00:00"
     },
     "tools": {
-      "aipe_pcb_agent": "0.4.0",
+      "aipe_pcb_agent": "0.4.1",
+      "host_numpy": "2.4.6",
       "host_python": "3.11.18",
+      "host_shapely": "2.2.0",
       "kicad": "10.0.9",
       "numpy": "1.26.4",
       "pcbnew": "10.0.9",
       "python": "3.12.3"
     },
     "wall_time_s": {
-      "floorplan": 80.6,
-      "schematic": 9.5,
-      "total": 90.1
+      "floorplan": 97.6,
+      "schematic": 11.9,
+      "total": 109.5
     },
     "what_this_is": "partial build: the run's devices are placed and ERC was executed; nothing was routed and no DRC was run; not a board"
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
-  "started_at": "2026-12-15T16:19:04Z",
+  "source_state_sha256": "56336b3512f625d2920872945b09048bc32b2fb7783fbfbe2ab0764f90da6442",
+  "started_at": "2026-12-15T21:47:29Z",
   "state_proposal": {},
   "status": "completed",
   "task_id": "pcb-primary-devices",
@@ -222,7 +224,7 @@
   "tool": {
     "id": "aipe.pcb-agent",
     "name": "aipe-pcb (AIPE-PCB-Agent command line)",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "verification": {
     "clean": false,

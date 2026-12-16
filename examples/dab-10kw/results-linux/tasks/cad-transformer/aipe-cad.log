@@ -12,7 +12,7 @@
     "render_png": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/renders/dab_transformer.png",
     "metadata": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-transformer/cad/dab_transformer.metadata.json"
   },
-  "duration_s": 24.13,
+  "duration_s": 32.65,
   "totals": {
     "bbox_m": [
       -0.04725,

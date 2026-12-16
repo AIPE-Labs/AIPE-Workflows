@@ -6,8 +6,8 @@
     "name": "AIPE 10 kW DAB simulation-driven benchmark",
     "description": "First full-system benchmark of the AIPE simulation-driven engineering workflow.",
     "purpose": "engineering",
-    "created_at": "2026-12-15T16:18:14Z",
-    "updated_at": "2026-12-15T16:18:17Z",
+    "created_at": "2026-12-15T21:46:25Z",
+    "updated_at": "2026-12-15T21:46:29Z",
     "evidence_refs": [
       "evidence.specification"
     ]
@@ -228,13 +228,13 @@
           {
             "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
+            "sha256": "c7ad09f60ca0977f3f59caf5366ee8bc3776bc5519b2b09cc8bbb19ffb5adbe2",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
+            "sha256": "b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
@@ -245,8 +245,8 @@
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-12-15T16:18:15Z",
-        "completed_at": "2026-12-15T16:18:16Z",
+        "started_at": "2026-12-15T21:46:26Z",
+        "completed_at": "2026-12-15T21:46:27Z",
         "evidence_refs": [
           "evidence.sim-circuit-sim-level1-4e6680"
         ]
@@ -269,13 +269,13 @@
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
             "media_type": "text/plain",
-            "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
+            "sha256": "fc99c24bf9736203b4144d7258535ae646833d4b7c399248cd06855e377f3ef6",
             "description": "ngspice log"
           },
           {
             "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
             "media_type": "application/x-hdf5",
-            "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
+            "sha256": "cddc47f95950438a78e7e2cab5bb5c8683de5751657e51b9bf1828f3930f49d5",
             "description": "HDF5 waveform dataset with units and provenance"
           },
           {
@@ -286,8 +286,8 @@
           }
         ],
         "operating_point_ref": "operating-point.nominal",
-        "started_at": "2026-12-15T16:18:16Z",
-        "completed_at": "2026-12-15T16:18:17Z",
+        "started_at": "2026-12-15T21:46:27Z",
+        "completed_at": "2026-12-15T21:46:29Z",
         "evidence_refs": [
           "evidence.sim-circuit-sim-level1-convergence-4e6680"
         ]
@@ -341,7 +341,7 @@
         "reference": "AIPE task211026 section 4 (initial 10 kW DAB engineering specification)"
       },
       "provenance": {
-        "created_at": "2026-12-15T16:18:14Z",
+        "created_at": "2026-12-15T21:46:25Z",
         "activity": "Record requested design inputs and explicitly labelled assumptions; no calculation performed.",
         "inputs": []
       },
@@ -358,7 +358,7 @@
         "locator": "TIDUES0 Rev F, Tables 1-1, 2-1, 2-2, section 2.3.5.6"
       },
       "provenance": {
-        "created_at": "2026-12-15T16:18:14Z",
+        "created_at": "2026-12-15T21:46:25Z",
         "activity": "Collect published reference-design parameters; values are TI's, not AIPE results.",
         "inputs": []
       },
@@ -375,7 +375,7 @@
         "locator": "src/aipe_electrical/converters/dab_sps.py"
       },
       "provenance": {
-        "created_at": "2026-12-15T16:18:15Z",
+        "created_at": "2026-12-15T21:46:26Z",
         "activity": "Evaluate closed-form SPS power and the exact piecewise-linear current waveform.",
         "tool": {
           "id": "aipe.electrical-design.dab-sps",
@@ -384,7 +384,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.5.0"
+          "version": "0.5.1"
         },
         "inputs": [
           "evidence.specification"
@@ -416,7 +416,7 @@
         "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-12-15T16:18:15Z",
+        "created_at": "2026-12-15T21:46:26Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -429,7 +429,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.5.0"
+          "version": "0.5.1"
         },
         "inputs": [
           "evidence.specification",
@@ -446,7 +446,7 @@
         {
           "uri": "tasks/circuit-sim-level1/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
+          "sha256": "c7ad09f60ca0977f3f59caf5366ee8bc3776bc5519b2b09cc8bbb19ffb5adbe2",
           "description": "ngspice log"
         },
         {
@@ -458,13 +458,13 @@
         {
           "uri": "tasks/circuit-sim-level1/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "8eda485efa12043a70691face1281159933cf8d0b98498b342da88eee513094a",
+          "sha256": "f6b4bad9be217638c5e9c6404f52c9189652c4730b5e457d2d09e098d666bd87",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
+          "sha256": "b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {
@@ -504,7 +504,7 @@
         "locator": "src/aipe_electrical/topologies/dab"
       },
       "provenance": {
-        "created_at": "2026-12-15T16:18:16Z",
+        "created_at": "2026-12-15T21:46:27Z",
         "activity": "Generate netlist, execute ngspice batch transient, parse raw data, identify steady state and compute waveform metrics.",
         "tool": {
           "id": "tool.ngspice",
@@ -517,7 +517,7 @@
         },
         "agent": {
           "id": "aipe.workflows",
-          "version": "0.5.0"
+          "version": "0.5.1"
         },
         "inputs": [
           "evidence.specification",
@@ -534,7 +534,7 @@
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log",
           "media_type": "text/plain",
-          "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
+          "sha256": "fc99c24bf9736203b4144d7258535ae646833d4b7c399248cd06855e377f3ef6",
           "description": "ngspice log"
         },
         {
@@ -546,13 +546,13 @@
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json",
           "media_type": "application/json",
-          "sha256": "ea599cd64ec2b578fe15617c36ac04cc30d93addf71fe1f8a1925dd07252f1c9",
+          "sha256": "e616bc415c907863462b1911d3fb0a746f88de51d9f34b94f497dcbcae351d93",
           "description": "execution record"
         },
         {
           "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
           "media_type": "application/x-hdf5",
-          "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
+          "sha256": "cddc47f95950438a78e7e2cab5bb5c8683de5751657e51b9bf1828f3930f49d5",
           "description": "HDF5 waveform dataset with units and provenance"
         },
         {

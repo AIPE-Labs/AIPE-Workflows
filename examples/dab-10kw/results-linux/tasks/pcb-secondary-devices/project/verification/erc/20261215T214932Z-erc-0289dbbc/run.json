@@ -8,7 +8,7 @@
     "--severity-all",
     "--exit-code-violations",
     "--output",
-    "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
+    "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/verification/erc/20261215T214932Z-erc-0289dbbc/erc.json",
     "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_sch"
   ],
   "source": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_sch",
@@ -16,7 +16,7 @@
   "source_sha256": "b6692eeedbbd874838cb7ea0a148369bcb55076b67917be5437b080268a2be04",
   "tool_exit_code": 0,
   "wrapper_exit_code": 0,
-  "report": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json",
+  "report": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/pcb-secondary-devices/project/verification/erc/20261215T214932Z-erc-0289dbbc/erc.json",
   "dependency_sha256": {
     "01_bridge.kicad_sch": "f34e8625c0c1856e63b2df49bd1ea013faf758434484cbddcc873a3b1e20a849",
     "02_drive_ah.kicad_sch": "3a1f269b7686f33ed587eaca6b884b22ff53e17975fcf22f167ff4849b548b37",
@@ -62,5 +62,5 @@
     "sheets": 8,
     "violations": 0
   },
-  "report_sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c"
+  "report_sha256": "8d09be396b3488aff45fbad7937f6f3919b4caa873cdc2c7c4c980bd939e4aff"
 }

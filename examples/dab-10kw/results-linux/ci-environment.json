@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "recorded_at": "2026-12-15T16:22:50Z",
+  "recorded_at": "2026-12-15T21:52:08Z",
   "runner": {
     "image_os": "ubuntu24",
     "image_version": "20261129.29.1",
@@ -10,6 +10,7 @@
   "packages": {
     "ngspice (apt)": "42+ds-3build1",
     "elmerfem-csc (apt, ElmerCSC PPA)": "9.0-0ppa0-202612141102~77e918939~ubuntu24.04.1",
+    "kicad (apt, KiCad PPA)": "10.0.9~ubuntu24.04.1",
     "gmsh (wheel)": "4.15.2",
     "numpy (wheel)": "2.4.6",
     "scipy (wheel)": "1.17.1",

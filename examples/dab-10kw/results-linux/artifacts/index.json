@@ -2,9 +2,9 @@
   {
     "description": "Initial Engineering State built from the specification",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "engineering_state",
-    "sha256": "febf461663ac3982ab813b3e745517174740f71d07a678928cbec59bc59d770f",
+    "sha256": "f56be28afd04465180ee6a6d58f4eb3bcbfaf70973505812c3e2fc78f3a84b20",
     "size_bytes": 7745,
     "task_id": "requirements",
     "uri": "tasks/requirements/initial-state.json"
@@ -12,7 +12,7 @@
   {
     "description": "Analytical SPS operating point",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "analysis_summary",
     "sha256": "8dbde98bca4bc14920e2a5b1e77fc3866b8a21f6dc3ecf10dd3ecef686db85fb",
     "size_bytes": 3539,
@@ -22,7 +22,7 @@
   {
     "description": "Analytical SPS waveform samples, one period",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "analysis_waveform",
     "sha256": "81f2120d272aefa08b53fe50fd0aefd6f095efd03eee37728c8fd8d14654eade",
     "size_bytes": 23241,
@@ -32,7 +32,7 @@
   {
     "description": "ngspice netlist",
     "media_type": "text/x-spice",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "netlist",
     "sha256": "852824bc301720d66ecf829e80718750e38d0b7d4eba1f408213a209b2568985",
     "size_bytes": 4862,
@@ -42,9 +42,9 @@
   {
     "description": "ngspice log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "solver_log",
-    "sha256": "5d4cd683ce1e5bf8d10181ffe61a959a3c679dd5b8f0fdfbdd619c9f10dbc15c",
+    "sha256": "c7ad09f60ca0977f3f59caf5366ee8bc3776bc5519b2b09cc8bbb19ffb5adbe2",
     "size_bytes": 683,
     "task_id": "circuit-sim-level1",
     "uri": "tasks/circuit-sim-level1/ngspice/circuit.log"
@@ -52,7 +52,7 @@
   {
     "description": "gate timing, switch table, saved vectors",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "model_metadata",
     "sha256": "6e6c76a77f0b10fe42358729cca3e9fc0c3f457a7aa79e3954d8ecb9a2b32762",
     "size_bytes": 6658,
@@ -62,9 +62,9 @@
   {
     "description": "execution record",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "run_record",
-    "sha256": "8eda485efa12043a70691face1281159933cf8d0b98498b342da88eee513094a",
+    "sha256": "f6b4bad9be217638c5e9c6404f52c9189652c4730b5e457d2d09e098d666bd87",
     "size_bytes": 39163,
     "task_id": "circuit-sim-level1",
     "uri": "tasks/circuit-sim-level1/ngspice/run.json"
@@ -72,9 +72,9 @@
   {
     "description": "HDF5 waveform dataset with units and provenance",
     "media_type": "application/x-hdf5",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "waveform_dataset",
-    "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75",
+    "sha256": "b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18",
     "size_bytes": 2610543,
     "task_id": "circuit-sim-level1",
     "uri": "tasks/circuit-sim-level1/ngspice/waveforms.h5"
@@ -82,7 +82,7 @@
   {
     "description": "waveform-derived engineering summary",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "waveform_summary",
     "sha256": "ce42dc70715cd39b7cadde380c38b52c7aa79ef43617bc5536adea5604a3e582",
     "size_bytes": 33542,
@@ -92,7 +92,7 @@
   {
     "description": "simulated vs analytical SPS quantities",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:15Z",
+    "recorded_at": "2026-12-15T21:46:26Z",
     "role": "comparison",
     "sha256": "9f8577bf0f9f9120e40fafd951017b9fb6931f4df105c48df01e3d0ae83cceaa",
     "size_bytes": 942,
@@ -102,7 +102,7 @@
   {
     "description": "waveform figure (PNG)",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:16Z",
+    "recorded_at": "2026-12-15T21:46:27Z",
     "role": "figure",
     "sha256": "5fb0537e149d9d768f652b85860ac9b7cf1b927bfac39ab6e9e5e8261c933c31",
     "size_bytes": 167609,
@@ -112,7 +112,7 @@
   {
     "description": "waveform figure (PNG)",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:16Z",
+    "recorded_at": "2026-12-15T21:46:27Z",
     "role": "figure",
     "sha256": "50ae983d13237951a0063735adeabdd6799105700e7413247121886973852486",
     "size_bytes": 129379,
@@ -122,7 +122,7 @@
   {
     "description": "ngspice netlist",
     "media_type": "text/x-spice",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "netlist",
     "sha256": "7089405f8b5b3442c35febf02c896ba2c7d51b8f2f048ab712aeffeeb6fbba5f",
     "size_bytes": 4901,
@@ -132,17 +132,17 @@
   {
     "description": "ngspice log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "solver_log",
-    "sha256": "e5823a7ce4a1b16e1252e3630d564ab70fa5b9bf4c93fa1ae5ce2aa6f9f80bd0",
-    "size_bytes": 694,
+    "sha256": "fc99c24bf9736203b4144d7258535ae646833d4b7c399248cd06855e377f3ef6",
+    "size_bytes": 695,
     "task_id": "circuit-sim-level1-convergence",
     "uri": "tasks/circuit-sim-level1-convergence/ngspice/circuit.log"
   },
   {
     "description": "gate timing, switch table, saved vectors",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "model_metadata",
     "sha256": "4ceb2db4d8b9871cacc1081aff917436f6f9d119c892b8b3f5009aee38f3b0ed",
     "size_bytes": 6668,
@@ -152,19 +152,19 @@
   {
     "description": "execution record",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "run_record",
-    "sha256": "ea599cd64ec2b578fe15617c36ac04cc30d93addf71fe1f8a1925dd07252f1c9",
-    "size_bytes": 38135,
+    "sha256": "e616bc415c907863462b1911d3fb0a746f88de51d9f34b94f497dcbcae351d93",
+    "size_bytes": 38136,
     "task_id": "circuit-sim-level1-convergence",
     "uri": "tasks/circuit-sim-level1-convergence/ngspice/run.json"
   },
   {
     "description": "HDF5 waveform dataset with units and provenance",
     "media_type": "application/x-hdf5",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "waveform_dataset",
-    "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181",
+    "sha256": "cddc47f95950438a78e7e2cab5bb5c8683de5751657e51b9bf1828f3930f49d5",
     "size_bytes": 5673300,
     "task_id": "circuit-sim-level1-convergence",
     "uri": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5"
@@ -172,7 +172,7 @@
   {
     "description": "waveform-derived engineering summary",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "waveform_summary",
     "sha256": "9de5b873e7ffc73ac5e29d1896e403b32fe11d9e1c475312b22056884502027d",
     "size_bytes": 32515,
@@ -182,7 +182,7 @@
   {
     "description": "simulated vs analytical SPS quantities",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:28Z",
     "role": "comparison",
     "sha256": "ce8f2bf1e8d68d50e57aab2d48aa271c2e7e1a8065c4e76d225b464f051a725e",
     "size_bytes": 942,
@@ -192,7 +192,7 @@
   {
     "description": "waveform figure (PNG)",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:29Z",
     "role": "figure",
     "sha256": "d7a52f3c642ca3e26897c07946b57181e910c1838ef8105ea6d2f75a6029bc7a",
     "size_bytes": 165880,
@@ -202,7 +202,7 @@
   {
     "description": "waveform figure (PNG)",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:17Z",
+    "recorded_at": "2026-12-15T21:46:29Z",
     "role": "figure",
     "sha256": "637929742061200287ed51264c08666326ce82977cc1c54ab94e8b580df5c8c2",
     "size_bytes": 135777,
@@ -212,7 +212,7 @@
   {
     "description": "ngspice netlist",
     "media_type": "text/x-spice",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "netlist",
     "sha256": "d8913cdbd7ac985197f1d0457220e0c742f077c31d191c6a8a4d381dde7f690c",
     "size_bytes": 6819,
@@ -222,9 +222,9 @@
   {
     "description": "ngspice log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "solver_log",
-    "sha256": "80ae3c4f07932a03ae4a205162fb7df0b92de4346c14a5d05b13263ca8ecd1a8",
+    "sha256": "b8f8d876e9f70daed1b068c816bc15db9940b5724ca70baa1d78f31a81a09044",
     "size_bytes": 684,
     "task_id": "circuit-sim-level2",
     "uri": "tasks/circuit-sim-level2/ngspice/circuit.log"
@@ -232,7 +232,7 @@
   {
     "description": "gate timing, switch table, saved vectors",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "model_metadata",
     "sha256": "4a0200d384e1b2551f999888eabf188c554dfca644ea2c6dd7b95214cce00867",
     "size_bytes": 6687,
@@ -242,9 +242,9 @@
   {
     "description": "execution record",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "run_record",
-    "sha256": "85e90a1d944bb35ff5ac35263eebaa173a31328890ac034a8986c6b359941e61",
+    "sha256": "ebc0cf869a945af6bf1295ca2e288b73c1d353e607857cc2e1f22c7bfd950093",
     "size_bytes": 60361,
     "task_id": "circuit-sim-level2",
     "uri": "tasks/circuit-sim-level2/ngspice/run.json"
@@ -252,9 +252,9 @@
   {
     "description": "HDF5 waveform dataset with units and provenance",
     "media_type": "application/x-hdf5",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "waveform_dataset",
-    "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e",
+    "sha256": "e32e02cefe659608fc9815790f320656c5d465d081e39e527f332c6da79d3b97",
     "size_bytes": 37888746,
     "task_id": "circuit-sim-level2",
     "uri": "tasks/circuit-sim-level2/ngspice/waveforms.h5"
@@ -262,7 +262,7 @@
   {
     "description": "waveform-derived engineering summary",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "waveform_summary",
     "sha256": "28bd353a2afa2784abaec06cfb4bb284c879391169566c764cc9cdfc47d9eaba",
     "size_bytes": 53091,
@@ -272,7 +272,7 @@
   {
     "description": "simulated vs analytical SPS quantities",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:25Z",
+    "recorded_at": "2026-12-15T21:46:39Z",
     "role": "comparison",
     "sha256": "c1eddd170fe4365f8ede763e620e30add7af52c390f88efd0a4a274c96b59bc0",
     "size_bytes": 932,
@@ -282,7 +282,7 @@
   {
     "description": "waveform figure (PNG)",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:26Z",
+    "recorded_at": "2026-12-15T21:46:40Z",
     "role": "figure",
     "sha256": "25a3d855258215fcf68f73697382b83a61182aabca4cc7fd44f9a1c6f1927c5f",
     "size_bytes": 193265,
@@ -292,7 +292,7 @@
   {
     "description": "waveform figure (PNG)",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:26Z",
+    "recorded_at": "2026-12-15T21:46:40Z",
     "role": "figure",
     "sha256": "82529baf2bd99a4088cbe13c5e70400bf9008c165754426698dc589d17e3f8ec",
     "size_bytes": 155517,
@@ -302,9 +302,9 @@
   {
     "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "comparison",
-    "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
+    "sha256": "75ab6cdc567a71b3889afb897ac1046ddf6f420f2373ac106fb6fbebfa0f951e",
     "size_bytes": 4269,
     "task_id": "control-baseline",
     "uri": "tasks/control-baseline/plant-verification.json"
@@ -312,19 +312,19 @@
   {
     "description": "control baseline summary (design, controllers, scenarios)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "analysis_summary",
-    "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
-    "size_bytes": 57390,
+    "sha256": "2a27f254827bdf0ea24e9fc0090892c532b3bef3e9af23d11571b1192cc33e77",
+    "size_bytes": 57389,
     "task_id": "control-baseline",
     "uri": "tasks/control-baseline/control/summary.json"
   },
   {
     "description": "closed-loop host traces fault",
     "media_type": "application/x-hdf5",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "waveform_dataset",
-    "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
+    "sha256": "71dde933aa118c5f30ac98d5ece9c008c6c061accbd0d4f548f8bbf3316fd621",
     "size_bytes": 218108,
     "task_id": "control-baseline",
     "uri": "tasks/control-baseline/control/traces_fault.h5"
@@ -332,9 +332,9 @@
   {
     "description": "closed-loop host traces input_sag",
     "media_type": "application/x-hdf5",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "waveform_dataset",
-    "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
+    "sha256": "265dcfa5e42ac24451ebbf018affd04638cbd4840be4866151c897f9d3cd2215",
     "size_bytes": 216874,
     "task_id": "control-baseline",
     "uri": "tasks/control-baseline/control/traces_input_sag.h5"
@@ -342,9 +342,9 @@
   {
     "description": "closed-loop host traces nominal",
     "media_type": "application/x-hdf5",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "waveform_dataset",
-    "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
+    "sha256": "836b952af9ebb142c29dd0a8b050ac44ed5c1cbd2ab587698aacc3bca7c73e4c",
     "size_bytes": 728454,
     "task_id": "control-baseline",
     "uri": "tasks/control-baseline/control/traces_nominal.h5"
@@ -352,7 +352,7 @@
   {
     "description": "control baseline figure closed_loop_fault",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "figure",
     "sha256": "9020c08001e4a430e14081aff7147cc3354474e59fc3b10bc530bd1552f3b56c",
     "size_bytes": 241169,
@@ -362,7 +362,7 @@
   {
     "description": "control baseline figure closed_loop_input_sag",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "figure",
     "sha256": "8a00988c3fa764b97d41993f50a2454d02c324a39c06af5c4db2bdc0a4cc22ca",
     "size_bytes": 255162,
@@ -372,7 +372,7 @@
   {
     "description": "control baseline figure closed_loop_nominal",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "figure",
     "sha256": "c9d088233f3f6aa3ba456cb78926f0216d3ed92ddb77515cec32223519a23569",
     "size_bytes": 288987,
@@ -382,7 +382,7 @@
   {
     "description": "control baseline figure gate_pattern",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:29Z",
+    "recorded_at": "2026-12-15T21:46:45Z",
     "role": "figure",
     "sha256": "6f266c82a768a68b8ebaf67ebfbf8150ca6bf4003a1ad3ccd74570cba053dcd8",
     "size_bytes": 178278,
@@ -392,17 +392,17 @@
   {
     "description": "waveform-informed transformer design result (aipe_magnetics_design)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:30Z",
+    "recorded_at": "2026-12-15T21:46:47Z",
     "role": "analysis_summary",
-    "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
-    "size_bytes": 317203,
+    "sha256": "a7daeff2fe78a86b14d5991c027b2c6958ca97e722fc77f21e2444fd2bc8336d",
+    "size_bytes": 317209,
     "task_id": "magnetics-transformer-design",
     "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
   },
   {
     "description": "transformer CAD parameters derived from the Engineering State",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:30Z",
+    "recorded_at": "2026-12-15T21:46:47Z",
     "role": "cad_parameters",
     "sha256": "56e0e85de415e6d13f49061585db5ca03f9fd6fedb8c7dd7a2828d3d4202fa40",
     "size_bytes": 3765,
@@ -412,19 +412,19 @@
   {
     "description": "dab_transformer fcstd",
     "media_type": "application/octet-stream",
-    "recorded_at": "2026-12-15T16:18:55Z",
+    "recorded_at": "2026-12-15T21:47:20Z",
     "role": "cad_fcstd",
-    "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c",
-    "size_bytes": 41628,
+    "sha256": "6260e4aa24db4d19817edb9a4ce18041ca5e4e6794c04fb690f1d856403626b1",
+    "size_bytes": 41629,
     "task_id": "cad-transformer",
     "uri": "tasks/cad-transformer/cad/dab_transformer.FCStd"
   },
   {
     "description": "dab_transformer step",
     "media_type": "model/step",
-    "recorded_at": "2026-12-15T16:18:55Z",
+    "recorded_at": "2026-12-15T21:47:20Z",
     "role": "cad_step",
-    "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f",
+    "sha256": "861d0f49ffc19a7c82c5c9d41cac678eea4caefb7d0cd560225c67de8dbe2926",
     "size_bytes": 308017,
     "task_id": "cad-transformer",
     "uri": "tasks/cad-transformer/cad/dab_transformer.step"
@@ -432,9 +432,9 @@
   {
     "description": "dab_transformer step_keepouts",
     "media_type": "model/step",
-    "recorded_at": "2026-12-15T16:18:55Z",
+    "recorded_at": "2026-12-15T21:47:20Z",
     "role": "cad_step",
-    "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c",
+    "sha256": "6ffc09c266739b9695f639a7764cdd38dc785ddb206fa357dccb10aa64773e1a",
     "size_bytes": 7005,
     "task_id": "cad-transformer",
     "uri": "tasks/cad-transformer/cad/dab_transformer.keepouts.step"
@@ -442,9 +442,9 @@
   {
     "description": "dab_transformer metadata",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:55Z",
+    "recorded_at": "2026-12-15T21:47:20Z",
     "role": "cad_metadata",
-    "sha256": "1639a18ecf618d4a253c3b49a09fe1a1f54d6af2f9baceb9997bc095941d4870",
+    "sha256": "f8d4acc78c1f91b1d123e0c898b339c751beb9cfebbb62b92fe7b36b70a3a46e",
     "size_bytes": 26284,
     "task_id": "cad-transformer",
     "uri": "tasks/cad-transformer/cad/dab_transformer.metadata.json"
@@ -452,7 +452,7 @@
   {
     "description": "dab_transformer checks",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:18:55Z",
+    "recorded_at": "2026-12-15T21:47:20Z",
     "role": "cad_check_report",
     "sha256": "b71782fb824be1b36d542633dbc33b31b433c22086b87bae0a1682e10fded6d1",
     "size_bytes": 27271,
@@ -462,19 +462,19 @@
   {
     "description": "dab_transformer render",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:18:55Z",
+    "recorded_at": "2026-12-15T21:47:20Z",
     "role": "figure",
-    "sha256": "d2813f4486cc4e748834f586551c91f432c6ec6266e79a3dacfa789b283e001c",
-    "size_bytes": 194230,
+    "sha256": "9e4705bb0f202178d498af07a3c8a817eef52f9ba4afdcb003420e43302dec3f",
+    "size_bytes": 194125,
     "task_id": "cad-transformer",
     "uri": "tasks/cad-transformer/cad/renders/dab_transformer.png"
   },
   {
     "description": "transformer window FEM summary (levels, results, checks, limitations)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:01Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_summary",
-    "sha256": "208b16e9d77c6fb3bc322a21aa652e8d098a0e091fb8d4848b11e65916d6b9e9",
+    "sha256": "01c44a1532f96ed88f738dcaf8c90c0b763b2c654c8ed1d7bb18a67b48d96645",
     "size_bytes": 14558,
     "task_id": "fem-transformer-window",
     "uri": "tasks/fem-transformer-window/fem/summary.json"
@@ -482,7 +482,7 @@
   {
     "description": "leakage_level0/case.sif",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:19:01Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
     "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
     "size_bytes": 3195,
@@ -492,7 +492,7 @@
   {
     "description": "leakage_level1/case.sif",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:19:01Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
     "sha256": "dce8c7233591af70dcb57471794c053689237e4124f9f16d4c471da0d0ed5020",
     "size_bytes": 3195,
@@ -502,7 +502,7 @@
   {
     "description": "leakage_level0/mesh.msh",
     "media_type": "model/gmsh",
-    "recorded_at": "2026-12-15T16:19:01Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
     "sha256": "fb87b776111c1bbb1d967e175e70e5871dfb6997dfa98f7d6874de087e156ce5",
     "size_bytes": 675700,
@@ -512,7 +512,7 @@
   {
     "description": "leakage_level1/mesh.msh",
     "media_type": "model/gmsh",
-    "recorded_at": "2026-12-15T16:19:01Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
     "sha256": "6facf720df707308209c0cc3dedc7cab1953ef4aff35650253906ff681dca86a",
     "size_bytes": 2584576,
@@ -522,9 +522,9 @@
   {
     "description": "leakage_level0/elmersolver.log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:19:01Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
-    "sha256": "cf8b2ad531a3c8139a1de69f5288eba41a7a63fe903854b55ebd70b98f0ae8ed",
+    "sha256": "38db5a7eec6fda9be01a06626e0b149ceb46d37c4fa99003076c39134ebb9c08",
     "size_bytes": 5229,
     "task_id": "fem-transformer-window",
     "uri": "tasks/fem-transformer-window/fem/leakage_level0/elmersolver.log"
@@ -532,9 +532,9 @@
   {
     "description": "leakage_level1/elmersolver.log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
-    "sha256": "5e781a714f7559886232499656aead3800818e8e38fb6558cf429c51484c6138",
+    "sha256": "c325b337208ae6f1bcb676a958caa14ddaf3dd0c574613542f5018e8602137d2",
     "size_bytes": 5231,
     "task_id": "fem-transformer-window",
     "uri": "tasks/fem-transformer-window/fem/leakage_level1/elmersolver.log"
@@ -542,7 +542,7 @@
   {
     "description": "leakage_level0/results.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
     "sha256": "1681cb79ffb29596b3abf256eaf5aa582307d8813556c74404920db3e51e60a1",
     "size_bytes": 1893,
@@ -552,7 +552,7 @@
   {
     "description": "leakage_level1/results.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
     "sha256": "fc5848b76de04542e96f2572a941f8626bfe737a4af66dccd941118e06ace426",
     "size_bytes": 1898,
@@ -562,9 +562,9 @@
   {
     "description": "leakage_level0/case.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
-    "sha256": "c3cc1dfb70e3bb2aaa98c637ba9f325226959003d67dc91dcf9c09f6439aa1f9",
+    "sha256": "2f2722ce0e68d8e1c78a54fa33dcbf1ecc8e1b751d7c1d2edfa772ee38f2c9a7",
     "size_bytes": 7115,
     "task_id": "fem-transformer-window",
     "uri": "tasks/fem-transformer-window/fem/leakage_level0/case.json"
@@ -572,9 +572,9 @@
   {
     "description": "leakage_level1/case.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "fem_case_file",
-    "sha256": "aded99b91a85a64b62e3599e80abc9a084291cfa100c119c214d7df17f991220",
+    "sha256": "d6dd6e7f735f8630025e7052853b7273b338657eeb2b7638f55f96c6ec597814",
     "size_bytes": 7128,
     "task_id": "fem-transformer-window",
     "uri": "tasks/fem-transformer-window/fem/leakage_level1/case.json"
@@ -582,7 +582,7 @@
   {
     "description": "FEM plot convergence_L_leakage",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "figure",
     "sha256": "a413cc9975a21a10f7197ba6f6170260375189b5d548d282b867044d7481585e",
     "size_bytes": 19402,
@@ -592,7 +592,7 @@
   {
     "description": "FEM plot B_leakage",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "figure",
     "sha256": "26d8d9f74ec43b2f3bb7fb8016b4cb5aa4c0f3cda836f4814ee2725f886f0980",
     "size_bytes": 40091,
@@ -602,7 +602,7 @@
   {
     "description": "FEM plot B_leakage",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "figure",
     "sha256": "88ff792c6e10549370b5103ecc3ac589c521b169028d7feac05d0b18bea27adc",
     "size_bytes": 43941,
@@ -612,7 +612,7 @@
   {
     "description": "FEM plot B_magnetising",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:27Z",
     "role": "figure",
     "sha256": "37d4db08b77c2f1131be0028311a068718afd4c9684721cc10eb5ce5209fb425",
     "size_bytes": 42019,
@@ -622,7 +622,7 @@
   {
     "description": "device screening report (aipe_devices dab-screen)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:02Z",
+    "recorded_at": "2026-12-15T21:47:28Z",
     "role": "analysis_summary",
     "sha256": "010bd3cf34a1f2b5d360735fee01f2eb672d53cd9d6295e42adfc3f564ad7a37",
     "size_bytes": 202075,
@@ -632,7 +632,7 @@
   {
     "description": "primary device loss evaluation (wolfspeed_c4ms047120k, S3)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:03Z",
+    "recorded_at": "2026-12-15T21:47:28Z",
     "role": "analysis_summary",
     "sha256": "b109d9f4726d9d145fa6d4cf887374826b47606fb32cfcaad0f83a96c5ea2a2b",
     "size_bytes": 38937,
@@ -642,7 +642,7 @@
   {
     "description": "secondary device loss evaluation (wolfspeed_c3m0025065k, S8)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:04Z",
+    "recorded_at": "2026-12-15T21:47:29Z",
     "role": "analysis_summary",
     "sha256": "403c9919d6a356094ddae8110bcd5fe988796cb1b1db9176da643b6f32d0c373",
     "size_bytes": 38899,
@@ -652,9 +652,9 @@
   {
     "description": "board request handed to aipe-pcb",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:19:04Z",
+    "recorded_at": "2026-12-15T21:47:29Z",
     "role": "pcb_board_request",
-    "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+    "sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad",
     "size_bytes": 1584,
     "task_id": "pcb-primary-devices",
     "uri": "tasks/pcb-primary-devices/board-request.json"
@@ -662,7 +662,7 @@
   {
     "description": "primary-power: primary-power/dab-primary.kicad_sch (as listed in the board summary)",
     "media_type": "application/x-kicad-schematic",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_file",
     "sha256": "7f6c4a203ad77ab7af543b24fa7104f08d59d85598685712854f833e87344a8b",
     "size_bytes": 40710,
@@ -672,9 +672,9 @@
   {
     "description": "primary-power: primary-power/dab-primary.kicad_pcb (as listed in the board summary)",
     "media_type": "application/x-kicad-pcb",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_file",
-    "sha256": "2c4c10bd55f0950929410fb725c9262c274fe2e711ea69b920ab263575b7ded3",
+    "sha256": "f0817bba1261994a2005dc9d8a77e4c3edc01d96e071252810c9bbdadb8d62cf",
     "size_bytes": 1088364,
     "task_id": "pcb-primary-devices",
     "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pcb"
@@ -682,7 +682,7 @@
   {
     "description": "primary-power: primary-power/dab-primary.kicad_pro (as listed in the board summary)",
     "media_type": "application/octet-stream",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_file",
     "sha256": "c7909f1954aab43d13bf3bde5b0335c820519de4aef884c59683bc6425dda70b",
     "size_bytes": 22609,
@@ -692,7 +692,7 @@
   {
     "description": "primary-power: primary-power/dab-primary.kicad_dru (as listed in the board summary)",
     "media_type": "application/octet-stream",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_file",
     "sha256": "3081896f7f629492c29e3ddb495f8e4a371a9d2f91e0c9ce17a12113a9f34f2a",
     "size_bytes": 49218,
@@ -700,31 +700,31 @@
     "uri": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_dru"
   },
   {
-    "description": "primary-power: verification/erc/20261215T161913Z-erc-bee3e688/erc.json (as listed in the board summary)",
+    "description": "primary-power: verification/erc/20261215T214741Z-erc-ec6168d0/erc.json (as listed in the board summary)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_file",
-    "sha256": "78082c621e6b6de3b7538150f773d99235eca3f0fb1a7e4976c06b4c3a45ec8e",
+    "sha256": "97f0c1f5b62077cb339211df34e00339c0eaa281b8759acdcc0be845dd2b54d0",
     "size_bytes": 2809,
     "task_id": "pcb-primary-devices",
-    "uri": "tasks/pcb-primary-devices/project/verification/erc/20261215T161913Z-erc-bee3e688/erc.json"
+    "uri": "tasks/pcb-primary-devices/project/verification/erc/20261215T214741Z-erc-ec6168d0/erc.json"
   },
   {
     "description": "primary-power: board summary written by aipe-pcb",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_board_summary",
-    "sha256": "a844ab76f2786a1998f9dbd68f72f7b765a84feebd8426e02156c2618d547afd",
-    "size_bytes": 5410,
+    "sha256": "6a604f39fe1571bbf95736d3406054ccc65ec3f37d579be6ff5f7db399c7dc7c",
+    "size_bytes": 5468,
     "task_id": "pcb-primary-devices",
     "uri": "tasks/pcb-primary-devices/project/summary_primary-power.json"
   },
   {
     "description": "board request handed to aipe-pcb",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:20:34Z",
+    "recorded_at": "2026-12-15T21:49:20Z",
     "role": "pcb_board_request",
-    "sha256": "f31e0003282855a0836f4313aa7f73f1373cb1c49b319355bc88f478a1d6bd81",
+    "sha256": "74a8d92f42d3994ef910bcf7a5123ebe97501efa12c5533a1f1ad5ee17ea58ad",
     "size_bytes": 1584,
     "task_id": "pcb-secondary-devices",
     "uri": "tasks/pcb-secondary-devices/board-request.json"
@@ -732,7 +732,7 @@
   {
     "description": "secondary-power: secondary-power/dab-secondary.kicad_sch (as listed in the board summary)",
     "media_type": "application/x-kicad-schematic",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "pcb_file",
     "sha256": "b6692eeedbbd874838cb7ea0a148369bcb55076b67917be5437b080268a2be04",
     "size_bytes": 42614,
@@ -742,9 +742,9 @@
   {
     "description": "secondary-power: secondary-power/dab-secondary.kicad_pcb (as listed in the board summary)",
     "media_type": "application/x-kicad-pcb",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "pcb_file",
-    "sha256": "dc82cce4a5dea709e4972bb263c8bc69c399836d4c0469689244088135b3db3a",
+    "sha256": "8116db7b0cd424f9e91dff7e1aa1cd6ad4fae82ea2a2865a0d261477bf22c4cf",
     "size_bytes": 1101628,
     "task_id": "pcb-secondary-devices",
     "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pcb"
@@ -752,7 +752,7 @@
   {
     "description": "secondary-power: secondary-power/dab-secondary.kicad_pro (as listed in the board summary)",
     "media_type": "application/octet-stream",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "pcb_file",
     "sha256": "b4237aaca4b67e4c636944e23c586001f4543c32000863adb4119df93180cb5c",
     "size_bytes": 18478,
@@ -762,7 +762,7 @@
   {
     "description": "secondary-power: secondary-power/dab-secondary.kicad_dru (as listed in the board summary)",
     "media_type": "application/octet-stream",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "pcb_file",
     "sha256": "5651b78eb3476aa5d2dfab86c4b3c491b7677879cc074a92b7f109fcb1580bfb",
     "size_bytes": 15505,
@@ -770,29 +770,29 @@
     "uri": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_dru"
   },
   {
-    "description": "secondary-power: verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json (as listed in the board summary)",
+    "description": "secondary-power: verification/erc/20261215T214932Z-erc-0289dbbc/erc.json (as listed in the board summary)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "pcb_file",
-    "sha256": "a1fb1227bcc9050db7671394e785c5eac80ebb216e02d62687a891110e76761c",
+    "sha256": "8d09be396b3488aff45fbad7937f6f3919b4caa873cdc2c7c4c980bd939e4aff",
     "size_bytes": 2811,
     "task_id": "pcb-secondary-devices",
-    "uri": "tasks/pcb-secondary-devices/project/verification/erc/20261215T162044Z-erc-8a59e6a6/erc.json"
+    "uri": "tasks/pcb-secondary-devices/project/verification/erc/20261215T214932Z-erc-0289dbbc/erc.json"
   },
   {
     "description": "secondary-power: board summary written by aipe-pcb",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "pcb_board_summary",
-    "sha256": "e6a040a917fdcb7c7bc853db37138c0a96a53845579b6121a0dc2ff3f1ee6679",
-    "size_bytes": 5433,
+    "sha256": "7a9ad498c13eb1fa6554d02aae631cbf0ba5dece9c199a5b02f5c8a2a43948a0",
+    "size_bytes": 5492,
     "task_id": "pcb-secondary-devices",
     "uri": "tasks/pcb-secondary-devices/project/summary_secondary-power.json"
   },
   {
     "description": "cooling comparison, primary bridge (4 x 9.04 W)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "analysis_summary",
     "sha256": "3a51068441ae98b29f477c23c3115e6852a6bf5d67e4b39ac55674f3b8c2ff84",
     "size_bytes": 31370,
@@ -802,7 +802,7 @@
   {
     "description": "cooling comparison, secondary bridge (4 x 17.45 W)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:09Z",
+    "recorded_at": "2026-12-15T21:51:14Z",
     "role": "analysis_summary",
     "sha256": "082e6568148cc0a3c1fcb8a8ac2d4963b5803b2a675a24fe2b9549b8e5c7ee24",
     "size_bytes": 31491,
@@ -812,7 +812,7 @@
   {
     "description": "Stage A heat-sink Pareto screening, secondary bridge",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:34Z",
+    "recorded_at": "2026-12-15T21:51:50Z",
     "role": "analysis_summary",
     "sha256": "82526defdd861620dc9e082475cad050ec0f5fdc9a48babb91d40e00c0af6d17",
     "size_bytes": 26827,
@@ -822,7 +822,7 @@
   {
     "description": "heat-sink CAD parameters derived from the Stage A candidate",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:34Z",
+    "recorded_at": "2026-12-15T21:51:50Z",
     "role": "cad_parameters",
     "sha256": "185ee649f0c6eb223828934ab71908a7648db92f146cb4257c465d78e526e4a7",
     "size_bytes": 1926,
@@ -832,19 +832,19 @@
   {
     "description": "dab_heatsink fcstd",
     "media_type": "application/octet-stream",
-    "recorded_at": "2026-12-15T16:22:37Z",
+    "recorded_at": "2026-12-15T21:51:54Z",
     "role": "cad_fcstd",
-    "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
-    "size_bytes": 38611,
+    "sha256": "8add17a6f0db37afe9e921cd18106916387624fb665f85dfb470ed550d363c02",
+    "size_bytes": 38609,
     "task_id": "cad-heatsink",
     "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
   },
   {
     "description": "dab_heatsink step",
     "media_type": "model/step",
-    "recorded_at": "2026-12-15T16:22:37Z",
+    "recorded_at": "2026-12-15T21:51:54Z",
     "role": "cad_step",
-    "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
+    "sha256": "cbc49af175434c34b7206487f6ee5bc18b51af2bc2fd229d93bd0f54488f3ac3",
     "size_bytes": 281128,
     "task_id": "cad-heatsink",
     "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
@@ -852,9 +852,9 @@
   {
     "description": "dab_heatsink step_keepouts",
     "media_type": "model/step",
-    "recorded_at": "2026-12-15T16:22:37Z",
+    "recorded_at": "2026-12-15T21:51:54Z",
     "role": "cad_step",
-    "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
+    "sha256": "f07ff2dcfc5890a3c3676f915598d0c0aa3e2e58c1936f4fcdb3f56e31b067c6",
     "size_bytes": 7896,
     "task_id": "cad-heatsink",
     "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
@@ -862,9 +862,9 @@
   {
     "description": "dab_heatsink metadata",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:37Z",
+    "recorded_at": "2026-12-15T21:51:54Z",
     "role": "cad_metadata",
-    "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
+    "sha256": "1712dc4fb5f7e7363d99012f43ff7ecd0128512a2ff6e3ee7855830b433d81bc",
     "size_bytes": 26735,
     "task_id": "cad-heatsink",
     "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
@@ -872,7 +872,7 @@
   {
     "description": "dab_heatsink checks",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:37Z",
+    "recorded_at": "2026-12-15T21:51:54Z",
     "role": "cad_check_report",
     "sha256": "aec4c3d1b1acb97b9217b516fba4b9a4c02cc116c77f09e84c5fedcd8ed0dd9d",
     "size_bytes": 19415,
@@ -882,27 +882,27 @@
   {
     "description": "dab_heatsink render",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:22:37Z",
+    "recorded_at": "2026-12-15T21:51:54Z",
     "role": "figure",
-    "sha256": "92728c069ea9196ca379526f7eae4f42bd34f25643d0414e02bf4920d03846c3",
-    "size_bytes": 184924,
+    "sha256": "6076ee21b438a43d6f5da08764cbbb0c47fa1c6d16fb070e98443e5f3aaafaac",
+    "size_bytes": 184950,
     "task_id": "cad-heatsink",
     "uri": "tasks/cad-heatsink/cad/renders/dab_heatsink.png"
   },
   {
     "description": "heat sink FEM summary (levels, results, checks, limitations)",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_summary",
-    "sha256": "2826b4757860432eaa1382aeadc5a922e39426451c750ed2631e856457e3ccb7",
-    "size_bytes": 13859,
+    "sha256": "62aa1e8c8253d46be19735a53f5271bef36f034f1775ddd566bdff0fb74d93d3",
+    "size_bytes": 13858,
     "task_id": "fem-heatsink",
     "uri": "tasks/fem-heatsink/fem/summary.json"
   },
   {
     "description": "h31.1347_level0/case.sif",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
     "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
     "size_bytes": 2735,
@@ -912,7 +912,7 @@
   {
     "description": "h31.1347_level1/case.sif",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
     "sha256": "352a761b5d03c19a831cc19840e95aa2cdbaf6a77ad2e2dd3e292e87e739091e",
     "size_bytes": 2735,
@@ -922,9 +922,9 @@
   {
     "description": "h31.1347_level0/elmersolver.log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
-    "sha256": "62567e2e8cc19b19f0cb426b1316acd4a2c4ed1bf3c6b277bbd6f0adf5adb7f2",
+    "sha256": "eeaee39c9a3a1f32fb7260b4d8292a0fdcb97028222aa071557fbbab324b029d",
     "size_bytes": 10538,
     "task_id": "fem-heatsink",
     "uri": "tasks/fem-heatsink/fem/h31.1347_level0/elmersolver.log"
@@ -932,9 +932,9 @@
   {
     "description": "h31.1347_level1/elmersolver.log",
     "media_type": "text/plain",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
-    "sha256": "a51194f0663a5fdd87bd9b9503f756348bd444b8e9b6fb5930b5802c9f0ef7b4",
+    "sha256": "2254641e66429afecf52778fddd81a31c0b0bcb17f9046461ff7f302996fa483",
     "size_bytes": 10539,
     "task_id": "fem-heatsink",
     "uri": "tasks/fem-heatsink/fem/h31.1347_level1/elmersolver.log"
@@ -942,7 +942,7 @@
   {
     "description": "h31.1347_level0/results.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
     "sha256": "c534f278963bf6a7ce6f8248e569b5f41492f6afd3bee8f011ab0c23e11038bd",
     "size_bytes": 2496,
@@ -952,7 +952,7 @@
   {
     "description": "h31.1347_level1/results.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
     "sha256": "e6bad64b434015b4a61bbbfe4acf33a89bc70a0b98d319a20a1d0f0987a10fad",
     "size_bytes": 2499,
@@ -962,9 +962,9 @@
   {
     "description": "h31.1347_level0/case.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
-    "sha256": "9a623d899642df994ad79ab376824ea565f8d2713c0efdd226ea91df2f120df1",
+    "sha256": "d411b9e0d0cd4063a04c35b1a575b981e435d5b02953b2f2ebd899a4a30de2cc",
     "size_bytes": 9237,
     "task_id": "fem-heatsink",
     "uri": "tasks/fem-heatsink/fem/h31.1347_level0/case.json"
@@ -972,9 +972,9 @@
   {
     "description": "h31.1347_level1/case.json",
     "media_type": "application/json",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "fem_case_file",
-    "sha256": "b579f695d1d527a8ec3f580704b645925cfb529abfd2daefe26f4b1bd27ed686",
+    "sha256": "a7e17520f36a21570a6a9836133f679f4383a54e51c5f7cb9be795fde0195e01",
     "size_bytes": 9242,
     "task_id": "fem-heatsink",
     "uri": "tasks/fem-heatsink/fem/h31.1347_level1/case.json"
@@ -982,7 +982,7 @@
   {
     "description": "FEM plot base_bottom_temperature",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "figure",
     "sha256": "d05026d6e4435315a735f2464c111a6ba7c3574c9e54695ea3e14d465af3ecdb",
     "size_bytes": 54196,
@@ -992,7 +992,7 @@
   {
     "description": "FEM plot base_bottom_temperature",
     "media_type": "image/png",
-    "recorded_at": "2026-12-15T16:22:49Z",
+    "recorded_at": "2026-12-15T21:52:07Z",
     "role": "figure",
     "sha256": "dc2ba258f5a1a2e75d37e5a2cb47a6f8bd6c2a601a186824ab76ac32c61cd61e",
     "size_bytes": 53533,

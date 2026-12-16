@@ -5,35 +5,35 @@
       "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
       "media_type": "application/json",
       "role": "comparison",
-      "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
+      "sha256": "75ab6cdc567a71b3889afb897ac1046ddf6f420f2373ac106fb6fbebfa0f951e",
       "uri": "tasks/control-baseline/plant-verification.json"
     },
     {
       "description": "control baseline summary (design, controllers, scenarios)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
+      "sha256": "2a27f254827bdf0ea24e9fc0090892c532b3bef3e9af23d11571b1192cc33e77",
       "uri": "tasks/control-baseline/control/summary.json"
     },
     {
       "description": "closed-loop host traces fault",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
+      "sha256": "71dde933aa118c5f30ac98d5ece9c008c6c061accbd0d4f548f8bbf3316fd621",
       "uri": "tasks/control-baseline/control/traces_fault.h5"
     },
     {
       "description": "closed-loop host traces input_sag",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
+      "sha256": "265dcfa5e42ac24451ebbf018affd04638cbd4840be4866151c897f9d3cd2215",
       "uri": "tasks/control-baseline/control/traces_input_sag.h5"
     },
     {
       "description": "closed-loop host traces nominal",
       "media_type": "application/x-hdf5",
       "role": "waveform_dataset",
-      "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
+      "sha256": "836b952af9ebb142c29dd0a8b050ac44ed5c1cbd2ab587698aacc3bca7c73e4c",
       "uri": "tasks/control-baseline/control/traces_nominal.h5"
     },
     {
@@ -69,9 +69,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-15T16:18:26Z",
+  "finished_at": "2026-12-15T21:46:41Z",
   "gate": "analytical",
-  "input_hash": "aa66ae3cdb414099e4919037093abe81023efb8a8ce9134156f5aa2986af9651",
+  "input_hash": "9be2826e3860a82128aff4286d40b33ae47f0baf26d9fd930c9b296041cf794d",
   "inputs": {
     "design": {
       "computation_delay_samples": 1,
@@ -186,7 +186,7 @@
         "closed_loop_max_pole_radius": 0.9927806485272108,
         "closed_loop_stable": true,
         "f_c_target_hz": 300.0,
-        "gain_crossover_hz": 300.0000661645937,
+        "gain_crossover_hz": 300.00006616450656,
         "gain_margin_db": 28.387592019441517,
         "n_gain_crossovers": 1,
         "name": "voltage loop, nominal load",
@@ -194,25 +194,25 @@
           "R_load = 16.0 Ohm, C2 = 0.0004 F, inner loop at nominal gain"
         ],
         "phase_crossover_hz": 18148.96407727852,
-        "phase_margin_deg": 60.000013744688886
+        "phase_margin_deg": 60.00001374474175
       },
       "voltage_loop_max_inner_gain": {
         "closed_loop_max_pole_radius": 0.9927406540417537,
         "closed_loop_stable": true,
         "f_c_target_hz": 300.0,
-        "gain_crossover_hz": 301.22872529554087,
+        "gain_crossover_hz": 301.2287252956062,
         "gain_margin_db": 25.024861016007087,
         "n_gain_crossovers": 1,
         "name": "voltage loop, nominal load, inner loop at maximum plant gain",
         "notes": [],
         "phase_crossover_hz": 18988.809301283676,
-        "phase_margin_deg": 62.36294351712826
+        "phase_margin_deg": 62.36294351708909
       },
       "voltage_loop_no_load": {
-        "closed_loop_max_pole_radius": 0.9934300899623749,
+        "closed_loop_max_pole_radius": 0.9934300899623694,
         "closed_loop_stable": true,
         "f_c_target_hz": 300.0,
-        "gain_crossover_hz": 300.72456412374834,
+        "gain_crossover_hz": 300.72456411783156,
         "gain_margin_db": 28.385895149033313,
         "n_gain_crossovers": 1,
         "name": "voltage loop, no resistive load (pure capacitor)",
@@ -220,7 +220,7 @@
           "Z(z) = Ts/(C2 (z - 1))"
         ],
         "phase_crossover_hz": 18138.96138418365,
-        "phase_margin_deg": 55.36086170734188
+        "phase_margin_deg": 55.360861706966205
       }
     },
     "model_assumptions": [
@@ -415,14 +415,14 @@
       "pm_target_deg": 60.0,
       "structure": "2P2Z (DF22) on the port-2 voltage error, output = current reference clamped to +-i_ref_limit"
     },
-    "voltage_loop_crossover_Hz": 300.0000661645937,
+    "voltage_loop_crossover_Hz": 300.00006616450656,
     "voltage_loop_gain_margin_dB": 28.387592019441517,
-    "voltage_loop_phase_margin_deg": 60.000013744688886,
-    "worst_phase_margin_deg": 55.36086170734188
+    "voltage_loop_phase_margin_deg": 60.00001374474175,
+    "worst_phase_margin_deg": 55.360861706966205
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "82a171b89038ad73d7617bda0bffb81e9ca9187d5c6d15f2c81fe0ea6d39e088",
-  "started_at": "2026-12-15T16:18:26Z",
+  "source_state_sha256": "ba23fb729e31d57c7aefe58213a071e76bde4b998d97ab3ed70226284a325dfc",
+  "started_at": "2026-12-15T21:46:41Z",
   "state_proposal": {
     "append": [
       {
@@ -444,31 +444,31 @@
           {
             "description": "cycle-averaged plant versus executed ngspice Level 1 runs",
             "media_type": "application/json",
-            "sha256": "045b32e82f4681c17cea769b19ea278af9a7f9670bf97cf78236043d8dcd5fa6",
+            "sha256": "75ab6cdc567a71b3889afb897ac1046ddf6f420f2373ac106fb6fbebfa0f951e",
             "uri": "tasks/control-baseline/plant-verification.json"
           },
           {
             "description": "control baseline summary (design, controllers, scenarios)",
             "media_type": "application/json",
-            "sha256": "8d9e832b63b0981037fc2c723fde4d1215ccff73f11bfe0f2b2f0f6697f0e937",
+            "sha256": "2a27f254827bdf0ea24e9fc0090892c532b3bef3e9af23d11571b1192cc33e77",
             "uri": "tasks/control-baseline/control/summary.json"
           },
           {
             "description": "closed-loop host traces fault",
             "media_type": "application/x-hdf5",
-            "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa",
+            "sha256": "71dde933aa118c5f30ac98d5ece9c008c6c061accbd0d4f548f8bbf3316fd621",
             "uri": "tasks/control-baseline/control/traces_fault.h5"
           },
           {
             "description": "closed-loop host traces input_sag",
             "media_type": "application/x-hdf5",
-            "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527",
+            "sha256": "265dcfa5e42ac24451ebbf018affd04638cbd4840be4866151c897f9d3cd2215",
             "uri": "tasks/control-baseline/control/traces_input_sag.h5"
           },
           {
             "description": "closed-loop host traces nominal",
             "media_type": "application/x-hdf5",
-            "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363",
+            "sha256": "836b952af9ebb142c29dd0a8b050ac44ed5c1cbd2ab587698aacc3bca7c73e4c",
             "uri": "tasks/control-baseline/control/traces_nominal.h5"
           },
           {
@@ -496,16 +496,16 @@
             "uri": "tasks/control-baseline/control/gate_pattern.png"
           }
         ],
-        "description": "SPS digital control baseline: discrete PI current loop (f_c target 2000.0 Hz, PM 93.6483220589073 deg) and 2P2Z voltage loop (f_c target 300.0 Hz, PM 60.000013744688886 deg) on the cycle-averaged lossless plant; host scenarios ['nominal', 'fault', 'input_sag']; plant law versus executed ngspice Level 1 at [10.0, 22.5, 35.0] deg: max |dP2/P2| = 0.00046754487409634746.",
+        "description": "SPS digital control baseline: discrete PI current loop (f_c target 2000.0 Hz, PM 93.6483220589073 deg) and 2P2Z voltage loop (f_c target 300.0 Hz, PM 60.00001374474175 deg) on the cycle-averaged lossless plant; host scenarios ['nominal', 'fault', 'input_sag']; plant law versus executed ngspice Level 1 at [10.0, 22.5, 35.0] deg: max |dP2/P2| = 0.00046754487409634746.",
         "id": "evidence.control-baseline-4e6680",
         "kind": "analytical",
         "provenance": {
           "activity": "Design the controllers, run the host closed-loop scenarios, compare the plant law with ngspice.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.5.0"
+            "version": "0.5.1"
           },
-          "created_at": "2026-12-15T16:18:26Z",
+          "created_at": "2026-12-15T21:46:41Z",
           "inputs": [
             "evidence.specification",
             "evidence.analytic-sps-4e6680"
@@ -724,14 +724,14 @@
             "pm_target_deg": 60.0,
             "structure": "2P2Z (DF22) on the port-2 voltage error, output = current reference clamped to +-i_ref_limit"
           },
-          "voltage_loop_crossover_Hz": 300.0000661645937,
+          "voltage_loop_crossover_Hz": 300.00006616450656,
           "voltage_loop_gain_margin_dB": 28.387592019441517,
-          "voltage_loop_phase_margin_deg": 60.000013744688886,
-          "worst_phase_margin_deg": 55.36086170734188
+          "voltage_loop_phase_margin_deg": 60.00001374474175,
+          "worst_phase_margin_deg": 55.360861706966205
         }
       }
     },
-    "updated_at": "2026-12-15T16:18:29Z"
+    "updated_at": "2026-12-15T21:46:45Z"
   },
   "status": "completed",
   "task_id": "control-baseline",

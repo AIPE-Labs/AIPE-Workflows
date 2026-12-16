@@ -1,4 +1,4 @@
-ELMER SOLVER (v 26.2) STARTED AT: 2026/12/15 16:22:40
+ELMER SOLVER (v 26.2) STARTED AT: 2026/12/15 21:51:57
 ParCommInit: Initialize #PEs: 1
 MAIN: OMP_NUM_THREADS not set. Using only 1 thread per task.
 MAIN: 
@@ -141,7 +141,7 @@ LoadInputFile: Number of Solvers: 3
 LoadInputFile: Number of Bodies: 1
 ElmerMeshReader: Base mesh name: ./mesh
 PrepareMesh: Preparing mesh for the future
-LoadMesh: Elapsed REAL time:     0.0475 (s)
+LoadMesh: Elapsed REAL time:     0.0623 (s)
 MAIN: -------------------------------------
 OptimizeBandwidth: Initial bandwidth for heat equation: 12023
 OptimizeBandwidth: Optimized bandwidth for heat equation: 613
@@ -173,5 +173,5 @@ VtuOutputSolver: Saving number of partitions: 1
 ResultOutputSolver: -------------------------------------
 MAIN: *** Elmer Solver: ALL DONE ***
 MAIN: The end
-SOLVER TOTAL TIME(CPU,REAL):         0.45        0.75
-ELMER SOLVER FINISHED AT: 2026/12/15 16:22:40
+SOLVER TOTAL TIME(CPU,REAL):         0.54        0.85
+ELMER SOLVER FINISHED AT: 2026/12/15 21:51:58

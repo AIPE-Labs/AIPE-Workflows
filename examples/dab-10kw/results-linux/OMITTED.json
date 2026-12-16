@@ -4,113 +4,113 @@
   "omitted": [
     {
       "path": "tasks/cad-heatsink/cad/dab_heatsink.FCStd",
-      "size_bytes": 38611,
-      "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d"
+      "size_bytes": 38609,
+      "sha256": "8add17a6f0db37afe9e921cd18106916387624fb665f85dfb470ed550d363c02"
     },
     {
       "path": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step",
       "size_bytes": 7896,
-      "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55"
+      "sha256": "f07ff2dcfc5890a3c3676f915598d0c0aa3e2e58c1936f4fcdb3f56e31b067c6"
     },
     {
       "path": "tasks/cad-heatsink/cad/dab_heatsink.step",
       "size_bytes": 281128,
-      "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce"
+      "sha256": "cbc49af175434c34b7206487f6ee5bc18b51af2bc2fd229d93bd0f54488f3ac3"
     },
     {
       "path": "tasks/cad-transformer/cad/dab_transformer.FCStd",
-      "size_bytes": 41628,
-      "sha256": "f38c5163aec15d9a162f588934f5711a52118a42695bf7a14e694c6a0aa8651c"
+      "size_bytes": 41629,
+      "sha256": "6260e4aa24db4d19817edb9a4ce18041ca5e4e6794c04fb690f1d856403626b1"
     },
     {
       "path": "tasks/cad-transformer/cad/dab_transformer.keepouts.step",
       "size_bytes": 7005,
-      "sha256": "0cd5f799e89f3ee88631955dd00cfca6208a5bcfe2f5b42e0bdcccf9727c6f9c"
+      "sha256": "6ffc09c266739b9695f639a7764cdd38dc785ddb206fa357dccb10aa64773e1a"
     },
     {
       "path": "tasks/cad-transformer/cad/dab_transformer.step",
       "size_bytes": 308017,
-      "sha256": "f5d4f619568efdf75049873560fb8c4df06b4e34b7cd98e7a44150e5b16f7c2f"
+      "sha256": "861d0f49ffc19a7c82c5c9d41cac678eea4caefb7d0cd560225c67de8dbe2926"
     },
     {
       "path": "tasks/circuit-sim-level1/ngspice/circuit.raw",
       "size_bytes": 2897894,
-      "sha256": "9768efff5b3d7b781d8ebda6434e224e45a18cedd1dd01546d1a19946ad203e6"
+      "sha256": "33662d9f7003fae23b70b8b937597f1c35ab40d4162876b91b5e51cb8dc555de"
     },
     {
       "path": "tasks/circuit-sim-level1/ngspice/waveforms.h5",
       "size_bytes": 2610543,
-      "sha256": "9441b5fd3de9fb7717363dafb4a4fa301124b10afc3ef586163b56be43e83c75"
+      "sha256": "b42954af0f447b0fc3911a9f21f0ab371d8a482db41911ed622b83c0e2288e18"
     },
     {
       "path": "tasks/circuit-sim-level1-convergence/ngspice/circuit.raw",
       "size_bytes": 6653866,
-      "sha256": "24e21621c277dd4ad42e55ee7957de01bfefd631ab73bf55f9b50d4e132292fe"
+      "sha256": "4eff49f3b828b675eb517efd9721f1bb59b813318e6e0b3d231a5930ba38d4f7"
     },
     {
       "path": "tasks/circuit-sim-level1-convergence/ngspice/waveforms.h5",
       "size_bytes": 5673300,
-      "sha256": "d1319613fbb6f3d13d7849b17b4099f35f7b0a1f050f1cff0f4be79bc0e26181"
+      "sha256": "cddc47f95950438a78e7e2cab5bb5c8683de5751657e51b9bf1828f3930f49d5"
     },
     {
       "path": "tasks/circuit-sim-level2/ngspice/circuit.raw",
       "size_bytes": 34750766,
-      "sha256": "c73f07ac487c72088fa55c38b9e00abe51a577d05151ea4289fb289712252fe1"
+      "sha256": "996aedab68055737e17787316d149d3b0ec43e89b2b106cd20449238dabf481e"
     },
     {
       "path": "tasks/circuit-sim-level2/ngspice/waveforms.h5",
       "size_bytes": 37888746,
-      "sha256": "c80e74379eca50ccdc4518d31c9824dcd032deba60586c17e28207b36b41ba7e"
+      "sha256": "e32e02cefe659608fc9815790f320656c5d465d081e39e527f332c6da79d3b97"
     },
     {
       "path": "tasks/control-baseline/control/traces_fault.h5",
       "size_bytes": 218108,
-      "sha256": "5db8a954b751fe3d161020ebc21c1454d42017011c16f9198ebc9bfa955b23fa"
+      "sha256": "71dde933aa118c5f30ac98d5ece9c008c6c061accbd0d4f548f8bbf3316fd621"
     },
     {
       "path": "tasks/control-baseline/control/traces_input_sag.h5",
       "size_bytes": 216874,
-      "sha256": "d972ebaf4cc5c617db9d606a1dfb309eefe8d602ef47f7e887f85394c8249527"
+      "sha256": "265dcfa5e42ac24451ebbf018affd04638cbd4840be4866151c897f9d3cd2215"
     },
     {
       "path": "tasks/control-baseline/control/traces_nominal.h5",
       "size_bytes": 728454,
-      "sha256": "cf5565693b00942836621062806c5eacb52a67ad44d413391d19706664579363"
+      "sha256": "836b952af9ebb142c29dd0a8b050ac44ed5c1cbd2ab587698aacc3bca7c73e4c"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_10/circuit.raw",
       "size_bytes": 882415,
-      "sha256": "c2f646892c832d7609e236f1feea29ea1ef2f5ebfe39d403ca856bb320bf158e"
+      "sha256": "029602dc6de298da4f959186eefd57d5cc1fac1a56397b39d546e1a9cd7df8d0"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_10/waveforms.h5",
       "size_bytes": 899006,
-      "sha256": "b1475763e8948f772011b7a46dc6311e9eb71739fbbe7a3306a9dbfad7ee5018"
+      "sha256": "cbbfdb4bae68356b1b3f32787b65a168fd0e068da86397d1c64ebab66ec3837d"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_22p5/circuit.raw",
       "size_bytes": 884153,
-      "sha256": "5536d6137ffc30819564c86ec8df66f1deabeeabf9d76356b04b2d269cfe8aaa"
+      "sha256": "0915f0cb28e45ec85d1df68e5dbf9a0213d5760aedcf4e9cd2c951aef4f1f13e"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_22p5/waveforms.h5",
       "size_bytes": 916132,
-      "sha256": "9564642c6ca7a95da58ecfa2adabc0918726a72e8f108bf73b3ce2328dac7031"
+      "sha256": "ba4a5169bb1e1675fdf802bce8696a79dbed300dafabc9969491fcc315eba56a"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_35/circuit.raw",
       "size_bytes": 879439,
-      "sha256": "06dfbaa6cd577cfe6d142e56f6205f16df47e4bd0809fe955f60bfbe27c4a9f0"
+      "sha256": "c1246ebc55fc54a86a0e24724486cfcac6f21ad0947f89c62acf731da8f5bc03"
     },
     {
       "path": "tasks/control-baseline/plant-verification/phi_35/waveforms.h5",
       "size_bytes": 921079,
-      "sha256": "c1a8d5cd67a63aae6b03e1d1476a183206a5454fe0f0bf7d93480dfbebae6d75"
+      "sha256": "055a8a8f2b9a40afdc299c55040400fb14def13e12c7c549646b096cd9745f2d"
     },
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/heatsink_t0001.vtu",
       "size_bytes": 1949304,
-      "sha256": "0820c9db7dcf6b79088c1acd161d3235d64535b30f76f187003768cdba0abc9d"
+      "sha256": "50a6f5b35813a711ad2c3539b5ebe12dda1d0056a8fb576a97143c4d6e3c665a"
     },
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level0/mesh/mesh.boundary",
@@ -135,7 +135,7 @@
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/heatsink_t0001.vtu",
       "size_bytes": 4272191,
-      "sha256": "f7ad167738fffbbda728cb84dc3eee181fe1875af6d2c92c9f4e47944628aee0"
+      "sha256": "91a58f8543b8e70f94db9113ce780a029f7c5f58eab60d6ad294d58b3209ff05"
     },
     {
       "path": "tasks/fem-heatsink/fem/h31.1347_level1/mesh/mesh.boundary",
@@ -175,7 +175,7 @@
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh/window_t0001.vtu",
       "size_bytes": 1941387,
-      "sha256": "0bca64833b9359bca174b3192954940d2f6df4992084ee9a37d69656ad82234d"
+      "sha256": "71e7f5f45d3ea302073696f6c4caf695dce29cc8b855118c55c1a1fd76ec67e9"
     },
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level0/mesh.msh",
@@ -200,7 +200,7 @@
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh/window_t0001.vtu",
       "size_bytes": 6956840,
-      "sha256": "443f577b0c9ba8e1076bb5bcef92ac8a31ddf96722442462d7182fa929660407"
+      "sha256": "b4d58460a750801d410449ee59e4f680f0bf89a1b4ed43f02133773c758cfbce"
     },
     {
       "path": "tasks/fem-transformer-window/fem/leakage_level1/mesh.msh",
@@ -225,7 +225,7 @@
     {
       "path": "tasks/fem-transformer-window/fem/magnetising/mesh/window_t0001.vtu",
       "size_bytes": 6956840,
-      "sha256": "c9ac69cc22d59cbccf36d311b9b50452986cc1a863daca654a757db97a5ca74d"
+      "sha256": "9cb51b0e3f6371ac27b65c96fa06b1eeca84fce9995e495c2c297069279ab91b"
     },
     {
       "path": "tasks/fem-transformer-window/fem/magnetising/mesh.msh",
@@ -270,7 +270,7 @@
     {
       "path": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_pcb",
       "size_bytes": 1088364,
-      "sha256": "2c4c10bd55f0950929410fb725c9262c274fe2e711ea69b920ab263575b7ded3"
+      "sha256": "f0817bba1261994a2005dc9d8a77e4c3edc01d96e071252810c9bbdadb8d62cf"
     },
     {
       "path": "tasks/pcb-primary-devices/project/primary-power/dab-primary.kicad_sch",
@@ -485,7 +485,7 @@
     {
       "path": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_pcb",
       "size_bytes": 1101628,
-      "sha256": "dc82cce4a5dea709e4972bb263c8bc69c399836d4c0469689244088135b3db3a"
+      "sha256": "8116db7b0cd424f9e91dff7e1aa1cd6ad4fae82ea2a2865a0d261477bf22c4cf"
     },
     {
       "path": "tasks/pcb-secondary-devices/project/secondary-power/dab-secondary.kicad_sch",

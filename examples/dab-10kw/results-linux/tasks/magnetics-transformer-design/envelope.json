@@ -5,7 +5,7 @@
       "description": "waveform-informed transformer design result (aipe_magnetics_design)",
       "media_type": "application/json",
       "role": "analysis_summary",
-      "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
+      "sha256": "a7daeff2fe78a86b14d5991c027b2c6958ca97e722fc77f21e2444fd2bc8336d",
       "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
     }
   ],
@@ -13,9 +13,9 @@
   "diagnostics": [],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-15T16:18:30Z",
+  "finished_at": "2026-12-15T21:46:47Z",
   "gate": "analytical",
-  "input_hash": "5b52abc93f448c959160709dacc957efbef628e1a46a71ecb5e5e850bdeb834b",
+  "input_hash": "4a31aa00f5c98915a1e955016def9695366d55d7ca9947083df2ed5af2c84e2f",
   "inputs": {
     "dataset_sha256": "87c8daae2a7485ccd770046cf87a73f82a4eb58ab0fb7b79ec18bcdfcdb8d9de",
     "request": {
@@ -189,10 +189,10 @@
           },
           "iterations": 4,
           "losses_at_estimated_temperatures": {
-            "core_W": 21.15227314163747,
-            "total_W": 37.053396173325396,
+            "core_W": 21.152273141637455,
+            "total_W": 37.05339617332538,
             "windings_W": {
-              "primary": 9.282071268447861,
+              "primary": 9.28207126844786,
               "secondary": 6.619051763240064
             }
           },
@@ -266,7 +266,7 @@
         "copper_loss_W": 15.931852349023409,
         "copper_mass_kg": 0.18241069346874134,
         "core": "core.tdk-e65-32-27",
-        "core_loss_W": 19.690198556558602,
+        "core_loss_W": 19.690198556558606,
         "core_loss_notes": [],
         "core_name": "E 65/32/27",
         "core_volume_m3": 7.865e-05,
@@ -325,7 +325,7 @@
           "window_fill_geometric": 0.28312340908945693
         },
         "leakage_inductance_H": 1.6832166535784028e-06,
-        "loss_density_W_per_m3": 250352.17490856457,
+        "loss_density_W_per_m3": 250352.1749085646,
         "magnetising_current_peak_A": 0.5336727842348536,
         "magnetising_current_share_of_primary_peak": 0.037280541859417864,
         "magnetising_inductance": {
@@ -346,7 +346,7 @@
           "current_density_A_per_mm2": 4.0,
           "strand_diameter_mm": 0.1
         },
-        "temperature_rise_K": 64.6178249816939,
+        "temperature_rise_K": 64.61782498169384,
         "thermal": {
           "ambient_K": 313.15,
           "assumptions": [
@@ -364,32 +364,32 @@
             "mode": "forced",
             "radiation": true
           },
-          "hotspot_core_K": 357.3010507763779,
-          "hotspot_winding_K": 377.7678249816939,
+          "hotspot_core_K": 357.3010507763778,
+          "hotspot_winding_K": 377.7678249816938,
           "hotspots_K": {
-            "core": 357.3010507763779,
-            "primary": 377.3893238809489,
-            "primary.s0": 377.3893238809489,
-            "primary.s2": 368.78802649812013,
-            "secondary": 377.7678249816939,
-            "secondary.s1": 377.7678249816939
+            "core": 357.3010507763778,
+            "primary": 377.3893238809488,
+            "primary.s0": 377.3893238809488,
+            "primary.s2": 368.78802649812,
+            "secondary": 377.7678249816938,
+            "secondary.s1": 377.7678249816938
           },
           "iterations": 4,
           "losses_at_estimated_temperatures": {
             "core_W": 22.376998666515938,
             "total_W": 38.297287327266886,
             "windings_W": {
-              "primary": 9.287441702449074,
-              "secondary": 6.632846958301876
+              "primary": 9.287441702449073,
+              "secondary": 6.632846958301874
             }
           },
           "method": "thermal_network_electrothermal",
-          "temperature_rise_K": 64.6178249816939,
+          "temperature_rise_K": 64.61782498169384,
           "temperatures_K": {
-            "core": 354.1004172035774,
-            "primary.s0": 376.89787040852804,
-            "primary.s2": 368.2965730256993,
-            "secondary.s1": 377.0658586546624
+            "core": 354.1004172035773,
+            "primary.s0": 376.8978704085279,
+            "primary.s2": 368.29657302569916,
+            "secondary.s1": 377.06585865466235
           }
         },
         "total_loss_W": 35.622050905582014,
@@ -728,8 +728,8 @@
           },
           "iterations": 4,
           "losses_at_estimated_temperatures": {
-            "core_W": 24.43770765688549,
-            "total_W": 39.28046371690169,
+            "core_W": 24.43770765688547,
+            "total_W": 39.28046371690168,
             "windings_W": {
               "primary": 8.791392331771924,
               "secondary": 6.051363728244284
@@ -907,8 +907,8 @@
           "hotspot_winding_K": 376.6710703729506,
           "hotspots_K": {
             "core": 353.48285369624847,
-            "primary": 375.61223614456,
-            "primary.s0": 375.61223614456,
+            "primary": 375.61223614456003,
+            "primary.s0": 375.61223614456003,
             "primary.s2": 367.24990504373176,
             "secondary": 376.6710703729506,
             "secondary.s1": 376.6710703729506
@@ -926,7 +926,7 @@
           "temperature_rise_K": 63.521070372950646,
           "temperatures_K": {
             "core": 350.34898060433005,
-            "primary.s0": 375.1204556923877,
+            "primary.s0": 375.12045569238774,
             "primary.s2": 366.75812459155946,
             "secondary.s1": 375.9667912827789
           }
@@ -1450,10 +1450,10 @@
         },
         "iterations": 4,
         "losses_at_estimated_temperatures": {
-          "core_W": 21.15227314163747,
-          "total_W": 37.053396173325396,
+          "core_W": 21.152273141637455,
+          "total_W": 37.05339617332538,
           "windings_W": {
-            "primary": 9.282071268447861,
+            "primary": 9.28207126844786,
             "secondary": 6.619051763240064
           }
         },
@@ -1583,8 +1583,8 @@
     "turns_secondary": 10
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "c7425cc290f9fd1138833a8b33a71013191d47e4bb550b58dabc1fb71a4725e4",
-  "started_at": "2026-12-15T16:18:29Z",
+  "source_state_sha256": "7d3ad116078709a801c1ddbbb1aba2e215c9b7203ed07ef44e35416e49690ef8",
+  "started_at": "2026-12-15T21:46:45Z",
   "state_proposal": {
     "append": [
       {
@@ -1647,7 +1647,7 @@
           {
             "description": "waveform-informed transformer design result (aipe_magnetics_design)",
             "media_type": "application/json",
-            "sha256": "35c07a4b810346933ad4050737a8d778096c462979563044f802d629c32f6843",
+            "sha256": "a7daeff2fe78a86b14d5991c027b2c6958ca97e722fc77f21e2444fd2bc8336d",
             "uri": "tasks/magnetics-transformer-design/magnetics-design-result.json"
           }
         ],
@@ -1658,9 +1658,9 @@
           "activity": "Design transformer candidates from imported winding waveforms; rank feasible candidates by total loss.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.5.0"
+            "version": "0.5.1"
           },
-          "created_at": "2026-12-15T16:18:29Z",
+          "created_at": "2026-12-15T21:46:45Z",
           "inputs": [
             "evidence.specification",
             "evidence.analytic-sps-4e6680"
@@ -2149,10 +2149,10 @@
               },
               "iterations": 4,
               "losses_at_estimated_temperatures": {
-                "core_W": 21.15227314163747,
-                "total_W": 37.053396173325396,
+                "core_W": 21.152273141637455,
+                "total_W": 37.05339617332538,
                 "windings_W": {
-                  "primary": 9.282071268447861,
+                  "primary": 9.28207126844786,
                   "secondary": 6.619051763240064
                 }
               },
@@ -2283,7 +2283,7 @@
         }
       }
     },
-    "updated_at": "2026-12-15T16:18:30Z"
+    "updated_at": "2026-12-15T21:46:47Z"
   },
   "status": "completed",
   "task_id": "magnetics-transformer-design",

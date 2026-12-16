@@ -2,7 +2,7 @@ Metadata for SaveScalars file: ./scalars.dat
 Elmer version: 26.2
 Elmer compilation date: 2026-12-14
 Solver input file: case.sif
-File started at: 2026/12/15 16:22:40
+File started at: 2026/12/15 21:51:58
  
 Variables in columns of matrix: 
    1: max: temperature

@@ -12,28 +12,28 @@
       "description": "dab_heatsink fcstd",
       "media_type": "application/octet-stream",
       "role": "cad_fcstd",
-      "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
+      "sha256": "8add17a6f0db37afe9e921cd18106916387624fb665f85dfb470ed550d363c02",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
     },
     {
       "description": "dab_heatsink step",
       "media_type": "model/step",
       "role": "cad_step",
-      "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
+      "sha256": "cbc49af175434c34b7206487f6ee5bc18b51af2bc2fd229d93bd0f54488f3ac3",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
     },
     {
       "description": "dab_heatsink step_keepouts",
       "media_type": "model/step",
       "role": "cad_step",
-      "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
+      "sha256": "f07ff2dcfc5890a3c3676f915598d0c0aa3e2e58c1936f4fcdb3f56e31b067c6",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
     },
     {
       "description": "dab_heatsink metadata",
       "media_type": "application/json",
       "role": "cad_metadata",
-      "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
+      "sha256": "1712dc4fb5f7e7363d99012f43ff7ecd0128512a2ff6e3ee7855830b433d81bc",
       "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
     },
     {
@@ -47,7 +47,7 @@
       "description": "dab_heatsink render",
       "media_type": "image/png",
       "role": "figure",
-      "sha256": "92728c069ea9196ca379526f7eae4f42bd34f25643d0414e02bf4920d03846c3",
+      "sha256": "6076ee21b438a43d6f5da08764cbbb0c47fa1c6d16fb070e98443e5f3aaafaac",
       "uri": "tasks/cad-heatsink/cad/renders/dab_heatsink.png"
     }
   ],
@@ -86,9 +86,9 @@
   ],
   "environment": {},
   "evidence_kind": "analytical",
-  "finished_at": "2026-12-15T16:22:34Z",
+  "finished_at": "2026-12-15T21:51:50Z",
   "gate": "cad_pcb",
-  "input_hash": "b1cd6f23be137278eb0643ae26a93a8bd03fc5a0da83620bfaf1b2deadc2bb63",
+  "input_hash": "2f019f6797f0d13b9cdf69c7556b953e947dfc97a76c1c28fd0538e3e816ff11",
   "inputs": {
     "bridge": "secondary",
     "candidate": "A-001",
@@ -205,8 +205,8 @@
     ]
   },
   "source_state_id": "aipe.workflow.dab-10kw-benchmark",
-  "source_state_sha256": "f166c72d3016b7e63669a5e492cfbfaa0ba1ace1edd0f2e281100dfb041b92c0",
-  "started_at": "2026-12-15T16:22:34Z",
+  "source_state_sha256": "ab42127c66946ad478ef2ca2b22adc54d0c76e4722ced7497b2f329c2267c060",
+  "started_at": "2026-12-15T21:51:50Z",
   "state_proposal": {
     "append": [
       {
@@ -234,25 +234,25 @@
           {
             "description": "dab_heatsink fcstd",
             "media_type": "application/octet-stream",
-            "sha256": "b02db690c33d431e2d10dd6ca9b95c9a67f661611938d85af97d8636b81bca5d",
+            "sha256": "8add17a6f0db37afe9e921cd18106916387624fb665f85dfb470ed550d363c02",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.FCStd"
           },
           {
             "description": "dab_heatsink step",
             "media_type": "model/step",
-            "sha256": "dec9e537035c8465a5005588c6ef6435a30a1c3640ad4b528b5d9965545273ce",
+            "sha256": "cbc49af175434c34b7206487f6ee5bc18b51af2bc2fd229d93bd0f54488f3ac3",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.step"
           },
           {
             "description": "dab_heatsink step_keepouts",
             "media_type": "model/step",
-            "sha256": "664b86f0b339e1f692914be48e2a8d467574fbd927c08bf325cd5246c52ced55",
+            "sha256": "f07ff2dcfc5890a3c3676f915598d0c0aa3e2e58c1936f4fcdb3f56e31b067c6",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.keepouts.step"
           },
           {
             "description": "dab_heatsink metadata",
             "media_type": "application/json",
-            "sha256": "a316d821070165310837fa90b6421440570708cc8fd08044b69da64243871d09",
+            "sha256": "1712dc4fb5f7e7363d99012f43ff7ecd0128512a2ff6e3ee7855830b433d81bc",
             "uri": "tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
           },
           {
@@ -264,7 +264,7 @@
           {
             "description": "dab_heatsink render",
             "media_type": "image/png",
-            "sha256": "92728c069ea9196ca379526f7eae4f42bd34f25643d0414e02bf4920d03846c3",
+            "sha256": "6076ee21b438a43d6f5da08764cbbb0c47fa1c6d16fb070e98443e5f3aaafaac",
             "uri": "tasks/cad-heatsink/cad/renders/dab_heatsink.png"
           }
         ],
@@ -275,9 +275,9 @@
           "activity": "Derive CAD parameters from the Stage A candidate; build FCStd/STEP in FreeCAD console mode; run interference and clearance checks.",
           "agent": {
             "id": "aipe.workflows",
-            "version": "0.5.0"
+            "version": "0.5.1"
           },
-          "created_at": "2026-12-15T16:22:34Z",
+          "created_at": "2026-12-15T21:51:50Z",
           "inputs": [
             "evidence.specification"
           ],
@@ -368,7 +368,7 @@
         }
       }
     },
-    "updated_at": "2026-12-15T16:22:37Z"
+    "updated_at": "2026-12-15T21:51:54Z"
   },
   "status": "completed",
   "task_id": "cad-heatsink",

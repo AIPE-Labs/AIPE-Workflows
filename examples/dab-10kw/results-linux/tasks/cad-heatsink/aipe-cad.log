@@ -12,7 +12,7 @@
     "render_png": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-heatsink/cad/renders/dab_heatsink.png",
     "metadata": "/home/runner/work/AIPE-Workflows/AIPE-Workflows/run/tasks/cad-heatsink/cad/dab_heatsink.metadata.json"
   },
-  "duration_s": 2.71,
+  "duration_s": 3.13,
   "totals": {
     "bbox_m": [
       -0.04049598766080241,

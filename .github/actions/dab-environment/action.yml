@@ -31,7 +31,7 @@ runs:
       with: { repository: AIPE-Labs/AIPE-CAD-Agent, ref: v0.3.0, path: releases/AIPE-CAD-Agent }
 
     - uses: actions/checkout@v4
-      with: { repository: AIPE-Labs/AIPE-PCB-Agent, ref: v0.4.0, path: releases/AIPE-PCB-Agent }
+      with: { repository: AIPE-Labs/AIPE-PCB-Agent, ref: v0.4.1, path: releases/AIPE-PCB-Agent }
 
     - uses: actions/setup-python@v5
       with:

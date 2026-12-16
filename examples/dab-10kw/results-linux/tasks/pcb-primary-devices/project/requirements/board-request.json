@@ -27,7 +27,7 @@
     "kind": "aipe-workflows",
     "run_id": "dab-10kw-linux-reference",
     "state_id": "aipe.workflow.dab-10kw-benchmark",
-    "state_sha256": "ef2fe5d7f2b6fced193e9ba44669907fb28cb346ff9d04557d1a3460f91a259a",
+    "state_sha256": "56336b3512f625d2920872945b09048bc32b2fb7783fbfbe2ab0764f90da6442",
     "task_id": "semiconductor-screening"
   },
   "switches": {
