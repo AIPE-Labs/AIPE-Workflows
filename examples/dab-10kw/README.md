@@ -89,8 +89,35 @@ decoupling and 50 mΩ / 1 µH source impedance, 60 µF / 16 Ω RC output port.
 | Per-switch RMS current primary / secondary | 9.4 A / 19.2 A |
 | Peak drain-source voltage primary / secondary | 810 V / 412 V |
 | Turn-off currents primary / secondary | 14.2 A / 30.6 A |
-| Drain-source voltage just before turn-on | −0.9 V (primary), −3.6 V (secondary): body diode conducting, i.e. ZVS |
+| Tool read-out `v_ds_before_turn_on` | −0.9 V (primary), −3.6 V (secondary). aipe-electrical v0.6.0 takes this value where the gate voltage crosses half its amplitude (7.5 V), when the channel already conducts; it is not the voltage before turn-on (see the note below) |
+| Drain-source voltage before the gate ramp starts | −3.8 V (primary), −6.8 V (secondary): the body diode conducts through the whole dead time at this operating point. Read from the waveform of the same circuit file in a separate run on 2026-12-26; not part of the recorded results |
 | Open-loop output voltage | ≈392 V (losses reduce the transferred power at fixed φ; closed-loop control restores 400 V) |
+
+**What "ZVS current condition" means here, and what it does not show.** Every ZVS statement in this example is the
+current condition of aipe-electrical: the leg current at the centre of the dead time has the direction that discharges
+the incoming switch. It is necessary for soft switching and not sufficient. It does not look at the drain-source
+voltage, and it does not see a series current that reverses later in the dead time. The specification says light-load
+ZVS loss "is reported"; with this condition it is not: the flag stays `true` at operating points where the waveform
+shows a hard turn-on, and `v_ds_before_turn_on` stays near 0 V there because of where it is sampled. Checked on
+2026-12-26 with the Level 2 circuit of this example (port 2 as a voltage source at 400 V, phase shift varied): at 8°
+(about 3.0 kW) the tool reads 1.3 V and flags all eight switches, while the incoming switch of the 800 V bridge
+carries about 213 V when its gate ramp starts and 276 V at its peak during the ramp. In those runs, with the 200 ns
+dead time, the 800 V bridge turned on soft at 5.8 kW and above and hard at 5.4 kW and below; the 400 V bridge stayed
+soft. The research topic `topics/002-dab-soft-switching-range` of
+[FulongLi/AIPE-Research](https://github.com/FulongLi/AIPE-Research/tree/789549f95cfda70af647eb206b89625a1473b581/topics/002-dab-soft-switching-range)
+(commit `789549f`) derives the limit: at 400 V output and 200 ns the 800 V bridge is soft-switched only above about
+5.2 kW (band 3.3 to 6.5 kW), because the series current reverses inside the dead time, and 75 to 125 ns is the best
+fixed dead time there. That is a model result confirmed by circuit simulation, not a measurement. At the nominal
+point of this example (22.5°, 10 kW) the waveform does show the body diode conducting until turn-on on both bridges.
+The read-out is to be corrected in AIPE-Electrical-Design; the dead time and the output capacitance of this example
+(next paragraph) are open for its next release.
+
+**Output capacitance of the Level 2 circuit.** The 187 pF was derived from the 60 µJ stored energy of C3M0040120K
+taken as a value at 800 V. The datasheet gives that energy at 1000 V and an energy-related capacitance of 127 pF
+over 0 to 800 V; the device this example selects for the 800 V bridge, C4MS047120K, has 83 pF (37 µJ at 1000 V).
+The Level 2 results above were computed with 187 pF and are left as computed; the circuit therefore overstates the
+output capacitance of the 800 V bridge by a factor of 1.5 to 2.25. Source of the conditions: datasheet transcriptions
+in AIPE-Semiconductor-Database v3.6.0.
 
 Exact values, per-switch tables and solver diagnostics are in
 `results/circuit-sim-level2/summary.json` and `results/report.md`.
@@ -170,8 +197,9 @@ switch position), kept in the ranked lists.
 | Secondary (400 V, 19.2 A rms, 30.6 A turn-off) | Wolfspeed C3M0025065K (650 V, TO-247-4) | A: manufacturer PLECS tensors | 13.18 / 4.27 / 17.45 W | 0.458 K/W | 57 °C, 16.1 W |
 
 Eight devices: 106 W at the 125 °C evaluation temperature (conservative; the
-converged fixed points are lower). Turn-on loss is zero because every switch
-meets the ZVS current condition; a charge-based ZVS check needs Coss/Eoss data
+converged fixed points are lower). Turn-on loss is taken as zero because every switch
+meets the ZVS current condition, which is necessary and not sufficient (see the note under the Level 2 table); a
+charge-based ZVS check needs Coss/Eoss data
 the records do not contain (coverage gaps are listed per evaluation). No
 laboratory measurement backs any value.
 
@@ -299,8 +327,8 @@ aipe-workflows iterate runs/wf-dab-10kw-first --checkouts .. \
 | Level 1 series current RMS / peak | 13.678 / 14.315 A | 13.379 / 16.381 A |
 | Level 1 secondary current RMS | 27.93 A | 29.00 A |
 | Level 1 output power | 9 996.8 W | 9 994.1 W |
-| Level 2 ZVS on all switches | yes | yes |
-| Decision | — | accepted: simulations match their analytical references, ZVS retained, rated power within 2 % |
+| Level 2 ZVS current condition on all switches | met | met |
+| Decision | — | accepted: simulations match their analytical references, ZVS current condition met, rated power within 2 % |
 
 Evidence: `results/iteration-example-a/` (iteration record, ledger, re-solved
 analytical envelope, Level 1 summary, Level 2 comparison). The mismatched
@@ -322,7 +350,7 @@ aipe-workflows reconcile runs/wf-dab-10kw-first-it03                    # exit 0
 2:1) with the magnetics design and the executed window FEM, proposed `leakage_inductance_primary_H = 1.483e-6`
 (FEM), `external_inductance_H = 33.517e-6` (total kept) and `magnetising_inductance_H = 5.18e-3` (FEM), found the
 20:10 turns ratio consistent, and derived the child run. Decision: accepted (simulations match their analytical
-references, ZVS retained, rated power within 2 %; the optional PCB check fails on the unfinished boards and is recorded
+references, ZVS current condition met, rated power within 2 %; the optional PCB check fails on the unfinished boards and is recorded
 in its gate).
 
 | Quantity | parent (leakage 0, L_m 1 mH) | child it03 (leakage 1.48 µH, L_m 5.18 mH) |
@@ -333,7 +361,7 @@ in its gate).
 | Secondary device loss (C3M0025065K) | 17.45 W | 16.18 W |
 | Hottest junction, best cooling option | 63.0 °C | 61.7 °C |
 | Heat-sink FEM hotspot | 332.8 K | 331.2 K |
-| Level 1 power, ZVS, control margins | unchanged |  |
+| Level 1 power, ZVS current condition, control margins | unchanged |  |
 
 Evidence: `results/iteration-reconcile-it03/` (iteration record, both reconciliation reports, child envelopes, Level 2
 summary, child verification ledger).

@@ -24,7 +24,9 @@ switch:
   # secondary bridge therefore carries a pessimistic on-resistance (flagged in the run notes).
   r_on: 0.0587
   r_off: 1.0e+7
-  # Energy-equivalent linear Coss from datasheet Eoss: C3M0040120K Eoss 60 uJ (0-800 V) -> 2E/V^2 = 187 pF.
+  # Linear Coss as originally derived: C3M0040120K Eoss 60 uJ taken at 800 V -> 2E/V^2 = 187 pF.
+  # CORRECTION 2026-12-26 (value unchanged): the datasheet gives the 60 uJ at 1000 V and Co(er) = 127 pF over
+  # 0...800 V; the selected 800 V-bridge device C4MS047120K has Co(er) = 83 pF. 187 pF overstates the capacitance.
   c_oss: 187.0e-12
   c_oss_esr: 1.0        # ASSUMPTION: series damping standing in for the finite channel di/dt during turn-on (see spec.py)
   # Body diode: C3M0040120K VSD 5.5 V at 20 A, VGS = -4 V (25 C); fitted with N = 4, Rs = 0.117 Ohm (single-point fit).
