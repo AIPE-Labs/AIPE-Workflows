@@ -3,6 +3,33 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
+## Unreleased
+
+### Corrected statements of the DAB example (text only; no task, model, number or reference changed)
+
+- **"ZVS" in the example meant the ZVS current condition, and one read-out was mislabelled.** The example README
+  called `v_ds_before_turn_on` of aipe-electrical v0.6.0 the "drain-source voltage just before turn-on" and concluded
+  "i.e. ZVS". The tool takes that value where the gate voltage crosses half its amplitude, when the channel already
+  conducts, and its ZVS overview is a test of the current direction at the centre of the dead time. Reproduced on
+  2026-12-26 with the example's Level 2 circuit: at 8° phase shift (about 3.0 kW) the read-out is 1.3 V and all eight
+  switches are flagged, while the incoming switch of the 800 V bridge turns on at up to 276 V. The README now names
+  the read-out for what it is, gives the voltage before the gate ramp at the nominal point (−3.8 V and −6.8 V, body
+  diode conducting, from a separate run), says "ZVS current condition met" where it said "ZVS", and states that the
+  condition is necessary only. At the nominal point the conclusion itself holds.
+- **The 200 ns dead time limits soft switching of the 800 V bridge** to roughly the upper half of the power range at
+  400 V output (research topic `topics/002-dab-soft-switching-range` in FulongLi/AIPE-Research, commit `789549f`;
+  a model result confirmed by circuit simulation, not a measurement). The README says so. The specification's
+  sentence that light-load ZVS loss "is reported" is not met by the present flag; the README states this, and the
+  specification text is left as it is until the next release of the example, because it is part of the reference.
+- **Stored-energy conditions.** The device shortlist gave the 37 µJ of C4MS047120K as "0–800 V"; it is at 1000 V.
+  The comment of the Level 2 circuit file derived 187 pF from 60 µJ of C3M0040120K "0-800 V"; that energy is at
+  1000 V too, the energy-related capacitance is 127 pF, and 83 pF for the selected C4MS047120K. Labels corrected; the
+  187 pF and every result computed with it are unchanged and now described as overstating the capacitance.
+
+Open for the next release of the example (numbers will move, reference to be regenerated): output capacitance per
+bridge from the energy-related value of the selected devices; the engine's own voltage read-out before and during
+the gate ramp next to the tool's; the dead time, chosen together with a shoot-through check.
+
 ## 0.5.1 — 2026-12-15
 
 A correction of 0.5.0 on the side of the PCB tool, and the first routed boards built from this repository. No task,
