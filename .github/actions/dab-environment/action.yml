@@ -89,13 +89,16 @@ runs:
         echo "AIPE_FREECADCMD=$exe" >> "$GITHUB_ENV"
         "$exe" --version
 
+    # Gmsh is pinned: AIPE-Field-Simulation asks for gmsh>=4.11, and Gmsh 5.0.0 meshes the heat sink differently
+    # from 4.15.2, with which examples/dab-10kw/results-linux was made. Change the pin only together with a
+    # regeneration of that reference.
     - name: Install the tagged capabilities (not editable) and this engine
       shell: bash
       run: |
         python -m pip install --upgrade pip
         python -m pip install ./releases/AIPE-Core "./releases/AIPE-Electrical-Design[sim]" ./releases/AIPE-Thermal-Design \
           ./releases/AIPE-Semiconductor-Database ./releases/AIPE-Magnetics-Database ./releases/AIPE-Magnetics-Design \
-          "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent
+          "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent "gmsh==4.15.2"
         python -m pip install -e "./AIPE-Workflows[dev,simulation,plot]"
         python -m pip install -r releases/AIPE-Core/requirements-dev.txt -r releases/AIPE-Registry/requirements-dev.txt
         python -m pip freeze > pip-freeze.txt

@@ -5,6 +5,7 @@ formats.
 
 ## Unreleased
 
+<<<<<<< HEAD
 ### Corrected statements of the DAB example (text only; no task, model, number or reference changed)
 
 - **"ZVS" in the example meant the ZVS current condition, and one read-out was mislabelled.** The example README
@@ -29,6 +30,16 @@ formats.
 Open for the next release of the example (numbers will move, reference to be regenerated): output capacitance per
 bridge from the energy-related value of the selected devices; the engine's own voltage read-out before and during
 the gate ramp next to the tool's; the dead time, chosen together with a shoot-through check.
+=======
+### CI
+
+- **Gmsh is pinned to 4.15.2** in the CI environment and in the install line of `docs/reproducibility.md`. Gmsh was
+  not pinned (AIPE-Field-Simulation v0.3.0 asks for `gmsh>=4.11`), and on 2026-12-26 CI installed the new major
+  version 5.0.0. It meshes the heat sink differently (36 578 → 32 154 and 82 173 → 73 638 elements on the two mesh
+  levels; hotspot thermal resistance 0.562266 → 0.562088 K/W), so 22 values of `fem-heatsink` fell outside the
+  comparison with `examples/dab-10kw/results-linux`, which was made with 4.15.2. No tolerance and no check changed.
+  The mesher is to be updated deliberately, together with the next regeneration of the reference.
+>>>>>>> origin/main
 
 ## 0.5.1 — 2026-12-15
 

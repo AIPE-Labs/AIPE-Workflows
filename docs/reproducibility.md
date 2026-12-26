@@ -57,7 +57,8 @@ The run takes about one minute. Two consecutive runs in the same container gave 
 compared outputs.
 
 For the FEM and CAD tasks, before `aipe-workflows run`: clone AIPE-Field-Simulation and AIPE-CAD-Agent at v0.3.0 into
-`releases/` and `pip install "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent`; install Elmer
+`releases/` and `pip install "./releases/AIPE-Field-Simulation[mesh,plots]" ./releases/AIPE-CAD-Agent "gmsh==4.15.2"` (the
+Gmsh version the Linux reference was made with; Gmsh 5 meshes the heat sink differently); install Elmer
 (`sudo add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa && sudo apt-get install -y elmerfem-csc`, plus
 `libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1` for the Gmsh wheel); install FreeCAD 1.1.3 from
 conda-forge and set `AIPE_FREECADCMD` to its `freecadcmd`. The CI workflow file is the tested form of these steps.
