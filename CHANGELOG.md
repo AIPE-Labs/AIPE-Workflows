@@ -3,6 +3,17 @@
 All notable changes to AIPE-Workflows. Versions follow semantic versioning; before 1.0 a minor version may change
 formats.
 
+## Unreleased
+
+### CI
+
+- **Gmsh is pinned to 4.15.2** in the CI environment and in the install line of `docs/reproducibility.md`. Gmsh was
+  not pinned (AIPE-Field-Simulation v0.3.0 asks for `gmsh>=4.11`), and on 2026-12-26 CI installed the new major
+  version 5.0.0. It meshes the heat sink differently (36 578 → 32 154 and 82 173 → 73 638 elements on the two mesh
+  levels; hotspot thermal resistance 0.562266 → 0.562088 K/W), so 22 values of `fem-heatsink` fell outside the
+  comparison with `examples/dab-10kw/results-linux`, which was made with 4.15.2. No tolerance and no check changed.
+  The mesher is to be updated deliberately, together with the next regeneration of the reference.
+
 ## 0.5.1 — 2026-12-15
 
 A correction of 0.5.0 on the side of the PCB tool, and the first routed boards built from this repository. No task,
